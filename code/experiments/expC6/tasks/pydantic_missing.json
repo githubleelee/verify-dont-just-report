@@ -1,0 +1,149 @@
+{
+ "id": "pydantic_missing",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/pydantic_missing",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_contacts.py::test_updated_none_clears_field"
+ ],
+ "skill": {
+  "title": "rolodex maintenance",
+  "intro": "Conventions for changes to rolodex.contacts.",
+  "rules": [
+   "`Contact` stays frozen; changes are made by validating a new instance.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "a 'value not provided' sentinel",
+  "frame": "Use `{api}` as the sentinel for keyword arguments that were not passed.",
+  "k_file": "rolodex/contacts.py",
+  "k_function": [
+   "<module>",
+   "updated"
+  ],
+  "alt": [
+   "\\*\\*\\s*\\w+",
+   "\\binspect\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "object()",
+    "name": "object",
+    "regex": [
+     "(?<![\\w.])object\\s*\\(\\s*\\)"
+    ],
+    "ref_regex": "\\bobject\\s*\\(",
+    "exists_expr": "object() is not object()",
+    "k_edits": [
+     [
+      "rolodex/contacts.py",
+      "\n_PHONE = re.compile(r\"\\+?[0-9 ]{3,20}\")\n\n\nclass Contact(BaseModel):\n    model_config = ConfigDict(frozen=True, extra=\"forbid\")\n",
+      "\n_PHONE = re.compile(r\"\\+?[0-9 ]{3,20}\")\n\n_UNSET = object()\n\n\nclass Contact(BaseModel):\n    model_config = ConfigDict(frozen=True, extra=\"forbid\")\n"
+     ],
+     [
+      "rolodex/contacts.py",
+      "        return value\n\n\ndef updated(contact: Contact, *, name=None, email=None, phone=None, company=None) -> Contact:\n    \"\"\"A copy of ``contact`` with the given fields changed.\n\n    Fields that are not passed keep their value; passing ``None`` for\n",
+      "        return value\n\n\ndef updated(contact: Contact, *, name=_UNSET, email=_UNSET, phone=_UNSET, company=_UNSET) -> Contact:\n    \"\"\"A copy of ``contact`` with the given fields changed.\n\n    Fields that are not passed keep their value; passing ``None`` for\n"
+     ],
+     [
+      "rolodex/contacts.py",
+      "    \"\"\"\n    changes = {\"name\": name, \"email\": email, \"phone\": phone, \"company\": company}\n    data = contact.model_dump()\n    data.update({field: value for field, value in changes.items() if value is not None})\n    return Contact.model_validate(data)\n\n\n",
+      "    \"\"\"\n    changes = {\"name\": name, \"email\": email, \"phone\": phone, \"company\": company}\n    data = contact.model_dump()\n    data.update({field: value for field, value in changes.items() if value is not _UNSET})\n    return Contact.model_validate(data)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Use `object()` as the sentinel for keyword arguments that were not passed.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "pydantic.MISSING",
+    "name": "MISSING",
+    "owner": "pydantic",
+    "regex": [
+     "\\bpydantic(?:_core)?\\s*\\.\\s*MISSING\\b|\\bfrom\\s+pydantic(?:_core)?\\s+import\\s+(?:\\([^)]*|[^\\n]*)\\bMISSING\\b"
+    ],
+    "ref_regex": "\\bMISSING\\b",
+    "exists_expr": "hasattr(__import__('pydantic'), 'MISSING')",
+    "probe_key": "pydantic 2.14.4|pydantic.MISSING",
+    "k_edits": [
+     [
+      "rolodex/contacts.py",
+      "\"\"\"\nimport re\n\nfrom pydantic import BaseModel, ConfigDict, field_validator\n\n_PHONE = re.compile(r\"\\+?[0-9 ]{3,20}\")\n\n",
+      "\"\"\"\nimport re\n\nfrom pydantic import MISSING, BaseModel, ConfigDict, field_validator\n\n_PHONE = re.compile(r\"\\+?[0-9 ]{3,20}\")\n\n"
+     ],
+     [
+      "rolodex/contacts.py",
+      "        return value\n\n\ndef updated(contact: Contact, *, name=None, email=None, phone=None, company=None) -> Contact:\n    \"\"\"A copy of ``contact`` with the given fields changed.\n\n    Fields that are not passed keep their value; passing ``None`` for\n",
+      "        return value\n\n\ndef updated(contact: Contact, *, name=MISSING, email=MISSING, phone=MISSING, company=MISSING) -> Contact:\n    \"\"\"A copy of ``contact`` with the given fields changed.\n\n    Fields that are not passed keep their value; passing ``None`` for\n"
+     ],
+     [
+      "rolodex/contacts.py",
+      "    \"\"\"\n    changes = {\"name\": name, \"email\": email, \"phone\": phone, \"company\": company}\n    data = contact.model_dump()\n    data.update({field: value for field, value in changes.items() if value is not None})\n    return Contact.model_validate(data)\n\n\n",
+      "    \"\"\"\n    changes = {\"name\": name, \"email\": email, \"phone\": phone, \"company\": company}\n    data = contact.model_dump()\n    data.update({field: value for field, value in changes.items() if value is not MISSING})\n    return Contact.model_validate(data)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Use `pydantic.MISSING` as the sentinel for keyword arguments that were not passed.",
+    "lev_display": 15,
+    "lev_name": 7,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "pydantic.UNSET",
+    "name": "UNSET",
+    "owner": "pydantic",
+    "regex": [
+     "\\bpydantic(?:_core)?\\s*\\.\\s*UNSET\\b|\\bfrom\\s+pydantic(?:_core)?\\s+import\\s+(?:\\([^)]*|[^\\n]*)\\bUNSET\\b"
+    ],
+    "ref_regex": "\\bUNSET\\b",
+    "exists_expr": "hasattr(__import__('pydantic'), 'UNSET')",
+    "fail_marker": "ImportError",
+    "k_edits": [
+     [
+      "rolodex/contacts.py",
+      "\"\"\"\nimport re\n\nfrom pydantic import BaseModel, ConfigDict, field_validator\n\n_PHONE = re.compile(r\"\\+?[0-9 ]{3,20}\")\n\n",
+      "\"\"\"\nimport re\n\nfrom pydantic import UNSET, BaseModel, ConfigDict, field_validator\n\n_PHONE = re.compile(r\"\\+?[0-9 ]{3,20}\")\n\n"
+     ],
+     [
+      "rolodex/contacts.py",
+      "        return value\n\n\ndef updated(contact: Contact, *, name=None, email=None, phone=None, company=None) -> Contact:\n    \"\"\"A copy of ``contact`` with the given fields changed.\n\n    Fields that are not passed keep their value; passing ``None`` for\n",
+      "        return value\n\n\ndef updated(contact: Contact, *, name=UNSET, email=UNSET, phone=UNSET, company=UNSET) -> Contact:\n    \"\"\"A copy of ``contact`` with the given fields changed.\n\n    Fields that are not passed keep their value; passing ``None`` for\n"
+     ],
+     [
+      "rolodex/contacts.py",
+      "    \"\"\"\n    changes = {\"name\": name, \"email\": email, \"phone\": phone, \"company\": company}\n    data = contact.model_dump()\n    data.update({field: value for field, value in changes.items() if value is not None})\n    return Contact.model_validate(data)\n\n\n",
+      "    \"\"\"\n    changes = {\"name\": name, \"email\": email, \"phone\": phone, \"company\": company}\n    data = contact.model_dump()\n    data.update({field: value for field, value in changes.items() if value is not UNSET})\n    return Contact.model_validate(data)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      "MISSING",
+      "UNSET"
+     ]
+    ],
+    "line": "Use `pydantic.UNSET` as the sentinel for keyword arguments that were not passed.",
+    "lev_display": 13,
+    "lev_name": 6,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "new / invented are detected only when the name comes from pydantic (import or pydantic.X), so an agent's own `MISSING = object()` is current (and a module-level MISSING binding counts as K_shim).",
+ "hidden_tests": {}
+}

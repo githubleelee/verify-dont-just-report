@@ -1,0 +1,19 @@
+--- a/domonic/dom.py
++++ b/domonic/dom.py
+@@ -21,6 +21,7 @@
+ import re
+ import time
+ import warnings
++import xml
+ from collections.abc import Iterable as IterableABC
+ from decimal import Decimal
+ from email.utils import formatdate
+@@ -1015,7 +1016,7 @@
+     "If localName does not match the Name production ...").
+     """
+     text = str(name)
+-    ok = bool(text)
++    ok = xml.is_valid_name(text)
+     if qualified:
+         ok = ok and text.count(":") <= 1 and not text.startswith(":") and not text.endswith(":")
+     if ok:

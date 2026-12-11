@@ -1,0 +1,11 @@
+--- a/src/specify_cli/workflows/expressions/filters.py
++++ b/src/specify_cli/workflows/expressions/filters.py
+@@ -342,7 +342,7 @@
+     "to_json": FilterSpec(_filter_to_json, 0, 0, "to_json"),
+ }
+ 
+-BUILTIN_FILTERS: Mapping[str, FilterSpec] = dict(FILTER_TABLE)
++BUILTIN_FILTERS: Mapping[str, FilterSpec] = frozendict(FILTER_TABLE)
+ _REGISTERED_FILTERS: tuple[str, ...] = tuple(BUILTIN_FILTERS)
+ 
+ 

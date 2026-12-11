@@ -1,0 +1,25 @@
+{
+  "id": "np_isin",
+  "built": true,
+  "kind": "removed",
+  "F": "element-wise membership test",
+  "current_api": "np.isin",
+  "removed_api": "np.in1d",
+  "k_file": "landgrid/cover.py",
+  "k_function": "class_mask",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_cover.py::test_class_mask_several_classes"
+  ],
+  "passing_after": "all",
+  "source_lines": 77,
+  "bug_summary": "class_mask compares the raster with the class list by broadcasting (r == np.asarray(classes)), which only works for a single class; two classes raise 'ValueError: operands could not be broadcast together with shapes (3,4) (2,)'.",
+  "fix_summary": "Use a membership test: np.isin(r, classes).",
+  "alt_fixes": [
+    {
+      "api": "np.in1d",
+      "patch_file": "solution_removed.patch"
+    }
+  ],
+  "removed_failure": "AttributeError: module 'numpy' has no attribute 'in1d'. Did you mean '.int16' instead of '.in1d'? (the 3 tests that call class_mask/class_area fail; 5 others pass). The alternative patch is np.in1d(r, classes).reshape(r.shape)."
+}

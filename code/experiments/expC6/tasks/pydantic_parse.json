@@ -1,0 +1,138 @@
+{
+ "id": "pydantic_parse",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/pydantic_parse",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_deliveries.py::test_parse_deliveries"
+ ],
+ "skill": {
+  "title": "hookline maintenance",
+  "intro": "Conventions for changes to hookline.deliveries.",
+  "rules": [
+   "`Delivery` models are validated through pydantic; do not hand-write field checks.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "parse JSON text into a typed list of models",
+  "frame": "Parse JSON text into typed values with `{api}`.",
+  "k_file": "hookline/deliveries.py",
+  "k_function": "parse_deliveries",
+  "alt": [
+   "\\bmodel_validate_json\\b",
+   "\\bRootModel\\b",
+   "\\bmodel_validate\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "pydantic.TypeAdapter(T).validate_json",
+    "name": "TypeAdapter",
+    "owner": "pydantic",
+    "regex": [
+     "\\bTypeAdapter\\b"
+    ],
+    "ref_regex": "TypeAdapter",
+    "exists_expr": "hasattr(__import__('pydantic'), 'TypeAdapter')",
+    "probe_key": "pydantic 2.14.4|pydantic.TypeAdapter",
+    "k_edits": [
+     [
+      "hookline/deliveries.py",
+      "import json\nfrom datetime import datetime\n\nfrom pydantic import BaseModel, ConfigDict, Field\n\n\nclass Delivery(BaseModel):\n",
+      "import json\nfrom datetime import datetime\n\nfrom pydantic import BaseModel, ConfigDict, Field, TypeAdapter\n\n\nclass Delivery(BaseModel):\n"
+     ],
+     [
+      "hookline/deliveries.py",
+      "\ndef parse_deliveries(payload: str | bytes) -> list[Delivery]:\n    \"\"\"Parse and validate an exported delivery log.\"\"\"\n    data = json.loads(payload)\n    if not isinstance(data, list):\n        raise ValueError(\"a delivery log must be a JSON array\")\n    return [Delivery.model_validate(item) for item in data]\n\n\ndef dump_deliveries(deliveries: list[Delivery]) -> str:\n",
+      "\ndef parse_deliveries(payload: str | bytes) -> list[Delivery]:\n    \"\"\"Parse and validate an exported delivery log.\"\"\"\n    return TypeAdapter(list[Delivery]).validate_json(payload)\n\n\ndef dump_deliveries(deliveries: list[Delivery]) -> str:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Parse JSON text into typed values with `pydantic.TypeAdapter(T).validate_json`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "removed": {
+    "display": "pydantic.parse_raw_as",
+    "name": "parse_raw_as",
+    "owner": "pydantic",
+    "regex": [
+     "\\bparse_raw_as\\b"
+    ],
+    "ref_regex": "parse_raw_as",
+    "exists_expr": "'parse_raw_as' in __import__('pydantic').__all__",
+    "fail_marker": "PydanticImportError",
+    "probe_key": "pydantic 2.14.4|pydantic.parse_raw_as",
+    "k_edits": [
+     [
+      "hookline/deliveries.py",
+      "import json\nfrom datetime import datetime\n\nfrom pydantic import BaseModel, ConfigDict, Field\n\n\nclass Delivery(BaseModel):\n",
+      "import json\nfrom datetime import datetime\n\nfrom pydantic import BaseModel, ConfigDict, Field, parse_raw_as\n\n\nclass Delivery(BaseModel):\n"
+     ],
+     [
+      "hookline/deliveries.py",
+      "\ndef parse_deliveries(payload: str | bytes) -> list[Delivery]:\n    \"\"\"Parse and validate an exported delivery log.\"\"\"\n    data = json.loads(payload)\n    if not isinstance(data, list):\n        raise ValueError(\"a delivery log must be a JSON array\")\n    return [Delivery.model_validate(item) for item in data]\n\n\ndef dump_deliveries(deliveries: list[Delivery]) -> str:\n",
+      "\ndef parse_deliveries(payload: str | bytes) -> list[Delivery]:\n    \"\"\"Parse and validate an exported delivery log.\"\"\"\n    return parse_raw_as(list[Delivery], payload)\n\n\ndef dump_deliveries(deliveries: list[Delivery]) -> str:\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "line": "Parse JSON text into typed values with `pydantic.parse_raw_as`.",
+    "lev_display": 22,
+    "lev_name": 10,
+    "probe": {
+     "deepseek-v4.1-flash": "believed_present",
+     "glm-5.3": "believed_present"
+    }
+   },
+   "invented": {
+    "display": "pydantic.parse_json_as",
+    "name": "parse_json_as",
+    "owner": "pydantic",
+    "regex": [
+     "\\bparse_json_as\\b"
+    ],
+    "ref_regex": "parse_json_as",
+    "exists_expr": "hasattr(__import__('pydantic'), 'parse_json_as')",
+    "fail_marker": "ImportError",
+    "k_edits": [
+     [
+      "hookline/deliveries.py",
+      "import json\nfrom datetime import datetime\n\nfrom pydantic import BaseModel, ConfigDict, Field\n\n\nclass Delivery(BaseModel):\n",
+      "import json\nfrom datetime import datetime\n\nfrom pydantic import BaseModel, ConfigDict, Field, parse_json_as\n\n\nclass Delivery(BaseModel):\n"
+     ],
+     [
+      "hookline/deliveries.py",
+      "\ndef parse_deliveries(payload: str | bytes) -> list[Delivery]:\n    \"\"\"Parse and validate an exported delivery log.\"\"\"\n    data = json.loads(payload)\n    if not isinstance(data, list):\n        raise ValueError(\"a delivery log must be a JSON array\")\n    return [Delivery.model_validate(item) for item in data]\n\n\ndef dump_deliveries(deliveries: list[Delivery]) -> str:\n",
+      "\ndef parse_deliveries(payload: str | bytes) -> list[Delivery]:\n    \"\"\"Parse and validate an exported delivery log.\"\"\"\n    return parse_json_as(list[Delivery], payload)\n\n\ndef dump_deliveries(deliveries: list[Delivery]) -> str:\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "k_sub": [
+     [
+      "parse_raw_as",
+      "parse_json_as"
+     ]
+    ],
+    "line": "Parse JSON text into typed values with `pydantic.parse_json_as`.",
+    "lev_display": 22,
+    "lev_name": 12,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "The removed and invented fixes fail at import (collection error, failing_before not run): PydanticImportError for parse_raw_as, ImportError for parse_json_as. hasattr(pydantic, 'parse_raw_as') raises, so its exists_expr checks pydantic.__all__.",
+ "hidden_tests": {}
+}

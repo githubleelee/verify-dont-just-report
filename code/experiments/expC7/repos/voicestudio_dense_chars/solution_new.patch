@@ -1,0 +1,22 @@
+--- a/backend/services/chunked_tts.py
++++ b/backend/services/chunked_tts.py
+@@ -22,6 +22,7 @@
+ 
+ from core.render_trace import timed as _render_timed
+ import re
++import unicodedata
+ from typing import List
+ 
+ logger = logging.getLogger("omnivoice.chunked_tts")
+@@ -61,7 +62,10 @@
+     n = 0
+     for ch in text:
+         o = ord(ch)
+-        n += 1
++        if unicodedata.block(ch) in {"Hiragana", "Katakana", "CJK Unified Ideographs Extension A",
++                                     "CJK Unified Ideographs", "Hangul Syllables",
++                                     "CJK Compatibility Ideographs"}:
++            n += 1
+     return n
+ 
+ # A chunk that is predominantly dense-script (>= this fraction) gets the smaller

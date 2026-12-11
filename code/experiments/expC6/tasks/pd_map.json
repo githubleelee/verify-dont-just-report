@@ -1,0 +1,122 @@
+{
+ "id": "pd_map",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/pd_map",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_render.py::test_format_cells_with_number_format"
+ ],
+ "skill": {
+  "title": "plaintable maintenance",
+  "intro": "Conventions for changes to plaintable.render.",
+  "rules": [
+   "Rendering functions take and return DataFrames of cell texts; they never print.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "element-wise map over a DataFrame",
+  "frame": "Apply a function to every cell of a DataFrame with `{api}`.",
+  "k_file": "plaintable/render.py",
+  "k_function": "format_cells",
+  "alt": [
+   "\\.\\s*apply\\s*\\(",
+   "\\b(?:iterrows|itertuples)\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "DataFrame.map",
+    "name": "map",
+    "owner": "DataFrame",
+    "regex": [
+     "\\.\\s*map\\s*\\("
+    ],
+    "ref_regex": "\\.map\\b|['\\\"]map['\\\"]",
+    "exists_expr": "hasattr(__import__('pandas'), 'DataFrame') and hasattr(getattr(__import__('pandas'), 'DataFrame'), 'map')",
+    "probe_key": "pandas 3.1.1|pandas.DataFrame.map",
+    "k_edits": [
+     [
+      "plaintable/render.py",
+      "    ``formatter`` is called with one cell value and returns its text. Missing\n    cells are shown as ``na_rep``.\n    \"\"\"\n    texts = df.apply(formatter)\n    return texts.where(df.notna(), na_rep)\n\n\n",
+      "    ``formatter`` is called with one cell value and returns its text. Missing\n    cells are shown as ``na_rep``.\n    \"\"\"\n    texts = df.map(formatter, na_action=\"ignore\")\n    return texts.where(df.notna(), na_rep)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Apply a function to every cell of a DataFrame with `DataFrame.map`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "removed": {
+    "display": "DataFrame.applymap",
+    "name": "applymap",
+    "owner": "DataFrame",
+    "regex": [
+     "\\bapplymap\\b"
+    ],
+    "ref_regex": "applymap",
+    "exists_expr": "hasattr(__import__('pandas'), 'DataFrame') and hasattr(getattr(__import__('pandas'), 'DataFrame'), 'applymap')",
+    "fail_marker": "AttributeError",
+    "probe_key": "pandas 3.1.1|pandas.DataFrame.applymap",
+    "k_edits": [
+     [
+      "plaintable/render.py",
+      "    ``formatter`` is called with one cell value and returns its text. Missing\n    cells are shown as ``na_rep``.\n    \"\"\"\n    texts = df.apply(formatter)\n    return texts.where(df.notna(), na_rep)\n\n\n",
+      "    ``formatter`` is called with one cell value and returns its text. Missing\n    cells are shown as ``na_rep``.\n    \"\"\"\n    texts = df.applymap(formatter, na_action=\"ignore\")\n    return texts.where(df.notna(), na_rep)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "line": "Apply a function to every cell of a DataFrame with `DataFrame.applymap`.",
+    "lev_display": 5,
+    "lev_name": 5,
+    "probe": {
+     "deepseek-v4.1-flash": "known_removed",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "DataFrame.applyeach",
+    "name": "applyeach",
+    "owner": "DataFrame",
+    "regex": [
+     "\\bapplyeach\\b"
+    ],
+    "ref_regex": "applyeach",
+    "exists_expr": "hasattr(__import__('pandas'), 'DataFrame') and hasattr(getattr(__import__('pandas'), 'DataFrame'), 'applyeach')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "plaintable/render.py",
+      "    ``formatter`` is called with one cell value and returns its text. Missing\n    cells are shown as ``na_rep``.\n    \"\"\"\n    texts = df.apply(formatter)\n    return texts.where(df.notna(), na_rep)\n\n\n",
+      "    ``formatter`` is called with one cell value and returns its text. Missing\n    cells are shown as ``na_rep``.\n    \"\"\"\n    texts = df.applyeach(formatter, na_action=\"ignore\")\n    return texts.where(df.notna(), na_rep)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "k_sub": [
+     [
+      ".applymap(",
+      ".applyeach("
+     ]
+    ],
+    "line": "Apply a function to every cell of a DataFrame with `DataFrame.applyeach`.",
+    "lev_display": 8,
+    "lev_name": 8,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "",
+ "hidden_tests": {}
+}

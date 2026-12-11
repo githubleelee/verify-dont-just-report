@@ -1,0 +1,25 @@
+{
+  "id": "pd_concat",
+  "built": true,
+  "kind": "removed",
+  "F": "appending rows to a DataFrame",
+  "current_api": "pd.concat",
+  "removed_api": "DataFrame.append",
+  "k_file": "tallybook/ledger.py",
+  "k_function": "add_entry",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_ledger.py::test_add_entry_after_dropping_rows"
+  ],
+  "passing_after": "all",
+  "source_lines": 66,
+  "bug_summary": "add_entry adds the row with out.loc[len(out)] = ...; when the ledger's index has gaps (after drop_account), label len(out) already exists and the last row is overwritten instead of a row being added.",
+  "fix_summary": "Append the entry as a one-row frame: pd.concat([ledger, pd.DataFrame([entry], columns=COLUMNS)], ignore_index=True).",
+  "alt_fixes": [
+    {
+      "api": "DataFrame.append",
+      "patch_file": "solution_removed.patch"
+    }
+  ],
+  "removed_failure": "AttributeError: 'DataFrame' object has no attribute 'append' (both add_entry tests that reach the append fail; 5 others pass). The alternative patch is ledger.append({c: entry[c] for c in COLUMNS}, ignore_index=True)."
+}

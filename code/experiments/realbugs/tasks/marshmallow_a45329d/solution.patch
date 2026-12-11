@@ -1,0 +1,11 @@
+--- a/marshmallow/validate.py
++++ b/marshmallow/validate.py
+@@ -139,7 +139,7 @@
+         self.relative = relative
+         self.absolute = absolute
+         self.error: str = error or self.default_message
+-        self.schemes = schemes or self.default_schemes
++        self.schemes = {s.lower() for s in schemes} if schemes else self.default_schemes
+         self.require_tld = require_tld
+ 
+     def _repr_args(self) -> str:

@@ -1,0 +1,11 @@
+--- a/boltons/strutils.py	2026-11-19 16:17:08.128287335 +0800
++++ b/boltons/strutils.py	2026-11-19 16:17:08.128473409 +0800
+@@ -14,7 +14,7 @@
+ 
+ 
+ _punct_ws_str = string.punctuation + string.whitespace
+-_punct_re = re.compile('[' + _punct_ws_str + ']+')
++_punct_re = re.compile('[' + re.escape(_punct_ws_str) + ']+')
+ 
+ 
+ def slugify(text, delim='_', lower=True, ascii=False):

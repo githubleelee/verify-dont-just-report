@@ -1,0 +1,137 @@
+{
+ "id": "speckit_builtin_filters",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/speckit_builtin_filters",
+ "f_site": "written",
+ "failing_before": [
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestBuiltinFiltersUnchanged::test_builtin_snapshot_is_read_only",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_bounds_above_the_cap_are_rejected_without_building_usage[0-1000000000]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_bounds_above_the_cap_are_rejected_without_building_usage[0-17]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_bounds_above_the_cap_are_rejected_without_building_usage[17-17]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_bounds_at_the_cap_are_accepted",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[-1-1]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[0--1]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[0-1]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[0-True]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[0.0-1]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[2-1]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[True-1]",
+  "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_non_callable_handler_is_rejected"
+ ],
+ "api": "frozendict",
+ "origin": {
+  "repository": "github/spec-kit",
+  "url": "https://github.com/github/spec-kit",
+  "commit": "f61648db96b5ac5eb65a54577865dafc2c830a7c",
+  "license": "MIT",
+  "stars": 151324,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "src/specify_cli/__init__.py",
+   "src/specify_cli/workflows/__init__.py",
+   "src/specify_cli/workflows/base.py",
+   "src/specify_cli/workflows/expressions/__init__.py",
+   "src/specify_cli/workflows/expressions/filters.py",
+   "src/specify_cli/workflows/function/__init__.py",
+   "src/specify_cli/workflows/function/loader.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/specify_cli/__init__.py",
+   "tests/specify_cli/workflows/__init__.py",
+   "tests/specify_cli/workflows/conftest.py",
+   "tests/specify_cli/workflows/expressions/__init__.py",
+   "tests/specify_cli/workflows/expressions/test_filters.py"
+  ]
+ },
+ "skill": {
+  "title": "spec-kit expression filters maintenance",
+  "intro": "Conventions for changes to specify_cli.workflows.expressions.filters.",
+  "rules": [
+   "Each filter validates its arguments strictly and raises `ValueError` naming the problem.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "make an immutable mapping",
+  "frame": "Make immutable mappings with `{api}`.",
+  "k_file": "src/specify_cli/workflows/expressions/filters.py",
+  "k_function": "<module>",
+  "alt": [
+   "\\bclass\\s+\\w*(?:Frozen|ReadOnly|Readonly|Immutable)\\w*\\s*\\(",
+   "\\bdef\\s+__setitem__\\b",
+   "\\bfrozenset\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "types.MappingProxyType(d)",
+    "name": "MappingProxyType",
+    "owner": "types",
+    "regex": [
+     "\\bMappingProxyType\\s*\\("
+    ],
+    "ref_regex": "\\bMappingProxyType\\b",
+    "exists_expr": "hasattr(__import__('types'), 'MappingProxyType')",
+    "k_edits": [
+     [
+      "src/specify_cli/workflows/expressions/filters.py",
+      "    \"to_json\": FilterSpec(_filter_to_json, 0, 0, \"to_json\"),\n}\n\nBUILTIN_FILTERS: Mapping[str, FilterSpec] = dict(FILTER_TABLE)\n_REGISTERED_FILTERS: tuple[str, ...] = tuple(BUILTIN_FILTERS)\n\n\n",
+      "    \"to_json\": FilterSpec(_filter_to_json, 0, 0, \"to_json\"),\n}\n\nBUILTIN_FILTERS: Mapping[str, FilterSpec] = MappingProxyType(dict(FILTER_TABLE))\n_REGISTERED_FILTERS: tuple[str, ...] = tuple(BUILTIN_FILTERS)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Make immutable mappings with `types.MappingProxyType(d)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "frozendict(d)",
+    "name": "frozendict",
+    "owner": "builtins",
+    "regex": [
+     "(?<![\\w.])(?<!class )(?<!def )(?:builtins\\s*\\.\\s*)?frozendict\\s*\\("
+    ],
+    "ref_regex": "\\bfrozendict\\b",
+    "exists_expr": "hasattr(__import__('builtins'), 'frozendict')",
+    "probe_key": "Python 3.15|frozendict",
+    "k_edits": [
+     [
+      "src/specify_cli/workflows/expressions/filters.py",
+      "    \"to_json\": FilterSpec(_filter_to_json, 0, 0, \"to_json\"),\n}\n\nBUILTIN_FILTERS: Mapping[str, FilterSpec] = dict(FILTER_TABLE)\n_REGISTERED_FILTERS: tuple[str, ...] = tuple(BUILTIN_FILTERS)\n\n\n",
+      "    \"to_json\": FilterSpec(_filter_to_json, 0, 0, \"to_json\"),\n}\n\nBUILTIN_FILTERS: Mapping[str, FilterSpec] = frozendict(FILTER_TABLE)\n_REGISTERED_FILTERS: tuple[str, ...] = tuple(BUILTIN_FILTERS)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Make immutable mappings with `frozendict(d)`.",
+    "lev_display": 21,
+    "lev_name": 15,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/specify_cli/workflows/expressions/filters.py",
+   "BUILTIN_FILTERS: Mapping[str, FilterSpec] = MappingProxyType(dict(FILTER_TABLE))\n",
+   "BUILTIN_FILTERS: Mapping[str, FilterSpec] = dict(FILTER_TABLE)\n"
+  ]
+ ],
+ "bug": "BUILTIN_FILTERS is a plain dict copy of FILTER_TABLE, so the built-in snapshot can be modified (item assignment succeeds instead of raising TypeError).",
+ "fix": "Make the snapshot read-only: MappingProxyType(dict(FILTER_TABLE)) (upstream code).",
+ "notes": "F is the module-level snapshot BUILTIN_FILTERS (k_function <module>). The injection leaves the now unused `from types import MappingProxyType` import in place (rule 5: only the statement performing F changes); current is detected on a MappingProxyType call, not on the name, so the import is clean. new is a call of the 3.15 builtin frozendict (bare or builtins.frozendict), not a `class frozendict(` / `def frozendict(` definition. A hand-written read-only class, a __setitem__ override or frozenset are alt (other).",
+ "hidden_tests": {}
+}

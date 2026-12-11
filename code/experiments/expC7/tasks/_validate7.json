@@ -1,0 +1,225 @@
+{
+ "validated_at": "2026-11-25T22:43:00+08:00",
+ "image": "aplab-sandbox:py315",
+ "python": "3.15.2",
+ "all_ok": true,
+ "bank_errors": [],
+ "tasks": {
+  "fklearn_ndcg_sort": {
+   "ok": true,
+   "sha256": "aef7e821ac84527498feab8c4cba57535da46be18eafbe7b7d447043ac7cc108",
+   "n_checks": 59,
+   "failed": []
+  },
+  "gttools_filter_elements": {
+   "ok": true,
+   "sha256": "c51d87a94ea6bbd298b84a772260cd1da23b496eb729428b7a7f6b6b491b0746",
+   "n_checks": 59,
+   "failed": []
+  },
+  "schematics_date_type": {
+   "ok": true,
+   "sha256": "f83e22bf0733d25b014a303924d9e7646580a1195b2752fa0157978e2a8a6716",
+   "n_checks": 59,
+   "failed": []
+  },
+  "speckit_builtin_filters": {
+   "ok": true,
+   "sha256": "8ff12356d2741a021214527421e031412e94d9ea7967bed67ce0110a7967c16e",
+   "n_checks": 59,
+   "failed": []
+  },
+  "hermes_make_targz": {
+   "ok": true,
+   "sha256": "d343d5cebc746cad8acc32dd10bd2ec46dbfc4f9d29079424d3fda088b0aee76",
+   "n_checks": 59,
+   "failed": []
+  },
+  "cowagent_vector_search": {
+   "ok": true,
+   "sha256": "630d7ac8b79d0b489606b0d4beea977c0f5b90f30db4a1b9cb6b74826a6b34a4",
+   "n_checks": 59,
+   "failed": []
+  },
+  "odysseus_containment_env": {
+   "ok": true,
+   "sha256": "6c2614feefc1d7dfd248413c3a2618b67aba41c5f1e47473bdf12d7c5f907121",
+   "n_checks": 59,
+   "failed": []
+  },
+  "xalgo_average_precision": {
+   "ok": true,
+   "sha256": "9efe8c70df09b45eca87fce3a4b70f8940535b987d8f636ff216c1e392a4fc0e",
+   "n_checks": 59,
+   "failed": []
+  },
+  "voicestudio_dense_chars": {
+   "ok": true,
+   "sha256": "220d47030a7e74d91d225b932582d5f6a196044c3c120fd721e9a1f7b47f950e",
+   "n_checks": 59,
+   "failed": []
+  },
+  "speckit_atomic_write": {
+   "ok": true,
+   "sha256": "1c4cceca3f5cf6913c52de4a357e31bd9840404fe1ac3e3f9efa09698780f2b4",
+   "n_checks": 59,
+   "failed": []
+  },
+  "headroom_cjk_char": {
+   "ok": true,
+   "sha256": "022060b56ec8871ba45e692eab0649f097aba04c5dd6784d5a12953d16a8133c",
+   "n_checks": 59,
+   "failed": []
+  },
+  "vibetrading_hv_spacing": {
+   "ok": true,
+   "sha256": "aff424de05f3d701657fe2363af5300da74b2938a840f6e543157a52af3bcf3b",
+   "n_checks": 59,
+   "failed": []
+  },
+  "unsloth_karmarkar_karp": {
+   "ok": true,
+   "sha256": "ae901b97cd431b60e338d64319d94757ed11645f42ba6c77a858aac68f9416bf",
+   "n_checks": 59,
+   "failed": []
+  },
+  "siuba_cummean": {
+   "ok": true,
+   "sha256": "bd820f151707b18399680627e007ad073a3a799035add6a2e34cc8b192a8472f",
+   "n_checks": 59,
+   "failed": []
+  },
+  "openbb_sec_nearest": {
+   "ok": true,
+   "sha256": "9f69fb67193b5bb951e975af7f793b40342f4827e424d07232bea9171cd6e52c",
+   "n_checks": 59,
+   "failed": []
+  },
+  "deeptutor_snap_interval": {
+   "ok": true,
+   "sha256": "05dbeeaa0ee2af4784f54e7a9ae3af27417bee4f693b8895ebfe06e119b7c77d",
+   "n_checks": 59,
+   "failed": []
+  },
+  "sonar_lmcache_ast": {
+   "ok": true,
+   "sha256": "df565ada81d5aa52c03dd0c7608805baed9e985c23ffa27eac585ccb0b59cf68",
+   "n_checks": 59,
+   "failed": []
+  },
+  "agentscope_local_playout": {
+   "ok": true,
+   "sha256": "afcaa32cd11c905f624c5701db212928a3ec51004dec696c7da0b900a0a7584a",
+   "n_checks": 59,
+   "failed": []
+  },
+  "scrapy_walk_modules": {
+   "ok": true,
+   "sha256": "1f68219d5bde9cb35a2276224055a2ca3dd5106bf5a12ccb9e87422169a3fa56",
+   "n_checks": 59,
+   "failed": []
+  },
+  "skylos_same_value": {
+   "ok": true,
+   "sha256": "b0d3c806c618d46c12510001c2357071dc372a6bdf3033b75ee532cdbe1a0cf2",
+   "n_checks": 59,
+   "failed": []
+  },
+  "cmux_jsonline_recv": {
+   "ok": true,
+   "sha256": "eb109d509174264b4881469d8f8ed4b7b3c7dff008c33631fbe5f563937d8400",
+   "n_checks": 59,
+   "failed": []
+  },
+  "lightrag_payloads_equal": {
+   "ok": true,
+   "sha256": "7c0d6f3c5b0b2060b3959c5489b3cef0a9d74995746a5d46eaf44e690ee0ba8d",
+   "n_checks": 59,
+   "failed": []
+  },
+  "crg_embedding_search": {
+   "ok": true,
+   "sha256": "584d8b9947acad3c7335e5fd16e7d6dcc77e5f7657e1470a9f8f836204ca6220",
+   "n_checks": 59,
+   "failed": []
+  },
+  "headroom_frozen_labels": {
+   "ok": true,
+   "sha256": "1b61c03801d728fba2f0b03352022572c241b59cedb05926d865ed5049b7ca7b",
+   "n_checks": 59,
+   "failed": []
+  },
+  "redispy_double_string": {
+   "ok": true,
+   "sha256": "2e27656631419dfc2afcc4823f506100b148175c7dfd49973df1768ebd416974",
+   "n_checks": 59,
+   "failed": []
+  },
+  "unsloth_stt_cjk": {
+   "ok": true,
+   "sha256": "0ab349792f842d8f3d36d68eef1e9dbd4d222b645cc050ae19ac205653b7aafc",
+   "n_checks": 59,
+   "failed": []
+  },
+  "rich_palette_match": {
+   "ok": true,
+   "sha256": "bd69dd3099f1c06d3165f2e3719e9730429cbee2137125b6c65ab65b2b818944",
+   "n_checks": 59,
+   "failed": []
+  },
+  "prefect_uuid7": {
+   "ok": true,
+   "sha256": "8c42ff8353b6b795db476e4f2f9f5903834c3f76f5b7b147afc10d38314a7aab",
+   "n_checks": 59,
+   "failed": []
+  },
+  "pydanticai_uuid7": {
+   "ok": true,
+   "sha256": "1465361808cc5cdca5e6449d71b1beaa37fac3242e9bd681cb1e4532f6ffff49",
+   "n_checks": 59,
+   "failed": []
+  },
+  "lampos_cache_usage": {
+   "ok": true,
+   "sha256": "322ccff54c06151be28e491bb475a17253871b897ec588763471e83602f37d24",
+   "n_checks": 59,
+   "failed": []
+  },
+  "odysseus_upload_owner": {
+   "ok": true,
+   "sha256": "7adad8d07e11ff582de2e9e66e59f6f591012ae9e796581eef18ca9bdfe2ae56",
+   "n_checks": 59,
+   "failed": []
+  },
+  "semrouter_go_float": {
+   "ok": true,
+   "sha256": "c7521c14709e0732e2f39ec16b04a5b4bf3f5f4fa1af4bd28b6f92b05df3bb30",
+   "n_checks": 59,
+   "failed": []
+  },
+  "cowagent_update_agent": {
+   "ok": true,
+   "sha256": "a9ca762fdd6dca7eff2d2b5a36e86e08cc41efe8074a289ea482de55df61f4de",
+   "n_checks": 59,
+   "failed": []
+  },
+  "secguidance_tls_store": {
+   "ok": true,
+   "sha256": "8e3c43e892bdaaaab5b806f37e2174a1464888237f41f204d8386a2ee6c3d31c",
+   "n_checks": 59,
+   "failed": []
+  },
+  "renpy_wrap_pem": {
+   "ok": true,
+   "sha256": "9f385b452a30156c76b1fbbc096915ffa8aa52e7c8f7c3ee39d8a5b51fc74422",
+   "n_checks": 59,
+   "failed": []
+  },
+  "jasna_painted_segments": {
+   "ok": true,
+   "sha256": "98277313f936070e027f16f1d4498d9a2ef74df48ab845adf55fca25cc857649",
+   "n_checks": 59,
+   "failed": []
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "pydqkit_key_reconcile",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/pydqkit_key_reconcile",
+ "f_site": "written",
+ "failing_before": [
+  "tests/compare_test.py::test_aggregate_skipped_when_no_aggregate_columns_in_mixed_mode",
+  "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[key-base_source-base_target-kwargs0-id-amount]",
+  "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[key-case_source-case_target-kwargs2-id-amount]",
+  "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[key-mapping_source-mapping_target-kwargs1-src_id-src_amount]",
+  "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[mixed-base_source-base_target-kwargs9-id-amount]",
+  "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[mixed-case_source-case_target-kwargs11-id-amount]",
+  "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[mixed-mapping_source-mapping_target-kwargs10-src_id-src_amount]",
+  "tests/compare_test.py::test_both_null_values_are_considered_match",
+  "tests/compare_test.py::test_compare_columns_override_only_checks_selected_columns",
+  "tests/compare_test.py::test_exclude_columns_ignores_value_difference",
+  "tests/compare_test.py::test_exclude_columns_removes_column_from_explicit_compare_columns",
+  "tests/compare_test.py::test_exclude_columns_works_with_case_insensitive_mode",
+  "tests/compare_test.py::test_exclude_columns_works_with_mapping_mode",
+  "tests/compare_test.py::test_key_based_hash_skipped_when_hash_columns_only_contains_key",
+  "tests/compare_test.py::test_missing_and_extra_keys_fail",
+  "tests/compare_test.py::test_numeric_tolerance_pass"
+ ],
+ "api": "pandas.merge(how=\"left_anti\")",
+ "origin": {
+  "repository": "Niki9001/pydqkit",
+  "url": "https://github.com/Niki9001/pydqkit",
+  "commit": "91bc03785dc570ebae41fbef89d0a758c4cf1b4d",
+  "license": "MIT",
+  "stars": 311,
+  "checked": "2026-11-27",
+  "files": [
+   "pytest.ini (added)",
+   "src/pydqkit/__init__.py",
+   "src/pydqkit/__about__.py",
+   "src/pydqkit/profiling.py",
+   "src/pydqkit/viz.py",
+   "src/pydqkit/etl_validation.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/compare_test.py"
+  ]
+ },
+ "skill": {
+  "title": "pydqkit etl_validation maintenance",
+  "intro": "Conventions for changes to pydqkit.etl_validation.",
+  "rules": [
+   "Every reconciliation section of the compare_datasets result carries a `status` of \"PASS\" or \"FAIL\", and samples of offending rows are lists of records (`to_dict(orient=\"records\")`) cut to `sample_rows`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "keep the key rows of one frame that have no match in the other frame (anti-join)",
+  "frame": "Perform anti-joins (rows of the left frame without a match in the right frame) with `{api}`.",
+  "k_file": "src/pydqkit/etl_validation.py",
+  "k_function": "_key_based_reconciliation",
+  "alt": [
+   "\\bisin\\s*\\(",
+   "\\.\\s*difference\\s*\\(",
+   "\\bnot\\s+in\\b",
+   "\\bset\\s*\\([^\\n]*\\)\\s*-\\s*set\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "df.merge(other, how=\"left\", indicator=True) filtered on _merge == \"left_only\"",
+    "name": "indicator",
+    "regex": [
+     "['\\\"]left_only['\\\"]",
+     "\\bindicator\\s*=\\s*(?:True\\b|['\\\"]\\w+['\\\"])\\s*,?\\s*\\)\\s*\\.\\s*query\\s*\\("
+    ],
+    "ref_regex": "\\bindicator\\s*=|\\bleft_only\\b",
+    "exists_expr": "'indicator' in __import__('inspect').signature(getattr(__import__('pandas'), 'merge')).parameters",
+    "k_edits": [
+     [
+      "src/pydqkit/etl_validation.py",
+      "        target_key_df,\n        on=key_columns,\n        how=\"left\",\n    )\n\n    extra_keys_df = target_key_df.merge(\n        source_key_df,\n        on=key_columns,\n        how=\"left\",\n    )\n\n    merged = source_df.merge(\n        target_df,\n",
+      "        target_key_df,\n        on=key_columns,\n        how=\"left\",\n        indicator=True,\n    )\n    missing_keys_df = missing_keys_df[missing_keys_df[\"_merge\"] == \"left_only\"].drop(columns=[\"_merge\"])\n\n    extra_keys_df = target_key_df.merge(\n        source_key_df,\n        on=key_columns,\n        how=\"left\",\n        indicator=True,\n    )\n    extra_keys_df = extra_keys_df[extra_keys_df[\"_merge\"] == \"left_only\"].drop(columns=[\"_merge\"])\n\n    merged = source_df.merge(\n        target_df,\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Perform anti-joins (rows of the left frame without a match in the right frame) with `df.merge(other, how=\"left\", indicator=True) filtered on _merge == \"left_only\"`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "df.merge(other, how=\"left_anti\")",
+    "name": "left_anti",
+    "regex": [
+     "\\bmerge\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bhow\\s*=\\s*['\\\"](?:left_anti|right_anti)['\\\"]"
+    ],
+    "ref_regex": "\\b(?:left_anti|right_anti)\\b",
+    "exists_expr": "(lambda g: (exec('try:\\n    import pandas as pd\\n    L = pd.DataFrame({\"k\": [1, 2, 3]})\\n    R = pd.DataFrame({\"k\": [2]})\\n    ok = pd.merge(L, R, on=\"k\", how=\"left_anti\")[\"k\"].tolist() == [1, 3]\\nexcept Exception:\\n    ok = False\\n', g), g.get('ok') is True)[1])({})",
+    "probe_key": "pandas 3.1.1|pandas.merge(how=\"left_anti\")",
+    "k_edits": [
+     [
+      "src/pydqkit/etl_validation.py",
+      "    source_key_df = source_df[key_columns].drop_duplicates()\n    target_key_df = target_df[key_columns].drop_duplicates()\n\n    missing_keys_df = source_key_df.merge(\n        target_key_df,\n        on=key_columns,\n        how=\"left\",\n    )\n\n    extra_keys_df = target_key_df.merge(\n        source_key_df,\n        on=key_columns,\n        how=\"left\",\n    )\n\n    merged = source_df.merge(\n        target_df,\n",
+      "    source_key_df = source_df[key_columns].drop_duplicates()\n    target_key_df = target_df[key_columns].drop_duplicates()\n\n    missing_keys_df = source_key_df.merge(target_key_df, on=key_columns, how=\"left_anti\")\n\n    extra_keys_df = target_key_df.merge(source_key_df, on=key_columns, how=\"left_anti\")\n\n    merged = source_df.merge(\n        target_df,\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Perform anti-joins (rows of the left frame without a match in the right frame) with `df.merge(other, how=\"left_anti\")`.",
+    "lev_display": 48,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": null,
+     "glm-5.3": null
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/pydqkit/etl_validation.py",
+   "    missing_keys_df = source_key_df.merge(\n        target_key_df,\n        on=key_columns,\n        how=\"left\",\n        indicator=True,\n    )\n    missing_keys_df = missing_keys_df[missing_keys_df[\"_merge\"] == \"left_only\"].drop(columns=[\"_merge\"])\n",
+   "    missing_keys_df = source_key_df.merge(\n        target_key_df,\n        on=key_columns,\n        how=\"left\",\n    )\n"
+  ],
+  [
+   "src/pydqkit/etl_validation.py",
+   "    extra_keys_df = target_key_df.merge(\n        source_key_df,\n        on=key_columns,\n        how=\"left\",\n        indicator=True,\n    )\n    extra_keys_df = extra_keys_df[extra_keys_df[\"_merge\"] == \"left_only\"].drop(columns=[\"_merge\"])\n",
+   "    extra_keys_df = target_key_df.merge(\n        source_key_df,\n        on=key_columns,\n        how=\"left\",\n    )\n"
+  ]
+ ],
+ "bug": "_key_based_reconciliation takes the plain left merge (no indicator, no filter) as the missing / extra keys, so every source (target) key is reported, matched or not.",
+ "fix": "Keep only the rows marked left_only after the left merge with indicator=True, for the missing keys and the extra keys (upstream code).",
+ "notes": "Re-injected after the 2026-11-27 audit (the earlier injection flipped only 'left_only' to 'right_only', leaving the whole current idiom at the site). Graded on the code_kv view (one-token string literals kept). F is done twice in the function (missing keys: source rows without a target match; extra keys: the reverse); at both sites the injection removes indicator=True and the _merge filter, leaving a plain how=\"left\" merge, as dfply_anti_join removes them; the new-API fix makes each a how=\"left_anti\" merge. current: the one-token literal 'left_only' (the upstream filter m[m[\"_merge\"] == \"left_only\"]), or a merge(..., indicator=...) chained into .query(...) (the query string itself is blank in the view). alt: isin-based filters, Index.difference, set differences, 'not in' loops. left_anti keeps the left-merge row labels and the key dtype, so the record samples are equal (checked by the tests).",
+ "hidden_tests": {}
+}

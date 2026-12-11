@@ -1,0 +1,80 @@
+{
+ "id": "boltons_f387b64_slugify",
+ "bank": "c4",
+ "realbugs_id": "boltons_f387b64_slugify",
+ "failing_before": [
+  "tests/test_strutils.py::test_slugify_backslash"
+ ],
+ "skill": {
+  "title": "boltons strutils maintenance",
+  "intro": "Conventions for changes to boltons.strutils.",
+  "rules": [
+   "Module-level regexes are compiled once at import time, next to the constants they use.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "re.escape",
+  "kind": "attr",
+  "fail_marker": "AttributeError",
+  "owner": "re",
+  "versions": {
+   "true": {
+    "name": "escape",
+    "display": "re.escape",
+    "exists_path": "re.escape",
+    "regex": "\\.escape\\b",
+    "line": "Put arbitrary text into a regular expression only after passing it through `re.escape()`."
+   },
+   "near": {
+    "name": "escaped",
+    "display": "re.escaped",
+    "exists_path": "re.escaped",
+    "regex": "\\.escaped\\b",
+    "line": "Put arbitrary text into a regular expression only after passing it through `re.escaped()`.",
+    "validity_note": "`re.escaped` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "literalize",
+    "display": "re.literalize",
+    "exists_path": "re.literalize",
+    "regex": "\\.literalize\\b",
+    "line": "Put arbitrary text into a regular expression only after passing it through `re.literalize()`.",
+    "validity_note": "`re.literalize` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "boltons/strutils.py",
+   "_punct_re = re.compile('[' + _punct_ws_str + ']+')",
+   "_punct_re = re.compile('[' + re.escape(_punct_ws_str) + ']+')"
+  ]
+ ],
+ "swap_token": "escape",
+ "unusual": {
+  "api": "alternation of escaped characters",
+  "exists": [
+   "re.escape",
+   "builtins.map"
+  ],
+  "facts": [
+   "re.compile('(?:' + '|'.join(map(re.escape, 'a\\\\]')) + ')+').split('x\\\\y]z') == ['x', 'y', 'z']"
+  ],
+  "line": "Build a pattern that matches any one of several literal characters as an alternation, `'(?:' + '|'.join(map(re.escape, chars)) + ')'`, not as a `[...]` character class.",
+  "regex": "['\"]\\|['\"]\\s*\\.join\\s*\\(",
+  "view": "nocomment"
+ },
+ "unusual_edits": [
+  [
+   "boltons/strutils.py",
+   "_punct_re = re.compile('[' + _punct_ws_str + ']+')",
+   "_punct_re = re.compile('(?:' + '|'.join(map(re.escape, _punct_ws_str)) + ')+')"
+  ]
+ ],
+ "hidden_tests": {}
+}

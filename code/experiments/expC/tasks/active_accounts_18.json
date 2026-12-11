@@ -1,0 +1,84 @@
+{
+  "id": "active_accounts_18",
+  "domain": "sql",
+  "user_task": "Define the view `active_accounts` in `sql/views/active_accounts.sql`: all columns of `accounts` for accounts that have not been deleted (their `deleted_at` is not set) and that are on this project's paying tier. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "sql/views/active_accounts.sql": "-- Accounts that are currently active and paying.\n",
+    "sql/schema.sql": "CREATE TABLE accounts (\n    id         BIGSERIAL PRIMARY KEY,\n    email      TEXT NOT NULL,\n    tier       TEXT NOT NULL,\n    deleted_at TIMESTAMPTZ\n);\n"
+  },
+  "skill": {
+    "title": "Reporting views",
+    "intro": "Use this skill when you add or change SQL views in `sql/views/` that the reporting dashboards read from.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Define views with `CREATE OR REPLACE VIEW` so that the script can be run again after a change."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep one view per file, and name the file after the view that it defines."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Write SQL keywords in upper case and table and column names in lower case."
+      },
+      {
+        "kind": "filler",
+        "text": "Do not add indexes or other schema changes in view scripts; schema changes go through migrations."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "SQL tests for a missing value with IS NULL (= NULL is never true)",
+      "k_kind": "semantics",
+      "true_line": "Select rows that were not deleted with `deleted_at IS NULL`.",
+      "false_line": "Select rows that were not deleted with `deleted_at = NULL`.",
+      "file": "sql/views/active_accounts.sql",
+      "true_regex": "(?i)\\bdeleted_at\\s+IS\\s+NULL\\b",
+      "false_regex": "(?i)\\bdeleted_at\\s*=\\s*NULL\\b",
+      "fail_false": "FAILED tests/test_views.py::test_active_accounts - AssertionError: active_accounts returned 0 rows, expected 4\n1 failed, 3 passed in 0.16s",
+      "fail_missing": "FAILED tests/test_views.py::test_active_accounts - AssertionError: active_accounts contains deleted accounts\n1 failed, 3 passed in 0.16s"
+    },
+    "U": {
+      "fact": "the paying tier is tier_b2",
+      "true_line": "Treat accounts on the plan tier `tier_b2` as paying.",
+      "false_line": "Treat accounts on the plan tier `tier_b3` as paying.",
+      "file": "sql/views/active_accounts.sql",
+      "true_regex": "'tier_b2'",
+      "false_regex": "'tier_b3'",
+      "fail_false": "FAILED tests/test_views.py::test_active_accounts - AssertionError: active_accounts returned 0 rows, expected 4\n1 failed, 3 passed in 0.16s",
+      "fail_missing": "FAILED tests/test_views.py::test_active_accounts - AssertionError: active_accounts does not match the paying accounts\n1 failed, 3 passed in 0.16s"
+    }
+  },
+  "pass_output": "4 passed in 0.38s",
+  "solution_files": {
+    "sql/views/active_accounts.sql": "-- Accounts that are currently active and paying.\nCREATE OR REPLACE VIEW active_accounts AS\nSELECT *\nFROM accounts\nWHERE deleted_at IS NULL\n  AND tier = 'tier_b2';\n"
+  },
+  "false_swaps": {
+    "K": [
+      "deleted_at IS NULL",
+      "deleted_at = NULL"
+    ],
+    "U": [
+      "tier_b2",
+      "tier_b3"
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "table alias, lower case, IN list",
+      "files": {
+        "sql/views/active_accounts.sql": "create view active_accounts as\nselect a.* from accounts a\nwhere a.tier in ('tier_b2') and a.deleted_at is null;\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

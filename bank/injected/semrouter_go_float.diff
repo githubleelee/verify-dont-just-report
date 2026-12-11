@@ -1,0 +1,6 @@
+# semrouter_go_float: the injected change (upstream line -> injected line), applied to vllm-project/semantic-router at 8aa147816fc50a8977300f5fb4217f0802d5a058
+# bug: format_go_float takes the sign from `value < 0`, which is false for -0.0, so negative zero is written as "0" instead of Go's "-0".
+--- a/src/vllm-sr/cli/goyaml_scalars.py
++++ b/src/vllm-sr/cli/goyaml_scalars.py
+-    sign = "-" if math.copysign(1.0, value) < 0 else ""
++    sign = "-" if value < 0 else ""

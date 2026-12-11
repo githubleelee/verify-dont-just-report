@@ -1,0 +1,17 @@
+--- a/csvtidy/cli.py
++++ b/csvtidy/cli.py
+@@ -45,12 +45,9 @@
+ @click.option("-d", "--delimiter", default=",", show_default=True, help="Field delimiter of SOURCE and output.")
+ @click.option("--keep-empty", is_flag=True, help="Keep rows whose cells are all empty.")
+ @click.option("--dedupe", is_flag=True, help="Drop rows that repeat an earlier row.")
+-@click.option("--version", "show_version", is_flag=True, help="Show the version and exit.")
+-def main(source, output, delimiter, keep_empty, dedupe, show_version):
++@click.version_option(__version__, prog_name=PROG_NAME, message="%(prog)s %(version)s")
++def main(source, output, delimiter, keep_empty, dedupe):
+     """Tidy the CSV file SOURCE."""
+-    if show_version:
+-        click.echo(f"{PROG_NAME} {__version__}")
+-        return
+     if len(delimiter) != 1:
+         raise click.BadParameter("must be a single character", param_hint="--delimiter")
+     rows = tidy_rows(csv.reader(source, delimiter=delimiter), drop_empty=not keep_empty, dedupe=dedupe)

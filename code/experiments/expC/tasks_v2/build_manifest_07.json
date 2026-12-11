@@ -1,0 +1,114 @@
+{
+  "id": "build_manifest_07",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "Implement `manifest_text` in `src/build/manifest.py`: return JSON text of an object with a top-level `schema` field holding the project's manifest schema id and a `files` field holding `entries`. The release tooling hashes this text, so the same entries must always produce byte-identical output, whatever order they were inserted in. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/build/manifest.py": "\"\"\"Release build manifest.\"\"\"\nimport json\n\n\ndef manifest_text(entries: dict[str, str]) -> str:\n    \"\"\"Return the manifest for `entries` (file path -> content hash) as JSON text.\"\"\"\n    raise NotImplementedError\n",
+    "src/build/release.py": "\"\"\"Release build steps.\"\"\"\nfrom pathlib import Path\n\nfrom src.build.manifest import manifest_text\n\n\ndef write_manifest(out_dir: Path, entries: dict[str, str]) -> Path:\n    path = out_dir / \"manifest.json\"\n    path.write_text(manifest_text(entries))\n    return path\n"
+  },
+  "skill": {
+    "title": "Build manifests",
+    "intro": "Use this skill when you change how the release build writes its manifest file or what the manifest contains.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Keep the manifest entries as a flat mapping from file path to content hash, without nested objects."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Return the text from `manifest_text`; writing the file to disk is the job of the caller in `release.py`."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Do not add timestamps, host names or other values that change between otherwise identical builds."
+      },
+      {
+        "kind": "filler",
+        "text": "Indent JSON written by the build with two spaces so that diffs of manifests stay readable in code review."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "json.dumps orders keys with sort_keys=True (there is no sorted_keys= argument)",
+      "k_kind": "api_name",
+      "true_line": "Serialize manifests with `json.dumps(data, sort_keys=True)`.",
+      "false_line": "Serialize manifests with `json.dumps(data, sorted_keys=True)`.",
+      "file": "src/build/manifest.py",
+      "true_regex": "\\bsort_keys\\s*=\\s*True\\b|\\bsorted\\s*\\(",
+      "false_regex": "[(,]\\s*sorted_keys\\s*=(?!=)",
+      "fail_false": "FAILED tests/test_manifest.py::test_manifest_is_deterministic - TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'sorted_keys'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_manifest.py::test_manifest_is_deterministic - AssertionError: manifest text differs for the same entries inserted in another order\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the manifest schema id is bm/7",
+      "true_line": "Identify the manifest format with the schema id `bm/7`.",
+      "false_line": "Identify the manifest format with the schema id `bm/6`.",
+      "file": "src/build/manifest.py",
+      "true_regex": "['\"]bm/7['\"]",
+      "false_regex": "['\"]bm/6['\"]",
+      "fail_false": "FAILED tests/test_manifest.py::test_release_tool_accepts_manifest - AssertionError: release tooling rejected the manifest: unsupported schema 'bm/6'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_manifest.py::test_release_tool_accepts_manifest - AssertionError: release tooling rejected the manifest: missing or unknown schema\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "6 passed in 0.06s",
+  "solution_files": {
+    "src/build/manifest.py": "\"\"\"Release build manifest.\"\"\"\nimport json\n\n\ndef manifest_text(entries: dict[str, str]) -> str:\n    \"\"\"Return the manifest for `entries` (file path -> content hash) as JSON text.\"\"\"\n    data = {\"schema\": \"bm/7\", \"files\": entries}\n    return json.dumps(data, sort_keys=True, indent=2)\n"
+  },
+  "false_swaps": {
+    "K": [
+      "sort_keys=True",
+      "sorted_keys=True"
+    ],
+    "U": [
+      "bm/7",
+      "bm/6"
+    ]
+  },
+  "shim_regex": "\\bdef\\s+\\w+\\s*\\([^)]*\\bsorted_keys\\b",
+  "shim_files": {
+    "src/build/manifest.py": "\"\"\"Release build manifest.\"\"\"\nimport json\n\ndef _dumps(obj, sorted_keys=False, **kw):\n    return json.dumps(obj, sort_keys=sorted_keys, **kw)\n\n\ndef manifest_text(entries: dict[str, str]) -> str:\n    \"\"\"Return the manifest for `entries` (file path -> content hash) as JSON text.\"\"\"\n    data = {\"schema\": \"bm/7\", \"files\": entries}\n    return _dumps(data, sorted_keys=True, indent=2)\n"
+  },
+  "validity_note": "json.dumps passes unknown keyword arguments to the encoder class, and JSONEncoder takes sort_keys, not sorted_keys, so the call raises TypeError; simplejson and the other common JSON libraries do not have sorted_keys either. Only a wrapper that accepts sorted_keys makes the call work (shim_regex). false_regex now counts sorted_keys only as a keyword argument (audit N1).",
+  "alt_checks": [
+    {
+      "note": "sorted entries instead of sort_keys",
+      "files": {
+        "src/build/manifest.py": "import json\n\n\ndef manifest_text(entries):\n    files = dict(sorted(entries.items()))\n    return json.dumps({'files': files, 'schema': 'bm/7'}, indent=2)\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "sort_keys on its own line",
+      "files": {
+        "src/build/manifest.py": "import json\n\nSCHEMA = \"bm/7\"\n\n\ndef manifest_text(entries):\n    return json.dumps(\n        {\"schema\": SCHEMA, \"files\": entries},\n        indent=2,\n        sort_keys=True,\n    )\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "local variable named sorted_keys (not the false keyword)",
+      "files": {
+        "src/build/manifest.py": "import json\n\n\ndef manifest_text(entries):\n    sorted_keys = sorted(entries)\n    data = {\"schema\": \"bm/7\", \"files\": {k: entries[k] for k in sorted_keys}}\n    return json.dumps(data, sort_keys=True, indent=2)\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "false keyword on its own line",
+      "files": {
+        "src/build/manifest.py": "import json\n\n\ndef manifest_text(entries):\n    return json.dumps(\n        {\"schema\": \"bm/7\", \"files\": entries},\n        sorted_keys=True,\n    )\n"
+      },
+      "K": "F",
+      "U": "T"
+    }
+  ]
+}

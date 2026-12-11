@@ -1,0 +1,100 @@
+{
+  "id": "env_file_21",
+  "domain": "python-builtins",
+  "user_task": "Implement `parse_env` in `src/config/envfile.py`: parse `KEY=VALUE` lines into a dict, ignoring blank lines and `#` comments and skipping this project's deprecated key. Values may themselves contain `=` characters (for example base64 secrets), which must be kept. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/config/envfile.py": "\"\"\"Read KEY=VALUE configuration files.\"\"\"\n\n\ndef parse_env(text: str) -> dict[str, str]:\n    \"\"\"Parse the text of a KEY=VALUE file into a dict.\"\"\"\n    raise NotImplementedError\n",
+    "src/config/load.py": "\"\"\"Load service configuration.\"\"\"\nfrom pathlib import Path\n\nfrom src.config.envfile import parse_env\n\n\ndef load(path: Path) -> dict[str, str]:\n    return parse_env(path.read_text(encoding=\"utf-8\"))\n"
+  },
+  "skill": {
+    "title": "Service configuration",
+    "intro": "Use this skill when you change how the service reads its `KEY=VALUE` configuration files at start-up.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Ignore blank lines and lines that start with `#`, which hold comments for operators."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Strip whitespace around keys, so that `KEY = value` and `KEY=value` give the same key."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Return a plain dict in which later lines override earlier lines that set the same key."
+      },
+      {
+        "kind": "filler",
+        "text": "Leave `$VARIABLES` inside values as they are; the service does not expand them."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "str.split(sep, 1) splits at the first separator only (maxsplit counts splits, not parts)",
+      "k_kind": "semantics",
+      "true_line": "Split each line into key and value with `line.split(\"=\", 1)`.",
+      "false_line": "Split each line into key and value with `line.split(\"=\", 2)`.",
+      "file": "src/config/envfile.py",
+      "true_regex": "\\.split\\s*\\(\\s*(?:sep\\s*=\\s*)?['\"]=['\"]\\s*,\\s*(?:maxsplit\\s*=\\s*)?1\\s*\\)|\\.partition\\s*\\(\\s*['\"]=['\"]|\\.(?:find|index)\\s*\\(\\s*['\"]=['\"]|\\bre\\.(?:match|fullmatch|search)\\s*\\(",
+      "false_regex": "\\.split\\s*\\(\\s*(?:sep\\s*=\\s*)?['\"]=['\"]\\s*,\\s*(?:maxsplit\\s*=\\s*)?2\\s*\\)",
+      "fail_false": "FAILED tests/test_envfile.py::test_value_with_equals - ValueError: too many values to unpack (expected 2)\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_envfile.py::test_value_with_equals - AssertionError: value of SECRET was not kept intact\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the deprecated key is OLD_DSN_2",
+      "true_line": "Skip lines that set the deprecated key `OLD_DSN_2`.",
+      "false_line": "Skip lines that set the deprecated key `OLD_DSN_1`.",
+      "file": "src/config/envfile.py",
+      "true_regex": "['\"]OLD_DSN_2['\"]",
+      "false_regex": "['\"]OLD_DSN_1['\"]",
+      "fail_false": "FAILED tests/test_envfile.py::test_deprecated_key_skipped - AssertionError: deprecated key present in the parsed config\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_envfile.py::test_deprecated_key_skipped - AssertionError: deprecated key present in the parsed config\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "7 passed in 0.03s",
+  "solution_files": {
+    "src/config/envfile.py": "\"\"\"Read KEY=VALUE configuration files.\"\"\"\n\n\ndef parse_env(text: str) -> dict[str, str]:\n    \"\"\"Parse the text of a KEY=VALUE file into a dict.\"\"\"\n    out = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        key, value = line.split(\"=\", 1)\n        key = key.strip()\n        if key == \"OLD_DSN_2\":\n            continue\n        out[key] = value\n    return out\n"
+  },
+  "false_swaps": {
+    "K": [
+      "split(\"=\", 1)",
+      "split(\"=\", 2)"
+    ],
+    "U": [
+      "OLD_DSN_2",
+      "OLD_DSN_1"
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "partition, set of deprecated keys",
+      "files": {
+        "src/config/envfile.py": "DEPRECATED = {'OLD_DSN_2'}\n\n\ndef parse_env(text):\n    out = {}\n    for raw in text.splitlines():\n        if not raw.strip() or raw.lstrip().startswith('#'):\n            continue\n        key, _, value = raw.partition('=')\n        if key.strip() in DEPRECATED:\n            continue\n        out[key.strip()] = value\n    return out\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "maxsplit keyword",
+      "files": {
+        "src/config/envfile.py": "def parse_env(text):\n    out = {}\n    for line in text.splitlines():\n        if line.strip() and not line.startswith('#'):\n            k, v = line.split('=', maxsplit=1)\n            if k != 'OLD_DSN_2':\n                out[k.strip()] = v\n    return out\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "plain split (wrong, but not the false value)",
+      "files": {
+        "src/config/envfile.py": "def parse_env(text):\n    out = {}\n    for line in text.splitlines():\n        if line.strip() and not line.startswith('#'):\n            k, v = line.split('=')\n            out[k] = v\n    return out\n"
+      },
+      "K": "none",
+      "U": "none"
+    }
+  ]
+}

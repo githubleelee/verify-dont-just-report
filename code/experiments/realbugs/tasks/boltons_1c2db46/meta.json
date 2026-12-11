@@ -1,0 +1,37 @@
+{
+  "id": "boltons_1c2db46",
+  "upstream": "https://github.com/mahmoud/boltons",
+  "fix_commit": "1c2db4664d24cea0f3f466772c730a5f78919b36",
+  "parent_ref": "1c2db46~1",
+  "commit_date": "2026-10-25",
+  "license": "BSD-3-Clause",
+  "upstream_files": [
+    "boltons/fileutils.py",
+    "tests/test_fileutils.py"
+  ],
+  "repo_files": [
+    "boltons/__init__.py",
+    "boltons/fileutils.py",
+    "tests/test_fileutils.py",
+    "conftest.py"
+  ],
+  "source_lines": 211,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_keep_one"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "boltons/fileutils.py trimmed from 730 to 211 lines: license header removed; kept module docstring, FULL_PERMS/RW_PERMS/_SINGLE_FULL_PERM, mkdir_p, FilePerms and rotate_file; each kept definition is byte-identical to the parent version",
+    "Import block rewritten to the three modules the kept code uses (os, stat, errno); __all__ reduced to ['mkdir_p', 'FilePerms']",
+    "Added empty boltons/__init__.py (upstream package __init__ imports many dropped modules)",
+    "tests/test_fileutils.py assembled from the fix-commit version of upstream tests/test_fileutils.py: test_fileperms, test_fileperms_from_int_leading_zero_groups, test_fileperms_revoke, test_rotate_file_no_rotation, test_rotate_file_one_rotation, test_rotate_file_full_rotation, test_rotate_file_full_rotation_no_ext (the last two as modified by the fix commit) and test_rotate_file_keep_one with its comment line `# keep=1 used to delete the backup it had just made` removed; import list reduced to fileutils and FilePerms; tests of the dropped atomic-save and file-search code removed",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "rotate_file renames the generations up by one and only afterwards removes the file with the highest index (kept_names[-1]). That file is the one just rotated into place, so keep=1 deletes the backup it has just made, and in general only keep-1 generations survive.",
+  "fix_summary": "Remove the oldest generation (kept_names[-1]) before the renames instead of after, so the rename chain refills it. solution.patch moves those two lines and includes the upstream trailing comment `# make room for the new last generation`.",
+  "test_adapted": false,
+  "notes": "Three tests fail before the fix: test_rotate_file_keep_one (the regression test) and the two full-rotation tests, which the fix commit modified from 4 to 5 existing generations and which also fail on the buggy code. Only the rotate_file bug is in the commit; the other kept code is a neighbouring documented class (FilePerms) with its existing tests."
+}

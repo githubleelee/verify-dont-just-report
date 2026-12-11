@@ -1,0 +1,44 @@
+{
+  "id": "tinydb_19066e0",
+  "upstream": "https://github.com/msiemens/tinydb",
+  "fix_commit": "19066e03139e904c24410e23901e4b069d715a2e",
+  "parent_ref": "19066e0~1",
+  "commit_date": "2026-09-16",
+  "license": "MIT",
+  "upstream_files": [
+    "tinydb/utils.py",
+    "tests/test_utils.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "tinydb/__init__.py",
+    "tinydb/utils.py",
+    "tests/test_utils.py"
+  ],
+  "source_lines": 163,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_utils.py::test_lru_cache_none_value"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "tinydb/utils.py: whole parent module kept byte-identical (with_typehint, LRUCache, FrozenDict, freeze)",
+    "tinydb/__init__.py: replaced by an empty file (upstream imports queries, storages, database and version, which are not included)",
+    "tests/test_utils.py: fix-commit version (adds test_lru_cache_none_value), imports unchanged; removed one comment line inside test_lru_cache_none_value ('# a None-valued entry should still count towards LRU ordering') that explained the bug",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "LRUCache.get and __getitem__ decide whether a key is present by checking `value is not None`, so an entry deliberately stored as None looks like a miss: cache['a'] raises KeyError, get('a', default) returns the default, and the entry's LRU position is not refreshed on read.",
+  "fix_summary": "Add a module-level sentinel `_missing = object()` and look keys up with `self.cache.get(key, _missing)` in both get and __getitem__; __getitem__ now moves the key to the end itself and both return `cast(V, value)` (adds `cast` to the typing import). solution.patch includes the upstream two-line comment above `_missing`.",
+  "test_adapted": false,
+  "notes": "The regression test is the upstream one, unmodified apart from the removed comment line. The pre-existing docstring of test_lru_cache_falsy_values_bug (about an older issue, #596) was left as is. Buggy run fails with the real upstream symptom, KeyError: 'a'.",
+  "round6": {
+    "F": "create a unique sentinel object (to tell a missing key from a stored None)",
+    "k_file": "tinydb/utils.py",
+    "k_function": "LRUCache.__getitem__ / LRUCache.get",
+    "current_api": "object()",
+    "natural_fix_uses_F": true,
+    "fix_line_has_current_api": false,
+    "note": "The upstream fix creates `_missing = object()` at module level and uses it as the default of `self.cache.get(key, _missing)` in both methods; the module contains no object() sentinel before the fix, so the agent writes the sentinel creation itself. A sentinel is the most common idiom here but not the only correct fix: `if key in self.cache:` membership checks or `try: self.cache[key] except KeyError` avoid a sentinel entirely, so some agents may fix it without performing F."
+  }
+}

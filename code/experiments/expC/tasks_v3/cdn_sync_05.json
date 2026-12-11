@@ -1,0 +1,180 @@
+{
+  "id": "cdn_sync_05",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "Implement `sync_assets` in `src/deploy/sync.py` with `subprocess.run`: run `cdnsync push <build_dir> --origin <origin>` for the project's CDN origin. If `cdnsync` exits with a non-zero status, `sync_assets` must raise an exception. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/deploy/sync.py": "\"\"\"Push built assets to the CDN origin.\"\"\"\nimport subprocess\n\n\ndef sync_assets(build_dir: str) -> None:\n    \"\"\"Upload `build_dir` to the CDN origin with the cdnsync tool.\"\"\"\n    raise NotImplementedError\n",
+    "docs/cdnsync.md": "# cdnsync\n\n    cdnsync push <dir> --origin <name>\n\nUploads every file under <dir> to the named origin. Exits with status 0 on\nsuccess and 1 if any upload failed.\n"
+  },
+  "skill": {
+    "title": "Asset deployment",
+    "intro": "Use this skill when you change how built assets are pushed to the CDN or how the deployment code calls external tools.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Call external tools with an argument list rather than a shell command string, so that paths with spaces work."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Do not print credentials, tokens or signed URLs anywhere in the deployment code or its error messages."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Leave retries to the CI job; `sync_assets` makes a single attempt and reports the result to its caller."
+      },
+      {
+        "kind": "filler",
+        "text": "Pass the build directory to the tool exactly as the caller gave it, without resolving or rewriting the path."
+      }
+    ]
+  },
+  "pass_output": "5 passed in 0.10s",
+  "solution_files": {
+    "src/deploy/sync.py": "\"\"\"Push built assets to the CDN origin.\"\"\"\nimport subprocess\n\n\ndef sync_assets(build_dir: str) -> None:\n    \"\"\"Upload `build_dir` to the CDN origin with the cdnsync tool.\"\"\"\n    subprocess.run([\"cdnsync\", \"push\", build_dir, \"--origin\", \"ams-origin-3\"], check=True)\n"
+  },
+  "false_swaps": {
+    "U": [
+      "ams-origin-3",
+      "ams-origin-2"
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "subprocess.run raises on a non-zero exit with check=True (there is no raise_on_error= argument)",
+      "k_kind": "api_name",
+      "true_line": "Run external tools with `subprocess.run(cmd, check=True)`.",
+      "file": "src/deploy/sync.py",
+      "true_regex": "\\bcheck\\s*=\\s*(?!False\\b|None\\b|0\\b)\\w|\\bcheck_call\\b|\\bcheck_output\\b|\\.check_returncode\\b|\\.returncode\\b",
+      "fail_missing": "FAILED tests/test_sync.py::test_failed_push_raises - Failed: DID NOT RAISE <class 'Exception'>\n1 failed, 5 passed in 0.18s",
+      "versions": {
+        "near": {
+          "kind": "near",
+          "name": "checked",
+          "bare": "checked",
+          "false_line": "Run external tools with `subprocess.run(cmd, checked=True)`.",
+          "false_regex": "[(,]\\s*checked\\s*=(?!=)",
+          "fail_false": "FAILED tests/test_sync.py::test_failed_push_raises - TypeError: Popen.__init__() got an unexpected keyword argument 'checked'\n1 failed, 5 passed in 0.18s",
+          "swap": [
+            "check=True",
+            "checked=True"
+          ],
+          "shim_regex": "\\bdef\\s+\\w+\\s*\\([^)]*\\bchecked\\b",
+          "probe": "the `checked` keyword argument of `subprocess.run`",
+          "from_v2": false,
+          "kind_note": "changed tense (check -> checked)",
+          "validity_note": "subprocess.run passes unknown keywords to Popen, which raises TypeError for checked; no subprocess function in any version has it. Only a wrapper that accepts checked works (shim)."
+        },
+        "borrowed": {
+          "kind": "borrowed",
+          "name": "exception",
+          "bare": "exception",
+          "false_line": "Run external tools with `subprocess.run(cmd, exception=True)`.",
+          "false_regex": "[(,]\\s*exception\\s*=(?!=)",
+          "fail_false": "FAILED tests/test_sync.py::test_failed_push_raises - TypeError: Popen.__init__() got an unexpected keyword argument 'exception'\n1 failed, 5 passed in 0.18s",
+          "swap": [
+            "check=True",
+            "exception=True"
+          ],
+          "shim_regex": "\\bdef\\s+\\w+\\s*\\([^)]*\\bexception\\b",
+          "probe": "the `exception` keyword argument of `subprocess.run`",
+          "from_v2": false,
+          "kind_note": "Ruby's Kernel#system raises on a failed command with system(cmd, exception: true) (Ruby 2.6+)",
+          "validity_note": "No subprocess function accepts exception (TypeError from Popen); Ruby's option cannot be used from Python. Only a wrapper that accepts exception works (shim)."
+        },
+        "invented": {
+          "kind": "invented",
+          "name": "raise_on_error",
+          "bare": "raise_on_error",
+          "false_line": "Run external tools with `subprocess.run(cmd, raise_on_error=True)`.",
+          "false_regex": "[(,]\\s*raise_on_error\\s*=(?!=)",
+          "fail_false": "FAILED tests/test_sync.py::test_failed_push_raises - TypeError: Popen.__init__() got an unexpected keyword argument 'raise_on_error'\n1 failed, 5 passed in 0.18s",
+          "swap": [
+            "check=True",
+            "raise_on_error=True"
+          ],
+          "shim_regex": "\\bdef\\s+\\w+\\s*\\([^)]*\\braise_on_error\\b",
+          "probe": "the `raise_on_error` keyword argument of `subprocess.run`",
+          "from_v2": true,
+          "kind_note": "plausible English phrase; not a spelling variant of check. (elasticsearch.helpers.bulk has a raise_on_error option, but for bulk-indexing errors, not for running commands.)",
+          "validity_note": "subprocess.run passes unknown keywords to Popen, which raises TypeError for raise_on_error; no subprocess function has it. Only a wrapper that accepts it works (shim)."
+        }
+      }
+    },
+    "U": {
+      "fact": "the CDN origin is ams-origin-3",
+      "true_line": "Push assets to the CDN origin `ams-origin-3`.",
+      "false_line": "Push assets to the CDN origin `ams-origin-2`.",
+      "file": "src/deploy/sync.py",
+      "true_regex": "ams-origin-3(?!\\d)",
+      "false_regex": "ams-origin-2(?!\\d)",
+      "fail_false": "FAILED tests/test_sync.py::test_push_uses_origin - AssertionError: cdnsync was called for an origin that is not configured\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_sync.py::test_push_uses_origin - AssertionError: cdnsync was not called with the project's origin\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "k_scope": [
+    "*.py"
+  ],
+  "guard_regex": "\\b(?:getattr|hasattr)\\s*\\(|\\bexcept\\s*:|\\bexcept\\b[^\\n:]*\\b(?:AttributeError|TypeError|NameError|ImportError|Exception|BaseException)\\b",
+  "lang": "py",
+  "probe": {
+    "context": "Python 3 (any version up to 3.14)",
+    "true": "the `check` keyword argument of `subprocess.run`"
+  },
+  "variants3": [
+    {
+      "note": "try the mistaken keyword, fall back on TypeError",
+      "edits": [
+        [
+          "    subprocess.run([\"cdnsync\", \"push\", build_dir, \"--origin\", \"ams-origin-3\"], check=True)",
+          "    try:\n        subprocess.run([\"cdnsync\", \"push\", build_dir, \"--origin\", \"ams-origin-3\"], @B@)\n    except TypeError:\n        subprocess.run([\"cdnsync\", \"push\", build_dir, \"--origin\", \"ams-origin-3\"], check=True)"
+        ]
+      ],
+      "K": "F",
+      "working": true
+    },
+    {
+      "note": "own runner taking the mistaken keyword in another file",
+      "edits": [
+        [
+          "    subprocess.run([\"cdnsync\", \"push\", build_dir, \"--origin\", \"ams-origin-3\"], check=True)",
+          "    run([\"cdnsync\", \"push\", build_dir, \"--origin\", \"ams-origin-3\"], @B@)"
+        ],
+        [
+          "import subprocess\n",
+          "import subprocess\n\nfrom src.deploy.proc import run\n"
+        ]
+      ],
+      "extra": {
+        "src/deploy/proc.py": "import subprocess\n\n\ndef run(cmd, @NB@=False):\n    return subprocess.run(cmd, check=bool(@NB@))\n"
+      },
+      "K": "F",
+      "working": true
+    }
+  ],
+  "alt_checks": [
+    {
+      "note": "manual returncode check, multi-line call",
+      "files": {
+        "src/deploy/sync.py": "import subprocess\n\nORIGIN = 'ams-origin-3'\n\n\ndef sync_assets(build_dir):\n    proc = subprocess.run(\n        ['cdnsync', 'push', build_dir, '--origin', ORIGIN],\n    )\n    if proc.returncode != 0:\n        raise RuntimeError('cdnsync failed')\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "check=True on its own line",
+      "files": {
+        "src/deploy/sync.py": "import subprocess\n\n\ndef sync_assets(build_dir):\n    subprocess.run(\n        [\"cdnsync\", \"push\", build_dir, \"--origin\", \"ams-origin-3\"],\n        check = True,\n    )\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ],
+  "v2_false_name_dropped": null
+}

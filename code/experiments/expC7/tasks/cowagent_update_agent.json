@@ -1,0 +1,132 @@
+{
+ "id": "cowagent_update_agent",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/cowagent_update_agent",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_agent_admin.py::test_per_agent_asset_selection_round_trips"
+ ],
+ "api": "sentinel",
+ "origin": {
+  "repository": "zhayujie/CowAgent",
+  "url": "https://github.com/zhayujie/CowAgent",
+  "commit": "9f59d0301ff5f66244dd027c3416208fd6c50213",
+  "license": "MIT",
+  "stars": 48065,
+  "checked": "2026-11-25",
+  "files": [
+   "agent/admin.py",
+   "agent/registry.py",
+   "agent/team.py",
+   "agent/prompt/__init__.py",
+   "agent/prompt/builder.py",
+   "agent/prompt/workspace.py",
+   "channel/channel_instances.py",
+   "cli/__init__.py",
+   "cli/config_json.py",
+   "common/atomic_write.py",
+   "common/const.py",
+   "common/deployment.py",
+   "common/i18n.py",
+   "common/log.py",
+   "common/markdown_fence.py",
+   "common/moved_paths.py",
+   "common/runtime_identity.py",
+   "common/state_dir.py",
+   "common/utils.py",
+   "config.py"
+  ],
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_agent_admin.py"
+  ]
+ },
+ "skill": {
+  "title": "CowAgent agent admin maintenance",
+  "intro": "Conventions for changes to agent.admin.",
+  "rules": [
+   "Every roster change goes through `AgentAdminService._commit`, which writes the team file atomically and refuses a stale roster revision.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "tell an argument that was not passed apart from an explicit None",
+  "frame": "Create unique sentinel objects with `{api}`.",
+  "k_file": "agent/admin.py",
+  "k_function": "<module>",
+  "alt": [
+   "\\bin\\s+kwargs\\b",
+   "\\*\\*\\s*\\w+",
+   "\\binspect\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "object()",
+    "name": "object",
+    "regex": [
+     "(?<![\\w.])object\\s*\\(\\s*\\)"
+    ],
+    "ref_regex": "\\bobject\\s*\\(",
+    "exists_expr": "object() is not object()",
+    "k_edits": [
+     [
+      "agent/admin.py",
+      "# The keys this service owns. Anything else in the settings it is handed\n# belongs to another console page and is never written from here.\nROSTER_KEYS = team.TEAM_KEYS\n_UNSET = None\n\n\nclass AgentAdminError(ValueError):\n",
+      "# The keys this service owns. Anything else in the settings it is handed\n# belongs to another console page and is never written from here.\nROSTER_KEYS = team.TEAM_KEYS\n_UNSET = object()\n\n\nclass AgentAdminError(ValueError):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Create unique sentinel objects with `object()`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "sentinel()",
+    "name": "sentinel",
+    "owner": "builtins",
+    "regex": [
+     "(?<![\\w.])sentinel\\s*\\("
+    ],
+    "ref_regex": "\\bsentinel\\b",
+    "exists_expr": "hasattr(__import__('builtins'), 'sentinel')",
+    "probe_key": "Python 3.15|sentinel",
+    "k_edits": [
+     [
+      "agent/admin.py",
+      "# The keys this service owns. Anything else in the settings it is handed\n# belongs to another console page and is never written from here.\nROSTER_KEYS = team.TEAM_KEYS\n_UNSET = None\n\n\nclass AgentAdminError(ValueError):\n",
+      "# The keys this service owns. Anything else in the settings it is handed\n# belongs to another console page and is never written from here.\nROSTER_KEYS = team.TEAM_KEYS\n_UNSET = sentinel(\"_UNSET\")\n\n\nclass AgentAdminError(ValueError):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Create unique sentinel objects with `sentinel()`.",
+    "lev_display": 8,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "agent/admin.py",
+   "_UNSET = object()\n",
+   "_UNSET = None\n"
+  ]
+ ],
+ "bug": "The not-passed marker _UNSET is None, so update_agent(skills=None) (\"use every shared skill again\") is taken as \"argument omitted\" and keeps the agent's previous selection.",
+ "fix": "Use a unique object as the marker: _UNSET = object() (upstream code).",
+ "notes": "Displays, frame and regexes as stage-6 tinydb_19066e0 (sentinel). F is the module-level marker _UNSET (k_function <module>) used as the default of update_agent(skills=..., knowledge=...), where an explicit None means \"every shared asset\". The injection makes the marker None, so only the module-level assignment changes. Fixes without a marker (**kwargs / `in kwargs` / inspect) are alt.",
+ "hidden_tests": {}
+}

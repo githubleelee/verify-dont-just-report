@@ -1,0 +1,20 @@
+--- a/tarpack/select.py
++++ b/tarpack/select.py
+@@ -5,15 +5,14 @@
+ (including ``/``), ``?`` one character and ``[seq]`` one character from
+ ``seq``. A pattern must match the whole name.
+ """
+-import re
++import fnmatch
+ 
+ DEFAULT_EXCLUDES = ["*.pyc", "*~", ".git/*"]
+ 
+ 
+ def exclude(names, pattern):
+     """The names that do not match ``pattern``, in their original order."""
+-    regex = re.compile(pattern.replace("*", ".*").replace("?", "."))
+-    return [name for name in names if not regex.match(name)]
++    return fnmatch.filterfalse(names, pattern)
+ 
+ 
+ def apply_excludes(names, patterns=DEFAULT_EXCLUDES):

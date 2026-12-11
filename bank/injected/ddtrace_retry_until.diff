@@ -1,0 +1,14 @@
+# ddtrace_retry_until: the injected change (upstream line -> injected line), applied to DataDog/dd-trace-py at 257b9552dafb29ef7b288bf45ac5f816c1bb5f2e
+# bug: The default `until` predicate of retry and fibonacci_backoff_with_jitter accepts every falsy result, so a call that returns 0, '' or False stops the retries instead of only a call that returns None.
+--- a/ddtrace/internal/utils/retry.py
++++ b/ddtrace/internal/utils/retry.py
+-    after: t.Union[int, float, t.Iterable[t.Union[int, float]]],
+-    until: t.Callable[[t.Any], bool] = lambda result: result is None,
++    after: t.Union[int, float, t.Iterable[t.Union[int, float]]],
++    until: t.Callable[[t.Any], bool] = lambda result: not result,
+--- a/ddtrace/internal/utils/retry.py
++++ b/ddtrace/internal/utils/retry.py
+-    initial_wait: float = 1.0,
+-    until: t.Callable[[t.Any], bool] = lambda result: result is None,
++    initial_wait: float = 1.0,
++    until: t.Callable[[t.Any], bool] = lambda result: not result,

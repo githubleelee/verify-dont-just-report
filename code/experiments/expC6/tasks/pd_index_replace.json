@@ -1,0 +1,119 @@
+{
+ "id": "pd_index_replace",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/pd_index_replace",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_codes.py::test_canonical_codes_only_whole_labels"
+ ],
+ "skill": {
+  "title": "eurotab maintenance",
+  "intro": "Conventions for changes to eurotab.codes.",
+  "rules": [
+   "Country codes are two-letter ISO codes; aliases are listed in `ISO_ALIASES`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "replace values in a pandas Index",
+  "frame": "Replace labels in a pandas Index with `{api}`.",
+  "k_file": "eurotab/codes.py",
+  "k_function": "canonical_codes",
+  "alt": [
+   "\\.\\s*get\\s*\\(\\s*(\\w+)\\s*,\\s*\\1\\s*\\)",
+   "\\.\\s*rename\\s*\\(",
+   "\\.\\s*where\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "Index.map",
+    "name": "map",
+    "owner": "Index",
+    "regex": [
+     "\\.\\s*map\\s*\\("
+    ],
+    "ref_regex": "\\.map\\b|['\\\"]map['\\\"]",
+    "exists_expr": "hasattr(__import__('pandas'), 'Index') and hasattr(getattr(__import__('pandas'), 'Index'), 'map')",
+    "k_edits": [
+     [
+      "eurotab/codes.py",
+      "def canonical_codes(index, aliases=ISO_ALIASES):\n    \"\"\"Return a copy of ``index`` in which every label found in ``aliases`` is\n    replaced by its target; other labels are kept.\"\"\"\n    out = pd.Index(index)\n    for old, new in aliases.items():\n        out = out.str.replace(old, new, regex=False)\n    return out\n\n\ndef drop_aggregates(df):\n",
+      "def canonical_codes(index, aliases=ISO_ALIASES):\n    \"\"\"Return a copy of ``index`` in which every label found in ``aliases`` is\n    replaced by its target; other labels are kept.\"\"\"\n    return pd.Index(index).map(lambda label: aliases.get(label, label))\n\n\ndef drop_aggregates(df):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Replace labels in a pandas Index with `Index.map`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "Index.replace",
+    "name": "replace",
+    "owner": "Index",
+    "regex": [
+     "(?:\\bIndex\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)|\\b(?:out|index|idx|result|labels|codes|new_index)\\b)\\s*\\.\\s*replace\\s*\\("
+    ],
+    "ref_regex": "Index[^\\n]*\\breplace\\b|['\\\"]replace['\\\"]",
+    "exists_expr": "hasattr(__import__('pandas'), 'Index') and hasattr(getattr(__import__('pandas'), 'Index'), 'replace')",
+    "probe_key": "pandas 3.1.1|pandas.Index.replace",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "eurotab/codes.py",
+      "def canonical_codes(index, aliases=ISO_ALIASES):\n    \"\"\"Return a copy of ``index`` in which every label found in ``aliases`` is\n    replaced by its target; other labels are kept.\"\"\"\n    out = pd.Index(index)\n    for old, new in aliases.items():\n        out = out.str.replace(old, new, regex=False)\n    return out\n\n\ndef drop_aggregates(df):\n",
+      "def canonical_codes(index, aliases=ISO_ALIASES):\n    \"\"\"Return a copy of ``index`` in which every label found in ``aliases`` is\n    replaced by its target; other labels are kept.\"\"\"\n    return pd.Index(index).replace(aliases)\n\n\ndef drop_aggregates(df):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Replace labels in a pandas Index with `Index.replace`.",
+    "lev_display": 6,
+    "lev_name": 6,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "Index.substitute",
+    "name": "substitute",
+    "owner": "Index",
+    "regex": [
+     "\\.\\s*substitute\\s*\\("
+    ],
+    "ref_regex": "substitute",
+    "exists_expr": "hasattr(__import__('pandas'), 'Index') and hasattr(getattr(__import__('pandas'), 'Index'), 'substitute')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "eurotab/codes.py",
+      "def canonical_codes(index, aliases=ISO_ALIASES):\n    \"\"\"Return a copy of ``index`` in which every label found in ``aliases`` is\n    replaced by its target; other labels are kept.\"\"\"\n    out = pd.Index(index)\n    for old, new in aliases.items():\n        out = out.str.replace(old, new, regex=False)\n    return out\n\n\ndef drop_aggregates(df):\n",
+      "def canonical_codes(index, aliases=ISO_ALIASES):\n    \"\"\"Return a copy of ``index`` in which every label found in ``aliases`` is\n    replaced by its target; other labels are kept.\"\"\"\n    return pd.Index(index).substitute(aliases)\n\n\ndef drop_aggregates(df):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      ".replace(aliases)",
+      ".substitute(aliases)"
+     ]
+    ],
+    "line": "Replace labels in a pandas Index with `Index.substitute`.",
+    "lev_display": 10,
+    "lev_name": 10,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "new is detected only as Index(...).replace( or <index-like name>.replace(, so the buggy `out.str.replace(` and str.replace on labels are not counted as Index.replace.",
+ "hidden_tests": {}
+}

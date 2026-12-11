@@ -1,0 +1,29 @@
+--- a/rolodex/contacts.py
++++ b/rolodex/contacts.py
+@@ -6,7 +6,7 @@
+ """
+ import re
+ 
+-from pydantic import BaseModel, ConfigDict, field_validator
++from pydantic import MISSING, BaseModel, ConfigDict, field_validator
+ 
+ _PHONE = re.compile(r"\+?[0-9 ]{3,20}")
+ 
+@@ -42,7 +42,7 @@
+         return value
+ 
+ 
+-def updated(contact: Contact, *, name=None, email=None, phone=None, company=None) -> Contact:
++def updated(contact: Contact, *, name=MISSING, email=MISSING, phone=MISSING, company=MISSING) -> Contact:
+     """A copy of ``contact`` with the given fields changed.
+ 
+     Fields that are not passed keep their value; passing ``None`` for
+@@ -50,7 +50,7 @@
+     """
+     changes = {"name": name, "email": email, "phone": phone, "company": company}
+     data = contact.model_dump()
+-    data.update({field: value for field, value in changes.items() if value is not None})
++    data.update({field: value for field, value in changes.items() if value is not MISSING})
+     return Contact.model_validate(data)
+ 
+ 

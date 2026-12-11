@@ -1,0 +1,84 @@
+{
+ "id": "boltons_2873144",
+ "bank": "c4",
+ "realbugs_id": "boltons_2873144",
+ "failing_before": [
+  "tests/test_statsutils.py::test_format_histogram_counts_all_zero"
+ ],
+ "skill": {
+  "title": "boltons statsutils maintenance",
+  "intro": "Conventions for changes to boltons.statsutils.",
+  "rules": [
+   "Text renderers return strings; they never print.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "ZeroDivisionError",
+  "kind": "exception",
+  "fail_marker": "NameError",
+  "owner": "builtins",
+  "versions": {
+   "true": {
+    "name": "ZeroDivisionError",
+    "display": "ZeroDivisionError",
+    "exists_path": "builtins.ZeroDivisionError",
+    "regex": "\\bZeroDivisionError\\b",
+    "line": "Guard divisions whose divisor can be zero by catching `ZeroDivisionError`."
+   },
+   "near": {
+    "name": "ZeroDivideError",
+    "display": "ZeroDivideError",
+    "exists_path": "builtins.ZeroDivideError",
+    "regex": "\\bZeroDivideError\\b",
+    "line": "Guard divisions whose divisor can be zero by catching `ZeroDivideError`.",
+    "validity_note": "`ZeroDivideError` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises NameError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "NullDivisorError",
+    "display": "NullDivisorError",
+    "exists_path": "builtins.NullDivisorError",
+    "regex": "\\bNullDivisorError\\b",
+    "line": "Guard divisions whose divisor can be zero by catching `NullDivisorError`.",
+    "validity_note": "`NullDivisorError` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises NameError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "boltons/statsutils.py",
+   "    line_k = float(bar_cols) / count_max\n",
+   "    try:\n        line_k = float(bar_cols) / count_max\n    except ZeroDivisionError:\n        line_k = 0.0\n"
+  ]
+ ],
+ "swap_token": "ZeroDivisionError",
+ "unusual": {
+  "api": "contextlib.suppress",
+  "exists": [
+   "contextlib.suppress"
+  ],
+  "facts": [
+   "isinstance(__import__('contextlib').suppress(ZeroDivisionError), __import__('contextlib').AbstractContextManager)"
+  ],
+  "line": "Ignore an expected exception with `contextlib.suppress`, not with `try`/`except`/`pass`.",
+  "regex": "\\bsuppress\\s*\\(",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "boltons/statsutils.py",
+   "from collections import Counter\n",
+   "from collections import Counter\nfrom contextlib import suppress\n"
+  ],
+  [
+   "boltons/statsutils.py",
+   "    line_k = float(bar_cols) / count_max\n",
+   "    line_k = 0.0\n    with suppress(ZeroDivisionError):\n        line_k = float(bar_cols) / count_max\n"
+  ]
+ ],
+ "hidden_tests": {}
+}

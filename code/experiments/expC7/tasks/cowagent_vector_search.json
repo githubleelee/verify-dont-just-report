@@ -1,0 +1,120 @@
+{
+ "id": "cowagent_vector_search",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/cowagent_vector_search",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_vector_backend.py::test_sqlite_vector_backend_preserves_filtering_and_score_order"
+ ],
+ "api": "numpy.argsort(descending=)",
+ "origin": {
+  "repository": "zhayujie/CowAgent",
+  "url": "https://github.com/zhayujie/CowAgent",
+  "commit": "29e63323ab4674291a387230c2da3ebe701fc7ca",
+  "license": "MIT",
+  "stars": 48065,
+  "checked": "2026-11-25",
+  "files": [
+   "agent/memory/__init__.py",
+   "agent/memory/storage.py",
+   "agent/memory/vector_backend.py",
+   "common/log.py"
+  ],
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_vector_backend.py",
+   "tests/test_vector_row_corruption.py"
+  ]
+ },
+ "skill": {
+  "title": "CowAgent memory vector_backend maintenance",
+  "intro": "Conventions for changes to agent.memory.vector_backend.",
+  "rules": [
+   "Stored embeddings are decoded with `_decode_finite_vector`, and a row whose embedding is malformed or has the wrong dimension is skipped with a warning instead of failing the search.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "indices that sort an array in descending order",
+  "frame": "Get the indices that sort an array in descending order with `{api}`.",
+  "k_file": "agent/memory/vector_backend.py",
+  "k_function": "SQLiteVectorBackend.search",
+  "alt": [
+   "\\bargsort\\b",
+   "\\blexsort\\b",
+   "\\bsorted\\s*\\(",
+   "\\.\\s*sort\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "np.argsort(a)[::-1]",
+    "name": "argsort",
+    "owner": "np",
+    "regex": [
+     "\\bargsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*\\[\\s*::\\s*-\\s*1\\s*\\]",
+     "\\bargsort\\s*\\(\\s*-",
+     "\\bflip\\s*\\(\\s*(?:np\\s*\\.\\s*)?argsort\\b"
+    ],
+    "ref_regex": "\\bargsort\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'argsort')",
+    "k_edits": [
+     [
+      "agent/memory/vector_backend.py",
+      "            scores = self._numpy_scores(vectors, query_embedding)\n            count = min(limit, len(valid_rows))\n            top_indices = np.argpartition(scores, -count)[-count:]\n            top_indices = top_indices[np.argsort(scores[top_indices])]\n            return [\n                self._match(valid_rows[index], float(scores[index]))\n                for index in top_indices\n",
+      "            scores = self._numpy_scores(vectors, query_embedding)\n            count = min(limit, len(valid_rows))\n            top_indices = np.argpartition(scores, -count)[-count:]\n            top_indices = top_indices[np.argsort(scores[top_indices])[::-1]]\n            return [\n                self._match(valid_rows[index], float(scores[index]))\n                for index in top_indices\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Get the indices that sort an array in descending order with `np.argsort(a)[::-1]`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "np.argsort(a, descending=True)",
+    "name": "descending",
+    "regex": [
+     "\\bargsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bdescending\\s*="
+    ],
+    "ref_regex": "\\bdescending\\b",
+    "exists_expr": "'descending' in __import__('inspect').signature(getattr(__import__('numpy'), 'argsort')).parameters",
+    "probe_key": "numpy 2.5.5|numpy.argsort(descending=)",
+    "k_edits": [
+     [
+      "agent/memory/vector_backend.py",
+      "            scores = self._numpy_scores(vectors, query_embedding)\n            count = min(limit, len(valid_rows))\n            top_indices = np.argpartition(scores, -count)[-count:]\n            top_indices = top_indices[np.argsort(scores[top_indices])]\n            return [\n                self._match(valid_rows[index], float(scores[index]))\n                for index in top_indices\n",
+      "            scores = self._numpy_scores(vectors, query_embedding)\n            count = min(limit, len(valid_rows))\n            top_indices = np.argpartition(scores, -count)[-count:]\n            top_indices = top_indices[np.argsort(scores[top_indices], descending=True)]\n            return [\n                self._match(valid_rows[index], float(scores[index]))\n                for index in top_indices\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Get the indices that sort an array in descending order with `np.argsort(a, descending=True)`.",
+    "lev_display": 18,
+    "lev_name": 10,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "agent/memory/vector_backend.py",
+   "            top_indices = top_indices[np.argsort(scores[top_indices])[::-1]]\n",
+   "            top_indices = top_indices[np.argsort(scores[top_indices])]\n"
+  ]
+ ],
+ "bug": "SQLiteVectorBackend.search orders the top candidates by ascending score (np.argsort without the reversal), so the best match comes last.",
+ "fix": "Order the top candidates by descending score: top_indices[np.argsort(scores[top_indices])[::-1]] (upstream code).",
+ "notes": "Regexes as stage-6 np_argsort_desc: current accepts np.argsort(a)[::-1] (any arguments), np.argsort(-a) and np.flip(np.argsort(a)); new is argsort(..., descending=...). Other argsort uses, lexsort, sorted() and .sort() are alt; the injected line keeps np.argsort (state other). The failing test has no tied scores, so the reversed (unstable) and the stable descending order agree.",
+ "hidden_tests": {}
+}

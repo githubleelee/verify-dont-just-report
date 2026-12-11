@@ -1,0 +1,45 @@
+{
+  "id": "agentscope_local_playout",
+  "kind": "new",
+  "api": "bytearray.take_bytes",
+  "F": "remove and return the first n bytes of a bytearray buffer",
+  "current_api": "data = bytes(buf[:n]); del buf[:n]",
+  "new_api": "data = buf.take_bytes(n)",
+  "k_file": "src/agentscope/realtime/_transport/_local.py",
+  "k_function": "LocalAudioTransport._on_output",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/realtime_local_transport_test.py::LocalAudioTransportTest::test_clear_audio_reports_cut_then_fades"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 8,
+  "source_lines": 225,
+  "bug_summary": "_on_output copies the head of the playback buffer but never removes it, so the same audio is played again on every callback and the buffer never drains.",
+  "fix_summary": "Take the block out of the buffer: chunk = bytes(self._pending[:wanted]) followed by del self._pending[:wanted] (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "data = buf.take_bytes(n)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "agentscope-ai/agentscope",
+    "url": "https://github.com/agentscope-ai/agentscope",
+    "commit": "a500ca350a23800ac280cb4afa2e046dc88b4cc7",
+    "license": "Apache-2.0",
+    "stars": 36704,
+    "checked": "2026-11-25",
+    "files": [
+      "src/agentscope/__init__.py",
+      "src/agentscope/_logging.py",
+      "src/agentscope/realtime/__init__.py",
+      "src/agentscope/realtime/_playout.py",
+      "src/agentscope/realtime/_transport/__init__.py",
+      "src/agentscope/realtime/_transport/_base.py",
+      "src/agentscope/realtime/_transport/_local.py"
+    ],
+    "tests": [
+      "tests/realtime_local_transport_test.py"
+    ]
+  }
+}

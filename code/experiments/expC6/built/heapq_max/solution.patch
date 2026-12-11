@@ -1,0 +1,11 @@
+--- a/crawlq/frontier.py
++++ b/crawlq/frontier.py
+@@ -55,7 +55,7 @@
+     def discover(page):
+         if page not in seen:
+             seen.add(page)
+-            heapq.heappush(frontier, (score(page), next(tie), page))
++            heapq.heappush(frontier, (-score(page), next(tie), page))
+ 
+     for page in seeds:
+         discover(page)

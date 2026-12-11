@@ -1,0 +1,2 @@
+class StrategyList:
+    NAME: str

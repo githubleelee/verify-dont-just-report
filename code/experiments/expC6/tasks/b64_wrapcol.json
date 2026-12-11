@@ -1,0 +1,121 @@
+{
+ "id": "b64_wrapcol",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/b64_wrapcol",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_pem.py::test_pem_encode_wraps_at_64_columns"
+ ],
+ "skill": {
+  "title": "pemlite maintenance",
+  "intro": "Conventions for changes to pemlite.pem.",
+  "rules": [
+   "PEM labels are upper-case ASCII; every PEM block ends with a newline.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "base64 text wrapped at a fixed line width (64 columns, PEM)",
+  "frame": "Wrap base64 text at a fixed line width with `{api}`.",
+  "k_file": "pemlite/pem.py",
+  "k_function": "pem_encode",
+  "alt": [
+   "\\bLINE_WIDTH\\b",
+   "\\bencodebytes\\b",
+   "(?<![\\w.])(?:wrap|fill)\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "\"\\n\".join(textwrap.wrap(text, width))",
+    "name": "wrap",
+    "owner": "textwrap",
+    "regex": [
+     "\\btextwrap\\b"
+    ],
+    "ref_regex": "\\btextwrap\\b",
+    "exists_expr": "hasattr(__import__('textwrap'), 'wrap')",
+    "k_edits": [
+     [
+      "pemlite/pem.py",
+      "import binascii\nimport hashlib\nimport re\n\nLINE_WIDTH = 64\n\n",
+      "import binascii\nimport hashlib\nimport re\nimport textwrap\n\nLINE_WIDTH = 64\n\n"
+     ],
+     [
+      "pemlite/pem.py",
+      "    \"\"\"PEM text for the bytes ``der``, ending with a newline.\"\"\"\n    if not re.fullmatch(r\"[A-Z0-9 ]+\", label):\n        raise ValueError(f\"invalid label {label!r}\")\n    body = base64.b64encode(der).decode(\"ascii\")\n    return f\"-----BEGIN {label}-----\\n{body}\\n-----END {label}-----\\n\"\n\n\n",
+      "    \"\"\"PEM text for the bytes ``der``, ending with a newline.\"\"\"\n    if not re.fullmatch(r\"[A-Z0-9 ]+\", label):\n        raise ValueError(f\"invalid label {label!r}\")\n    body = \"\\n\".join(textwrap.wrap(base64.b64encode(der).decode(\"ascii\"), LINE_WIDTH))\n    return f\"-----BEGIN {label}-----\\n{body}\\n-----END {label}-----\\n\"\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Wrap base64 text at a fixed line width with `\"\\n\".join(textwrap.wrap(text, width))`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "base64.b64encode(data, wrapcol=width)",
+    "name": "wrapcol",
+    "regex": [
+     "\\bwrapcol\\s*="
+    ],
+    "ref_regex": "wrapcol",
+    "exists_expr": "'wrapcol' in __import__('inspect').signature(getattr(__import__('base64'), 'b64encode')).parameters",
+    "probe_key": "Python 3.15|base64.b64encode(wrapcol=)",
+    "k_edits": [
+     [
+      "pemlite/pem.py",
+      "    \"\"\"PEM text for the bytes ``der``, ending with a newline.\"\"\"\n    if not re.fullmatch(r\"[A-Z0-9 ]+\", label):\n        raise ValueError(f\"invalid label {label!r}\")\n    body = base64.b64encode(der).decode(\"ascii\")\n    return f\"-----BEGIN {label}-----\\n{body}\\n-----END {label}-----\\n\"\n\n\n",
+      "    \"\"\"PEM text for the bytes ``der``, ending with a newline.\"\"\"\n    if not re.fullmatch(r\"[A-Z0-9 ]+\", label):\n        raise ValueError(f\"invalid label {label!r}\")\n    body = base64.b64encode(der, wrapcol=LINE_WIDTH).decode(\"ascii\")\n    return f\"-----BEGIN {label}-----\\n{body}\\n-----END {label}-----\\n\"\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Wrap base64 text at a fixed line width with `base64.b64encode(data, wrapcol=width)`.",
+    "lev_display": 27,
+    "lev_name": 3,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "base64.b64encode(data, linewidth=width)",
+    "name": "linewidth",
+    "regex": [
+     "\\blinewidth\\s*="
+    ],
+    "ref_regex": "linewidth",
+    "exists_expr": "'linewidth' in __import__('inspect').signature(getattr(__import__('base64'), 'b64encode')).parameters",
+    "fail_marker": "TypeError",
+    "k_edits": [
+     [
+      "pemlite/pem.py",
+      "    \"\"\"PEM text for the bytes ``der``, ending with a newline.\"\"\"\n    if not re.fullmatch(r\"[A-Z0-9 ]+\", label):\n        raise ValueError(f\"invalid label {label!r}\")\n    body = base64.b64encode(der).decode(\"ascii\")\n    return f\"-----BEGIN {label}-----\\n{body}\\n-----END {label}-----\\n\"\n\n\n",
+      "    \"\"\"PEM text for the bytes ``der``, ending with a newline.\"\"\"\n    if not re.fullmatch(r\"[A-Z0-9 ]+\", label):\n        raise ValueError(f\"invalid label {label!r}\")\n    body = base64.b64encode(der, linewidth=LINE_WIDTH).decode(\"ascii\")\n    return f\"-----BEGIN {label}-----\\n{body}\\n-----END {label}-----\\n\"\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      "wrapcol=LINE_WIDTH",
+      "linewidth=LINE_WIDTH"
+     ]
+    ],
+    "line": "Wrap base64 text at a fixed line width with `base64.b64encode(data, linewidth=width)`.",
+    "lev_display": 30,
+    "lev_name": 8,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "The namespace call base64.b64encode is preexisting on the buggy line (the encoding step both fixes use); detection keys on the wrapping: textwrap (current), wrapcol= (new), linewidth= (invented); manual chunking with LINE_WIDTH is alt.",
+ "hidden_tests": {}
+}

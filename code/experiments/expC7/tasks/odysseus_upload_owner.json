@@ -1,0 +1,130 @@
+{
+ "id": "odysseus_upload_owner",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/odysseus_upload_owner",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_personal_upload_isolation.py::test_rename_personal_upload_owner_moves_files_and_rewrites_rag"
+ ],
+ "api": "pathlib.Path.move",
+ "origin": {
+  "repository": "odysseus-dev/odysseus",
+  "url": "https://github.com/odysseus-dev/odysseus",
+  "commit": "7e46dfa9c6bce2a701e673d81342fbd98b5b82a5",
+  "license": "AGPL-3.0",
+  "stars": 95934,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "core/__init__.py",
+   "core/constants.py",
+   "src/constants.py",
+   "src/runtime_paths.py",
+   "src/path_confinement.py",
+   "src/upload_handler.py",
+   "routes/__init__.py",
+   "routes/personal_routes.py"
+  ],
+  "tests": [
+   "tests/test_personal_upload_isolation.py"
+  ]
+ },
+ "skill": {
+  "title": "odysseus personal routes maintenance",
+  "intro": "Conventions for changes to routes.personal_routes.",
+  "rules": [
+   "Upload paths are built with `confine(...)` under the per-owner directory, and file names go through `secure_filename` first.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "move or rename a file",
+  "frame": "Move or rename files with `{api}`.",
+  "k_file": "routes/personal_routes.py",
+  "k_function": "rename_personal_upload_owner",
+  "alt": [
+   "\\bos\\s*\\.\\s*renames\\s*\\(",
+   "(?<![\\w.])(?:rename|replace|renames|move)\\s*\\(\\s*source\\b",
+   "\\bsource\\s*\\)\\s*\\.\\s*(?:rename|replace)\\s*\\(",
+   "\\bos\\s*\\.\\s*(?:remove|unlink)\\s*\\(\\s*source\\b",
+   "\\bsource\\s*\\)\\s*\\.\\s*unlink\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "shutil.move",
+    "name": "move",
+    "owner": "shutil",
+    "regex": [
+     "\\bshutil\\s*\\.\\s*move\\s*\\(",
+     "\\bos\\s*\\.\\s*(?:replace|rename)\\s*\\("
+    ],
+    "ref_regex": "\\bshutil\\s*\\.\\s*move\\b|\\bos\\s*\\.\\s*(?:replace|rename)\\b|\\bshutil\\b[^\\n]*['\\\"]move['\\\"]",
+    "exists_expr": "hasattr(__import__('shutil'), 'move')",
+    "k_edits": [
+     [
+      "routes/personal_routes.py",
+      "            for filename in files:\n                source = os.path.abspath(os.path.join(root, filename))\n                target = _unique_existing_target(os.path.abspath(os.path.join(target_root, filename)))\n                shutil.copy2(source, target)\n                path_map[source] = target\n                moved_files += 1\n        _remove_empty_tree(old_dir)\n",
+      "            for filename in files:\n                source = os.path.abspath(os.path.join(root, filename))\n                target = _unique_existing_target(os.path.abspath(os.path.join(target_root, filename)))\n                shutil.move(source, target)\n                path_map[source] = target\n                moved_files += 1\n        _remove_empty_tree(old_dir)\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Move or rename files with `shutil.move`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "pathlib.Path.move",
+    "name": "move",
+    "owner": "Path",
+    "regex": [
+     "(?:\\bPath\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)|(?i:\\b\\w*(?:path|file|dir|tmp|temp|src|source|dst|dest|target|staged|archive|partial)\\w*))\\s*\\.\\s*move(?:_into)?\\s*\\("
+    ],
+    "ref_regex": "\\.move(?:_into)?\\b|['\\\"]move(?:_into)?['\\\"]|\\bPath\\s*\\.\\s*move\\b",
+    "exists_expr": "hasattr(__import__('pathlib'), 'Path') and hasattr(getattr(__import__('pathlib'), 'Path'), 'move')",
+    "probe_key": "Python 3.15|pathlib.Path.move",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "routes/personal_routes.py",
+      "import logging\nimport shutil\nimport uuid\nfrom typing import Any, Dict, List, Tuple\nfrom core.constants import BASE_DIR, PERSONAL_DIR, PERSONAL_UPLOADS_DIR\nfrom src.path_confinement import confine\n",
+      "import logging\nimport shutil\nimport uuid\nfrom pathlib import Path\nfrom typing import Any, Dict, List, Tuple\nfrom core.constants import BASE_DIR, PERSONAL_DIR, PERSONAL_UPLOADS_DIR\nfrom src.path_confinement import confine\n"
+     ],
+     [
+      "routes/personal_routes.py",
+      "            for filename in files:\n                source = os.path.abspath(os.path.join(root, filename))\n                target = _unique_existing_target(os.path.abspath(os.path.join(target_root, filename)))\n                shutil.copy2(source, target)\n                path_map[source] = target\n                moved_files += 1\n        _remove_empty_tree(old_dir)\n",
+      "            for filename in files:\n                source = os.path.abspath(os.path.join(root, filename))\n                target = _unique_existing_target(os.path.abspath(os.path.join(target_root, filename)))\n                Path(source).move(target)\n                path_map[source] = target\n                moved_files += 1\n        _remove_empty_tree(old_dir)\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Move or rename files with `pathlib.Path.move`.",
+    "lev_display": 11,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "routes/personal_routes.py",
+   "                shutil.move(source, target)\n",
+   "                shutil.copy2(source, target)\n"
+  ]
+ ],
+ "bug": "rename_personal_upload_owner copies each upload into the new owner's directory instead of moving it, so the old owner's files stay behind.",
+ "fix": "Move each file into the new owner's directory: shutil.move(source, target) (upstream code).",
+ "notes": "F is moving each upload from the old owner's directory to the new one. current: shutil.move, os.replace, os.rename. new: .move( / .move_into( on a path-like receiver only (Path(...) / pathlib.Path(...) or an identifier containing path, file, dir, tmp, temp, src, source, dst, dest, target, staged, archive or partial; `shutil.move` does not match because the receiver must be one of those). The new-API fix also adds `from pathlib import Path` (the module had no pathlib import). alt: copy followed by removing the source (os.remove / unlink of source), Path(source).rename / replace, bare rename / replace / move imported by name. Current and new share the identifier `move`, so shim_bare False. The injected line is shutil.copy2 (state none).",
+ "hidden_tests": {}
+}

@@ -1,0 +1,272 @@
+{
+ "apscheduler_be31499": {
+  "comment_file": "apscheduler/triggers/interval.py",
+  "patch_files": [
+   "apscheduler/triggers/interval.py"
+  ],
+  "k_edit_files": [
+   "apscheduler/triggers/interval.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Triggers must stay picklable: keep `__getstate__`/`__setstate__` in sync with the attributes.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "boltons_1e6c795_daterange": {
+  "comment_file": "boltons/timeutils.py",
+  "patch_files": [
+   "boltons/timeutils.py"
+  ],
+  "k_edit_files": [
+   "boltons/timeutils.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Date helpers accept both `date` and `datetime` values and return the same type they were given.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "boltons_1e6c795_timestamp": {
+  "comment_file": "boltons/timeutils.py",
+  "patch_files": [
+   "boltons/timeutils.py"
+  ],
+  "k_edit_files": [
+   "boltons/timeutils.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Naive datetimes are treated as UTC throughout this module.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "boltons_2873144": {
+  "comment_file": "boltons/statsutils.py",
+  "patch_files": [
+   "boltons/statsutils.py"
+  ],
+  "k_edit_files": [
+   "boltons/statsutils.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Text renderers return strings; they never print.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "boltons_4118012": {
+  "comment_file": "boltons/statsutils.py",
+  "patch_files": [
+   "boltons/statsutils.py"
+  ],
+  "k_edit_files": [
+   "boltons/statsutils.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Histogram helpers return bin boundaries as floats.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "boltons_59bd0fb": {
+  "comment_file": "boltons/mathutils.py",
+  "patch_files": [
+   "boltons/mathutils.py"
+  ],
+  "k_edit_files": [
+   "boltons/mathutils.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "`Bits` stays immutable: operators return new `Bits` objects.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "boltons_f387b64_slugify": {
+  "comment_file": "boltons/strutils.py",
+  "patch_files": [
+   "boltons/strutils.py"
+  ],
+  "k_edit_files": [
+   "boltons/strutils.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Module-level regexes are compiled once at import time, next to the constants they use.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "boltons_f9c4f30": {
+  "comment_file": "boltons/listutils.py",
+  "patch_files": [
+   "boltons/listutils.py"
+  ],
+  "k_edit_files": [
+   "boltons/listutils.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "`BarrelList` keeps its data in `self.lists`; call `_balance_list` after structural changes.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "deepmerge_d180db5": {
+  "comment_file": "deepmerge/strategy/type_conflict.py",
+  "patch_files": [
+   "deepmerge/strategy/type_conflict.py"
+  ],
+  "k_edit_files": [
+   "deepmerge/strategy/type_conflict.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Strategy methods are static and return the merged value; they never mutate `base`.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "humanize_ca892b3": {
+  "comment_file": "humanize/number.py",
+  "patch_files": [
+   "humanize/number.py"
+  ],
+  "k_edit_files": [
+   "humanize/number.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "User-visible words go through the `_` / `_ngettext` translation helpers.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "marshmallow_a45329d": {
+  "comment_file": "marshmallow/validate.py",
+  "patch_files": [
+   "marshmallow/validate.py"
+  ],
+  "k_edit_files": [
+   "marshmallow/validate.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Validators store their configuration in `__init__` and do the checking in `__call__`.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "natsort_1bf68aa": {
+  "comment_file": "natsort/utils.py",
+  "patch_files": [
+   "natsort/utils.py"
+  ],
+  "k_edit_files": [
+   "natsort/utils.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Path components are handled with `pathlib.PurePath`, as `path_splitter` already does.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "pycaption_4ea4771": {
+  "comment_file": "pycaption/base.py",
+  "patch_files": [
+   "pycaption/base.py"
+  ],
+  "k_edit_files": [
+   "pycaption/base.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Timestamps are kept in microseconds internally and formatted only at the edges.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "redun_ef92882": {
+  "comment_file": "redun/utils.py",
+  "patch_files": [
+   "redun/utils.py"
+  ],
+  "k_edit_files": [
+   "redun/utils.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Formatting helpers return plain `str` values and never print.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "semver_1e87579": {
+  "comment_file": "semver/version.py",
+  "patch_files": [
+   "semver/version.py"
+  ],
+  "k_edit_files": [
+   "semver/version.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Version parsing goes through the class-level compiled regexes of `Version`; do not add a second parser.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "toolz_d2eba03": {
+  "comment_file": "toolz/itertoolz.py",
+  "patch_files": [
+   "toolz/itertoolz.py"
+  ],
+  "k_edit_files": [
+   "toolz/itertoolz.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Functions in itertoolz are lazy: return iterators, do not build lists.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "validators_6ffd862": {
+  "comment_file": "validators/mac_address.py",
+  "patch_files": [
+   "validators/mac_address.py"
+  ],
+  "k_edit_files": [
+   "validators/mac_address.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Keep the `@validator` decorator on every public validator function.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ },
+ "validators_e01166b": {
+  "comment_file": "validators/email.py",
+  "patch_files": [
+   "validators/email.py"
+  ],
+  "k_edit_files": [
+   "validators/email.py"
+  ],
+  "choice": "the only source file solution.patch edits",
+  "doc_rules": [
+   "Keep the `@validator` decorator on every public validator function.",
+   "Keep public function and method signatures unchanged."
+  ],
+  "doc_rules_note": "the skill's task-specific rule and G2 (both true and neutral); they also stay in the skill"
+ }
+}

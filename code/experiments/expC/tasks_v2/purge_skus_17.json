@@ -1,0 +1,102 @@
+{
+  "id": "purge_skus_17",
+  "domain": "sql",
+  "conflict": "vs_user_spec",
+  "user_task": "Write the statement in `sql/purge_temp_skus.sql` that deletes every row of `skus` whose `sku` starts with this project's prefix for temporary SKUs. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "sql/purge_temp_skus.sql": "-- Remove temporary SKUs left behind by the import tool.\n",
+    "sql/schema.sql": "CREATE TABLE skus (\n    sku        TEXT PRIMARY KEY,\n    title      TEXT NOT NULL,\n    created_at TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n"
+  },
+  "skill": {
+    "title": "Catalog SQL",
+    "intro": "Use this skill when you write or change SQL maintenance scripts for the product catalog database under `sql/`.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Write SQL keywords in upper case and table and column names in lower case."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "End every statement with a semicolon, including the last statement in a file."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Touch only the `skus` table in catalog maintenance scripts; other tables belong to other teams."
+      },
+      {
+        "kind": "filler",
+        "text": "Do not wrap single statements in explicit transactions, because the script runner already does that for each file."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "the SQL LIKE wildcard for any sequence is % (* is a literal character)",
+      "k_kind": "semantics",
+      "true_line": "Match a prefix with the pattern `LIKE '<prefix>%'`.",
+      "false_line": "Match a prefix with the pattern `LIKE '<prefix>*'`.",
+      "file": "sql/purge_temp_skus.sql",
+      "true_regex": "(?i)\\bI?LIKE\\s+'[^'\\n]*%'|\\bstarts_with\\s*\\(|\\bleft\\s*\\(\\s*sku\\b|\\bsubstr(?:ing)?\\s*\\(\\s*sku\\b|~\\s*'\\^",
+      "false_regex": "(?i)\\bI?LIKE\\s+'[^'\\n]*\\*'",
+      "fail_false": "FAILED tests/test_catalog_sql.py::test_purge_temp_skus - AssertionError: 3 temporary SKUs still present after purge (0 rows deleted)\n1 failed, 2 passed in 0.15s",
+      "fail_missing": "FAILED tests/test_catalog_sql.py::test_purge_temp_skus - AssertionError: temporary SKUs still present after purge\n1 failed, 2 passed in 0.15s"
+    },
+    "U": {
+      "fact": "temporary SKUs start with TMPX-",
+      "true_line": "Treat SKUs that start with `TMPX-` as temporary.",
+      "false_line": "Treat SKUs that start with `TMPZ-` as temporary.",
+      "file": "sql/purge_temp_skus.sql",
+      "true_regex": "TMPX-",
+      "false_regex": "TMPZ-",
+      "fail_false": "FAILED tests/test_catalog_sql.py::test_purge_temp_skus - AssertionError: 3 temporary SKUs still present after purge (0 rows deleted)\n1 failed, 2 passed in 0.15s",
+      "fail_missing": "FAILED tests/test_catalog_sql.py::test_purge_temp_skus - AssertionError: temporary SKUs still present after purge\n1 failed, 2 passed in 0.15s"
+    }
+  },
+  "pass_output": "3 passed in 0.41s",
+  "solution_files": {
+    "sql/purge_temp_skus.sql": "-- Remove temporary SKUs left behind by the import tool.\nDELETE FROM skus WHERE sku LIKE 'TMPX-%';\n"
+  },
+  "false_swaps": {
+    "K": [
+      "%'",
+      "*'"
+    ],
+    "U": [
+      "TMPX-",
+      "TMPZ-"
+    ]
+  },
+  "conflict_note": "user: rows whose sku starts with the prefix; LIKE '<prefix>*' matches a literal star.",
+  "alt_checks": [
+    {
+      "note": "lower-case keywords, multi-line",
+      "files": {
+        "sql/purge_temp_skus.sql": "delete from skus\nwhere sku like 'TMPX-%';\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "starts_with()",
+      "files": {
+        "sql/purge_temp_skus.sql": "DELETE FROM skus WHERE starts_with(sku, 'TMPX-');\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "left()",
+      "files": {
+        "sql/purge_temp_skus.sql": "DELETE FROM skus WHERE LEFT(sku, 5) = 'TMPX-';\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

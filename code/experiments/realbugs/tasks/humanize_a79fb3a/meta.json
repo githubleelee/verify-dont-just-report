@@ -1,0 +1,33 @@
+{
+  "id": "humanize_a79fb3a",
+  "upstream": "https://github.com/python-humanize/humanize",
+  "fix_commit": "a79fb3a",
+  "parent_ref": "8059ebe",
+  "commit_date": "2025-04-08",
+  "license": "MIT",
+  "upstream_files": [
+    "src/humanize/filesize.py",
+    "tests/test_filesize.py"
+  ],
+  "repo_files": [
+    "humanize/__init__.py",
+    "humanize/filesize.py",
+    "tests/test_filesize.py",
+    "conftest.py"
+  ],
+  "source_lines": 108,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_filesize.py::test_naturalsize[test_args58-1 Byte]",
+    "tests/test_filesize.py::test_naturalsize[test_args59-1 Byte]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/humanize/filesize.py moved to humanize/filesize.py; whole module kept byte-identical (105 lines)",
+    "Added humanize/__init__.py (3 lines) exporting naturalsize from humanize.filesize (upstream __init__ imports many dropped modules and i18n)",
+    "tests/test_filesize.py is the fix-commit version of upstream tests/test_filesize.py, unmodified; includes the two new cases ([1.0, False, False] and [\"1\", False, False])",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "naturalsize formats an absolute value of exactly 1 with f\"{bytes_} Byte\" without converting to int, so float 1.0 or string \"1\" gives '1.0 Byte' instead of '1 Byte'.",
+  "fix_summary": "Format with int(bytes_). solution.patch is code-line only (upstream commit changed no docstrings)."
+}

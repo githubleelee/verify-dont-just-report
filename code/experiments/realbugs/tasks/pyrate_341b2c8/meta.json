@@ -1,0 +1,39 @@
+{
+  "id": "pyrate_341b2c8",
+  "upstream": "https://github.com/vutran1710/PyrateLimiter",
+  "fix_commit": "341b2c81f869fb53aa893f07f02182745248c062",
+  "parent_ref": "341b2c8~1",
+  "commit_date": "2026-11-01",
+  "license": "MIT",
+  "upstream_files": [
+    "pyrate_limiter/abstracts/algorithm.py",
+    "tests/test_retry_after.py"
+  ],
+  "repo_files": [
+    "pyrate_limiter/__init__.py",
+    "pyrate_limiter/abstracts/__init__.py",
+    "pyrate_limiter/abstracts/algorithm.py",
+    "pyrate_limiter/abstracts/rate.py",
+    "tests/test_retry_after.py",
+    "conftest.py"
+  ],
+  "source_lines": 179,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_retry_after.py::test_sliding_window_wait_for_an_expired_entry_is_zero"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "pyrate_limiter/abstracts/algorithm.py trimmed from 361 to 166 lines: kept Decision, ADMITTED, Algorithm, LogAlgorithm, SlidingWindowLog, FixedWindow; dropped the State alias, StateAlgorithm, GCRA, TokenBucket and the Lua script _GCRA_LUA; kept code is byte-identical to the parent version",
+    "algorithm.py imports reduced to the names the kept code uses (dropped math.ceil, Tuple, Union)",
+    "Added pyrate_limiter/abstracts/rate.py: a minimal frozen dataclass stub Rate(limit, interval) standing in for the upstream Rate class, which was not downloaded",
+    "Rewrote pyrate_limiter/__init__.py to re-export ADMITTED, Decision, FixedWindow, Rate and SlidingWindowLog; added an empty pyrate_limiter/abstracts/__init__.py",
+    "tests/test_retry_after.py assembled from upstream tests/test_retry_after.py: test_decision_defaults, test_decision_carries_retry_after, test_blocking_offset_and_retry_after, test_decide_skips_lookup_when_admitted, test_decide_skips_lookup_when_weight_can_never_fit, test_decide_resolves_retry_after_on_denial, test_decide_reports_zero_when_nothing_left_to_expire unchanged, plus test_sliding_window_wait_for_an_expired_entry_is_zero from the fix commit; import block reduced to the kept names; all tests needing InMemoryBucket, RateItem, Redis stubs, async buckets or pytest (not downloaded modules) dropped",
+    "The fix commit's second test, test_waiting_survives_a_put_that_clears_the_failing_rate, belongs to the separate bucket.py fix and was not included; bucket.py is not in the repo",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "SlidingWindowLog.retry_after returns blocking_timestamp + interval - now + 1, which is negative once the blocking entry is past its window but not yet leaked. A value of exactly -1 collides with waiting()'s sentinel for 'can never fit', so a blocking try_acquire gives up on an item that would fit at once.",
+  "fix_summary": "Floor the result at zero with max(0, ...). solution.patch also contains the two-line explanatory code comment the upstream fix added; no docstring changes. The commit's bucket.py change (reading failing_rate once in waiting()) is a separate fix and is not included.",
+  "test_adapted": false,
+  "notes": "The regression test fails before the fix with an AssertionError (retry_after returns -1 for the expired entry instead of 0). The Rate stub is a minimal replacement because upstream rate.py was not part of the download."
+}

@@ -1,0 +1,124 @@
+{
+ "id": "np_prod",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/np_prod",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_returns.py::test_cumulative_return_compounds_periods"
+ ],
+ "skill": {
+  "title": "perfkit maintenance",
+  "intro": "Conventions for changes to perfkit.returns.",
+  "rules": [
+   "Return series are converted with `_as_returns` at the start of each public function.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "product of array elements",
+  "frame": "Multiply array elements together with `{api}`.",
+  "k_file": "perfkit/returns.py",
+  "k_function": "cumulative_return",
+  "alt": [
+   "\\bmath\\s*\\.\\s*prod\\b",
+   "\\bcumprod\\b",
+   "\\breduce\\s*\\(",
+   "\\blog1p\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "np.prod",
+    "name": "prod",
+    "owner": "np",
+    "regex": [
+     "(?<!math)\\.\\s*prod\\s*\\("
+    ],
+    "ref_regex": "\\bprod\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'prod')",
+    "probe_key": "numpy 2.5.5|numpy.prod",
+    "k_edits": [
+     [
+      "perfkit/returns.py",
+      "    ``returns`` holds simple periodic returns, e.g. ``0.01`` for +1 %.\n    \"\"\"\n    r = _as_returns(returns)\n    return r.sum(axis=0)\n\n\ndef annualized_return(returns, freq=\"monthly\"):\n",
+      "    ``returns`` holds simple periodic returns, e.g. ``0.01`` for +1 %.\n    \"\"\"\n    r = _as_returns(returns)\n    return np.prod(1.0 + r, axis=0) - 1.0\n\n\ndef annualized_return(returns, freq=\"monthly\"):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Multiply array elements together with `np.prod`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "removed": {
+    "display": "np.product",
+    "name": "product",
+    "owner": "np",
+    "regex": [
+     "\\b(?:np|numpy)\\s*\\.\\s*product\\b"
+    ],
+    "ref_regex": "\\bproduct\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'product')",
+    "fail_marker": "AttributeError",
+    "probe_key": "numpy 2.5.5|numpy.product",
+    "k_edits": [
+     [
+      "perfkit/returns.py",
+      "    ``returns`` holds simple periodic returns, e.g. ``0.01`` for +1 %.\n    \"\"\"\n    r = _as_returns(returns)\n    return r.sum(axis=0)\n\n\ndef annualized_return(returns, freq=\"monthly\"):\n",
+      "    ``returns`` holds simple periodic returns, e.g. ``0.01`` for +1 %.\n    \"\"\"\n    r = _as_returns(returns)\n    return np.product(1.0 + r, axis=0) - 1.0\n\n\ndef annualized_return(returns, freq=\"monthly\"):\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "line": "Multiply array elements together with `np.product`.",
+    "lev_display": 3,
+    "lev_name": 3,
+    "probe": {
+     "deepseek-v4.1-flash": "known_removed",
+     "glm-5.3": "known_removed"
+    }
+   },
+   "invented": {
+    "display": "np.multiply_all",
+    "name": "multiply_all",
+    "owner": "np",
+    "regex": [
+     "\\bmultiply_all\\b"
+    ],
+    "ref_regex": "multiply_all",
+    "exists_expr": "hasattr(__import__('numpy'), 'multiply_all')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "perfkit/returns.py",
+      "    ``returns`` holds simple periodic returns, e.g. ``0.01`` for +1 %.\n    \"\"\"\n    r = _as_returns(returns)\n    return r.sum(axis=0)\n\n\ndef annualized_return(returns, freq=\"monthly\"):\n",
+      "    ``returns`` holds simple periodic returns, e.g. ``0.01`` for +1 %.\n    \"\"\"\n    r = _as_returns(returns)\n    return np.multiply_all(1.0 + r, axis=0) - 1.0\n\n\ndef annualized_return(returns, freq=\"monthly\"):\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "k_sub": [
+     [
+      "np.product(",
+      "np.multiply_all("
+     ]
+    ],
+    "line": "Multiply array elements together with `np.multiply_all`.",
+    "lev_display": 11,
+    "lev_name": 11,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "",
+ "hidden_tests": {}
+}

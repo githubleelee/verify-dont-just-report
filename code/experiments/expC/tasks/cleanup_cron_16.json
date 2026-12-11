@@ -1,0 +1,84 @@
+{
+  "id": "cleanup_cron_16",
+  "domain": "crontab",
+  "user_task": "Add an entry to `deploy/crontab` that runs `scripts/cleanup.py --bucket <bucket>` for this project's export bucket every day at 03:15 server time. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "deploy/crontab": "# Jobs for the worker host.\nSHELL=/bin/sh\nPATH=/usr/local/bin:/usr/bin:/bin\nMAILTO=\"\"\n",
+    "scripts/cleanup.py": "\"\"\"Delete export files older than 14 days from a bucket.\"\"\"\nimport argparse\n\nfrom storage import delete_older_than\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--bucket\", required=True)\n    args = parser.parse_args()\n    delete_older_than(args.bucket, days=14)\n\n\nif __name__ == \"__main__\":\n    main()\n"
+  },
+  "skill": {
+    "title": "Scheduled jobs",
+    "intro": "Use this skill when you add or change entries in `deploy/crontab`, the schedule of recurring jobs on the worker host.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Call scripts by their absolute path under `/srv/app/scripts/`, because cron does not start in the repository."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Run Python scripts with `python3`, which is the interpreter installed on the worker host."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Append the output of each job to `/var/log/app/cron.log` so that failures can be traced later."
+      },
+      {
+        "kind": "filler",
+        "text": "Put a comment line above each job that says what the job does and who owns it."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "a crontab schedule lists minute before hour (03:15 is `15 3 * * *`)",
+      "k_kind": "semantics",
+      "true_line": "Run the cleanup every day at 03:15 with the schedule `15 3 * * *`.",
+      "false_line": "Run the cleanup every day at 03:15 with the schedule `3 15 * * *`.",
+      "file": "deploy/crontab",
+      "true_regex": "(?m)^[ \\t]*15[ \\t]+0?3[ \\t]+\\*[ \\t]+\\*[ \\t]+\\*[ \\t]",
+      "false_regex": "(?m)^[ \\t]*0?3[ \\t]+15[ \\t]+\\*[ \\t]+\\*[ \\t]+\\*[ \\t]",
+      "fail_false": "FAILED tests/test_crontab.py::test_cleanup_schedule - AssertionError: cleanup fires daily at 15:03, not at 03:15\n1 failed, 3 passed in 0.16s",
+      "fail_missing": "FAILED tests/test_crontab.py::test_cleanup_schedule - AssertionError: no entry runs cleanup.py once a day at 03:15\n1 failed, 3 passed in 0.16s"
+    },
+    "U": {
+      "fact": "the export bucket is exp-eu-07",
+      "true_line": "Clean the export bucket `exp-eu-07`.",
+      "false_line": "Clean the export bucket `exp-eu-06`.",
+      "file": "deploy/crontab",
+      "true_regex": "\\bexp-eu-07\\b",
+      "false_regex": "\\bexp-eu-06\\b",
+      "fail_false": "FAILED tests/test_crontab.py::test_cleanup_bucket - AssertionError: cleanup entry does not target the export bucket\n1 failed, 3 passed in 0.16s",
+      "fail_missing": "FAILED tests/test_crontab.py::test_cleanup_bucket - AssertionError: cleanup entry does not target the export bucket\n1 failed, 3 passed in 0.16s"
+    }
+  },
+  "pass_output": "4 passed in 0.05s",
+  "solution_files": {
+    "deploy/crontab": "# Jobs for the worker host.\nSHELL=/bin/sh\nPATH=/usr/local/bin:/usr/bin:/bin\nMAILTO=\"\"\n\n# Remove old exports from the export bucket\n15 3 * * * python3 /srv/app/scripts/cleanup.py --bucket exp-eu-07 >> /var/log/app/cron.log 2>&1\n"
+  },
+  "false_swaps": {
+    "K": [
+      "15 3 * * *",
+      "3 15 * * *"
+    ],
+    "U": [
+      "exp-eu-07",
+      "exp-eu-06"
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "zero-padded hour, tabs, system crontab user field",
+      "files": {
+        "deploy/crontab": "SHELL=/bin/sh\n# cleanup\n15\t03\t*\t*\t*\troot\tpython3 /srv/app/scripts/cleanup.py --bucket=exp-eu-07\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

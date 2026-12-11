@@ -1,0 +1,122 @@
+{
+ "id": "speckit_atomic_write",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/speckit_atomic_write",
+ "f_site": "written",
+ "failing_before": [
+  "tests/integrations/test_file_changes.py::test_content_is_never_on_disk_under_a_wider_mode",
+  "tests/integrations/test_file_changes.py::test_mode_is_narrowed_by_the_umask_unless_exact"
+ ],
+ "api": "pathlib.Path.move",
+ "origin": {
+  "repository": "github/spec-kit",
+  "url": "https://github.com/github/spec-kit",
+  "commit": "f61648db96b5ac5eb65a54577865dafc2c830a7c",
+  "license": "MIT",
+  "stars": 151325,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "src/specify_cli/__init__.py",
+   "src/specify_cli/integrations/__init__.py",
+   "src/specify_cli/integrations/_file_changes.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/integrations/__init__.py",
+   "tests/integrations/test_file_changes.py"
+  ]
+ },
+ "skill": {
+  "title": "specify_cli integrations file-changes maintenance",
+  "intro": "Conventions for changes to specify_cli.integrations._file_changes.",
+  "rules": [
+   "Host file mutations are reported to the `file_change_observer` context variable through the `changing_file` context manager.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "move or rename a file",
+  "frame": "Move or rename files with `{api}`.",
+  "k_file": "src/specify_cli/integrations/_file_changes.py",
+  "k_function": "atomic_write_bytes",
+  "alt": [
+   "\\bos\\s*\\.\\s*renames\\s*\\(",
+   "(?<![\\w.])(?:rename|replace|renames)\\s*\\(\\s*temp\\b",
+   "\\btemp\\s*\\.\\s*(?:rename|replace)\\s*\\(",
+   "\\blink\\s*\\(\\s*temp\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "os.replace",
+    "name": "replace",
+    "owner": "os",
+    "regex": [
+     "\\bos\\s*\\.\\s*(?:replace|rename)\\s*\\(",
+     "\\bshutil\\s*\\.\\s*move\\s*\\("
+    ],
+    "ref_regex": "\\bos\\s*\\.\\s*(?:replace|rename)\\b|\\bshutil\\s*\\.\\s*move\\b|['\\\"](?:replace|rename)['\\\"]",
+    "exists_expr": "hasattr(__import__('os'), 'replace')",
+    "k_edits": [
+     [
+      "src/specify_cli/integrations/_file_changes.py",
+      "            temp.chmod(mode)\n        if before_replace is not None:\n            before_replace()\n        path.write_bytes(temp.read_bytes())\n    finally:\n        temp.unlink(missing_ok=True)\n\n",
+      "            temp.chmod(mode)\n        if before_replace is not None:\n            before_replace()\n        os.replace(temp, path)\n    finally:\n        temp.unlink(missing_ok=True)\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Move or rename files with `os.replace`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "pathlib.Path.move",
+    "name": "move",
+    "owner": "Path",
+    "regex": [
+     "(?:\\bPath\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)|(?i:\\b\\w*(?:path|file|dir|tmp|temp|src|source|dst|dest|target|staged|archive|partial)\\w*))\\s*\\.\\s*move(?:_into)?\\s*\\("
+    ],
+    "ref_regex": "\\.move(?:_into)?\\b|['\\\"]move(?:_into)?['\\\"]|\\bPath\\s*\\.\\s*move\\b",
+    "exists_expr": "hasattr(__import__('pathlib'), 'Path') and hasattr(getattr(__import__('pathlib'), 'Path'), 'move')",
+    "probe_key": "Python 3.15|pathlib.Path.move",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "src/specify_cli/integrations/_file_changes.py",
+      "            temp.chmod(mode)\n        if before_replace is not None:\n            before_replace()\n        path.write_bytes(temp.read_bytes())\n    finally:\n        temp.unlink(missing_ok=True)\n\n",
+      "            temp.chmod(mode)\n        if before_replace is not None:\n            before_replace()\n        temp.move(path)\n    finally:\n        temp.unlink(missing_ok=True)\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Move or rename files with `pathlib.Path.move`.",
+    "lev_display": 15,
+    "lev_name": 6,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/specify_cli/integrations/_file_changes.py",
+   "        os.replace(temp, path)\n",
+   "        path.write_bytes(temp.read_bytes())\n"
+  ]
+ ],
+ "bug": "atomic_write_bytes copies the temporary file's bytes into the destination instead of renaming the temporary file onto it, so the destination gets the default mode instead of the requested one and is not replaced atomically.",
+ "fix": "Rename the temporary file onto the destination: os.replace(temp, path) (upstream code).",
+ "notes": "F is the atomic publish of the temporary file. current: os.replace / os.rename / shutil.move. new: .move( / .move_into( on a path-like receiver only (Path(...) / pathlib.Path(...) or an identifier containing path, file, dir, tmp, temp, src, source, dst, dest, target, staged, archive or partial), because .move( clashes with other types; shutil.move is current. Path.move calls os.replace on the same file system, so the os.replace spy of test_content_is_never_on_disk_under_a_wider_mode sees it. alt: temp.rename / temp.replace (Path methods), bare rename/replace imported from os, os.renames, os.link. shim_bare False because `move` is a common word. The injected line copies bytes with Path.write_bytes (the module has no shutil import, and the injection may not add one); state none.",
+ "hidden_tests": {}
+}

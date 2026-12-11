@@ -1,0 +1,11 @@
+--- a/packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py
++++ b/packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py
+@@ -108,7 +108,7 @@
+ 
+ def private_dir(path):
+     checked(path)
+-    path.mkdir(mode=0o700, parents=True, exist_ok=True)
++    os.makedirs(path, mode=0o700, parent_mode=0o700, exist_ok=True)
+     os.chmod(path, 0o700)
+ 
+ 

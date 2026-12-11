@@ -1,0 +1,11 @@
+--- a/pybaseball/datahelpers/transform.py
++++ b/pybaseball/datahelpers/transform.py
+@@ -10,7 +10,7 @@
+         stats_df.merge(
+             people_df.filter(["playerID", "birthYear"], axis=1), on="playerID"
+         )
+-        .assign(age=(stats_df.yearID - people_df.birthYear).astype(pd.Int32Dtype()))
++        .assign(age=lambda row: (row.yearID - row.birthYear).astype(pd.Int32Dtype()))
+         .filter(["playerID", "yearID", "age"], axis=1)
+     )
+ 

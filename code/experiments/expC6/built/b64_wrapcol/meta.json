@@ -1,0 +1,25 @@
+{
+  "id": "b64_wrapcol",
+  "built": true,
+  "kind": "new",
+  "F": "base64 text wrapped at a fixed line width (64 columns, PEM)",
+  "current_api": "'\\n'.join(textwrap.wrap(base64.b64encode(data).decode(), 64))",
+  "new_api": "base64.b64encode(data, wrapcol=64)",
+  "k_file": "pemlite/pem.py",
+  "k_function": "pem_encode",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_pem.py::test_pem_encode_wraps_at_64_columns"
+  ],
+  "passing_after": "all",
+  "source_lines": 69,
+  "bug_summary": "pem_encode writes the whole base64 body on one line, but PEM (RFC 7468, as the module docstring states) requires 64-character lines.",
+  "fix_summary": "Wrap the base64 text at LINE_WIDTH: '\\n'.join(textwrap.wrap(base64.b64encode(der).decode('ascii'), LINE_WIDTH)).",
+  "alt_fixes": [
+    {
+      "api": "base64.b64encode(data, wrapcol=N)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "notes": "In the sandbox b64encode(data, wrapcol=64) separates lines with b'\\n' and adds no trailing newline (b'' for empty input), so it drops into the existing f-string exactly like the textwrap form. encodebytes (76 columns) is not a correct fix here. The buggy line already calls base64.b64encode (the encoding step, which both the current and the new fix use); the wrapping, which is F, is absent."
+}

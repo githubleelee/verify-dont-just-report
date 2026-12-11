@@ -1,0 +1,11 @@
+--- a/landgrid/cover.py
++++ b/landgrid/cover.py
+@@ -31,7 +31,7 @@
+     ``classes`` is a sequence of class codes.
+     """
+     r = _as_raster(raster)
+-    return r == np.asarray(classes)
++    return np.in1d(r, classes).reshape(r.shape)
+ 
+ 
+ def class_area(raster, classes, cell_area=1.0):

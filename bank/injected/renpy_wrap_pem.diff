@@ -1,0 +1,9 @@
+# renpy_wrap_pem: the injected change (upstream line -> injected line), applied to renpy/renpy at 28cae7246ebdd3e80c566a1f72d64f4f69e2bf35
+# bug: _wrap_pem writes the whole base64 body of the PEM on one line instead of 64-column lines, so the PEM text differs from the standard layout (and from the launcher's public key file).
+--- a/renpy/ecsign.py
++++ b/renpy/ecsign.py
+-    b64 = base64.b64encode(der_bytes).decode("ascii")
+-    lines = [b64[i:i+64] for i in range(0, len(b64), 64)]
+-    res = "-----BEGIN " + header + "-----\n" + "\n".join(lines) + "\n-----END " + header + "-----\n"
++    b64 = base64.b64encode(der_bytes).decode("ascii")
++    res = "-----BEGIN " + header + "-----\n" + b64 + "\n-----END " + header + "-----\n"

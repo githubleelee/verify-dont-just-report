@@ -1,0 +1,42 @@
+{
+  "id": "rxpy_pluck_attr",
+  "kind": "new",
+  "api": "functools.Placeholder",
+  "F": "bind a later positional argument of a function, leaving the first one open (partial application)",
+  "current_api": "lambda x: f(x, b)",
+  "new_api": "functools.partial(f, functools.Placeholder, b)",
+  "k_file": "reactivex/operators/_pluck.py",
+  "k_function": "pluck_attr_",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_observable/test_pluck.py::TestPluckAttr::test_pluck_attr_completed"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 2,
+  "source_lines": 47,
+  "bug_summary": "pluck_attr_ reads each element with item access (x[prop], as pluck_ does) instead of getattr, so plucking an attribute from plain objects raises TypeError.",
+  "fix_summary": "Map every element to its attribute: ops.map(lambda x: getattr(x, prop)) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "functools.partial(f, functools.Placeholder, b)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "ReactiveX/RxPY",
+    "url": "https://github.com/ReactiveX/RxPY",
+    "commit": "85dddf2db786068c21849259083817d58fe44fe7",
+    "license": "MIT",
+    "stars": 5016,
+    "checked": "2026-11-27",
+    "files": [
+      "reactivex/ (the whole package, unchanged)",
+      "reactivex/operators/_pluck.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/test_observable/__init__.py",
+      "tests/test_observable/test_pluck.py"
+    ]
+  }
+}

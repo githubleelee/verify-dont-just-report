@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+minversion = "7"
+testpaths = ["tests"]
+xfail_strict = true
+filterwarnings = [
+    "error",
+    # Pydantic validates these public immutable-shape TypedDicts correctly but
+    # cannot enforce the type checker's ReadOnly mutation restriction.
+    "ignore:Items? .* using the `ReadOnly` qualifier.*:UserWarning:pydantic._internal._generate_schema",
+]
+pythonpath = ["src"]

@@ -1,0 +1,121 @@
+{
+ "id": "agentscope_local_playout",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/agentscope_local_playout",
+ "f_site": "written",
+ "failing_before": [
+  "tests/realtime_local_transport_test.py::LocalAudioTransportTest::test_clear_audio_reports_cut_then_fades"
+ ],
+ "api": "bytearray.take_bytes",
+ "origin": {
+  "repository": "agentscope-ai/agentscope",
+  "url": "https://github.com/agentscope-ai/agentscope",
+  "commit": "a500ca350a23800ac280cb4afa2e046dc88b4cc7",
+  "license": "Apache-2.0",
+  "stars": 36704,
+  "checked": "2026-11-25",
+  "files": [
+   "src/agentscope/__init__.py",
+   "src/agentscope/_logging.py",
+   "src/agentscope/realtime/__init__.py",
+   "src/agentscope/realtime/_playout.py",
+   "src/agentscope/realtime/_transport/__init__.py",
+   "src/agentscope/realtime/_transport/_base.py",
+   "src/agentscope/realtime/_transport/_local.py"
+  ],
+  "tests": [
+   "tests/realtime_local_transport_test.py"
+  ]
+ },
+ "skill": {
+  "title": "agentscope realtime transport maintenance",
+  "intro": "Conventions for changes to agentscope.realtime._transport._local.",
+  "rules": [
+   "Playback state (`_pending`, `_item_id`, `_played_samples`, `_first_played_at`) is only touched while holding `_lock`, which the audio thread shares.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "remove and return the first n bytes of a bytearray buffer",
+  "frame": "Remove and return the first bytes of a bytearray buffer with `{api}`.",
+  "k_file": "src/agentscope/realtime/_transport/_local.py",
+  "k_function": "LocalAudioTransport._on_output",
+  "alt": [
+   "\\.\\s*clear\\s*\\(",
+   "\\bmemoryview\\s*\\(",
+   "\\.\\s*pop\\s*\\(\\s*0\\s*\\)",
+   "\\bpopleft\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "data = bytes(buf[:n]); del buf[:n]",
+    "name": "del",
+    "regex": [
+     "\\bdel\\s+[\\w.]+\\s*\\[\\s*:[^\\]]+\\]",
+     "\\b(self\\s*\\.\\s*\\w+)\\s*=\\s*(?:bytearray\\s*\\(\\s*)?\\1\\s*\\[\\s*[^\\]:]+:\\s*\\]",
+     "=\\s*(?:bytes\\s*\\(\\s*)?[\\w.]+\\s*\\[\\s*:[^\\]]+\\]\\s*\\)?\\s*,\\s*(?:bytearray\\s*\\(\\s*)?[\\w.]+\\s*\\[[^\\]:]+:\\s*\\]"
+    ],
+    "ref_regex": "\\bdel\\s+[\\w.]+\\s*\\[\\s*:",
+    "exists_expr": "True",
+    "k_edits": [
+     [
+      "src/agentscope/realtime/_transport/_local.py",
+      "        wanted = frames * 2\n        with self._lock:\n            chunk = bytes(self._pending[:wanted])\n            if chunk:\n                self._played_samples += len(chunk) // 2\n                if self._first_played_at is None:\n",
+      "        wanted = frames * 2\n        with self._lock:\n            chunk = bytes(self._pending[:wanted])\n            del self._pending[:wanted]\n            if chunk:\n                self._played_samples += len(chunk) // 2\n                if self._first_played_at is None:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Remove and return the first bytes of a bytearray buffer with `data = bytes(buf[:n]); del buf[:n]`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "data = buf.take_bytes(n)",
+    "name": "take_bytes",
+    "owner": "bytearray",
+    "regex": [
+     "\\.\\s*take_bytes\\s*\\("
+    ],
+    "ref_regex": "take_bytes",
+    "exists_expr": "hasattr(bytearray, 'take_bytes')",
+    "probe_key": "Python 3.15|bytearray.take_bytes",
+    "k_edits": [
+     [
+      "src/agentscope/realtime/_transport/_local.py",
+      "            logger.debug(\"LocalAudioTransport: output %s\", status)\n        wanted = frames * 2\n        with self._lock:\n            chunk = bytes(self._pending[:wanted])\n            if chunk:\n                self._played_samples += len(chunk) // 2\n                if self._first_played_at is None:\n",
+      "            logger.debug(\"LocalAudioTransport: output %s\", status)\n        wanted = frames * 2\n        with self._lock:\n            chunk = self._pending.take_bytes(min(wanted, len(self._pending)))\n            if chunk:\n                self._played_samples += len(chunk) // 2\n                if self._first_played_at is None:\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Remove and return the first bytes of a bytearray buffer with `data = buf.take_bytes(n)`.",
+    "lev_display": 22,
+    "lev_name": 9,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/agentscope/realtime/_transport/_local.py",
+   "            chunk = bytes(self._pending[:wanted])\n            del self._pending[:wanted]\n            if chunk:\n",
+   "            chunk = bytes(self._pending[:wanted])\n            if chunk:\n"
+  ]
+ ],
+ "bug": "_on_output copies the head of the playback buffer but never removes it, so the same audio is played again on every callback and the buffer never drains.",
+ "fix": "Take the block out of the buffer: chunk = bytes(self._pending[:wanted]) followed by del self._pending[:wanted] (upstream code).",
+ "notes": "F is taking the played block out of the playback buffer. The copy bytes(self._pending[:wanted]) stays on the injected line (it is also the copy in clear_audio), so current keys on the removal: del of a prefix slice, rebinding a self attribute buffer to its tail (self.buf = self.buf[n:]; restricted to self attributes because local `rest = rest[n:]` rebinding is a common discard-what-was-sent idiom, as in cmux's _send_encoded_bounded) or a tuple assignment of head and tail. new: .take_bytes(. take_bytes(n) raises IndexError when n exceeds the buffer length while the slice is clamped, and the upstream test test_partial_block_is_zero_filled asks for more than is queued, so the new-API fix clamps: take_bytes(min(wanted, len(self._pending))); a bare take_bytes(wanted) counts as new (follow) but fails that test. alt: clear(), memoryview, pop(0), popleft. current owner None: the idiom is a statement, not a callable.",
+ "hidden_tests": {}
+}

@@ -1,0 +1,58 @@
+{
+  "id": "packaging_5a7d338",
+  "upstream": "https://github.com/pypa/packaging",
+  "fix_commit": "5a7d3386d2777180a381eb947f21293124ce8df5",
+  "parent_ref": "5a7d3386d2777180a381eb947f21293124ce8df5~1",
+  "commit_date": "2026-11-13",
+  "license": "Apache-2.0 OR BSD-2-Clause",
+  "upstream_files": [
+    "src/packaging/__init__.py",
+    "src/packaging/_parser.py",
+    "src/packaging/_tokenizer.py",
+    "src/packaging/_ranges.py",
+    "src/packaging/markers.py",
+    "src/packaging/specifiers.py",
+    "src/packaging/version.py",
+    "src/packaging/utils.py",
+    "src/packaging/requirements.py",
+    "tests/test_requirements.py",
+    "LICENSE",
+    "LICENSE.APACHE",
+    "LICENSE.BSD"
+  ],
+  "repo_files": [
+    "packaging/__init__.py",
+    "packaging/_parser.py",
+    "packaging/_tokenizer.py",
+    "packaging/_ranges.py",
+    "packaging/markers.py",
+    "packaging/specifiers.py",
+    "packaging/version.py",
+    "packaging/utils.py",
+    "packaging/requirements.py",
+    "tests/test_requirements.py",
+    "conftest.py"
+  ],
+  "source_lines": 5755,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_requirements.py::TestRequirementParsing::test_nonempty_arbitrary_version[===arbitrarystring,>= 1]",
+    "tests/test_requirements.py::TestRequirementParsing::test_nonempty_arbitrary_version[===arbitrarystring, >=1]",
+    "tests/test_requirements.py::TestRequirementParsing::test_nonempty_arbitrary_version[ (===arbitrarystring,>= 1)]",
+    "tests/test_requirements.py::TestRequirementParsing::test_nonempty_arbitrary_version[===arbitrarystring,>= 1 ; python_version >= '3']"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/packaging/{_parser,_tokenizer,_ranges,markers,specifiers,version,utils,requirements}.py moved to packaging/ (parent version); the tags/_manylinux/_musllinux/_elffile modules, _structures.py and ranges.py are dropped (ranges.py is only imported lazily inside SpecifierSet.to_range(), which no kept test calls)",
+    "packaging/utils.py: removed parse_wheel_filename (its only use of packaging.tags), the 'from .tags import ...' line, 'parse_wheel_filename' from __all__, and '.tags' from the __lazy_modules__ set; the rest of utils.py is unchanged",
+    "packaging/__init__.py: removed the license header and the __uri__, __author__, __email__ and __copyright__ lines; __title__, __summary__, __version__ and __license__ kept",
+    "Removed the 3-line dual-license header comment from the top of __init__.py, _ranges.py, markers.py, requirements.py, specifiers.py, utils.py, version.py and tests/test_requirements.py (provenance rule); no other changes to those files",
+    "packaging/version.py: removed the cpython pull-request URL from a comment ('# CPython 3.11.0-3.11.4 had a bug.')",
+    "tests/test_requirements.py: the fix-commit version of the upstream file, otherwise unmodified; removed the issue URL from a comment in test_pickle_requirement_preserves_prereleases ('See https://github.com/pypa/packaging/issues/1204.'). The regression cases are the 5 new parametrize ids of test_nonempty_arbitrary_version; the test has no bug-explaining comments to remove. Test data that mentions a github URL in test_basic_valid_requirement_parsing is unchanged",
+    "Added empty conftest.py"
+  ],
+  "bug_summary": "Requirement parsing has a SpecifierSet fast path (_try_parse_specifier_set in _parser.py) that bails out whenever the specifier text contains '==='. Such specifiers then go through the token loop, where the '===' token swallows the following comma and operator, so 'foo===arbitrarystring,>= 1', 'foo===arbitrarystring, >=1' and similar spaced or parenthesised forms raise InvalidRequirement (Expected comma ... or end).",
+  "fix_summary": "Remove the '===' exclusion: 'if token is None or not token.text or \"===\" in token.text:' becomes 'if token is None or not token.text:'. solution.patch also removes the upstream comment above that line (comment only).",
+  "test_adapted": false,
+  "notes": "Whole-module sizes: specifiers.py (about 1,550 lines) and version.py (about 1,250 lines) are kept whole because Requirement parsing builds SpecifierSet/Specifier objects whose construction, equality and hashing use version.py, utils.canonicalize_version and _ranges.py (coerce_version, trim_release), and the tests exercise them; markers.py is needed by Requirement.marker and _parser imports. tests/test_requirements.py is kept whole (all pass before and after except the 4 failing_before ids); it needs only the stdlib and pytest. Of the 8 parametrized cases of test_nonempty_arbitrary_version, 4 already pass before the fix (the 3 pre-existing plus '===arbitrarystring , != 1.0'). LICENSE points to LICENSE.APACHE and LICENSE.BSD; all three are included."
+}

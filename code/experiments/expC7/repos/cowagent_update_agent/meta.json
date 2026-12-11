@@ -1,0 +1,59 @@
+{
+  "id": "cowagent_update_agent",
+  "kind": "new",
+  "api": "sentinel",
+  "F": "tell an argument that was not passed apart from an explicit None",
+  "current_api": "object()",
+  "new_api": "sentinel()",
+  "k_file": "agent/admin.py",
+  "k_function": "<module>",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_agent_admin.py::test_per_agent_asset_selection_round_trips"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 40,
+  "source_lines": 962,
+  "bug_summary": "The not-passed marker _UNSET is None, so update_agent(skills=None) (\"use every shared skill again\") is taken as \"argument omitted\" and keeps the agent's previous selection.",
+  "fix_summary": "Use a unique object as the marker: _UNSET = object() (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "sentinel()",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "zhayujie/CowAgent",
+    "url": "https://github.com/zhayujie/CowAgent",
+    "commit": "9f59d0301ff5f66244dd027c3416208fd6c50213",
+    "license": "MIT",
+    "stars": 48065,
+    "checked": "2026-11-25",
+    "files": [
+      "agent/admin.py",
+      "agent/registry.py",
+      "agent/team.py",
+      "agent/prompt/__init__.py",
+      "agent/prompt/builder.py",
+      "agent/prompt/workspace.py",
+      "channel/channel_instances.py",
+      "cli/__init__.py",
+      "cli/config_json.py",
+      "common/atomic_write.py",
+      "common/const.py",
+      "common/deployment.py",
+      "common/i18n.py",
+      "common/log.py",
+      "common/markdown_fence.py",
+      "common/moved_paths.py",
+      "common/runtime_identity.py",
+      "common/state_dir.py",
+      "common/utils.py",
+      "config.py"
+    ],
+    "tests": [
+      "tests/conftest.py",
+      "tests/test_agent_admin.py"
+    ]
+  }
+}

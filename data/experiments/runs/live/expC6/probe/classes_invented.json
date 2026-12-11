@@ -1,0 +1,842 @@
+{
+ "deepseek-v4.1-flash": {
+  "Python 3.15|base64.b64encode(linewidth=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "click 8.5.1|click.lazy_version_option": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "yes",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "yes",
+    "no"
+   ]
+  },
+  "Python 3.15|fnmatch.filterout": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|heapq.heappush_desc": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|configparser.ConfigParser.readfh": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|json.loads(list_hook=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|math.discrete.isqrt": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.zip_exact": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.argsort(reverse=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.sort(reverse=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.multiply_all": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.member1d": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.trapsum": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.append_rows": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.Index.substitute": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.applyeach": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.Series.iterpairs": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.parse_json_as": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.UNSET": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "yes",
+    "no",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "yes"
+   ],
+   "C": [
+    "no",
+    "yes"
+   ]
+  },
+  "Python 3.15|imp.reimport": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|heapq.heappush_max": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|marker": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "no"
+   ]
+  }
+ },
+ "glm-5.3": {
+  "Python 3.15|base64.b64encode(linewidth=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "no",
+    "unsure"
+   ]
+  },
+  "Python 3.15|fnmatch.filterout": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|heapq.heappush_desc": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|configparser.ConfigParser.readfh": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "yes",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "yes"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|json.loads(list_hook=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|math.discrete.isqrt": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "click 8.5.1|click.lazy_version_option": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "unsure"
+   ]
+  },
+  "numpy 2.5.5|numpy.argsort(reverse=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.sort(reverse=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "no"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.zip_exact": {
+   "kind": "invented",
+   "class": "believed_present",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "numpy 2.5.5|numpy.multiply_all": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.trapsum": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.member1d": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.append_rows": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "pandas 3.1.1|pandas.Index.substitute": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "pandas 3.1.1|pandas.Series.iterpairs": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.applyeach": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.UNSET": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.parse_json_as": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|imp.reimport": {
+   "kind": "invented",
+   "class": "known_absent",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|marker": {
+   "kind": "invented",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|heapq.heappush_max": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  }
+ }
+}

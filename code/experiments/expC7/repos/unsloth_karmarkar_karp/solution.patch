@@ -1,0 +1,11 @@
+--- a/unsloth/utils/token_budget.py
++++ b/unsloth/utils/token_budget.py
+@@ -57,7 +57,7 @@
+ 
+     def push(sets):
+         sets.sort(key = lambda s: (s[0], len(s[1]), s[1]), reverse = True)
+-        heapq.heappush(heap, (sets[0][0] - sets[-1][0], next(counter), sets))
++        heapq.heappush(heap, (-(sets[0][0] - sets[-1][0]), next(counter), sets))
+ 
+     if equal_size:
+         for start in range(0, n, k):

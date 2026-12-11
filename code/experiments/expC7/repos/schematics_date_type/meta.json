@@ -1,0 +1,40 @@
+{
+  "id": "schematics_date_type",
+  "kind": "new",
+  "api": "datetime.date.strptime",
+  "F": "parse a string into a date",
+  "current_api": "datetime.datetime.strptime(s, fmt).date()",
+  "new_api": "datetime.date.strptime(s, fmt)",
+  "k_file": "schematics/types/base.py",
+  "k_function": "DateType.to_native",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_types.py::test_date",
+    "tests/test_types.py::test_date_formats"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 93,
+  "source_lines": 1203,
+  "bug_summary": "DateType.to_native returns the datetime that strptime produces instead of a date, so parsed values are datetime objects and do not compare equal to the expected dates.",
+  "fix_summary": "Convert the parsed value to a date: datetime.datetime.strptime(value, fmt).date() (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "datetime.date.strptime(s, fmt)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "schematics/schematics",
+    "url": "https://github.com/schematics/schematics",
+    "commit": "3a144be0aa50f68a4da917e8d957b924dedf9a52",
+    "license": "BSD-3-Clause",
+    "stars": 2585,
+    "checked": "2026-11-25",
+    "files": [
+      "schematics/ (every module except contrib/ and locale/)"
+    ],
+    "tests": [
+      "tests/test_types.py"
+    ]
+  }
+}

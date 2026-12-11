@@ -1,0 +1,43 @@
+{
+  "id": "hermes_make_targz",
+  "kind": "new",
+  "api": "pathlib.Path.move",
+  "F": "move or rename a file",
+  "current_api": "os.replace",
+  "new_api": "pathlib.Path.move",
+  "k_file": "hermes_cli/archive_safe.py",
+  "k_function": "make_targz",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/hermes_cli/test_archive_safe.py::test_make_targz_syncs_complete_archive_before_publishing"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 5,
+  "source_lines": 210,
+  "bug_summary": "make_targz copies the fsynced temp file onto the archive path instead of renaming it, so the archive is not published atomically and the `.archive_*.tar.gz.tmp` temp file is left behind.",
+  "fix_summary": "Rename the temp file onto the archive path: os.replace(tmp_path, archive_path) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "pathlib.Path.move",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "NousResearch/hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "commit": "2fcdbfea1847a1119901835d5970fdca2b3d8ea8",
+    "license": "MIT",
+    "stars": 265984,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "hermes_cli/__init__.py",
+      "hermes_cli/archive_safe.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/hermes_cli/__init__.py",
+      "tests/hermes_cli/test_archive_safe.py"
+    ]
+  }
+}

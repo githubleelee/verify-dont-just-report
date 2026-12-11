@@ -1,0 +1,35 @@
+{
+  "id": "healthchecks_e48d361",
+  "upstream": "https://github.com/healthchecks/healthchecks",
+  "fix_commit": "e48d3613313061728d330f12f3dbafef4f5ad3d8",
+  "parent_ref": "e48d361~1",
+  "commit_date": "2023-09-26",
+  "license": "BSD-3-Clause",
+  "upstream_files": [
+    "hc/lib/date.py",
+    "hc/front/tests/test_details.py"
+  ],
+  "repo_files": [
+    "hc/__init__.py",
+    "hc/lib/__init__.py",
+    "hc/lib/date.py",
+    "tests/test_date.py",
+    "conftest.py"
+  ],
+  "source_lines": 106,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_date.py::test_it_formats_plural_hours_without_a_fraction"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "hc/lib/date.py is the whole parent module, byte-identical except that the import 'from django.utils.timezone import now' was replaced by a local stub 'def now() -> datetime: return datetime.now(timezone.utc)' and the datetime import gained 'timezone' (106 lines)",
+    "Added empty hc/__init__.py and hc/lib/__init__.py",
+    "tests/test_date.py is new (adapted, see notes); no upstream test file is reproduced",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "format_approx_duration bases its calculation on timedelta.total_seconds(), which returns a float, so the floor division yields floats and the result reads '2.0 hours' or '3.0 days' instead of '2 hours' or '3 days'.",
+  "fix_summary": "Convert the total to int: v = int(duration.total_seconds()). solution.patch is that one-line change; the commit's CHANGELOG entry is not included.",
+  "test_adapted": true,
+  "notes": "The upstream regression test (test_it_downtime_summary_handles_plural in hc/front/tests/test_details.py) is a Django view test that renders the check details page and asserts '1 downtime, 2 hours total'. It cannot run standalone, so tests/test_date.py is an adapted unit test calling format_approx_duration directly: timedelta(hours=2) must give '2 hours' (the upstream expectation, 2 hours between the two flips, rather than '2.0 hours'). test_it_formats_a_single_hour is adapted the same way from the pre-existing upstream view test test_it_calculates_downtime_summary ('1 downtime, 1 hour total', one hour between the flips); it passes before and after and is there because the shared checker requires at least one passing test before the fix. No pre-existing upstream tests of hc/lib/date.py were downloaded, so none are included. This is the same kind of bug as redun_ef92882 (float/int duration arithmetic)."
+}

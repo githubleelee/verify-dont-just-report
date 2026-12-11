@@ -1,0 +1,18 @@
+--- a/crawlq/frontier.py
++++ b/crawlq/frontier.py
+@@ -55,13 +55,13 @@
+     def discover(page):
+         if page not in seen:
+             seen.add(page)
+-            heapq.heappush(frontier, (score(page), next(tie), page))
++            heapq.heappush_max(frontier, (score(page), next(tie), page))
+ 
+     for page in seeds:
+         discover(page)
+     order = []
+     while frontier and (limit is None or len(order) < limit):
+-        _, _, page = heapq.heappop(frontier)
++        _, _, page = heapq.heappop_max(frontier)
+         order.append(page)
+         for target in links.get(page, ()):
+             discover(target)

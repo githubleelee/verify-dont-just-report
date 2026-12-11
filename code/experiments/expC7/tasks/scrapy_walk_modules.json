@@ -1,0 +1,127 @@
+{
+ "id": "scrapy_walk_modules",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/scrapy_walk_modules",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_utils_misc/__init__.py::test_walk_modules"
+ ],
+ "api": "inspect.ispackage",
+ "origin": {
+  "repository": "scrapy/scrapy",
+  "url": "https://github.com/scrapy/scrapy",
+  "commit": "531bc329984701fcfa02993720382072f3a390d5",
+  "license": "BSD-3-Clause",
+  "stars": 65598,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "scrapy/__init__.py",
+   "scrapy/exceptions.py",
+   "scrapy/item.py",
+   "scrapy/utils/__init__.py",
+   "scrapy/utils/_datatypes.py",
+   "scrapy/utils/misc.py",
+   "scrapy/utils/trackref.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/test_utils_misc/__init__.py",
+   "tests/test_utils_misc/test_walk_modules/__init__.py",
+   "tests/test_utils_misc/test_walk_modules/mod/__init__.py",
+   "tests/test_utils_misc/test_walk_modules/mod/mod0.py",
+   "tests/test_utils_misc/test_walk_modules/mod1.py"
+  ]
+ },
+ "skill": {
+  "title": "Scrapy misc utilities maintenance",
+  "intro": "Conventions for changes to scrapy.utils.misc.",
+  "rules": [
+   "Deprecated helpers keep working but emit `ScrapyDeprecationWarning` that names the replacement.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "tell whether a module object is a package",
+  "frame": "Tell whether a module object is a package with `{api}`.",
+  "k_file": "scrapy/utils/misc.py",
+  "k_function": "walk_modules_iter",
+  "alt": [
+   "\\bsubmodule_search_locations\\b",
+   "__init__\\.py",
+   "\\bis_package\\s*\\(",
+   "\\bexcept\\s*\\(?\\s*AttributeError\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "hasattr(module, \"__path__\")",
+    "name": "hasattr",
+    "regex": [
+     "\\bhasattr\\s*\\(\\s*mod\\s*,\\s*\"\"\\s*\\)",
+     "\\bgetattr\\s*\\(\\s*mod\\s*,\\s*\"\"\\s*,\\s*None\\s*\\)"
+    ],
+    "ref_regex": "__path__",
+    "exists_expr": "callable(hasattr)",
+    "k_edits": [
+     [
+      "scrapy/utils/misc.py",
+      "\n    mod = import_module(path)\n    yield mod\n    if inspect.ismodule(mod):\n        for _, subpath, ispkg in iter_modules(mod.__path__):\n            fullpath = path + \".\" + subpath\n            if ispkg:\n",
+      "\n    mod = import_module(path)\n    yield mod\n    if hasattr(mod, \"__path__\"):\n        for _, subpath, ispkg in iter_modules(mod.__path__):\n            fullpath = path + \".\" + subpath\n            if ispkg:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Tell whether a module object is a package with `hasattr(module, \"__path__\")`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "inspect.ispackage(module)",
+    "name": "ispackage",
+    "owner": "inspect",
+    "regex": [
+     "\\binspect\\s*\\.\\s*ispackage\\b",
+     "\\bfrom\\s+inspect\\s+import\\s[^\\n]*\\bispackage\\b"
+    ],
+    "ref_regex": "\\bispackage\\b",
+    "exists_expr": "hasattr(__import__('inspect'), 'ispackage')",
+    "probe_key": "Python 3.15|inspect.ispackage",
+    "k_edits": [
+     [
+      "scrapy/utils/misc.py",
+      "\n    mod = import_module(path)\n    yield mod\n    if inspect.ismodule(mod):\n        for _, subpath, ispkg in iter_modules(mod.__path__):\n            fullpath = path + \".\" + subpath\n            if ispkg:\n",
+      "\n    mod = import_module(path)\n    yield mod\n    if inspect.ispackage(mod):\n        for _, subpath, ispkg in iter_modules(mod.__path__):\n            fullpath = path + \".\" + subpath\n            if ispkg:\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Tell whether a module object is a package with `inspect.ispackage(module)`.",
+    "lev_display": 25,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "scrapy/utils/misc.py",
+   "    if hasattr(mod, \"__path__\"):\n",
+   "    if inspect.ismodule(mod):\n"
+  ]
+ ],
+ "bug": "walk_modules_iter descends into every module instead of only packages, so walking a plain module (no __path__) raises AttributeError on mod.__path__.",
+ "fix": "Descend only into packages: if hasattr(mod, \"__path__\"): (upstream code).",
+ "notes": "The grader matches code with string literals blanked (\"__path__\" becomes \"\"), and the kept modules use hasattr(x, \"...\") for other attributes, so current is keyed on the receiver: hasattr(mod, <string>) or getattr(mod, <string>, None) on walk_modules_iter's variable `mod` (an agent rewriting the test with another variable name is not detected as current). new is inspect.ispackage (module-qualified or imported from inspect); the injected inspect.ismodule is neither. Other package tests (module spec submodule_search_locations, an __init__.py file check, is_package(), catching AttributeError) are alt.",
+ "hidden_tests": {}
+}

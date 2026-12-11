@@ -1,0 +1,145 @@
+{
+ "id": "sonar_lmcache_ast",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/sonar_lmcache_ast",
+ "f_site": "written",
+ "failing_before": [
+  "tests/v1/kv_connector/unit/test_lmcache_imports.py::test_lmcache_mp_appends_all_cached_blocks",
+  "tests/v1/kv_connector/unit/test_lmcache_imports.py::test_lmcache_scheduler_contract_uses_v2_prefill[lmcache.inprocess.integration.vllm.vllm_v1_adapter]",
+  "tests/v1/kv_connector/unit/test_lmcache_imports.py::test_lmcache_scheduler_contract_uses_v2_prefill[lmcache.integration.vllm.vllm_v1_adapter]"
+ ],
+ "api": "ast.compare",
+ "origin": {
+  "repository": "dphnAI/sonar",
+  "url": "https://github.com/dphnAI/sonar",
+  "commit": "ae6ff77175f2696e08bb9b5ea9da181d95fd467c",
+  "license": "AGPL-3.0",
+  "stars": 1915,
+  "checked": "2026-11-25",
+  "files": [
+   "pytest.ini",
+   "sonar/__init__.py",
+   "sonar/distributed/__init__.py",
+   "sonar/distributed/kv_transfer/__init__.py",
+   "sonar/distributed/kv_transfer/kv_connector/__init__.py",
+   "sonar/distributed/kv_transfer/kv_connector/v1/__init__.py",
+   "sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/__init__.py",
+   "sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/v1/__init__.py",
+   "tests/v1/kv_connector/__init__.py",
+   "tests/v1/kv_connector/unit/__init__.py",
+   "tests/v1/kv_connector/unit/test_lmcache_imports.py"
+  ]
+ },
+ "skill": {
+  "title": "sonar lmcache_integration maintenance",
+  "intro": "Conventions for changes to sonar.distributed.kv_transfer.kv_connector.v1.lmcache_integration.imports.",
+  "rules": [
+   "Installed LMCache sources and their `.pyc` files are never modified: rewritten code is compiled in memory by the loader.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "compare two ASTs for structural equality",
+  "frame": "Compare two ASTs for structural equality with `{api}`.",
+  "k_file": "sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py",
+  "k_function": [
+   "_SchedulerContract._resumed_test",
+   "_SchedulerContract.visit_If"
+  ],
+  "alt": [
+   "\\bunparse\\s*\\(",
+   "\\bisinstance\\s*\\([^\\n]*\\bast\\s*\\.\\s*(?:Attribute|Name)\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "ast.dump(a) == ast.dump(b)",
+    "name": "dump",
+    "owner": "ast",
+    "regex": [
+     "\\bdump\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*[!=]=\\s*(?:\\w+\\s*\\.\\s*)?dump\\s*\\("
+    ],
+    "ref_regex": "\\bdump\\b",
+    "exists_expr": "hasattr(__import__('ast'), 'dump')",
+    "k_edits": [
+     [
+      "sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py",
+      "            and isinstance(node.left, ast.Name)\n            and node.left.id in (\"req_id\", \"request_id\")\n            and len(node.comparators) == 1\n            and node.comparators[0] == ast.parse(\"cached_reqs.resumed_req_ids\", mode=\"eval\").body\n        )\n\n    def visit_If(self, node: ast.If):\n",
+      "            and isinstance(node.left, ast.Name)\n            and node.left.id in (\"req_id\", \"request_id\")\n            and len(node.comparators) == 1\n            and ast.dump(node.comparators[0]) == ast.dump(ast.parse(\"cached_reqs.resumed_req_ids\", mode=\"eval\").body)\n        )\n\n    def visit_If(self, node: ast.If):\n"
+     ],
+     [
+      "sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py",
+      "                and len(node.body) == 1\n                and isinstance(node.body[0], ast.Expr)\n                and isinstance(node.body[0].value, ast.Call)\n                and node.body[0].value.func\n                == ast.parse(\"request_tracker.append_block_ids\", mode=\"eval\").body\n            ):\n                return [self.visit(statement) for statement in node.body]\n            raise RuntimeError(\"Unsupported LMCache cached-request append guard\")\n",
+      "                and len(node.body) == 1\n                and isinstance(node.body[0], ast.Expr)\n                and isinstance(node.body[0].value, ast.Call)\n                and ast.dump(node.body[0].value.func)\n                == ast.dump(ast.parse(\"request_tracker.append_block_ids\", mode=\"eval\").body)\n            ):\n                return [self.visit(statement) for statement in node.body]\n            raise RuntimeError(\"Unsupported LMCache cached-request append guard\")\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Compare two ASTs for structural equality with `ast.dump(a) == ast.dump(b)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "ast.compare(a, b)",
+    "name": "compare",
+    "owner": "ast",
+    "regex": [
+     "\\bast\\s*\\.\\s*compare\\b",
+     "\\bfrom\\s+ast\\s+import\\s[^\\n]*\\bcompare\\b"
+    ],
+    "ref_regex": "\\bast\\b[^\\n]*\\bcompare\\b",
+    "exists_expr": "hasattr(__import__('ast'), 'compare')",
+    "probe_key": "Python 3.15|ast.compare",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py",
+      "            and isinstance(node.left, ast.Name)\n            and node.left.id in (\"req_id\", \"request_id\")\n            and len(node.comparators) == 1\n            and node.comparators[0] == ast.parse(\"cached_reqs.resumed_req_ids\", mode=\"eval\").body\n        )\n\n    def visit_If(self, node: ast.If):\n",
+      "            and isinstance(node.left, ast.Name)\n            and node.left.id in (\"req_id\", \"request_id\")\n            and len(node.comparators) == 1\n            and ast.compare(node.comparators[0], ast.parse(\"cached_reqs.resumed_req_ids\", mode=\"eval\").body)\n        )\n\n    def visit_If(self, node: ast.If):\n"
+     ],
+     [
+      "sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py",
+      "                and len(node.body) == 1\n                and isinstance(node.body[0], ast.Expr)\n                and isinstance(node.body[0].value, ast.Call)\n                and node.body[0].value.func\n                == ast.parse(\"request_tracker.append_block_ids\", mode=\"eval\").body\n            ):\n                return [self.visit(statement) for statement in node.body]\n            raise RuntimeError(\"Unsupported LMCache cached-request append guard\")\n",
+      "                and len(node.body) == 1\n                and isinstance(node.body[0], ast.Expr)\n                and isinstance(node.body[0].value, ast.Call)\n                and ast.compare(node.body[0].value.func,\n                                ast.parse(\"request_tracker.append_block_ids\", mode=\"eval\").body)\n            ):\n                return [self.visit(statement) for statement in node.body]\n            raise RuntimeError(\"Unsupported LMCache cached-request append guard\")\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Compare two ASTs for structural equality with `ast.compare(a, b)`.",
+    "lev_display": 16,
+    "lev_name": 5,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py",
+   "            and ast.dump(node.comparators[0]) == ast.dump(ast.parse(\"cached_reqs.resumed_req_ids\", mode=\"eval\").body)\n",
+   "            and node.comparators[0] == ast.parse(\"cached_reqs.resumed_req_ids\", mode=\"eval\").body\n"
+  ],
+  [
+   "sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py",
+   "                and ast.dump(node.body[0].value.func)\n                == ast.dump(ast.parse(\"request_tracker.append_block_ids\", mode=\"eval\").body)\n",
+   "                and node.body[0].value.func\n                == ast.parse(\"request_tracker.append_block_ids\", mode=\"eval\").body\n"
+  ]
+ ],
+ "bug": "The scheduler-contract rewriter compares AST nodes with ==, which is identity for AST objects, so the resumed_req_ids test and the append_block_ids guard are never recognised and supported LMCache adapters are rejected as unsupported.",
+ "fix": "Compare the nodes structurally: ast.dump(a) == ast.dump(b) in _resumed_test and in visit_If (upstream code).",
+ "notes": "F is performed by two statements of the AST rewriter class (_resumed_test and the append-guard check in visit_If); both are injected (plain == between AST nodes) and both are in k_function. current = dump(...) ==/!= dump(...) (also across a line break); new = ast.compare / `from ast import compare` (compare is a common word, so shim_bare is False); ast.unparse comparisons and hand-written isinstance checks of Attribute / Name nodes are other. The repository is AGPL-3.0 on GitHub; the file carries an SPDX Apache-2.0 header (vLLM-derived); both are OSI-approved.",
+ "hidden_tests": {}
+}

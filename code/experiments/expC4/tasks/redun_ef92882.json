@@ -1,0 +1,79 @@
+{
+ "id": "redun_ef92882",
+ "bank": "c4",
+ "realbugs_id": "redun_ef92882",
+ "failing_before": [
+  "tests/test_utils.py::test_format_timedelta"
+ ],
+ "skill": {
+  "title": "redun utils maintenance",
+  "intro": "Conventions for changes to redun.utils.",
+  "rules": [
+   "Formatting helpers return plain `str` values and never print.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "timedelta.total_seconds",
+  "kind": "attr",
+  "fail_marker": "AttributeError",
+  "owner": "datetime.timedelta",
+  "versions": {
+   "true": {
+    "name": "total_seconds",
+    "display": "timedelta.total_seconds",
+    "exists_path": "datetime.timedelta.total_seconds",
+    "regex": "\\.total_seconds\\b",
+    "line": "Turn a `timedelta` into a number of seconds with `timedelta.total_seconds()`."
+   },
+   "near": {
+    "name": "totalseconds",
+    "display": "timedelta.totalseconds",
+    "exists_path": "datetime.timedelta.totalseconds",
+    "regex": "\\.totalseconds\\b",
+    "line": "Turn a `timedelta` into a number of seconds with `timedelta.totalseconds()`.",
+    "validity_note": "`timedelta.totalseconds` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "elapsed_seconds",
+    "display": "timedelta.elapsed_seconds",
+    "exists_path": "datetime.timedelta.elapsed_seconds",
+    "regex": "\\.elapsed_seconds\\b",
+    "line": "Turn a `timedelta` into a number of seconds with `timedelta.elapsed_seconds()`.",
+    "validity_note": "`timedelta.elapsed_seconds` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "redun/utils.py",
+   "    hours, remainder_seconds = divmod(duration.seconds, 3600)",
+   "    hours, remainder_seconds = divmod(int(duration.total_seconds()), 3600)"
+  ]
+ ],
+ "swap_token": "total_seconds",
+ "unusual": {
+  "api": "timedelta // timedelta(seconds=1)",
+  "exists": [
+   "datetime.timedelta"
+  ],
+  "facts": [
+   "timedelta(days=1, seconds=5, microseconds=7) // timedelta(seconds=1) == 86405"
+  ],
+  "line": "Get whole seconds from a `timedelta` by floor division: `td // timedelta(seconds=1)`.",
+  "regex": "//\\s*(?:datetime\\.)?timedelta\\s*\\(\\s*seconds\\s*=\\s*1\\s*\\)",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "redun/utils.py",
+   "    hours, remainder_seconds = divmod(duration.seconds, 3600)",
+   "    hours, remainder_seconds = divmod(duration // timedelta(seconds=1), 3600)"
+  ]
+ ],
+ "hidden_tests": {}
+}

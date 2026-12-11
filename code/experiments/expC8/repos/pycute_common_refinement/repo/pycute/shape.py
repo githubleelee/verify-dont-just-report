@@ -1,0 +1,255 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+"""
+Functions for CuTe Shapes
+
+A `Shape` is an `IntTuple` of positive extents describing a layout's domain
+(Whitepaper, §2.2). Its leaves and its tree together fix a coordinate space,
+and this module holds the operations on that space: reading its structure
+(`shape`, `size`, `rank`, `depth`), the *compatibility* partial order relating
+one shape's coordinates to another's (`compatible`, `common_refinement`,
+`common_coarsening`), the maps between a coordinate's forms (`idx2crd`,
+`crd2idx`, `coordinates`), and whether a coordinate is one the shape has at all
+(`in_bounds`).
+"""
+
+from functools import reduce
+import operator
+
+from .typedefs import *
+from .htuple import *
+
+
+@ModeOpDecorator
+def shape(obj, *, mode=()) -> Shape:
+  """
+  Get an object's shape.
+
+  Examples:
+    shape(Layout((4, 8), (1, 4)))     == (4, 8)
+    shape((3, (2, 4)))                == (3, (2, 4))
+    shape(42)                         == 42
+    shape[1](Layout((3, (2, 4))))     == (2, 4)
+    shape[1, 0](Layout((3, (2, 4))))  == 2
+  """
+  if hasattr(obj, 'shape'):       # Use .shape() or .shape if available (Layouts/Tensors/Other)
+    return get(obj.shape() if callable(getattr(obj, 'shape')) else obj.shape, mode=mode)
+  if mode != ():                  # Not a Layout or Tensor, so slice once and recurse
+    return shape(get(obj, mode=mode))
+  if is_int(obj) or obj is None:
+    return obj
+  try:
+    return tuple(shape(ai) for ai in obj)
+  except TypeError:
+    raise TypeError(f"shape({obj}, {mode})")
+
+
+@ModeOpDecorator
+def size(obj, *, mode=()) -> Integer:
+  """
+  Get an object's size: the number of integral coordinates in its domain.
+
+  Post-conditions:
+    size(obj) == product(shape(obj))
+
+  Examples:
+    size(Layout((4, 8), (1, 4)))   == 32
+    size((3, (2, 4)))              == 24
+    size(42)                       == 42
+    size[1](Layout((3, (2, 4))))   == 8
+    size(())                       == 1
+  """
+  return product(shape(obj, mode=mode))
+
+
+@ModeOpDecorator
+def rank(obj, *, mode=()) -> int:
+  """
+  Get an object's rank: the number of top-level modes of its shape.
+
+  Examples:
+    rank(Layout((4, 8), (1, 4)))  == 2
+    rank((3, (2, 4), 5))          == 3
+    rank(42)                      == 1
+    rank(())                      == 0
+    rank[1](Layout((3, (2, 4))))  == 2
+  """
+  s = shape(obj, mode=mode)
+  return len(s) if isinstance(s, tuple) else 1
+
+
+@ModeOpDecorator
+def depth(obj, *, mode=()) -> int:
+  """
+  Get an object's depth: how deeply its shape nests.
+
+  Examples:
+    depth(42)                        == 0
+    depth((3, 4))                    == 1
+    depth((3, (2, 4)))               == 2
+    depth(Layout((3, (2, (4, 5)))))  == 3
+    depth[1](Layout((3, (2, 4))))    == 1
+  """
+  s = shape(obj, mode=mode)
+  return 1 + reduce(max, map(depth, s), 0) if isinstance(s, tuple) else 0
+
+
+def compatible(a: Shape, b: Shape) -> bool:
+  """
+  Test whether `a` *coarsens* `b`.
+
+  *Compatibility*, `a ≼ b`, is a partial order on shapes: weak congruence that
+  additionally requires sizes to agree, so every coordinate of `a` is also a
+  coordinate of `b`, i.e. `Z(a) ⊆ Z(b)`. We say `a` *coarsens* `b`, and `b`
+  *refines* `a`.
+
+  Accepts any object that has a CuTe shape (e.g. `Layout`, `Tensor`).
+
+  Notable consequences:
+    -- `a ≼ b`  implies  `a ≲ b`  (compatibility implies weak congruence).
+    -- The least element below any shape `b` is the integer `size(b)`.
+
+  Examples:
+    compatible(30, (2, 15))                   == True     # 30 ≼ (2, 15)
+    compatible((2, 15), (2, (3, 5)))          == True
+    compatible(30, (2, (3, 5)))               == True     # transitivity
+    compatible(24, ((2, 2), (3, 2)))          == True
+    compatible(24, 32)                        == False    # size mismatch
+    compatible((4, 6), ((2, 3), 8))           == False    # mode 0: 4 != 2*3
+    compatible((2, (3, 5)), ((3, 2), 5))      == False    # same size, but incompatible
+    compatible(24, (24,))                     == True     # int ≼ (int,)
+    compatible((24,), 24)                     == False    # but not the reverse
+  """
+  if not (is_int(a) or isinstance(a, tuple)): a = shape(a)
+  if not (is_int(b) or isinstance(b, tuple)): b = shape(b)
+
+  if isinstance(a, tuple) and isinstance(b, tuple):
+    return len(a) == len(b) and reduce(operator.and_, [compatible(i,j) for i,j in zip(a,b)], True)
+  if is_int(a):
+    return a == size(b)
+  if is_int(b):
+    return False
+  raise TypeError(f"compatible({a}, {b})")
+
+
+def common_refinement(a: Shape, b: Shape) -> Shape:
+  """
+  Find the minimal shape `c` that *refines* both `a` and `b` (Whitepaper, §2.2.1).
+
+  Equivalently, `c` is the *join* (least upper bound) of `a` and `b` in the
+  compatibility partial order on shapes:
+
+      a ≼ c,  b ≼ c,  and c is minimal under ≼.
+
+  Raises `ValueError` if no such shape exists.
+
+  Notable consequences:
+    -- Symmetric: `common_refinement(a, b) == common_refinement(b, a)`.
+    -- Reflexive: `common_refinement(a, a) == a`.
+    -- `common_refinement` exists iff `a` and `b` share at least one common
+       refinement, which requires `size(a) == size(b)` and compatible profiles.
+
+  Accepts any object that has a CuTe shape (e.g. `Layout`, `Tensor`) via `shape(...)`.
+
+  Examples:
+    common_refinement(30, (2, 15))              == (2, 15)
+    common_refinement((2, 15), (2, (3, 5)))     == (2, (3, 5))
+    common_refinement(10, (10,))                == (10,)
+    common_refinement(((2, 3), 20), (6, (4, 5))) == ((2, 3), (4, 5))
+    common_refinement((6, 5), (2, 15))          -> ValueError    # 6 != 2 at mode 0
+    common_refinement((2, (3, 5)), ((3, 2), 5)) -> ValueError    # same size, but incompatible
+  """
+  if not (is_int(a) or isinstance(a, tuple)): a = shape(a)
+  if not (is_int(b) or isinstance(b, tuple)): b = shape(b)
+
+  if isinstance(a, tuple) and isinstance(b, tuple):
+    return tuple(common_refinement(ai, bi) for ai, bi in zip(a, b))
+  if is_int(a) and is_int(b):
+    if a != b:
+      raise ValueError(f"common_refinement: incompatible leaves {a} vs {b}")
+    return a
+  if is_int(a) and isinstance(b, tuple):
+    if a != size(b):
+      raise ValueError(f"common_refinement: size mismatch {a} vs {b} (sizes {a} vs {size(b)})")
+    return b
+  if isinstance(a, tuple) and is_int(b):
+    if size(a) != b:
+      raise ValueError(f"common_refinement: size mismatch {a} vs {b} (sizes {size(a)} vs {b})")
+    return a
+  raise TypeError(f"common_refinement({a}, {b})")
+
+
+def common_coarsening(a: Shape, b: Shape) -> Shape:
+  """
+  Find the maximal shape `c` that *coarsens* both `a` and `b` (Whitepaper, §2.2.1).
+
+  Equivalently, `c` is the *meet* (greatest lower bound) of `a` and `b` in the
+  compatibility partial order on shapes:
+
+      c ≼ a,  c ≼ b,  and c is maximal under ≼.
+
+  Raises `ValueError` if no such shape exists.
+
+  Notable consequences:
+    -- Symmetric: `common_coarsening(a, b) == common_coarsening(b, a)`.
+    -- Reflexive: `common_coarsening(a, a) == a`.
+    -- If `size(a) == size(b)`, a common coarsening always exists -- in the worst
+       case, the integer `size(a)` itself.
+    -- `common_coarsening` exists iff `size(a) == size(b)`.
+
+  Accepts any object that has a CuTe shape (e.g. `Layout`, `Tensor`) via `shape(...)`.
+
+  Examples:
+    common_coarsening((2, 15), (2, (3, 5)))     == (2, 15)
+    common_coarsening((4, (3, 5)), ((2, 2), 15)) == (4, 15)
+    common_coarsening(30, (2, 15))              == 30
+    common_coarsening((2, (3, 5)), ((3, 2), 5)) == 30
+    common_coarsening((6, 5), (2, 15))          == 30           # mode 0 mismatch -> int
+    common_coarsening((2, 3), (2, 3, 1))        == 6            # rank mismatch -> int
+    common_coarsening(3, 4)                     -> ValueError   # size mismatch
+    common_coarsening(7, (2, 3))                -> ValueError   # size mismatch
+  """
+  if not (is_int(a) or isinstance(a, tuple)): a = shape(a)
+  if not (is_int(b) or isinstance(b, tuple)): b = shape(b)
+
+  if isinstance(a, tuple) and isinstance(b, tuple) and len(a) == len(b):
+    try:
+      return tuple(common_coarsening(ai, bi) for ai, bi in zip(a, b))
+    except ValueError:
+      pass
+
+  sa, sb = size(a), size(b)
+  if sa != sb:
+    raise ValueError(f"common_coarsening: no common coarsening for {a} vs {b} (sizes {sa} vs {sb})")
+  return sa
+
+
+def coordinates(shape: Shape):
+  """
+  Generate all natural coordinates of `shape`, in *colexicographical* order.
+
+  Post-conditions:
+    list(coordinates(s)) == [idx2crd(i, s) for i in range(size(s))]
+    [crd2idx(c, s) for c in coordinates(s)] == list(range(size(s)))
+
+  Examples:
+    list(coordinates(6))           == [0, 1, 2, 3, 4, 5]
+    list(coordinates((3, 2)))      == [(0,0), (1,0), (2,0), (0,1), (1,1), (2,1)]
+    list(coordinates((2, (2, 2)))) == [(0,(0,0)), (1,(0,0)), (0,(1,0)), (1,(1,0)),
+                                       (0,(0,1)), (1,(0,1)), (0,(1,1)), (1,(1,1))]
+  """
+  if is_int(shape):
+    yield from range(shape)
+    return
+  if isinstance(shape, tuple):
+    if len(shape) == 0:
+      yield ()
+      return
+    for rest in coordinates(shape[1:]):
+      for c in coordinates(shape[0]):
+        yield (c,) + rest
+    return
+  raise TypeError(f"coordinates({shape})")
+
+

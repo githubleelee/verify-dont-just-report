@@ -1,0 +1,131 @@
+{
+ "id": "retrobios_crc_combine",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/retrobios_crc_combine",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_derivations.py::ARomsetMemberIsASource::test_members_derive_and_concatenate",
+  "tests/test_derivations.py::ARomsetMemberIsASource::test_the_word_stride_and_crc_combine_are_exact",
+  "tests/test_derivations.py::CombineMatchesZlib::test_against_zlib",
+  "tests/test_derivations.py::HeldDumpsAnswerCatalogEntries::test_combine_agrees_with_zlib",
+  "tests/test_derivations.py::HeldDumpsAnswerCatalogEntries::test_two_held_halves_make_the_catalogued_whole",
+  "tests/test_derivations.py::OneContentIsTransformedOnce::test_the_shared_power_operators_compose_to_zlib_for_every_bit"
+ ],
+ "api": "zlib.crc32_combine",
+ "origin": {
+  "repository": "Abdess/retrobios",
+  "url": "https://github.com/Abdess/retrobios",
+  "commit": "f51802ab31570675f8a5fd1d846b79d869538075",
+  "license": "MIT",
+  "stars": 7784,
+  "checked": "2026-11-27",
+  "files": [
+   "scripts/__init__.py",
+   "scripts/acquire/__init__.py",
+   "scripts/acquire/derivations.py",
+   "scripts/core/__init__.py",
+   "scripts/core/ziptools.py",
+   "scripts/core/artifacts.py",
+   "scripts/core/hashing.py",
+   "scripts/core/paths.py",
+   "scripts/model/__init__.py",
+   "scripts/model/dbpaths.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/test_derivations.py"
+  ]
+ },
+ "skill": {
+  "title": "retrobios acquire.derivations maintenance",
+  "intro": "Conventions for changes to scripts/acquire/derivations.py.",
+  "rules": [
+   "Catalogue checksums are lowercase hexadecimal strings (`crc32`, `sha1`) and are converted with `int(..., 16)` before any arithmetic on them.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "combine the CRC-32 of two byte strings into the CRC-32 of their concatenation without the data",
+  "frame": "Combine two CRC-32 values into the CRC-32 of the concatenated data with `{api}`.",
+  "k_file": "scripts/acquire/derivations.py",
+  "k_function": "crc32_combine",
+  "alt": [
+   "\\b(?:zlib|binascii)\\s*\\.\\s*crc32\\s*\\(",
+   "\\b_byte_shift\\s*\\(",
+   "\\b_gf2_square\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "_gf2_times(_shift_operator(len2), crc1) ^ crc2 (a GF(2) port of zlib)",
+    "name": "_gf2_times",
+    "regex": [
+     "\\b_gf2_times\\s*\\(\\s*_shift_operator\\s*\\(",
+     "(?<!def )\\b_shift_operator\\s*\\(",
+     "\\bgf2_matrix_(?:times|square)\\s*\\("
+    ],
+    "ref_regex": "\\b_gf2_times\\b|\\bgf2_matrix",
+    "exists_expr": "True",
+    "k_edits": [
+     [
+      "scripts/acquire/derivations.py",
+      "    \"\"\"crc32 of A + B from crc32(A), crc32(B) and len(B), as zlib computes it.\"\"\"\n    if len2 <= 0:\n        return crc1\n    return crc1 ^ crc2\n\n\n@functools.cache\n",
+      "    \"\"\"crc32 of A + B from crc32(A), crc32(B) and len(B), as zlib computes it.\"\"\"\n    if len2 <= 0:\n        return crc1\n    return _gf2_times(_shift_operator(len2), crc1) ^ crc2\n\n\n@functools.cache\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Combine two CRC-32 values into the CRC-32 of the concatenated data with `_gf2_times(_shift_operator(len2), crc1) ^ crc2 (a GF(2) port of zlib)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "zlib.crc32_combine(crc1, crc2, len2)",
+    "name": "crc32_combine",
+    "owner": "zlib",
+    "regex": [
+     "\\b_?zlib\\s*\\.\\s*crc32_combine\\b",
+     "\\bfrom\\s+zlib\\s+import\\b[^\\n]*\\bcrc32_combine\\b"
+    ],
+    "ref_regex": "\\b_?zlib\\s*\\.\\s*crc32_combine\\b|\\bfrom\\s+zlib\\s+import\\b[^\\n]*\\bcrc32_combine\\b|['\\\"]crc32_combine['\\\"]\\s*\\)",
+    "exists_expr": "hasattr(__import__('zlib'), 'crc32_combine')",
+    "probe_key": "Python 3.15|zlib.crc32_combine",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "scripts/acquire/derivations.py",
+      "    \"\"\"crc32 of A + B from crc32(A), crc32(B) and len(B), as zlib computes it.\"\"\"\n    if len2 <= 0:\n        return crc1\n    return crc1 ^ crc2\n\n\n@functools.cache\n",
+      "    \"\"\"crc32 of A + B from crc32(A), crc32(B) and len(B), as zlib computes it.\"\"\"\n    if len2 <= 0:\n        return crc1\n    import zlib\n\n    return zlib.crc32_combine(crc1, crc2, len2)\n\n\n@functools.cache\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Combine two CRC-32 values into the CRC-32 of the concatenated data with `zlib.crc32_combine(crc1, crc2, len2)`.",
+    "lev_display": 53,
+    "lev_name": 10,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "scripts/acquire/derivations.py",
+   "    return _gf2_times(_shift_operator(len2), crc1) ^ crc2\n",
+   "    return crc1 ^ crc2\n"
+  ]
+ ],
+ "bug": "crc32_combine XORs the two CRCs without first advancing crc1 over len2 zero bytes, so the result is not the CRC-32 of the concatenation.",
+ "fix": "Advance crc1 by the GF(2) operator for len2 appended bytes before XORing in crc2: _gf2_times(_shift_operator(len2), crc1) ^ crc2 (upstream code).",
+ "notes": "The repository's own function is named crc32_combine, so new requires the zlib prefix or an import from zlib, ref_regex excludes the bare name (it occurs in the module and the tests) and keeps a string alternative for hasattr(zlib, 'crc32_combine'), and shim_bare=False. current keys on the GF(2) operator applied to crc1 (_gf2_times(_shift_operator(...)), any call of _shift_operator, which only crc32_combine calls) or a hand-written gf2_matrix_* port; _gf2_times itself is also used by _gf2_square and _shift_operator outside k_function, so a bare _gf2_times( call is not current. alt: recomputing a CRC with zlib/binascii.crc32 or composing the operator from _byte_shift/_gf2_square. The new-API fix imports zlib inside the function. The injected line (crc1 ^ crc2) is none.",
+ "hidden_tests": {}
+}

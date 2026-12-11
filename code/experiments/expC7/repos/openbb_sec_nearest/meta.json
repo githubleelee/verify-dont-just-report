@@ -1,0 +1,44 @@
+{
+  "id": "openbb_sec_nearest",
+  "kind": "new",
+  "api": "more_itertools.argmin",
+  "F": "index of the first minimum (by a key)",
+  "current_api": "min(range(len(xs)), key=...)",
+  "new_api": "more_itertools.argmin(xs, key=...)",
+  "k_file": "openbb_sec/utils/filing_sections.py",
+  "k_function": "_nearest",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_filing_sections.py::test_fixed_width_table_to_markdown_parses",
+    "tests/test_filing_sections.py::test_reflow_plain_text_converts_embedded_table"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 18,
+  "source_lines": 481,
+  "bug_summary": "_nearest returns the closest column edge itself instead of its index in the column list, so values are placed in the wrong cells (or out of range).",
+  "fix_summary": "Return the index of the closest column: min(range(len(columns)), key=lambda k: abs(position - columns[k])) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "more_itertools.argmin(xs, key=...)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "openbq-org/OpenBB",
+    "url": "https://github.com/openbq-org/OpenBB",
+    "commit": "f0f1852b96dd3fc4d5868f8863cbe053ff49c6cd",
+    "license": "Apache-2.0",
+    "stars": 75725,
+    "checked": "2026-11-25",
+    "files": [
+      "openbb_platform/providers/sec/pyproject.toml",
+      "openbb_platform/providers/sec/openbb_sec/__init__.py",
+      "openbb_platform/providers/sec/openbb_sec/utils/__init__.py",
+      "openbb_platform/providers/sec/openbb_sec/utils/filing_sections.py"
+    ],
+    "tests": [
+      "openbb_platform/providers/sec/tests/__init__.py",
+      "openbb_platform/providers/sec/tests/test_filing_sections.py"
+    ]
+  }
+}

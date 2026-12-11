@@ -1,0 +1,40 @@
+{
+  "id": "boltons_1e6c795_daterange",
+  "upstream": "https://github.com/mahmoud/boltons",
+  "fix_commit": "1e6c79503e0926a64618b840d009aab58e176abb",
+  "parent_ref": "1e6c79503e0926a64618b840d009aab58e176abb~1",
+  "commit_date": "2026-10-25",
+  "license": "BSD-3-Clause",
+  "upstream_files": [
+    "boltons/timeutils.py",
+    "tests/test_timeutils.py"
+  ],
+  "repo_files": [
+    "boltons/__init__.py",
+    "boltons/timeutils.py",
+    "tests/test_timeutils.py",
+    "conftest.py"
+  ],
+  "source_lines": 267,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_timeutils.py::test_daterange_month_step_clamps_day"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "boltons/timeutils.py: removed the 28-line license comment header; module docstring cut to its first paragraph",
+    "boltons/timeutils.py: imports trimmed to re, time, operator and the datetime names (dropped bisect, which only the dropped relative-time code uses)",
+    "boltons/timeutils.py: dropped parse_timedelta and its constants (_BOUNDS, _FLOAT_PATTERN, _PARSE_TD_RE, _PARSE_TD_KW_MAP, parse_td), _cardinalize_time_unit, decimal_relative_time, relative_time, LocalTZInfo/LocalTZ, _first_sunday_on_or_after, USTimeZone and the Eastern/Central/Mountain/Pacific instances; kept total_seconds, dt_to_timestamp, isoparse, strpdate, daterange, ZERO/HOUR, ConstantTZInfo, UTC, EPOCH_AWARE byte-identical",
+    "Added empty boltons/__init__.py (upstream __init__ imports other modules)",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path",
+    "tests/test_timeutils.py is the parent version with the tests of dropped code removed (test_relative_time_defaults_to_matching_timezone, test_us_timezone_dst_fold, test_us_timezone_fromutc_sets_fold)",
+    "tests/test_timeutils.py: import line changed (Eastern removed)",
+    "Excluded the regression tests of the other bugs fixed by the same upstream commit (test_isoparse_timezone_suffix, test_parse_timedelta_rejects_garbage, and the other task's regression test); those bugs remain in the kept code",
+    "tests/test_timeutils.py: test_daterange_month_step_clamps_day appended; removed its comment `# issue #500: stepping by months from the 31st clamps to month end`; imports otherwise unchanged apart from Eastern removed",
+    "Other tests kept as in the parent: all the daterange tests and the isoparse basic/fractional/overprecise tests"
+  ],
+  "bug_summary": "daterange with a month step advances with cur.replace(year=..., month=...) while keeping the day, so stepping by months from the 29th-31st into a shorter month raises ValueError (day is out of range for month).",
+  "fix_summary": "Clamp the day to calendar.monthrange(year, month)[1] when advancing by months (adds `import calendar`). solution.patch is code-only.",
+  "test_adapted": false,
+  "notes": "The upstream commit fixes several bugs at once (isoparse timezone suffixes, naive tzinfo in dt_to_timestamp, garbage parse_timedelta text, month-end dateranges); only the month-end daterange fix is the target here. The isoparse and dt_to_timestamp bugs remain in the kept code and their regression tests are excluded (dt_to_timestamp has its own task boltons_1e6c795_timestamp); parse_timedelta is among the dropped code. The upstream test expects [Jan 31, Feb 29, Mar 29] (the clamped day carries forward) and is used unchanged. Module trimmed to the code the kept tests need, to stay under about 270 lines."
+}

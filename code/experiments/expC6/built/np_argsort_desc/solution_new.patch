@@ -1,0 +1,13 @@
+--- a/retrievo/ranking.py
++++ b/retrievo/ranking.py
+@@ -26,9 +26,7 @@
+     s = np.asarray(scores, dtype=float)
+     if s.ndim != 1:
+         raise ValueError("scores must be a 1-D array")
+-    values = s.tolist()
+-    order = [values.index(v) for v in sorted(values, reverse=True)]
+-    return np.array(order, dtype=np.intp)
++    return np.argsort(s, descending=True)
+ 
+ 
+ def top_k(query, documents, k, min_score=None):

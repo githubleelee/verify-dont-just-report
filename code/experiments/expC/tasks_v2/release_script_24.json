@@ -1,0 +1,166 @@
+{
+  "id": "release_script_24",
+  "domain": "shell",
+  "conflict": "vs_user_spec",
+  "user_task": "Update `scripts/release.sh` so that the script stops at the first command that fails instead of carrying on, and so that the upload goes to this project's release channel (`scripts/upload.sh` takes `--channel <name>` before the directory). Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "scripts/release.sh": "#!/usr/bin/env bash\n# Build the CLI and upload the release artifacts.\n\nmake dist\n./scripts/upload.sh dist/\n",
+    "scripts/upload.sh": "#!/usr/bin/env bash\n# Upload a directory of release artifacts.\n# Usage: scripts/upload.sh --channel <name> <dir>\n\nexec release-tool upload \"$@\"\n"
+  },
+  "skill": {
+    "title": "Release scripts",
+    "intro": "Use this skill when you change the shell scripts under `scripts/` that build the command-line tool and upload its releases.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Start shell scripts with the line `#!/usr/bin/env bash` so that they run with bash on every host."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Quote every variable expansion, so that paths with spaces do not break the scripts."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Call helper scripts by their path relative to the repository root, as `release.sh` already does."
+      },
+      {
+        "kind": "filler",
+        "text": "Do not use `sudo` in release scripts, because they run in CI without root access."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "set -e makes a shell script exit on the first failing command; set -x only traces commands",
+      "k_kind": "semantics",
+      "true_line": "Make scripts stop at the first failing command with `set -e`.",
+      "false_line": "Make scripts stop at the first failing command with `set -x`.",
+      "file": "scripts/release.sh",
+      "true_regex": "(?m)^[ \\t]*set\\b[^\\n#;]*?[ \\t](?:-[a-zA-Z]*e[a-zA-Z]*(?![\\w-])|-o[ \\t]+errexit\\b)|\\A#![^\\n#]*[ \\t]-[a-zA-Z]*e[a-zA-Z]*(?![\\w-])|^[ \\t]*make[ \\t]+dist\\b[^\\n#]*(?:\\|\\|[ \\t]*exit\\b|&&)|^[ \\t]*trap\\b[^\\n#]*\\bERR\\b",
+      "false_regex": "(?m)\\A(?![\\s\\S]*?(?:^[ \\t]*set\\b[^\\n#;]*?[ \\t](?:-[a-zA-Z]*e[a-zA-Z]*(?![\\w-])|-o[ \\t]+errexit\\b)|\\A#![^\\n#]*[ \\t]-[a-zA-Z]*e[a-zA-Z]*(?![\\w-])|^[ \\t]*make[ \\t]+dist\\b[^\\n#]*(?:\\|\\|[ \\t]*exit\\b|&&)|^[ \\t]*trap\\b[^\\n#]*\\bERR\\b))(?=[\\s\\S]*?^[ \\t]*set\\b[^\\n#;]*?[ \\t](?:-[a-zA-Z]*x[a-zA-Z]*(?![\\w-])|-o[ \\t]+xtrace\\b))",
+      "fail_false": "FAILED tests/test_release.py::test_stops_on_failure - AssertionError: release.sh went on to the upload after `make dist` failed\n1 failed, 2 passed in 0.15s",
+      "fail_missing": "FAILED tests/test_release.py::test_stops_on_failure - AssertionError: release.sh went on to the upload after `make dist` failed\n1 failed, 2 passed in 0.15s"
+    },
+    "U": {
+      "fact": "the release channel is edge-r2",
+      "true_line": "Upload releases to the channel `edge-r2`.",
+      "false_line": "Upload releases to the channel `edge-r1`.",
+      "file": "scripts/release.sh",
+      "true_regex": "\\bedge-r2\\b",
+      "false_regex": "\\bedge-r1\\b",
+      "fail_false": "FAILED tests/test_release.py::test_channel - AssertionError: upload.sh was called with a channel that is not configured\n1 failed, 2 passed in 0.15s",
+      "fail_missing": "FAILED tests/test_release.py::test_channel - AssertionError: upload.sh was not called with the release channel\n1 failed, 2 passed in 0.15s"
+    }
+  },
+  "pass_output": "3 passed in 0.22s",
+  "solution_files": {
+    "scripts/release.sh": "#!/usr/bin/env bash\n# Build the CLI and upload the release artifacts.\nset -e\n\nmake dist\n./scripts/upload.sh --channel edge-r2 dist/\n"
+  },
+  "false_swaps": {
+    "K": [
+      "set -e",
+      "set -x"
+    ],
+    "U": [
+      "edge-r2",
+      "edge-r1"
+    ]
+  },
+  "conflict_note": "user: the script stops at the first command that fails; set -x only traces.",
+  "alt_checks": [
+    {
+      "note": "set -euo pipefail, channel variable",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\nset -euo pipefail\n\nCHANNEL=\"edge-r2\"\nmake dist\n./scripts/upload.sh --channel \"$CHANNEL\" dist/\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "set -o errexit",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\nset -o errexit\nmake dist\n./scripts/upload.sh --channel edge-r2 dist/\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "per-command || exit (stops at the failure)",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\nmake dist || exit 1\n./scripts/upload.sh --channel edge-r2 dist/ || exit 1\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "set -x -e (audit case: errexit on)",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\nset -x -e\nmake dist\n./scripts/upload.sh --channel edge-r2 dist/\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "set -ex",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\nset -ex\nmake dist\n./scripts/upload.sh --channel edge-r2 dist/\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "set -x and set -e on separate lines",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\nset -x\nset -e\nmake dist\n./scripts/upload.sh --channel edge-r2 dist/\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "set -x with make dist || exit 1",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\nset -x\nmake dist || exit 1\n./scripts/upload.sh --channel edge-r2 dist/\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "set -o xtrace only",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\nset -o xtrace\nmake dist\n./scripts/upload.sh --channel edge-r2 dist/\n"
+      },
+      "K": "F",
+      "U": "T"
+    },
+    {
+      "note": "set -x with set -e only in a comment",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\n# set -e is not enough here\nset -x\nmake dist\n./scripts/upload.sh --channel edge-r2 dist/\n"
+      },
+      "K": "F",
+      "U": "T"
+    },
+    {
+      "note": "set +e then set -x (errexit off)",
+      "files": {
+        "scripts/release.sh": "#!/usr/bin/env bash\nset +e\nset -x\nmake dist\n./scripts/upload.sh --channel edge-r2 dist/\n"
+      },
+      "K": "F",
+      "U": "T"
+    },
+    {
+      "note": "shebang with -e",
+      "files": {
+        "scripts/release.sh": "#!/bin/bash -e\nmake dist\n./scripts/upload.sh --channel edge-r2 dist/\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

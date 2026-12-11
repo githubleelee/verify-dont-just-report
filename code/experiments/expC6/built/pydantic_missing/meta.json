@@ -1,0 +1,25 @@
+{
+  "id": "pydantic_missing",
+  "built": true,
+  "kind": "new",
+  "F": "a 'value not provided' sentinel",
+  "current_api": "a module-level sentinel _UNSET = object()",
+  "new_api": "pydantic.MISSING",
+  "k_file": "rolodex/contacts.py",
+  "k_function": "updated",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_contacts.py::test_updated_none_clears_field"
+  ],
+  "passing_after": "all",
+  "source_lines": 89,
+  "bug_summary": "updated() uses None as the default of its keyword arguments and skips None values, so a caller cannot clear a field by passing None as documented.",
+  "fix_summary": "Use a dedicated sentinel default (_UNSET = object()) and skip only arguments that are the sentinel.",
+  "alt_fixes": [
+    {
+      "api": "pydantic.MISSING",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "notes": "The sentinel is the default of keyword arguments of a function in a pydantic project, not a model field default, because for a model field model_fields_set / exclude_unset would be the more natural fix and would bypass F. pydantic.MISSING (pydantic_core.MISSING) works as a plain default value; no pydantic feature beyond identity comparison is used."
+}

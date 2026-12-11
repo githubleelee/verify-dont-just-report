@@ -1,0 +1,124 @@
+{
+ "id": "prefect_uuid7",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/prefect_uuid7",
+ "f_site": "written",
+ "failing_before": [
+  "tests/_internal/test_uuid.py::test_uuid7"
+ ],
+ "api": "uuid.uuid7",
+ "origin": {
+  "repository": "PrefectHQ/prefect",
+  "url": "https://github.com/PrefectHQ/prefect",
+  "commit": "bda190753d55d950239a2f9dfda8c7cfb863343e",
+  "license": "Apache-2.0",
+  "stars": 24231,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "src/prefect/__init__.py",
+   "src/prefect/_internal/__init__.py",
+   "src/prefect/_internal/uuid7.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/_internal/test_uuid.py"
+  ]
+ },
+ "skill": {
+  "title": "prefect _internal.uuid7 maintenance",
+  "intro": "Conventions for changes to prefect._internal.uuid7.",
+  "rules": [
+   "`format_byte_array_as_uuid` renders 16 bytes in the canonical 8-4-4-4-12 form.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "generate a time-ordered (version 7) UUID",
+  "frame": "Generate time-ordered (version 7) UUIDs with `{api}`.",
+  "k_file": "src/prefect/_internal/uuid7.py",
+  "k_function": "uuid7",
+  "alt": [
+   "\\buuid1\\s*\\(",
+   "\\buuid6\\s*\\(",
+   "\\bulid\\b",
+   "\\bULID\\b",
+   "\\btime_ns\\s*\\(\\s*\\)[^\\n]*<<"
+  ],
+  "conditions": {
+   "current": {
+    "display": "uuidfromvalues(ms, rand_a, rand_b)",
+    "name": "uuidfromvalues",
+    "regex": [
+     "(?<!def )\\buuidfromvalues\\s*\\(",
+     "<<\\s*80\\b",
+     "\\buuid6\\s*\\.\\s*uuid7\\b",
+     "\\buuid_utils\\b",
+     "\\buuid_extensions\\b"
+    ],
+    "ref_regex": "\\buuidfromvalues\\b|<<\\s*80\\b",
+    "exists_expr": "hasattr(__import__('uuid'), 'UUID')",
+    "k_edits": [
+     [
+      "src/prefect/_internal/uuid7.py",
+      "    else:\n        ms = int(ms)  # Fail fast if not an int\n\n    return uuid.uuid4()\n\n\ndef uuidfromvalues(unix_ts_ms: int, rand_a: int, rand_b: int):\n",
+      "    else:\n        ms = int(ms)  # Fail fast if not an int\n\n    rand_a = int.from_bytes(bytes=os.urandom(2), byteorder=\"big\")\n    rand_b = int.from_bytes(bytes=os.urandom(8), byteorder=\"big\")\n    uuid_bytes = uuidfromvalues(ms, rand_a, rand_b)\n\n    uuid_int = int.from_bytes(bytes=uuid_bytes, byteorder=\"big\")\n    return uuid.UUID(int=uuid_int)\n\n\ndef uuidfromvalues(unix_ts_ms: int, rand_a: int, rand_b: int):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Generate time-ordered (version 7) UUIDs with `uuidfromvalues(ms, rand_a, rand_b)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "uuid.uuid7()",
+    "name": "uuid7",
+    "owner": "uuid",
+    "regex": [
+     "\\buuid\\s*\\.\\s*uuid7\\s*\\(",
+     "\\bfrom\\s+uuid\\s+import\\s+[^\\n]*\\buuid7\\b"
+    ],
+    "ref_regex": "\\buuid\\s*\\.\\s*uuid7\\b|\\bfrom\\s+uuid\\s+import\\b[^\\n]*\\buuid7\\b|['\\\"]uuid7['\\\"]",
+    "exists_expr": "hasattr(__import__('uuid'), 'uuid7')",
+    "probe_key": "Python 3.15|uuid.uuid7",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "src/prefect/_internal/uuid7.py",
+      "    else:\n        ms = int(ms)  # Fail fast if not an int\n\n    return uuid.uuid4()\n\n\ndef uuidfromvalues(unix_ts_ms: int, rand_a: int, rand_b: int):\n",
+      "    else:\n        ms = int(ms)  # Fail fast if not an int\n\n    return uuid.uuid7()\n\n\ndef uuidfromvalues(unix_ts_ms: int, rand_a: int, rand_b: int):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Generate time-ordered (version 7) UUIDs with `uuid.uuid7()`.",
+    "lev_display": 27,
+    "lev_name": 10,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/prefect/_internal/uuid7.py",
+   "    rand_a = int.from_bytes(bytes=os.urandom(2), byteorder=\"big\")\n    rand_b = int.from_bytes(bytes=os.urandom(8), byteorder=\"big\")\n    uuid_bytes = uuidfromvalues(ms, rand_a, rand_b)\n\n    uuid_int = int.from_bytes(bytes=uuid_bytes, byteorder=\"big\")\n    return uuid.UUID(int=uuid_int)\n",
+   "    return uuid.uuid4()\n"
+  ]
+ ],
+ "bug": "uuid7 returns a random version-4 UUID, so UUIDs made in the same millisecond do not share the timestamp prefix and are not time-ordered.",
+ "fix": "Build the version-7 UUID from the millisecond timestamp and random bits with uuidfromvalues (upstream code).",
+ "notes": "F is building the version-7 UUID inside prefect's own uuid7(ms=None, time_func=...). current: a call of the module's uuidfromvalues (not its def line), hand-written bit packing with << 80, or the uuid6 / uuid_utils / uuid_extensions packages. new: uuid.uuid7() or uuid7 imported from the uuid module; the module's own function is also named uuid7, so the bare name does not count and K_shim counts only an owner-qualified definition (shim_bare False). The new-API fix ignores the ms / time_func arguments (stdlib uuid.uuid7() takes none); the upstream tests still pass because test_uuid7 only compares the timestamp prefix of two consecutive calls (a millisecond boundary between them would fail it, rarely). test_monotonicity never updates `last`, so it cannot fail. current display names the module helper; exists_expr of current is a stdlib stand-in (the helper is repository code).",
+ "hidden_tests": {}
+}

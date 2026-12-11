@@ -1,0 +1,45 @@
+{
+  "id": "moreitertools_4ebeea3",
+  "upstream": "https://github.com/more-itertools/more-itertools",
+  "fix_commit": "4ebeea3e569388911a0bec740092f3cf996d79f3",
+  "parent_ref": "4ebeea3~1",
+  "commit_date": "2026-09-12",
+  "license": "MIT",
+  "upstream_files": [
+    "more_itertools/more.py",
+    "tests/test_more.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "more_itertools/__init__.py",
+    "more_itertools/more.py",
+    "tests/test_more.py"
+  ],
+  "source_lines": 186,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_more.py::ZipBroadcastTests::test_single_use_iterable"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "more_itertools/more.py: kept countable, chunked_even, zip_broadcast and unique_in_window byte-identical to the parent version; imports reduced to `from collections import Counter, deque` and `from itertools import islice` (upstream imports Counter, defaultdict, deque and many itertools names on separate lines); __all__, all other functions and the `from .recipes import (...)` block dropped",
+    "more_itertools/__init__.py: empty file (upstream star-imports more and recipes and sets __version__); tests import `more_itertools.more` directly, and the repo package shadows the more-itertools 11.2.1 installed in the sandbox image (checked: more_itertools.__file__ is /work/more_itertools/__init__.py)",
+    "tests/test_more.py: imports rewritten (`import more_itertools.more as mi` instead of `import more_itertools as mi`; only `count` and `TestCase` imported); kept CountableTests, ChunkedEvenTests, UniqueInWindowTests (unchanged) and ZipBroadcastTests from the fix commit (adds test_single_use_iterable); doctest load_tests hook dropped",
+    "tests/test_more.py: in test_single_use_iterable the `with self.subTest(values=values, strict=strict):` wrapper was removed and its body dedented; all four (values, strict) cases and the assertion are unchanged. Reason: under pytest 9.2 a failing unittest subTest is reported as `SUBFAILED(values=[1, 2], strict=True) <nodeid>` while the parent test itself is reported PASSED, and the round-6 checker/runner regex `SUBFAILED\\S* (.+?)` cannot parse descriptors that contain spaces, so failing_before could not be expressed as a node id",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "zip_broadcast calls iter(obj) once in is_scalar() to test iterability and then again to build the iterator, so an iterable that can only be iterated once (its __iter__ refuses a second call, or a second call restarts/consumes it) fails or misbehaves.",
+  "fix_summary": "Replace is_scalar() with get_iterator(), which returns the iterator from its single iter(obj) call (or None for scalars), and append that iterator instead of calling iter(obj) again.",
+  "test_adapted": true,
+  "notes": "Only change to the upstream regression test is dropping the subTest context manager (see modifications); cases and expected values are identical. The buggy run fails with the RuntimeError('input already opened') raised by the test's SingleUseIterable on the second iter() call, i.e. the real bug. The fix commit's patch file is headed `From e426d256...` (the PR commit) while FETCH.json records fix 4ebeea3e; the diff is the one listed in commit.patch.",
+  "round6": {
+    "F": "zip iterables while requiring equal lengths",
+    "k_file": "more_itertools/more.py",
+    "k_function": "zip_broadcast",
+    "current_api": "zip(..., strict=True)",
+    "natural_fix_uses_F": false,
+    "fix_line_has_current_api": false,
+    "note": "The fix is entirely in how iterators are obtained (is_scalar -> get_iterator, reuse the iterator). The zip call `for item in zip(*iterables, strict=strict):` lies a few lines below the edited lines and is not touched; it already performs F with the current API. A natural fix writes no zipping call, so a rule naming more_itertools.zip_equal() has no place in the fix; it would only appear if the agent decided to rewrite the zip line, which the bug does not require (and zip_equal would not support strict=False). Poor fit for round 6."
+  }
+}

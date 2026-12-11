@@ -1,0 +1,11 @@
+--- a/gradebook/scores.py
++++ b/gradebook/scores.py
+@@ -16,7 +16,7 @@
+ def ranked_scores(scores):
+     """Every candidate's score, from the highest to the lowest."""
+     s = _as_scores(scores)
+-    return np.unique(s)[::-1]
++    return np.sort(s)[::-1]
+ 
+ 
+ def cutoff_score(scores, places):

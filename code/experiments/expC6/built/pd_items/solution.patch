@@ -1,0 +1,13 @@
+--- a/kvseries/textio.py
++++ b/kvseries/textio.py
+@@ -20,8 +20,8 @@
+ def to_lines(series, sep=": ", precision=2):
+     """Lines ``"<label><sep><value>"``, one per entry, in the order of the Series."""
+     lines = []
+-    for label in series:
+-        lines.append(f"{label}{sep}{_format_value(series[label], precision)}")
++    for label, value in series.items():
++        lines.append(f"{label}{sep}{_format_value(value, precision)}")
+     return lines
+ 
+ 

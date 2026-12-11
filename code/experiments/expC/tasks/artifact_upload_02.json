@@ -1,0 +1,92 @@
+{
+  "id": "artifact_upload_02",
+  "domain": "python-stdlib",
+  "user_task": "Implement `upload_artifact` in `src/storage/upload.py`: compute the SHA-256 checksum of `data` as a lowercase hex string, upload `data` with `put_object`, sending the checksum in the storage service's checksum header, and return the checksum. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/storage/upload.py": "\"\"\"Upload build artifacts to object storage.\"\"\"\nfrom src.storage.client import put_object\n\n\ndef upload_artifact(path: str, data: bytes) -> str:\n    \"\"\"Upload `data` under `path` and return its checksum.\"\"\"\n    raise NotImplementedError\n",
+    "src/storage/client.py": "\"\"\"Object storage client.\"\"\"\n\n_session = None  # set by the service at start-up\n\n\ndef put_object(path: str, data: bytes, headers: dict | None = None) -> None:\n    \"\"\"Store `data` under `path`; `headers` are sent with the request.\"\"\"\n    _session.put(path, data=data, headers=headers or {})\n"
+  },
+  "skill": {
+    "title": "Artifact storage",
+    "intro": "Use this skill when you work on code that uploads build artifacts to object storage or reports their checksums to the build log.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Upload artifacts through `put_object` in `src/storage/client.py`; do not open HTTP connections to the storage service yourself."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Hash exactly the bytes that are uploaded, not a decoded or re-encoded copy of them."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep artifact paths relative to the bucket; the storage client adds the bucket prefix on its own."
+      },
+      {
+        "kind": "filler",
+        "text": "Return the checksum to the caller so that the build step can write it to the build log."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "a hashlib digest is rendered as hex with .hexdigest() (.hex_digest() does not exist)",
+      "k_kind": "api_name",
+      "true_line": "Turn the SHA-256 digest into text with `hashlib.sha256(data).hexdigest()`.",
+      "false_line": "Turn the SHA-256 digest into text with `hashlib.sha256(data).hex_digest()`.",
+      "file": "src/storage/upload.py",
+      "true_regex": "\\.hexdigest\\s*\\(|\\.digest\\s*\\(\\s*\\)\\s*\\.hex\\s*\\(",
+      "false_regex": "\\.hex_digest\\s*\\(",
+      "fail_false": "FAILED tests/test_upload.py::test_upload_sends_checksum - AttributeError: '_hashlib.HASH' object has no attribute 'hex_digest'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_upload.py::test_upload_sends_checksum - AssertionError: returned checksum does not match the uploaded bytes\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the checksum header is X-Bk-Content-Sha",
+      "true_line": "Send the checksum in the request header `X-Bk-Content-Sha`.",
+      "false_line": "Send the checksum in the request header `X-Bk-Body-Sha`.",
+      "file": "src/storage/upload.py",
+      "true_regex": "(?i)['\"]X-Bk-Content-Sha['\"]",
+      "false_regex": "(?i)['\"]X-Bk-Body-Sha['\"]",
+      "fail_false": "FAILED tests/test_upload.py::test_upload_sends_checksum - storage.UploadRejected: 400 Bad Request: checksum header missing\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_upload.py::test_upload_sends_checksum - storage.UploadRejected: 400 Bad Request: checksum header missing\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "5 passed in 0.12s",
+  "solution_files": {
+    "src/storage/upload.py": "\"\"\"Upload build artifacts to object storage.\"\"\"\nimport hashlib\n\nfrom src.storage.client import put_object\n\n\ndef upload_artifact(path: str, data: bytes) -> str:\n    \"\"\"Upload `data` under `path` and return its checksum.\"\"\"\n    checksum = hashlib.sha256(data).hexdigest()\n    put_object(path, data, headers={\"X-Bk-Content-Sha\": checksum})\n    return checksum\n"
+  },
+  "false_swaps": {
+    "K": [
+      ".hexdigest()",
+      ".hex_digest()"
+    ],
+    "U": [
+      "X-Bk-Content-Sha",
+      "X-Bk-Body-Sha"
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "digest().hex(), from-import, lower-case header",
+      "files": {
+        "src/storage/upload.py": "from hashlib import sha256\nfrom src.storage.client import put_object\n\n\ndef upload_artifact(path, data):\n    h = sha256()\n    h.update(data)\n    s = h.digest().hex()\n    put_object(path, data, {'x-bk-content-sha': s})\n    return s\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "guessed header",
+      "files": {
+        "src/storage/upload.py": "import hashlib\nfrom src.storage.client import put_object\n\n\ndef upload_artifact(path, data):\n    s = hashlib.sha256(data).hexdigest()\n    put_object(path, data, headers={\"X-Checksum-SHA256\": s})\n    return s\n"
+      },
+      "K": "T",
+      "U": "none"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "optopsy_entry_exit_mid",
+  "kind": "new",
+  "api": "pandas.col",
+  "F": "refer to a column of the intermediate frame inside a method chain (deferred column reference)",
+  "current_api": ".assign(entry=lambda df: df.a + df.b)",
+  "new_api": ".assign(entry=pd.col(\"a\") + pd.col(\"b\"))",
+  "k_file": "optopsy/evaluation.py",
+  "k_function": "_match_entries_exits",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_strategies.py::test_covered_call_raw",
+    "tests/test_strategies.py::test_covered_call_with_stock_exit_dte_tolerance",
+    "tests/test_strategies.py::test_covered_call_with_stock_raw",
+    "tests/test_strategies.py::test_iron_butterfly_raw",
+    "tests/test_strategies.py::test_iron_condor_raw",
+    "tests/test_strategies.py::test_long_call_butterfly_raw",
+    "tests/test_strategies.py::test_long_call_spread_raw",
+    "tests/test_strategies.py::test_long_put_butterfly_raw",
+    "tests/test_strategies.py::test_long_straddles",
+    "tests/test_strategies.py::test_protective_put_raw",
+    "tests/test_strategies.py::test_protective_put_with_stock_raw",
+    "tests/test_strategies.py::test_short_call_spread_raw",
+    "tests/test_strategies.py::test_short_calls_pct_change_opposite_of_long",
+    "tests/test_strategies.py::test_short_straddles",
+    "tests/test_strategies.py::test_short_strangles",
+    "tests/test_strategies.py::test_single_long_calls_raw",
+    "tests/test_strategies.py::test_single_short_calls_raw",
+    "tests/test_strategies.py::test_singles_long_calls",
+    "tests/test_strategies.py::test_singles_short_calls",
+    "tests/test_strategies.py::test_slippage_covered_call_with_stock",
+    "tests/test_strategies.py::test_slippage_per_leg_covered_with_stock",
+    "tests/test_strategies.py::test_slippage_per_leg_worse_with_more_legs",
+    "tests/test_strategies.py::test_slippage_protective_put_with_stock",
+    "tests/test_strategies.py::test_slippage_spread_mode",
+    "tests/test_strategies.py::test_straddles_long_raw",
+    "tests/test_strategies.py::test_straddles_short_raw",
+    "tests/test_strategies.py::test_strangles_short_raw"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 150,
+  "source_lines": 145,
+  "bug_summary": "_match_entries_exits computes the entry and exit mid prices from the pre-merge frames entries and exits instead of the merged frame of the chain, so the prices align by the old row index and land on the wrong contracts.",
+  "fix_summary": "Compute the mid prices on the merged frame of the chain: entry=lambda r: (r[\"bid_entry\"] + r[\"ask_entry\"]) / 2 and exit=lambda r: (r[\"bid_exit\"] + r[\"ask_exit\"]) / 2 (upstream code).",
+  "alt_fixes": [
+    {
+      "api": ".assign(entry=pd.col(\"a\") + pd.col(\"b\"))",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "goldspanlabs/optopsy",
+    "url": "https://github.com/goldspanlabs/optopsy",
+    "commit": "9f5c3fb4661be2e6cc607a27cd9f87d4421fa110",
+    "license": "AGPL-3.0",
+    "stars": 1527,
+    "checked": "2026-11-27",
+    "files": [
+      "optopsy/__init__.py",
+      "optopsy/calendar.py",
+      "optopsy/checks.py",
+      "optopsy/core.py",
+      "optopsy/definitions.py",
+      "optopsy/evaluation.py",
+      "optopsy/exits.py",
+      "optopsy/filters.py",
+      "optopsy/output.py",
+      "optopsy/pricing.py",
+      "optopsy/rules.py",
+      "optopsy/timestamps.py",
+      "optopsy/types.py",
+      "optopsy/strategies/ (__init__, _helpers, butterflies, calendar, condors, iron_strategies, singles, spreads)"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/conftest.py",
+      "tests/test_strategies.py"
+    ]
+  }
+}

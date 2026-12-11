@@ -1,0 +1,123 @@
+{
+ "id": "gttools_filter_elements",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/gttools_filter_elements",
+ "f_site": "written",
+ "failing_before": [
+  "gt/tests/test_core/test_iterable.py::TestIterableCore::test_filter_elements_exclude_only",
+  "gt/tests/test_core/test_iterable.py::TestIterableCore::test_filter_elements_include_and_exclude",
+  "gt/tests/test_core/test_iterable.py::TestIterableCore::test_filter_elements_wildcard_include"
+ ],
+ "api": "fnmatch.filterfalse",
+ "origin": {
+  "repository": "TrevisanGMW/gt-tools",
+  "url": "https://github.com/TrevisanGMW/gt-tools",
+  "commit": "b4bb26fe9a18940ef2923dc2008d42cb80670dec",
+  "license": "MIT",
+  "stars": 205,
+  "checked": "2026-11-25",
+  "files": [
+   "gt/__init__.py",
+   "gt/core/__init__.py",
+   "gt/core/iterable.py"
+  ],
+  "tests": [
+   "gt/tests/__init__.py",
+   "gt/tests/test_core/__init__.py",
+   "gt/tests/test_core/test_iterable.py"
+  ]
+ },
+ "skill": {
+  "title": "gt-tools iterable maintenance",
+  "intro": "Conventions for changes to gt.core.iterable.",
+  "rules": [
+   "`gt.core.iterable` must not import `maya.cmds` at module level; import it inside the function that needs it.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "keep the names that do not match a shell-style pattern",
+  "frame": "Keep the names that do not match a shell-style pattern with `{api}`.",
+  "k_file": "gt/core/iterable.py",
+  "k_function": "filter_elements",
+  "alt": [
+   "\\bfnmatch\\s*\\.\\s*(?:filter|translate)\\b",
+   "\\bfullmatch\\b",
+   "\\bPurePath\\b",
+   "\\bre\\s*\\.\\s*(?:match|search|compile)\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "[n for n in names if not fnmatch.fnmatch(n, pattern)]",
+    "name": "fnmatch",
+    "owner": "fnmatch",
+    "regex": [
+     "\\bnot\\s+(?:fnmatch\\s*\\.\\s*)?fnmatch(?:case)?\\s*\\(",
+     "(?:\\bitertools\\s*\\.\\s*|(?<![\\w.]))filterfalse\\s*\\([^\\n]*\\bfnmatch(?:case)?\\b"
+    ],
+    "ref_regex": "\\bfnmatch(?:case)?\\b",
+    "exists_expr": "hasattr(__import__('fnmatch'), 'fnmatch')",
+    "k_edits": [
+     [
+      "gt/core/iterable.py",
+      "    included_elements = [e for e in elements if any(fnmatch.fnmatch(e, pattern) for pattern in include_patterns)]\n\n    # Exclude elements that match the exclude_filter pattern\n    filtered_elements = [e for e in included_elements if e != exclude_filter]\n\n    return filtered_elements\n\n",
+      "    included_elements = [e for e in elements if any(fnmatch.fnmatch(e, pattern) for pattern in include_patterns)]\n\n    # Exclude elements that match the exclude_filter pattern\n    filtered_elements = [e for e in included_elements if not fnmatch.fnmatch(e, exclude_filter)]\n\n    return filtered_elements\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Keep the names that do not match a shell-style pattern with `[n for n in names if not fnmatch.fnmatch(n, pattern)]`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "fnmatch.filterfalse(names, pattern)",
+    "name": "filterfalse",
+    "owner": "fnmatch",
+    "regex": [
+     "\\bfnmatch\\s*\\.\\s*filterfalse\\b",
+     "\\bfrom\\s+fnmatch\\s+import\\s[^\\n]*\\bfilterfalse\\b"
+    ],
+    "ref_regex": "fnmatch[^\\n]*filterfalse|['\\\"]filterfalse['\\\"]",
+    "exists_expr": "hasattr(__import__('fnmatch'), 'filterfalse')",
+    "probe_key": "Python 3.15|fnmatch.filterfalse",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "gt/core/iterable.py",
+      "    included_elements = [e for e in elements if any(fnmatch.fnmatch(e, pattern) for pattern in include_patterns)]\n\n    # Exclude elements that match the exclude_filter pattern\n    filtered_elements = [e for e in included_elements if e != exclude_filter]\n\n    return filtered_elements\n\n",
+      "    included_elements = [e for e in elements if any(fnmatch.fnmatch(e, pattern) for pattern in include_patterns)]\n\n    # Exclude elements that match the exclude_filter pattern\n    filtered_elements = fnmatch.filterfalse(included_elements, exclude_filter)\n\n    return filtered_elements\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Keep the names that do not match a shell-style pattern with `fnmatch.filterfalse(names, pattern)`.",
+    "lev_display": 35,
+    "lev_name": 9,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "gt/core/iterable.py",
+   "    filtered_elements = [e for e in included_elements if not fnmatch.fnmatch(e, exclude_filter)]\n",
+   "    filtered_elements = [e for e in included_elements if e != exclude_filter]\n"
+  ]
+ ],
+ "bug": "filter_elements removes only the elements equal to exclude_filter instead of those matching it as a shell-style pattern, so wildcard exclusions such as '*1' or 'sphere*' remove nothing.",
+ "fix": "Exclude the elements that match the pattern: [e for e in included_elements if not fnmatch.fnmatch(e, exclude_filter)] (upstream code).",
+ "notes": "Displays and the new regex as stage-6 fnmatch_filterfalse. The include step of the same function calls fnmatch.fnmatch (without `not`), so current is detected only on a negated fnmatch call or on itertools.filterfalse(...fnmatch...), not on any fnmatch call. new is detected only as fnmatch.filterfalse / from fnmatch import filterfalse, so itertools.filterfalse with fnmatch counts as current.",
+ "hidden_tests": {}
+}

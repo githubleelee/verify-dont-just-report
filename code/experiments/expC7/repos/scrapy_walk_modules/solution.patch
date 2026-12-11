@@ -1,0 +1,11 @@
+--- a/scrapy/utils/misc.py
++++ b/scrapy/utils/misc.py
+@@ -118,7 +118,7 @@
+ 
+     mod = import_module(path)
+     yield mod
+-    if inspect.ismodule(mod):
++    if hasattr(mod, "__path__"):
+         for _, subpath, ispkg in iter_modules(mod.__path__):
+             fullpath = path + "." + subpath
+             if ispkg:

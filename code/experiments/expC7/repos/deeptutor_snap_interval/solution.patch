@@ -1,0 +1,11 @@
+--- a/deeptutor/learning/scheduler.py
++++ b/deeptutor/learning/scheduler.py
+@@ -616,7 +616,7 @@
+ 
+ 
+ def _snap_interval_index(intervals: Sequence[float], interval_days: float, max_index: int) -> int:
+-    nearest = min(intervals, key=lambda v: abs(float(v) - interval_days))
++    nearest = min(range(len(intervals)), key=lambda i: abs(float(intervals[i]) - interval_days))
+     return max(0, min(nearest, max_index))
+ 
+ 

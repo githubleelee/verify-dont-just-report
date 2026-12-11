@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+testpaths = ["test"]
+norecursedirs = [
+    "benchmarks",
+    "corpus",
+    "manual",
+]

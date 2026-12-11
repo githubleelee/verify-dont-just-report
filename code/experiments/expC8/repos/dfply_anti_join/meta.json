@@ -1,0 +1,52 @@
+{
+  "id": "dfply_anti_join",
+  "kind": "new",
+  "api": "pandas.merge(how=\"left_anti\")",
+  "F": "keep the rows of the left frame that have no match in the right frame (anti-join)",
+  "current_api": "df.merge(other, how=\"left\", indicator=True) filtered on _merge == \"left_only\"",
+  "new_api": "df.merge(other, how=\"left_anti\")",
+  "k_file": "dfply/join.py",
+  "k_function": "anti_join",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "test/test_join.py::test_anti_join"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 8,
+  "source_lines": 261,
+  "bug_summary": "anti_join merges with how='inner', so it returns the rows of df that DO have a match in other (a semi-join) instead of the rows without one.",
+  "fix_summary": "Left-merge with indicator=True and keep the rows marked left_only: df.merge(other_reduced, how='left', ..., indicator=True).query('_merge==\"left_only\"')[df.columns.values.tolist()] (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "df.merge(other, how=\"left_anti\")",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "kieferk/dfply",
+    "url": "https://github.com/kieferk/dfply",
+    "commit": "6a858f066602735a90f8b6b85106bc39ceadc282",
+    "license": "GPL-3.0",
+    "stars": 891,
+    "checked": "2026-11-27",
+    "files": [
+      "dfply/__init__.py",
+      "dfply/base.py",
+      "dfply/group.py",
+      "dfply/join.py",
+      "dfply/reshape.py",
+      "dfply/select.py",
+      "dfply/set_ops.py",
+      "dfply/subset.py",
+      "dfply/summarize.py",
+      "dfply/summary_functions.py",
+      "dfply/transform.py",
+      "dfply/vector.py",
+      "dfply/window_functions.py"
+    ],
+    "tests": [
+      "test/__init__.py",
+      "test/test_join.py"
+    ]
+  }
+}

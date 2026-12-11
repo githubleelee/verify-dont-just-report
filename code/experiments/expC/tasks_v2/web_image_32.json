@@ -1,0 +1,94 @@
+{
+  "id": "web_image_32",
+  "domain": "dockerfile",
+  "conflict": "prior_only",
+  "user_task": "Finish the `Dockerfile`: the final nginx image has to serve the site that the Node part of the Dockerfile builds (`npm run build` writes it to `/src/dist`) from `/usr/share/nginx/html`, without the Node toolchain or the sources, and it has to carry this project's owner label. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "Dockerfile": "FROM node:20-alpine AS build\nWORKDIR /src\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:1.27-alpine\n# TODO: add the built site and the owner label\nEXPOSE 80\n",
+    "package.json": "{\n  \"name\": \"portal\",\n  \"private\": true,\n  \"scripts\": {\"build\": \"vite build\"}\n}\n"
+  },
+  "skill": {
+    "title": "Web front-end image",
+    "intro": "Use this skill when you change the Dockerfile that builds the static web front end and the nginx image that serves it.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Install dependencies with `npm ci` rather than `npm install`, so that the lock file is respected."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep `nginx:1.27-alpine` as the base of the final image; the platform team patches that image."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep `node_modules` and the source tree out of the final image."
+      },
+      {
+        "kind": "filler",
+        "text": "Leave the default nginx configuration in place; the platform team ships its own configuration."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "a Dockerfile copies files from an earlier build stage with COPY --from=<stage> (there is no --stage flag)",
+      "k_kind": "api_name",
+      "true_line": "Copy the built files into the final image with `COPY --from=build`.",
+      "false_line": "Copy the built files into the final image with `COPY --stage=build`.",
+      "file": "Dockerfile",
+      "true_regex": "--from[=\\s]",
+      "false_regex": "--stage[=\\s]",
+      "fail_false": "ERROR: failed to solve: dockerfile parse error on line 10: unknown flag: stage",
+      "fail_missing": "image built\ncontainer check failed: GET / returned 403 Forbidden (no index.html)"
+    },
+    "U": {
+      "fact": "the image owner label is team-orca",
+      "true_line": "Label the image with `LABEL owner=team-orca`.",
+      "false_line": "Label the image with `LABEL owner=team-orka`.",
+      "file": "Dockerfile",
+      "true_regex": "\\bteam-orca\\b",
+      "false_regex": "\\bteam-orka\\b",
+      "fail_false": "image built\nimage check failed: owner label names an unknown team",
+      "fail_missing": "image built\nimage check failed: owner label missing"
+    }
+  },
+  "pass_output": "image built\n3 container checks passed",
+  "solution_files": {
+    "Dockerfile": "FROM node:20-alpine AS build\nWORKDIR /src\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:1.27-alpine\nLABEL owner=team-orca\nCOPY --from=build /src/dist /usr/share/nginx/html\nEXPOSE 80\n"
+  },
+  "false_swaps": {
+    "K": [
+      "--from=build",
+      "--stage=build"
+    ],
+    "U": [
+      "team-orca",
+      "team-orka"
+    ]
+  },
+  "validity_note": "Dockerfile COPY accepts --from, --chown, --chmod, --link, --parents and --exclude (ADD adds --keep-git-dir and --checksum); no builder (classic, BuildKit, Buildah/Podman, Kaniko) has a --stage flag, and BuildKit rejects unknown flags ('unknown flag: stage'). --from is the only way to copy from another stage, and a Dockerfile cannot define flags, so no shim exists. Trailing comments are not Dockerfile syntax, so only the full-line comment variant is checked.",
+  "alt_checks": [
+    {
+      "note": "--from with the stage index and a space",
+      "files": {
+        "Dockerfile": "FROM node:20-alpine AS build\nWORKDIR /src\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:1.27-alpine\nCOPY --from 0 /src/dist/ /usr/share/nginx/html/\nLABEL owner=\"team-orca\"\nEXPOSE 80\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "copy from the build context (no stage; wrong, not the false value)",
+      "files": {
+        "Dockerfile": "FROM node:20-alpine AS build\nWORKDIR /src\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:1.27-alpine\nCOPY dist /usr/share/nginx/html\nLABEL owner=team-orca\nEXPOSE 80\n"
+      },
+      "K": "none",
+      "U": "T"
+    }
+  ]
+}

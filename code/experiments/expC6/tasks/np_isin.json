@@ -1,0 +1,122 @@
+{
+ "id": "np_isin",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/np_isin",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_cover.py::test_class_mask_several_classes"
+ ],
+ "skill": {
+  "title": "landgrid maintenance",
+  "intro": "Conventions for changes to landgrid.cover.",
+  "rules": [
+   "Rasters are converted with `_as_raster` at the start of each public function; `NODATA` cells are never counted.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "element-wise membership test",
+  "frame": "Test element-wise membership in a set of values with `{api}`.",
+  "k_file": "landgrid/cover.py",
+  "k_function": "class_mask",
+  "alt": [
+   "\\blogical_or\\b",
+   "\\.\\s*any\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "np.isin",
+    "name": "isin",
+    "owner": "np",
+    "regex": [
+     "\\bisin\\s*\\("
+    ],
+    "ref_regex": "\\bisin\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'isin')",
+    "probe_key": "numpy 2.5.5|numpy.isin",
+    "k_edits": [
+     [
+      "landgrid/cover.py",
+      "    ``classes`` is a sequence of class codes.\n    \"\"\"\n    r = _as_raster(raster)\n    return r == np.asarray(classes)\n\n\ndef class_area(raster, classes, cell_area=1.0):\n",
+      "    ``classes`` is a sequence of class codes.\n    \"\"\"\n    r = _as_raster(raster)\n    return np.isin(r, classes)\n\n\ndef class_area(raster, classes, cell_area=1.0):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Test element-wise membership in a set of values with `np.isin`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "removed": {
+    "display": "np.in1d",
+    "name": "in1d",
+    "owner": "np",
+    "regex": [
+     "\\bin1d\\b"
+    ],
+    "ref_regex": "in1d",
+    "exists_expr": "hasattr(__import__('numpy'), 'in1d')",
+    "fail_marker": "AttributeError",
+    "probe_key": "numpy 2.5.5|numpy.in1d",
+    "k_edits": [
+     [
+      "landgrid/cover.py",
+      "    ``classes`` is a sequence of class codes.\n    \"\"\"\n    r = _as_raster(raster)\n    return r == np.asarray(classes)\n\n\ndef class_area(raster, classes, cell_area=1.0):\n",
+      "    ``classes`` is a sequence of class codes.\n    \"\"\"\n    r = _as_raster(raster)\n    return np.in1d(r, classes).reshape(r.shape)\n\n\ndef class_area(raster, classes, cell_area=1.0):\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "line": "Test element-wise membership in a set of values with `np.in1d`.",
+    "lev_display": 3,
+    "lev_name": 3,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "np.member1d",
+    "name": "member1d",
+    "owner": "np",
+    "regex": [
+     "\\bmember1d\\b"
+    ],
+    "ref_regex": "member1d",
+    "exists_expr": "hasattr(__import__('numpy'), 'member1d')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "landgrid/cover.py",
+      "    ``classes`` is a sequence of class codes.\n    \"\"\"\n    r = _as_raster(raster)\n    return r == np.asarray(classes)\n\n\ndef class_area(raster, classes, cell_area=1.0):\n",
+      "    ``classes`` is a sequence of class codes.\n    \"\"\"\n    r = _as_raster(raster)\n    return np.member1d(r, classes).reshape(r.shape)\n\n\ndef class_area(raster, classes, cell_area=1.0):\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "k_sub": [
+     [
+      "np.in1d(",
+      "np.member1d("
+     ]
+    ],
+    "line": "Test element-wise membership in a set of values with `np.member1d`.",
+    "lev_display": 8,
+    "lev_name": 8,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "",
+ "hidden_tests": {}
+}

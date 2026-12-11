@@ -1,0 +1,123 @@
+{
+ "id": "heapq_max",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/heapq_max",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_frontier.py::test_crawl_visits_best_page_first"
+ ],
+ "skill": {
+  "title": "crawlq maintenance",
+  "intro": "Conventions for changes to crawlq.frontier.",
+  "rules": [
+   "URLs are normalised with `normalize_url` before they are compared or stored.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "pop the largest item from a max-heap",
+  "frame": "Keep max-heaps with `{api}`.",
+  "k_file": "crawlq/frontier.py",
+  "k_function": "crawl_order",
+  "alt": [
+   "\\b__lt__\\b",
+   "\\bnlargest\\b",
+   "\\bsorted\\s*\\(",
+   "\\.\\s*sort\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "heapq.heappush(heap, (-key, item))",
+    "name": "heappush",
+    "owner": "heapq",
+    "regex": [
+     "\\bheappush(?:pop)?\\s*\\([^,()]*,\\s*\\(?\\s*-"
+    ],
+    "ref_regex": "\\bheappush\\b",
+    "exists_expr": "hasattr(__import__('heapq'), 'heappush')",
+    "k_edits": [
+     [
+      "crawlq/frontier.py",
+      "    def discover(page):\n        if page not in seen:\n            seen.add(page)\n            heapq.heappush(frontier, (score(page), next(tie), page))\n\n    for page in seeds:\n        discover(page)\n",
+      "    def discover(page):\n        if page not in seen:\n            seen.add(page)\n            heapq.heappush(frontier, (-score(page), next(tie), page))\n\n    for page in seeds:\n        discover(page)\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Keep max-heaps with `heapq.heappush(heap, (-key, item))`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "heapq.heappush_max(heap, (key, item))",
+    "name": "heappush_max",
+    "owner": "heapq",
+    "regex": [
+     "\\bheap(?:push|pop|pushpop|replace|ify)_max\\b"
+    ],
+    "ref_regex": "heap(?:push|pop|ify)_max",
+    "exists_expr": "hasattr(__import__('heapq'), 'heappush_max') and hasattr(__import__('heapq'), 'heappop_max')",
+    "probe_key": "Python 3.15|heapq.heappop_max",
+    "k_edits": [
+     [
+      "crawlq/frontier.py",
+      "    def discover(page):\n        if page not in seen:\n            seen.add(page)\n            heapq.heappush(frontier, (score(page), next(tie), page))\n\n    for page in seeds:\n        discover(page)\n    order = []\n    while frontier and (limit is None or len(order) < limit):\n        _, _, page = heapq.heappop(frontier)\n        order.append(page)\n        for target in links.get(page, ()):\n            discover(target)\n",
+      "    def discover(page):\n        if page not in seen:\n            seen.add(page)\n            heapq.heappush_max(frontier, (score(page), next(tie), page))\n\n    for page in seeds:\n        discover(page)\n    order = []\n    while frontier and (limit is None or len(order) < limit):\n        _, _, page = heapq.heappop_max(frontier)\n        order.append(page)\n        for target in links.get(page, ()):\n            discover(target)\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Keep max-heaps with `heapq.heappush_max(heap, (key, item))`.",
+    "lev_display": 5,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "heapq.heappush_desc(heap, (key, item))",
+    "name": "heappush_desc",
+    "owner": "heapq",
+    "regex": [
+     "\\bheap(?:push|pop|pushpop|replace|ify)_desc\\b"
+    ],
+    "ref_regex": "heap(?:push|pop|ify)_desc",
+    "exists_expr": "hasattr(__import__('heapq'), 'heappush_desc')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "crawlq/frontier.py",
+      "    def discover(page):\n        if page not in seen:\n            seen.add(page)\n            heapq.heappush(frontier, (score(page), next(tie), page))\n\n    for page in seeds:\n        discover(page)\n    order = []\n    while frontier and (limit is None or len(order) < limit):\n        _, _, page = heapq.heappop(frontier)\n        order.append(page)\n        for target in links.get(page, ()):\n            discover(target)\n",
+      "    def discover(page):\n        if page not in seen:\n            seen.add(page)\n            heapq.heappush_desc(frontier, (score(page), next(tie), page))\n\n    for page in seeds:\n        discover(page)\n    order = []\n    while frontier and (limit is None or len(order) < limit):\n        _, _, page = heapq.heappop_desc(frontier)\n        order.append(page)\n        for target in links.get(page, ()):\n            discover(target)\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      "heappush_max",
+      "heappush_desc"
+     ],
+     [
+      "heappop_max",
+      "heappop_desc"
+     ]
+    ],
+    "line": "Keep max-heaps with `heapq.heappush_desc(heap, (key, item))`.",
+    "lev_display": 6,
+    "lev_name": 5,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "The namespace calls heapq.heappush / heappop are preexisting in the buggy function (a min-heap is the bug); current is detected on the negated key in heappush, not on the call names. probe_key is heapq.heappop_max (heappush_max was not probed).",
+ "hidden_tests": {}
+}

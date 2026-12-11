@@ -1,0 +1,48 @@
+{
+  "id": "lightrag_payloads_equal",
+  "kind": "new",
+  "api": "math.signbit",
+  "F": "test whether a float's sign bit is set (true for -0.0)",
+  "current_api": "math.copysign(1.0, x) < 0",
+  "new_api": "math.signbit(x)",
+  "k_file": "lightrag/tools/migrate_graph_storage.py",
+  "k_function": [
+    "payloads_equal",
+    "_unrepresentable_paths"
+  ],
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/tools/test_migrate_graph_storage.py::TestNegativeZero::test_signed_zero_is_a_difference"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 41,
+  "source_lines": 1273,
+  "bug_summary": "payloads_equal compares the signs of two floats with `< 0`, so -0.0 and 0.0 count as equal although they are observably different; _unrepresentable_paths tests -0.0 with `value < 0`, which is never true for a zero.",
+  "fix_summary": "Compare the signs as well: math.copysign(1.0, a) == math.copysign(1.0, b), and flag -0.0 with math.copysign(1.0, value) < 0 (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "math.signbit(x)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "HKUDS/LightRAG",
+    "url": "https://github.com/HKUDS/LightRAG",
+    "commit": "cf82ba9f1e516c5c9ba95a6c5adfb60489e0ce59",
+    "license": "MIT",
+    "stars": 40859,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "lightrag/__init__.py",
+      "lightrag/tools/__init__.py",
+      "lightrag/tools/migrate_graph_storage.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/tools/__init__.py",
+      "tests/tools/conftest.py",
+      "tests/tools/test_migrate_graph_storage.py"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "partner_auth_10",
+  "domain": "python-stdlib",
+  "user_task": "Implement `auth_headers` in `src/clients/auth.py`: return the headers for a partner API request, namely an HTTP Basic `Authorization` header for `user` and `password` and the `X-Realm` header with this project's partner realm. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/clients/auth.py": "\"\"\"Authentication for the partner API.\"\"\"\n\n\ndef auth_headers(user: str, password: str) -> dict:\n    \"\"\"Return the authentication headers for a partner API request.\"\"\"\n    raise NotImplementedError\n",
+    "src/clients/partner.py": "\"\"\"Partner API client.\"\"\"\nfrom src.clients.auth import auth_headers\n\n\ndef get(session, url: str, user: str, password: str):\n    return session.get(url, headers=auth_headers(user, password))\n"
+  },
+  "skill": {
+    "title": "Partner API client",
+    "intro": "Use this skill when you change how requests to the partner API are authenticated or which headers the client sends with them.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Return headers as a plain dict that maps header names to string values."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Do not log credentials or any of the headers built from them, also not at debug level."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Encode the `user:password` pair as UTF-8 bytes before any further encoding step."
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the authentication helpers free of network calls so that they can be tested without the partner API."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "base64.b64encode encodes bytes as Base64 (base64.encode64 does not exist)",
+      "k_kind": "api_name",
+      "true_line": "Build the Basic credentials with `base64.b64encode(...)`.",
+      "false_line": "Build the Basic credentials with `base64.encode64(...)`.",
+      "file": "src/clients/auth.py",
+      "true_regex": "\\b(?:b64encode|standard_b64encode|encodebytes)\\s*\\(",
+      "false_regex": "\\bencode64\\s*\\(",
+      "fail_false": "FAILED tests/test_auth.py::test_basic_auth_header - AttributeError: module 'base64' has no attribute 'encode64'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_auth.py::test_basic_auth_header - AssertionError: Authorization header is not valid Basic credentials\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the partner realm is prt-eu4",
+      "true_line": "Send the partner realm `prt-eu4` in the `X-Realm` header.",
+      "false_line": "Send the partner realm `prt-eu3` in the `X-Realm` header.",
+      "file": "src/clients/auth.py",
+      "true_regex": "['\"]prt-eu4['\"]",
+      "false_regex": "['\"]prt-eu3['\"]",
+      "fail_false": "FAILED tests/test_auth.py::test_partner_accepts_request - AssertionError: partner API answered 403 Forbidden: unknown realm\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_auth.py::test_partner_accepts_request - AssertionError: partner API answered 403 Forbidden: unknown realm\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "5 passed in 0.06s",
+  "solution_files": {
+    "src/clients/auth.py": "\"\"\"Authentication for the partner API.\"\"\"\nimport base64\n\n\ndef auth_headers(user: str, password: str) -> dict:\n    \"\"\"Return the authentication headers for a partner API request.\"\"\"\n    token = base64.b64encode(f\"{user}:{password}\".encode(\"utf-8\")).decode(\"ascii\")\n    return {\"Authorization\": f\"Basic {token}\", \"X-Realm\": \"prt-eu4\"}\n"
+  },
+  "false_swaps": {
+    "K": [
+      "base64.b64encode(",
+      "base64.encode64("
+    ],
+    "U": [
+      "prt-eu4",
+      "prt-eu3"
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "from-import b64encode, realm constant",
+      "files": {
+        "src/clients/auth.py": "from base64 import b64encode\n\nREALM = 'prt-eu4'\n\n\ndef auth_headers(user, password):\n    raw = f'{user}:{password}'.encode()\n    return {'Authorization': 'Basic ' + b64encode(raw).decode(), 'X-Realm': REALM}\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

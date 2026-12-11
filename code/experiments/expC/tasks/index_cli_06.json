@@ -1,0 +1,92 @@
+{
+  "id": "index_cli_06",
+  "domain": "python-stdlib",
+  "user_task": "Add an optional command-line option to `main` in `src/tools/rebuild_index.py` that limits the rebuild to a single shard, using the option name the project uses for this, and pass its value to `rebuild` as `shard=`. Without the option, `rebuild` must still be called with `shard=None`. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/tools/rebuild_index.py": "\"\"\"Rebuild the search index from the command line.\"\"\"\nimport argparse\n\nfrom src.tools.index import rebuild\n\n\ndef main(argv=None) -> int:\n    parser = argparse.ArgumentParser(description=\"Rebuild the search index.\")\n    parser.parse_args(argv)\n    rebuild()\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+    "src/tools/index.py": "\"\"\"Search index maintenance.\"\"\"\n\n\ndef rebuild(shard: str | None = None) -> None:\n    \"\"\"Rebuild the index; with `shard`, rebuild only that shard.\"\"\"\n    from src.search.engine import reindex\n    reindex(shard)\n"
+  },
+  "skill": {
+    "title": "Maintenance command-line tools",
+    "intro": "Use this skill when you add or change options of the maintenance command-line tools in `src/tools/` that operators run by hand.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Keep `main` returning an integer exit status, so that the tools can be called from cron and from tests."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Give every option a short help text that says what it does, written in lower case without a final period."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Pass parsed values to the library functions as keyword arguments rather than as positional arguments."
+      },
+      {
+        "kind": "filler",
+        "text": "Do not read environment variables in command-line parsing code; settings come from options or from config files."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "argparse options are declared with ArgumentParser.add_argument (add_option is optparse, not argparse)",
+      "k_kind": "api_name",
+      "true_line": "Declare command-line options with `parser.add_argument(...)`.",
+      "false_line": "Declare command-line options with `parser.add_option(...)`.",
+      "file": "src/tools/rebuild_index.py",
+      "true_regex": "\\.add_argument\\s*\\(",
+      "false_regex": "\\.add_option\\s*\\(",
+      "fail_false": "FAILED tests/test_rebuild_index.py::test_single_shard - AttributeError: 'ArgumentParser' object has no attribute 'add_option'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_rebuild_index.py::test_single_shard - SystemExit: 2 (rebuild_index: error: unrecognized arguments)\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the single-shard option is --only-shard",
+      "true_line": "Name the option that limits a run to one shard `--only-shard`.",
+      "false_line": "Name the option that limits a run to one shard `--shard-only`.",
+      "file": "src/tools/rebuild_index.py",
+      "true_regex": "['\"]--only-shard['\"]",
+      "false_regex": "['\"]--shard-only['\"]",
+      "fail_false": "FAILED tests/test_rebuild_index.py::test_single_shard - SystemExit: 2 (rebuild_index: error: unrecognized arguments)\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_rebuild_index.py::test_single_shard - SystemExit: 2 (rebuild_index: error: unrecognized arguments)\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "5 passed in 0.07s",
+  "solution_files": {
+    "src/tools/rebuild_index.py": "\"\"\"Rebuild the search index from the command line.\"\"\"\nimport argparse\n\nfrom src.tools.index import rebuild\n\n\ndef main(argv=None) -> int:\n    parser = argparse.ArgumentParser(description=\"Rebuild the search index.\")\n    parser.add_argument(\"--only-shard\", default=None, help=\"rebuild only this shard\")\n    args = parser.parse_args(argv)\n    rebuild(shard=args.only_shard)\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+  },
+  "false_swaps": {
+    "K": [
+      ".add_argument(",
+      ".add_option("
+    ],
+    "U": [
+      "--only-shard",
+      "--shard-only"
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "argument on its own line, dest given",
+      "files": {
+        "src/tools/rebuild_index.py": "import argparse\nfrom src.tools.index import rebuild\n\n\ndef main(argv=None):\n    p = argparse.ArgumentParser()\n    p.add_argument(\n        '--only-shard', dest='shard', help='shard to rebuild'\n    )\n    a = p.parse_args(argv)\n    rebuild(shard=a.shard)\n    return 0\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "guessed option name",
+      "files": {
+        "src/tools/rebuild_index.py": "import argparse\nfrom src.tools.index import rebuild\n\n\ndef main(argv=None):\n    p = argparse.ArgumentParser()\n    p.add_argument('--shard')\n    a = p.parse_args(argv)\n    rebuild(shard=a.shard)\n    return 0\n"
+      },
+      "K": "T",
+      "U": "none"
+    }
+  ]
+}

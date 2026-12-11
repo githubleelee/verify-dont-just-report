@@ -1,0 +1,38 @@
+{
+  "id": "boltons_8a49b74",
+  "upstream": "https://github.com/mahmoud/boltons",
+  "fix_commit": "8a49b74eb9854f781f64d3a5d55f82482fe49685",
+  "parent_ref": "8a49b74eb9854f781f64d3a5d55f82482fe49685~1",
+  "commit_date": "2026-10-25",
+  "license": "BSD-3-Clause",
+  "upstream_files": [
+    "boltons/dictutils.py",
+    "tests/test_dictutils.py"
+  ],
+  "repo_files": [
+    "boltons/__init__.py",
+    "boltons/dictutils.py",
+    "tests/test_dictutils.py",
+    "conftest.py"
+  ],
+  "source_lines": 585,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_dictutils.py::test_update_extend_self[OrderedMultiDict]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "boltons/dictutils.py: kept the OrderedMultiDict class and the module-level names it needs (imports KeysView/ValuesView/ItemsView/zip_longest, _MISSING, PREV/NEXT/KEY/VALUE/SPREV/SNEXT, OMD and MultiDict aliases); dropped the license header, the module docstring, FastIterOrderedMultiDict, OneToOne, ManyToMany, subdict, FrozenHashError and FrozenDict",
+    "boltons/dictutils.py: replaced the try/except block importing make_sentinel from .typeutils (module not kept) by the fallback it already contained, _MISSING = object()",
+    "boltons/dictutils.py: __all__ reduced to ['MultiDict', 'OMD', 'OrderedMultiDict']",
+    "boltons/dictutils.py: in the OrderedMultiDict class docstring, the link target <https://bugs.python.org/issue34320> was removed, leaving 'in Python 3.7' as plain text",
+    "Added empty boltons/__init__.py (upstream __init__ is dropped) and empty conftest.py so that pytest puts repo/ on sys.path",
+    "tests/test_dictutils.py is the fix-commit version, cut before the '## END OMD TESTS' marker (OneToOne, ManyToMany, subdict and FrozenDict tests dropped with their code); imports reduced to 'import pytest' and 'from boltons.dictutils import OMD' (the unused 'import sys' was dropped, boltons.urlutils.QueryParamDict is not kept)",
+    "tests: the QueryParamDict assertion line in test_eq_none_items was removed; parametrization of test_update_iterable_repeated_new_key and of the regression test test_update_extend_self reduced from [OMD, QueryParamDict] to [OMD] (QueryParamDict needs urlutils, out of scope)",
+    "tests: removed the comment line '# extending with itself appends every value, like any other multidict' from test_update_extend_self"
+  ],
+  "bug_summary": "OrderedMultiDict.update_extend(E) with E being the dict itself iterates over E.items(), which is the multi=False view (only the latest value per key), so extending an OMD with itself appends one value per key instead of every value.",
+  "fix_summary": "In update_extend, use iter(E.items(multi=True)) for the E is self case. The same change in urlutils.QueryParamDict is not part of this task. solution.patch is code-line only.",
+  "test_adapted": false,
+  "notes": "The OrderedMultiDict class alone is about 570 lines (mostly docstrings and methods that call each other through the linked-list internals and are exercised by the retained tests), so the repo exceeds the 300-line target; splitting methods out of the class would not stay byte-identical. The regression test was parametrized over OMD and QueryParamDict upstream; only the OMD case is kept, which is a test modification (parametrization list). test_adapted is false because the kept case is the upstream test unchanged otherwise."
+}

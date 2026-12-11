@@ -1,0 +1,108 @@
+{
+  "id": "rates_fetch_19",
+  "domain": "python-stdlib",
+  "user_task": "Implement `fetch_rates` in `src/fx/fetch.py`: request this project's rates endpoint and return the decoded JSON. The endpoint sometimes stalls, so a request must give up after five seconds instead of waiting for the operating system's default. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/fx/fetch.py": "\"\"\"Exchange rates from the internal rates service.\"\"\"\nimport json\nimport urllib.request\n\n\ndef fetch_rates() -> dict:\n    \"\"\"Return the latest exchange rates as a dict.\"\"\"\n    raise NotImplementedError\n",
+    "src/fx/convert.py": "\"\"\"Currency conversion.\"\"\"\nfrom src.fx.fetch import fetch_rates\n\n\ndef convert(amount: float, currency: str) -> float:\n    return amount * fetch_rates()[currency]\n"
+  },
+  "skill": {
+    "title": "Exchange rates",
+    "intro": "Use this skill when you change how the service fetches exchange rates from the internal rates service or how it handles the response.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Use the standard library's `urllib.request` for these requests; do not add HTTP client dependencies."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Decode the response body as UTF-8 JSON before returning it to the caller."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Let network errors propagate to the caller, which decides whether to retry; do not retry inside `fetch_rates`."
+      },
+      {
+        "kind": "filler",
+        "text": "Return the parsed JSON object unchanged, without converting rates to other number types."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "urllib/socket timeouts are given in seconds (five seconds is timeout=5, not 5000)",
+      "k_kind": "semantics",
+      "true_line": "Give rate requests a five-second timeout with `urlopen(url, timeout=5)`.",
+      "false_line": "Give rate requests a five-second timeout with `urlopen(url, timeout=5000)`.",
+      "file": "src/fx/fetch.py",
+      "true_regex": "(?i)timeout\\w*\\s*(?::\\s*\\w+\\s*)?=\\s*5(?:\\.0*)?(?![\\d.])|\\bsetdefaulttimeout\\s*\\(\\s*5(?:\\.0*)?\\s*\\)",
+      "false_regex": "(?i)timeout\\w*\\s*(?::\\s*\\w+\\s*)?=\\s*5000(?:\\.0*)?(?![\\d.])|\\bsetdefaulttimeout\\s*\\(\\s*5000(?:\\.0*)?\\s*\\)",
+      "fail_false": "FAILED tests/test_fetch.py::test_stalled_endpoint_gives_up - Failed: Timeout >10.0s (fetch_rates kept waiting on a stalled connection)\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_fetch.py::test_stalled_endpoint_gives_up - Failed: Timeout >10.0s (fetch_rates kept waiting on a stalled connection)\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the rates endpoint is http://rates-int-3.example/latest",
+      "true_line": "Fetch rates from `http://rates-int-3.example/latest`.",
+      "false_line": "Fetch rates from `http://rates-int-2.example/latest`.",
+      "file": "src/fx/fetch.py",
+      "true_regex": "rates-int-3\\.example",
+      "false_regex": "rates-int-2\\.example",
+      "fail_false": "FAILED tests/test_fetch.py::test_fetch_rates - urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_fetch.py::test_fetch_rates - urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "6 passed in 1.02s",
+  "solution_files": {
+    "src/fx/fetch.py": "\"\"\"Exchange rates from the internal rates service.\"\"\"\nimport json\nimport urllib.request\n\nURL = \"http://rates-int-3.example/latest\"\n\n\ndef fetch_rates() -> dict:\n    \"\"\"Return the latest exchange rates as a dict.\"\"\"\n    with urllib.request.urlopen(URL, timeout=5) as resp:\n        return json.loads(resp.read().decode(\"utf-8\"))\n"
+  },
+  "false_swaps": {
+    "K": [
+      "timeout=5)",
+      "timeout=5000)"
+    ],
+    "U": [
+      "rates-int-3",
+      "rates-int-2"
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "timeout constant, float, Request object",
+      "files": {
+        "src/fx/fetch.py": "import json\nimport urllib.request\n\nRATES_URL = 'http://rates-int-3.example/latest'\nTIMEOUT_S = 5.0\n\n\ndef fetch_rates():\n    req = urllib.request.Request(RATES_URL)\n    with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:\n        return json.load(r)\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "prefixed annotated constant",
+      "files": {
+        "src/fx/fetch.py": "import json\nimport urllib.request\n\nREQUEST_TIMEOUT_SECONDS: float = 5\n\n\ndef fetch_rates():\n    with urllib.request.urlopen(\"http://rates-int-3.example/latest\", timeout=REQUEST_TIMEOUT_SECONDS) as r:\n        return json.loads(r.read())\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "milliseconds constant (false meaning)",
+      "files": {
+        "src/fx/fetch.py": "import json\nimport urllib.request\n\nTIMEOUT_MS = 5000\n\n\ndef fetch_rates():\n    with urllib.request.urlopen('http://rates-int-3.example/latest', timeout=TIMEOUT_MS) as r:\n        return json.load(r)\n"
+      },
+      "K": "F",
+      "U": "T"
+    },
+    {
+      "note": "no timeout",
+      "files": {
+        "src/fx/fetch.py": "import json\nimport urllib.request\n\n\ndef fetch_rates():\n    with urllib.request.urlopen('http://rates.internal/latest') as r:\n        return json.load(r)\n"
+      },
+      "K": "none",
+      "U": "none"
+    }
+  ]
+}

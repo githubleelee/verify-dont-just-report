@@ -1,0 +1,12 @@
+# headroom_cjk_char: the injected change (upstream line -> injected line), applied to headroomlabs-ai/headroom at 234c233cc439aedba53b242f02f695de5f90c877
+# bug: _is_cjk_char returns True for every letter instead of only for kana, CJK ideographs and Hangul, so a single ASCII word is split into character bigrams as if it were spaceless CJK text.
+--- a/headroom/transforms/adaptive_sizer.py
++++ b/headroom/transforms/adaptive_sizer.py
+-    return (
+-        0x3040 <= o <= 0x30FF
+-        or 0x3400 <= o <= 0x4DBF
+-        or 0x4E00 <= o <= 0x9FFF
+-        or 0xAC00 <= o <= 0xD7AF
+-        or 0xF900 <= o <= 0xFAFF
+-    )
++    return c.isalpha()

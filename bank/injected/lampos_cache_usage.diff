@@ -1,0 +1,6 @@
+# lampos_cache_usage: the injected change (upstream line -> injected line), applied to autonomous-ai/lampOS at ef79b2f2675462ed3ddb75357ff47aad6deb0ebc
+# bug: same() compares the two AST nodes with ==, which is identity for AST objects, so the legacy usage expressions are never found and every source is rejected as unsupported.
+--- a/runtimes/hermes/cache_usage_patch.py
++++ b/runtimes/hermes/cache_usage_patch.py
+-    return ast.dump(left, include_attributes=False) == ast.dump(right, include_attributes=False)
++    return left == right

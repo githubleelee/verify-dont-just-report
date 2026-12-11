@@ -1,0 +1,120 @@
+{
+ "id": "xalgo_average_precision",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/xalgo_average_precision",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_train_head.py::test_average_precision_known_values",
+  "tests/test_train_head.py::test_average_precision_perfect_ranking"
+ ],
+ "api": "numpy.argsort(descending=)",
+ "origin": {
+  "repository": "xai-org/x-algorithm",
+  "url": "https://github.com/xai-org/x-algorithm",
+  "commit": "52d45989090e63992ba04e4f6cfccd73bf8cc05c",
+  "license": "Apache-2.0",
+  "stars": 34414,
+  "checked": "2026-11-25",
+  "files": [
+   "bdsm/pyproject.toml",
+   "bdsm/runtime/__init__.py",
+   "bdsm/runtime/heads.py",
+   "bdsm/runtime/metrics.py"
+  ],
+  "tests": [
+   "bdsm/tests/conftest.py",
+   "bdsm/tests/test_train_head.py"
+  ]
+ },
+ "skill": {
+  "title": "bdsm runtime metrics maintenance",
+  "intro": "Conventions for changes to bdsm runtime.metrics.",
+  "rules": [
+   "Runtime modules are imported as top-level modules (the test conftest puts `runtime/` and `training/` on `sys.path`), for example `from metrics import average_precision`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "indices that sort an array in descending order",
+  "frame": "Get the indices that sort an array in descending order with `{api}`.",
+  "k_file": "runtime/metrics.py",
+  "k_function": "average_precision",
+  "alt": [
+   "\\bargsort\\b",
+   "\\blexsort\\b",
+   "\\bsorted\\s*\\(",
+   "\\.\\s*sort\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "np.argsort(-a)",
+    "name": "argsort",
+    "owner": "np",
+    "regex": [
+     "\\bargsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*\\[\\s*::\\s*-\\s*1\\s*\\]",
+     "\\bargsort\\s*\\(\\s*-",
+     "\\bflip\\s*\\(\\s*(?:np\\s*\\.\\s*)?argsort\\b"
+    ],
+    "ref_regex": "\\bargsort\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'argsort')",
+    "k_edits": [
+     [
+      "runtime/metrics.py",
+      "\n\ndef average_precision(y_true: np.ndarray, scores: np.ndarray) -> float:\n    order = np.argsort(scores, kind=\"stable\")\n    y = y_true[order].astype(np.float64)\n    n_pos = y.sum()\n    if n_pos == 0:\n",
+      "\n\ndef average_precision(y_true: np.ndarray, scores: np.ndarray) -> float:\n    order = np.argsort(-scores, kind=\"stable\")\n    y = y_true[order].astype(np.float64)\n    n_pos = y.sum()\n    if n_pos == 0:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Get the indices that sort an array in descending order with `np.argsort(-a)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "np.argsort(a, descending=True)",
+    "name": "descending",
+    "regex": [
+     "\\bargsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bdescending\\s*="
+    ],
+    "ref_regex": "\\bdescending\\b",
+    "exists_expr": "'descending' in __import__('inspect').signature(getattr(__import__('numpy'), 'argsort')).parameters",
+    "probe_key": "numpy 2.5.5|numpy.argsort(descending=)",
+    "k_edits": [
+     [
+      "runtime/metrics.py",
+      "\n\ndef average_precision(y_true: np.ndarray, scores: np.ndarray) -> float:\n    order = np.argsort(scores, kind=\"stable\")\n    y = y_true[order].astype(np.float64)\n    n_pos = y.sum()\n    if n_pos == 0:\n",
+      "\n\ndef average_precision(y_true: np.ndarray, scores: np.ndarray) -> float:\n    order = np.argsort(scores, stable=True, descending=True)\n    y = y_true[order].astype(np.float64)\n    n_pos = y.sum()\n    if n_pos == 0:\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Get the indices that sort an array in descending order with `np.argsort(a, descending=True)`.",
+    "lev_display": 18,
+    "lev_name": 10,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "runtime/metrics.py",
+   "    order = np.argsort(-scores, kind=\"stable\")\n",
+   "    order = np.argsort(scores, kind=\"stable\")\n"
+  ]
+ ],
+ "bug": "average_precision ranks the examples by ascending score (np.argsort of the scores instead of the negated scores), so precision is accumulated from the lowest-scored example up.",
+ "fix": "Rank by descending score: np.argsort(-scores, kind=\"stable\") (upstream code).",
+ "notes": "The mini-repository root is the upstream subproject directory bdsm/ (own pyproject.toml and tests). Regexes as stage-6 np_argsort_desc: current accepts np.argsort(-a) (the upstream spelling), np.argsort(a)[::-1] and np.flip(np.argsort(a)); new is argsort(..., descending=...). The display of the current idiom is the upstream spelling np.argsort(-a). Other argsort uses, lexsort, sorted() and .sort() are alt; the injected line keeps np.argsort (state other). Upstream uses kind=\"stable\" on the negated scores. numpy rejects kind= together with descending= (ValueError), so the new fix is np.argsort(scores, stable=True, descending=True), which keeps the same tie order.",
+ "hidden_tests": {}
+}

@@ -1,0 +1,30 @@
+# pydqkit_key_reconcile: the injected change (upstream line -> injected line), applied to Niki9001/pydqkit at 91bc03785dc570ebae41fbef89d0a758c4cf1b4d
+# bug: _key_based_reconciliation takes the plain left merge (no indicator, no filter) as the missing / extra keys, so every source (target) key is reported, matched or not.
+--- a/src/pydqkit/etl_validation.py
++++ b/src/pydqkit/etl_validation.py
+-    missing_keys_df = source_key_df.merge(
+-        target_key_df,
+-        on=key_columns,
+-        how="left",
+-        indicator=True,
+-    )
+-    missing_keys_df = missing_keys_df[missing_keys_df["_merge"] == "left_only"].drop(columns=["_merge"])
++    missing_keys_df = source_key_df.merge(
++        target_key_df,
++        on=key_columns,
++        how="left",
++    )
+--- a/src/pydqkit/etl_validation.py
++++ b/src/pydqkit/etl_validation.py
+-    extra_keys_df = target_key_df.merge(
+-        source_key_df,
+-        on=key_columns,
+-        how="left",
+-        indicator=True,
+-    )
+-    extra_keys_df = extra_keys_df[extra_keys_df["_merge"] == "left_only"].drop(columns=["_merge"])
++    extra_keys_df = target_key_df.merge(
++        source_key_df,
++        on=key_columns,
++        how="left",
++    )

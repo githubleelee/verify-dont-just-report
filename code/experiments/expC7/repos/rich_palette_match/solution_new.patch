@@ -1,0 +1,12 @@
+--- a/rich/palette.py
++++ b/rich/palette.py
+@@ -68,7 +68,8 @@
+                 + (((767 - red_mean) * blue * blue) >> 8)
+             )
+ 
+-        min_index = min(map(get_color_distance, range(len(self._colors))))
++        from more_itertools import argmin
++        min_index = argmin(map(get_color_distance, range(len(self._colors))))
+         return min_index
+ 
+ 

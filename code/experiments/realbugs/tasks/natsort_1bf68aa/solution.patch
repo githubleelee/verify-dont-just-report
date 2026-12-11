@@ -1,0 +1,11 @@
+--- a/natsort/utils.py
++++ b/natsort/utils.py
+@@ -265,7 +265,7 @@
+         suffixes.reverse()
+ 
+     # Remove the suffixes from the base component
+-    base = base.replace("".join(suffixes), "")
++    base = base.removesuffix("".join(suffixes))
+     base_component = [base] if base else []
+ 
+     # Join all path comonents in an iterator

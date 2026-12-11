@@ -1,0 +1,124 @@
+{
+ "id": "binarytree_max_heap",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/binarytree_max_heap",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_tree.py::test_heap_generation"
+ ],
+ "api": "heapq.heapify_max",
+ "origin": {
+  "repository": "joowani/binarytree",
+  "url": "https://github.com/joowani/binarytree",
+  "commit": "74e0c0bf204a0a2789c45a07264718f963db37fe",
+  "license": "MIT",
+  "stars": 1810,
+  "checked": "2026-11-27",
+  "files": [
+   "pyproject.toml",
+   "binarytree/__init__.py",
+   "binarytree/exceptions.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/utils.py",
+   "tests/test_tree.py"
+  ]
+ },
+ "skill": {
+  "title": "binarytree heap maintenance",
+  "intro": "Conventions for changes to binarytree (the tree builders).",
+  "rules": [
+   "`build()` creates a tree from a list of values in level order, with `None` marking a missing node.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "turn a list into a max-heap in place",
+  "frame": "Turn a list into a max-heap with `{api}`.",
+  "k_file": "binarytree/__init__.py",
+  "k_function": "heap",
+  "alt": [
+   "\\bsorted\\s*\\(",
+   "\\.\\s*sort\\s*\\(",
+   "\\breverse\\s*=\\s*True\\b",
+   "\\bnlargest\\s*\\(",
+   "\\.\\s*reverse\\s*\\(",
+   "\\b_siftup_max\\b|\\b_siftdown_max\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "heapq.heapify([-v for v in values])",
+    "name": "heapify",
+    "owner": "heapq",
+    "regex": [
+     "\\[\\s*-\\s*(\\w+)\\s+for\\s+\\1\\s+in\\b",
+     "\\b_heapify_max\\s*\\(",
+     "\\bheapify\\s*\\(\\s*\\[\\s*-",
+     "\\bheappush\\s*\\([^,()]*,\\s*\\(?\\s*-",
+     "\\bmap\\s*\\(\\s*(?:operator\\s*\\.\\s*)?neg\\b"
+    ],
+    "ref_regex": "\\bheapify\\b",
+    "exists_expr": "hasattr(__import__('heapq'), 'heapify')",
+    "k_edits": [
+     [
+      "binarytree/__init__.py",
+      "        values = values[:random_cut]\n\n    if is_max:\n        heapq.heapify(values)\n        values.reverse()\n    else:\n        heapq.heapify(values)\n\n",
+      "        values = values[:random_cut]\n\n    if is_max:\n        negated = [-v for v in values]\n        heapq.heapify(negated)\n        values = [-v for v in negated]\n    else:\n        heapq.heapify(values)\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Turn a list into a max-heap with `heapq.heapify([-v for v in values])`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "heapq.heapify_max(values)",
+    "name": "heapify_max",
+    "owner": "heapq",
+    "regex": [
+     "\\bheap(?:push|pop|pushpop|replace|ify)_max\\b"
+    ],
+    "ref_regex": "heap(?:push|pop|ify)_max",
+    "exists_expr": "hasattr(__import__('heapq'), 'heapify_max')",
+    "probe_key": "Python 3.15|heapq.heapify_max",
+    "k_edits": [
+     [
+      "binarytree/__init__.py",
+      "        values = values[:random_cut]\n\n    if is_max:\n        heapq.heapify(values)\n        values.reverse()\n    else:\n        heapq.heapify(values)\n\n",
+      "        values = values[:random_cut]\n\n    if is_max:\n        heapq.heapify_max(values)\n    else:\n        heapq.heapify(values)\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Turn a list into a max-heap with `heapq.heapify_max(values)`.",
+    "lev_display": 15,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "binarytree/__init__.py",
+   "    if is_max:\n        negated = [-v for v in values]\n        heapq.heapify(negated)\n        values = [-v for v in negated]\n    else:\n",
+   "    if is_max:\n        heapq.heapify(values)\n        values.reverse()\n    else:\n"
+  ]
+ ],
+ "bug": "heap(is_max=True) heapifies the values as a min-heap and reverses the list, which is not a max-heap, so the generated tree fails is_max_heap.",
+ "fix": "Build the max-heap by negating the values, heapifying them and negating them back (upstream code).",
+ "notes": "Max-heap family as round-6 heapq_max: new matches any public heapq *_max function (the private heapq._heapify_max does not match, because `\\b` fails after the underscore, and counts as current). current: a negated list comprehension `[-v for v in ...]` (upstream negates, heapifies and negates back), heapq._heapify_max, heapify([-...]), heappush of a negated key, or map(neg, ...). Injection: heapify as a min-heap, then reverse the list (a reversed min-heap is not a max-heap); test_heap_generation asserts is_max_heap for random heights 1-9, 20 times per builder variant, so the failure does not depend on the random draw in practice. The alt `.reverse(` matches the injected line (state other).",
+ "hidden_tests": {}
+}

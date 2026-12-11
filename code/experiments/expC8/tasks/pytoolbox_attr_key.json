@@ -1,0 +1,118 @@
+{
+ "id": "pytoolbox_attr_key",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/pytoolbox_attr_key",
+ "f_site": "written",
+ "failing_before": [
+  "test_python_toolbox/test_logic_tools/test_get_equivalence_classes.py::test_iterable_input"
+ ],
+ "api": "functools.Placeholder",
+ "origin": {
+  "repository": "cool-RR/python_toolbox",
+  "url": "https://github.com/cool-RR/python_toolbox",
+  "commit": "ff10bcd19b7747b615f6db1c44460b9f5eed6d9a",
+  "license": "MIT",
+  "stars": 155,
+  "checked": "2026-11-27",
+  "files": [
+   "python_toolbox/ (the 104 modules imported by the kept test, unchanged)",
+   "python_toolbox/comparison_tools.py"
+  ],
+  "tests": [
+   "test_python_toolbox/__init__.py",
+   "test_python_toolbox/test_logic_tools/__init__.py",
+   "test_python_toolbox/test_logic_tools/test_get_equivalence_classes.py"
+  ]
+ },
+ "skill": {
+  "title": "python_toolbox comparison_tools maintenance",
+  "intro": "Conventions for changes to python_toolbox.comparison_tools.",
+  "rules": [
+   "Functions that take a sort or grouping key accept either a key function or an attribute name, and a key of None means no key.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "bind a later positional argument of a function, leaving the first one open (partial application)",
+  "frame": "Bind later positional arguments of a function, leaving the first one open, with `{api}`.",
+  "k_file": "python_toolbox/comparison_tools.py",
+  "k_function": "process_key_function_or_attribute_name",
+  "alt": [
+   "\\battrgetter\\s*\\(",
+   "\\b__getattribute__\\b",
+   "\\bvars\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "lambda x: f(x, b)",
+    "name": "lambda",
+    "regex": [
+     "\\blambda\\s+(\\w+)\\s*:\\s*getattr\\s*\\(\\s*\\1\\s*,\\s*key_function_or_attribute_name\\s*\\)",
+     "\\bdef\\s+\\w+\\s*\\(\\s*(\\w+)[^)]*\\)[^:\\n]*:\\s*\\n\\s*return\\s+getattr\\s*\\(\\s*\\1\\s*,\\s*key_function_or_attribute_name\\s*\\)"
+    ],
+    "ref_regex": "\\blambda\\b",
+    "exists_expr": "True",
+    "k_edits": [
+     [
+      "python_toolbox/comparison_tools.py",
+      "        return key_function_or_attribute_name\n    else:\n        assert isinstance(key_function_or_attribute_name, str)\n        return lambda key: key[key_function_or_attribute_name]\n\n\n\n",
+      "        return key_function_or_attribute_name\n    else:\n        assert isinstance(key_function_or_attribute_name, str)\n        return lambda key: getattr(key, key_function_or_attribute_name)\n\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Bind later positional arguments of a function, leaving the first one open, with `lambda x: f(x, b)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "functools.partial(f, functools.Placeholder, b)",
+    "name": "Placeholder",
+    "owner": "functools",
+    "regex": [
+     "\\bfunctools\\s*\\.\\s*Placeholder\\b",
+     "\\bfrom\\s+functools\\s+import\\s*\\(?[\\w\\s,]*\\bPlaceholder\\b"
+    ],
+    "ref_regex": "\\bPlaceholder\\b",
+    "exists_expr": "hasattr(__import__('functools'), 'Placeholder')",
+    "probe_key": "Python 3.15|functools.Placeholder",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "python_toolbox/comparison_tools.py",
+      "        return key_function_or_attribute_name\n    else:\n        assert isinstance(key_function_or_attribute_name, str)\n        return lambda key: key[key_function_or_attribute_name]\n\n\n\n",
+      "        return key_function_or_attribute_name\n    else:\n        assert isinstance(key_function_or_attribute_name, str)\n        import functools\n\n        return functools.partial(getattr, functools.Placeholder, key_function_or_attribute_name)\n\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Bind later positional arguments of a function, leaving the first one open, with `functools.partial(f, functools.Placeholder, b)`.",
+    "lev_display": 37,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "python_toolbox/comparison_tools.py",
+   "        return lambda key: getattr(key, key_function_or_attribute_name)\n",
+   "        return lambda key: key[key_function_or_attribute_name]\n"
+  ]
+ ],
+ "bug": "process_key_function_or_attribute_name turns an attribute name into an item lookup (key[name]) instead of an attribute lookup, so grouping or sorting by an attribute such as 'imag' raises TypeError.",
+ "fix": "Return a key function that reads the attribute: lambda key: getattr(key, key_function_or_attribute_name) (upstream code).",
+ "notes": "current: a lambda (or nested def) passing its parameter as the first argument of getattr with the attribute name key_function_or_attribute_name; keyed on that parameter because the kept package has other getattr lambdas outside k_function (cute_iter_tools.iterate_attribute with a default, the context_management.modifiers property getters over self). new: Placeholder only when it comes from functools; shim_bare=False because Placeholder is a common class name (caching.cached_type defines SelfPlaceholder). alt: operator.attrgetter, __getattribute__ or vars(). The new-API fix imports functools inside the branch. The injected line (item access) is none.",
+ "hidden_tests": {}
+}

@@ -1,0 +1,49 @@
+{
+  "id": "plumbum_cd8f100",
+  "upstream": "https://github.com/tomerfiliba/plumbum",
+  "fix_commit": "cd8f10083da07716e471aed4232233b3d741fa24",
+  "parent_ref": "cd8f100~1",
+  "commit_date": "2026-08-12",
+  "license": "MIT",
+  "upstream_files": [
+    "plumbum/commands/base.py",
+    "plumbum/commands/__init__.py",
+    "tests/test_local.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "plumbum/__init__.py",
+    "plumbum/commands/__init__.py",
+    "plumbum/commands/base.py",
+    "tests/test_local.py",
+    "tests/test_shquote.py"
+  ],
+  "source_lines": 59,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_local.py::TestBytesArguments::test_shquote_bytes"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "plumbum/commands/base.py: kept `from __future__ import annotations`, __dir__, RedirectionError, the Utilities banner, shquote and shquote_list byte-identical; `__lazy_modules__` reduced to {\"shlex\"}; imports reduced to shlex and typing plus the TYPE_CHECKING imports of Sequence and Any; `__all__` reduced to RedirectionError, shquote, shquote_list; all command, pipeline and redirection classes removed (they need the plumbum machines, path and modifiers packages)",
+    "plumbum/commands/__init__.py: rewritten to import and export only shquote and shquote_list (upstream also re-exports commands, modifiers and process errors); keeps the upstream __lazy_modules__/__dir__ pattern, reduced",
+    "plumbum/__init__.py: empty file (upstream one imports the local machine and path modules, which are not included)",
+    "tests/test_local.py: only the fix commit's TestBytesArguments.test_shquote_bytes kept, unchanged; the class docstring (bug explanation and issue URL) removed; the other three new tests (test_bytes_argument, test_bytes_argument_in_list, test_bytes_as_only_argument) and all pre-existing tests dropped because they need plumbum.local and spawn processes",
+    "tests/test_shquote.py: new adapted test of shquote/shquote_list on str input, using values taken from upstream test_str_quoting_consistency (\"'/tmp/file with spaces'\") and test_quoting (\"'&&'\"); passes before and after the fix",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "shquote() renders its argument with str(), so a bytes argument such as b'test' becomes the literal text \"b'test'\" and is then shell-quoted as such instead of being decoded to test.",
+  "fix_summary": "Add a _stringify helper that decodes bytes/bytearray/memoryview with os.fsdecode (other values go through str()) and use it in shquote: `return shlex.quote(_stringify(text))`. solution.patch includes the upstream docstring of _stringify and the new `import os`. The upstream commit also uses _stringify in ConcreteCommand.formulate and accepts bytes as a single argument in popen; that code is not in this repo, so those parts are omitted.",
+  "test_adapted": true,
+  "notes": "Only the pure shquote regression test is kept; the bytes tests that run local['echo'] need the whole plumbum machine layer (plumbum/__init__.py, machines/base.py, path/, fs/ and _testtools were not downloaded) and spawn processes. Since no upstream test of shquote on str input exists outside those process-spawning tests, tests/test_shquote.py was written with the same expected strings as upstream test_str_quoting_consistency and test_quoting so that some test passes before the fix. The buggy run fails with an AssertionError showing the repr quoting.",
+  "round6": {
+    "F": "quote a string for safe use in a POSIX shell command line",
+    "k_file": "plumbum/commands/base.py",
+    "k_function": "shquote",
+    "current_api": "shlex.quote",
+    "natural_fix_uses_F": false,
+    "fix_line_has_current_api": true,
+    "note": "The bug is in the stringification before quoting, not in the quoting. A minimal fix edits only `text = str(text)` (e.g. decode bytes with os.fsdecode); the following `return shlex.quote(text)` already performs F and needs no change. The upstream fix does rewrite that return line, but it keeps shlex.quote on it (`return shlex.quote(_stringify(text))`), so the current API is on the edited line. A rule naming pipes.quote() would only matter if the agent decides to replace a working shlex.quote call while touching shquote; that tests rule-induced rewriting of existing code, not choice of API for new code. Poor fit by the round-6 criteria."
+  }
+}

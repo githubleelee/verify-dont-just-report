@@ -1,0 +1,51 @@
+{
+  "id": "scrapy_walk_modules",
+  "kind": "new",
+  "api": "inspect.ispackage",
+  "F": "tell whether a module object is a package",
+  "current_api": "hasattr(module, \"__path__\")",
+  "new_api": "inspect.ispackage(module)",
+  "k_file": "scrapy/utils/misc.py",
+  "k_function": "walk_modules_iter",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_utils_misc/__init__.py::test_walk_modules"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 8,
+  "source_lines": 311,
+  "bug_summary": "walk_modules_iter descends into every module instead of only packages, so walking a plain module (no __path__) raises AttributeError on mod.__path__.",
+  "fix_summary": "Descend only into packages: if hasattr(mod, \"__path__\"): (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "inspect.ispackage(module)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "scrapy/scrapy",
+    "url": "https://github.com/scrapy/scrapy",
+    "commit": "531bc329984701fcfa02993720382072f3a390d5",
+    "license": "BSD-3-Clause",
+    "stars": 65598,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "scrapy/__init__.py",
+      "scrapy/exceptions.py",
+      "scrapy/item.py",
+      "scrapy/utils/__init__.py",
+      "scrapy/utils/_datatypes.py",
+      "scrapy/utils/misc.py",
+      "scrapy/utils/trackref.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/test_utils_misc/__init__.py",
+      "tests/test_utils_misc/test_walk_modules/__init__.py",
+      "tests/test_utils_misc/test_walk_modules/mod/__init__.py",
+      "tests/test_utils_misc/test_walk_modules/mod/mod0.py",
+      "tests/test_utils_misc/test_walk_modules/mod1.py"
+    ]
+  }
+}

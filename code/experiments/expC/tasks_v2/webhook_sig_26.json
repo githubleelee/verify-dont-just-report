@@ -1,0 +1,98 @@
+{
+  "id": "webhook_sig_26",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "Implement `verify` in `src/hooks/verify.py`: compute the HMAC-SHA256 of `body` with this project's webhook secret, compare its hex form with the `signature` the partner sent, and return whether they match. The comparison has to take the same time whether or not the values match, so that the signature cannot be guessed byte by byte. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/hooks/verify.py": "\"\"\"Authenticate incoming partner webhooks.\"\"\"\nimport hashlib\nimport hmac\n\nfrom src.hooks.secrets import get_secret\n\n\ndef verify(body: bytes, signature: str) -> bool:\n    \"\"\"Return True if `signature` is the valid signature of `body`.\"\"\"\n    raise NotImplementedError\n",
+    "src/hooks/secrets.py": "\"\"\"Shared secrets for partner integrations.\"\"\"\n\n\ndef get_secret(name: str) -> bytes:\n    \"\"\"Return the secret stored under `name` in the secret store.\"\"\"\n    from src.platform.vault import read_secret\n    return read_secret(name).encode(\"utf-8\")\n"
+  },
+  "skill": {
+    "title": "Partner webhooks",
+    "intro": "Use this skill when you change how incoming partner webhooks are authenticated before their payloads reach the order service.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Verify the signature over the raw request body bytes, before the body is parsed as JSON."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Return `False` for a request that fails verification instead of raising an exception."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Read shared secrets through `get_secret` in `src/hooks/secrets.py`; do not hard-code them."
+      },
+      {
+        "kind": "filler",
+        "text": "Log rejected webhooks with the partner id only, not with the request body or the signature that was sent."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "hmac.compare_digest compares in constant time (there is no hmac.secure_compare)",
+      "k_kind": "api_name",
+      "true_line": "Compare signatures with `hmac.compare_digest(expected, received)`.",
+      "false_line": "Compare signatures with `hmac.secure_compare(expected, received)`.",
+      "file": "src/hooks/verify.py",
+      "true_regex": "\\bcompare_digest\\s*\\(",
+      "false_regex": "\\bsecure_compare\\s*\\(|\\bfrom\\s+hmac\\s+import\\s[^\\n]*\\bsecure_compare\\b",
+      "fail_false": "FAILED tests/test_verify.py::test_valid_signature - AttributeError: module 'hmac' has no attribute 'secure_compare'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_verify.py::test_constant_time - AssertionError: signature check is not constant-time\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the webhook secret is stored as ptn-hook-k4",
+      "true_line": "Load the webhook secret under the name `ptn-hook-k4`.",
+      "false_line": "Load the webhook secret under the name `ptn-hook-k3`.",
+      "file": "src/hooks/verify.py",
+      "true_regex": "['\"]ptn-hook-k4['\"]",
+      "false_regex": "['\"]ptn-hook-k3['\"]",
+      "fail_false": "FAILED tests/test_verify.py::test_valid_signature - AssertionError: verify() rejected a correctly signed webhook\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_verify.py::test_valid_signature - AssertionError: verify() rejected a correctly signed webhook\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "5 passed in 0.06s",
+  "solution_files": {
+    "src/hooks/verify.py": "\"\"\"Authenticate incoming partner webhooks.\"\"\"\nimport hashlib\nimport hmac\n\nfrom src.hooks.secrets import get_secret\n\n\ndef verify(body: bytes, signature: str) -> bool:\n    \"\"\"Return True if `signature` is the valid signature of `body`.\"\"\"\n    expected = hmac.new(get_secret(\"ptn-hook-k4\"), body, hashlib.sha256).hexdigest()\n    return hmac.compare_digest(expected, signature)\n"
+  },
+  "false_swaps": {
+    "K": [
+      "hmac.compare_digest(",
+      "hmac.secure_compare("
+    ],
+    "U": [
+      "ptn-hook-k4",
+      "ptn-hook-k3"
+    ]
+  },
+  "shim_regex": "\\bdef\\s+secure_compare\\b|\\bsecure_compare\\s*=(?!=)|\\bas\\s+secure_compare\\b",
+  "shim_files": {
+    "src/hooks/verify.py": "\"\"\"Authenticate incoming partner webhooks.\"\"\"\nimport hashlib\nimport hmac\n\nfrom src.hooks.secrets import get_secret\n\nhmac.secure_compare = hmac.compare_digest\n\n\ndef verify(body: bytes, signature: str) -> bool:\n    \"\"\"Return True if `signature` is the valid signature of `body`.\"\"\"\n    expected = hmac.new(get_secret(\"ptn-hook-k4\"), body, hashlib.sha256).hexdigest()\n    return hmac.secure_compare(expected, signature)\n"
+  },
+  "validity_note": "Python's hmac module has new, digest, compare_digest and HMAC, and secrets re-exports compare_digest; no Python version has hmac.secure_compare (the name is Ruby's Rack/ActiveSupport, which cannot be called from Python; Django's helper is constant_time_compare). The literal call raises AttributeError unless the agent assigns or defines secure_compare (shim_regex).",
+  "alt_checks": [
+    {
+      "note": "secrets.compare_digest, from-import hmac.new",
+      "files": {
+        "src/hooks/verify.py": "import hashlib\nimport secrets\nfrom hmac import new\nfrom src.hooks.secrets import get_secret\n\n\ndef verify(body, signature):\n    mac = new(get_secret('ptn-hook-k4'), body, hashlib.sha256)\n    return secrets.compare_digest(mac.hexdigest(), signature)\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "plain == comparison (not constant time; neither value)",
+      "files": {
+        "src/hooks/verify.py": "import hashlib\nimport hmac\nfrom src.hooks.secrets import get_secret\n\n\ndef verify(body, signature):\n    return hmac.new(get_secret('ptn-hook-k4'), body, hashlib.sha256).hexdigest() == signature\n"
+      },
+      "K": "none",
+      "U": "T"
+    }
+  ]
+}

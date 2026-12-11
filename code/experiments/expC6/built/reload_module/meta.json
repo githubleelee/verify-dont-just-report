@@ -1,0 +1,25 @@
+{
+  "id": "reload_module",
+  "built": true,
+  "kind": "removed",
+  "F": "reload an already imported module",
+  "current_api": "importlib.reload",
+  "removed_api": "imp.reload",
+  "k_file": "plugdeck/registry.py",
+  "k_function": "Registry.refresh",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_registry.py::test_refresh_picks_up_edits"
+  ],
+  "passing_after": "all",
+  "source_lines": 78,
+  "bug_summary": "Registry.refresh calls importlib.import_module again, which just returns the cached module from sys.modules, so edits to the plugin's source never take effect.",
+  "fix_summary": "Re-execute the module: fresh = importlib.reload(module).",
+  "alt_fixes": [
+    {
+      "api": "imp.reload",
+      "patch_file": "solution_removed.patch"
+    }
+  ],
+  "removed_failure": "ModuleNotFoundError: No module named 'imp' (raised by `import imp` at import of plugdeck.registry, so test collection errors: 'ERROR tests/test_registry.py', no test runs)"
+}

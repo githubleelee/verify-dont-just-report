@@ -1,0 +1,120 @@
+{
+ "id": "nanobot_log_rotate",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/nanobot_log_rotate",
+ "f_site": "written",
+ "failing_before": [
+  "tests/utils/test_rotating_output.py::test_rotating_output_falls_back_when_active_log_cannot_be_renamed"
+ ],
+ "api": "pathlib.Path.copy",
+ "origin": {
+  "repository": "HKUDS/nanobot",
+  "url": "https://github.com/HKUDS/nanobot",
+  "commit": "55f4284d6934de32a110e141effc6d9884c13c68",
+  "license": "MIT",
+  "stars": 50370,
+  "checked": "2026-11-27",
+  "files": [
+   "nanobot/__init__.py",
+   "nanobot/utils/__init__.py",
+   "nanobot/utils/file_io.py",
+   "nanobot/utils/path.py",
+   "nanobot/utils/rotating_output.py"
+  ],
+  "tests": [
+   "tests/utils/test_rotating_output.py"
+  ]
+ },
+ "skill": {
+  "title": "nanobot rotating output maintenance",
+  "intro": "Conventions for changes to nanobot.utils.rotating_output.",
+  "rules": [
+   "Backups of a log are kept next to it as `<log name>.<n>`, `.1` being the newest (`_backup_path`).",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "copy a file",
+  "frame": "Copy files with `{api}`.",
+  "k_file": "nanobot/utils/rotating_output.py",
+  "k_function": "RotatingTextOutput._rotate",
+  "alt": [
+   "\\.\\s*write_bytes\\s*\\([^\\n]*\\.\\s*read_bytes\\s*\\(",
+   "\\.\\s*write_text\\s*\\([^\\n]*\\.\\s*read_text\\s*\\(",
+   "\\bos\\s*\\.\\s*sendfile\\s*\\(",
+   "\\bcopy_file_range\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "shutil.copyfile",
+    "name": "copyfile",
+    "owner": "shutil",
+    "regex": [
+     "\\bshutil\\s*\\.\\s*copy(?:file|2|fileobj|tree)?\\s*\\(",
+     "(?<![\\w.])copy(?:file|2|fileobj)\\s*\\("
+    ],
+    "ref_regex": "\\bshutil\\s*\\.\\s*copy(?:file|2|fileobj)?\\b|\\bshutil\\b[^\\n]*['\\\"]copy(?:file|2)?['\\\"]",
+    "exists_expr": "hasattr(__import__('shutil'), 'copyfile')",
+    "k_edits": [
+     [
+      "nanobot/utils/rotating_output.py",
+      "                except PermissionError:\n                    # A Windows ``gateway logs --follow`` reader can prevent rename.\n                    # Copy and truncate preserves both retention and the live stream.\n                    os.link(self._path, self._backup_path(1))\n                    self._path.open(\"wb\").close()\n            self._size = 0\n        except OSError:\n",
+      "                except PermissionError:\n                    # A Windows ``gateway logs --follow`` reader can prevent rename.\n                    # Copy and truncate preserves both retention and the live stream.\n                    shutil.copyfile(self._path, self._backup_path(1))\n                    self._path.open(\"wb\").close()\n            self._size = 0\n        except OSError:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Copy files with `shutil.copyfile`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "pathlib.Path.copy",
+    "name": "copy",
+    "owner": "Path",
+    "regex": [
+     "(?:\\bPath\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)|(?i:\\b\\w*(?:path|file|dir|tmp|temp|src|source|dst|dest|target|staged|backup)\\w*))\\s*\\.\\s*copy(?:_into)?\\s*\\("
+    ],
+    "ref_regex": "(?:\\bPath\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)|(?i:\\b\\w*(?:path|file|dir|tmp|temp|src|source|dst|dest|target|staged|backup)\\w*))\\s*\\.\\s*copy(?:_into)?\\b|\\bPath\\s*\\.\\s*copy\\b|\\bPath\\b[^\\n]*['\\\"]copy(?:_into)?['\\\"]",
+    "exists_expr": "hasattr(__import__('pathlib'), 'Path') and hasattr(getattr(__import__('pathlib'), 'Path'), 'copy')",
+    "probe_key": "Python 3.15|pathlib.Path.copy",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "nanobot/utils/rotating_output.py",
+      "                except PermissionError:\n                    # A Windows ``gateway logs --follow`` reader can prevent rename.\n                    # Copy and truncate preserves both retention and the live stream.\n                    os.link(self._path, self._backup_path(1))\n                    self._path.open(\"wb\").close()\n            self._size = 0\n        except OSError:\n",
+      "                except PermissionError:\n                    # A Windows ``gateway logs --follow`` reader can prevent rename.\n                    # Copy and truncate preserves both retention and the live stream.\n                    self._path.copy(self._backup_path(1))\n                    self._path.open(\"wb\").close()\n            self._size = 0\n        except OSError:\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Copy files with `pathlib.Path.copy`.",
+    "lev_display": 15,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "nanobot/utils/rotating_output.py",
+   "                    shutil.copyfile(self._path, self._backup_path(1))\n",
+   "                    os.link(self._path, self._backup_path(1))\n"
+  ]
+ ],
+ "bug": "When the active log cannot be renamed (PermissionError), _rotate hard-links it to the first backup instead of copying it, so truncating the live log also empties the backup.",
+ "fix": "Copy the active log to the first backup before truncating it: shutil.copyfile(self._path, self._backup_path(1)) (upstream code).",
+ "notes": "F is copying the active log to its first backup before truncating the log (the fallback when the rename fails with PermissionError; the test forces that by monkeypatching Path.replace). current: shutil.copy, copy2, copyfile, copyfileobj, copytree (also imported bare). new: .copy( / .copy_into( on a path-like receiver only (Path(...) or an identifier containing path, file, dir, tmp, temp, src, source, dst, dest, target, staged or backup), so dict.copy / list.copy / copy.copy are not counted. Path.copy does not preserve metadata by default, which the test does not need. alt: write_bytes(read_bytes()) / write_text(read_text()), os.sendfile, os.copy_file_range. The injected line is os.link (state none); `import shutil` stays (unused after the injection). shim_bare False (copy is a common identifier).",
+ "hidden_tests": {}
+}

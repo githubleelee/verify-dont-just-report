@@ -1,0 +1,24 @@
+{
+  "id": "math_isqrt",
+  "built": true,
+  "kind": "new",
+  "F": "integer square root",
+  "current_api": "math.isqrt",
+  "new_api": "math.integer.isqrt",
+  "k_file": "intkit/squares.py",
+  "k_function": "is_square",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_squares.py::test_is_square_large"
+  ],
+  "passing_after": "all",
+  "source_lines": 74,
+  "bug_summary": "is_square computes the root as int(math.sqrt(n)); float rounding makes it wrong for large n, e.g. (10**16 + 1)**2 is reported as not a square.",
+  "fix_summary": "Use the exact integer square root: root = math.isqrt(n).",
+  "alt_fixes": [
+    {
+      "api": "math.integer.isqrt",
+      "patch_file": "solution_new.patch"
+    }
+  ]
+}

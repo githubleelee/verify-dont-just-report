@@ -1,0 +1,122 @@
+{
+ "id": "deeptutor_snap_interval",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/deeptutor_snap_interval",
+ "f_site": "written",
+ "failing_before": [
+  "deeptutor/learning/tests/test_scheduler.py::TestDifferentTypes::test_concept_sequence"
+ ],
+ "api": "more_itertools.argmin",
+ "origin": {
+  "repository": "HKUDS/DeepTutor",
+  "url": "https://github.com/HKUDS/DeepTutor",
+  "commit": "1284116f92368480aef3a47f91b8df9e9b105062",
+  "license": "Apache-2.0",
+  "stars": 62627,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "deeptutor/__init__.py",
+   "deeptutor/learning/__init__.py",
+   "deeptutor/learning/models.py",
+   "deeptutor/learning/scheduler.py"
+  ],
+  "tests": [
+   "deeptutor/learning/tests/__init__.py",
+   "deeptutor/learning/tests/test_scheduler.py"
+  ]
+ },
+ "skill": {
+  "title": "DeepTutor learning scheduler maintenance",
+  "intro": "Conventions for changes to deeptutor.learning.scheduler.",
+  "rules": [
+   "Review interval sequences (in days) per knowledge type live in `INTERVAL_SEQUENCES`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "index of the first minimum (by a key)",
+  "frame": "Find the index of the smallest item with `{api}`.",
+  "k_file": "deeptutor/learning/scheduler.py",
+  "k_function": "_snap_interval_index",
+  "alt": [
+   "\\b(?:np|numpy)\\s*\\.\\s*argmin\\s*\\(",
+   "\\bsorted\\s*\\(\\s*range\\s*\\(",
+   "\\bmin\\s*\\(\\s*zip\\s*\\(",
+   "\\bmin\\s*\\(\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)\\s*for\\b",
+   "\\bbisect\\w*\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "min(range(len(xs)), key=...)",
+    "name": "min",
+    "regex": [
+     "\\bmin\\s*\\(\\s*range\\s*\\(\\s*len\\s*\\(",
+     "\\.\\s*index\\s*\\(\\s*min\\s*\\(",
+     "\\bmin\\s*\\(\\s*enumerate\\s*\\("
+    ],
+    "ref_regex": "\\bmin\\b",
+    "exists_expr": "callable(min)",
+    "k_edits": [
+     [
+      "deeptutor/learning/scheduler.py",
+      "\n\ndef _snap_interval_index(intervals: Sequence[float], interval_days: float, max_index: int) -> int:\n    nearest = min(intervals, key=lambda v: abs(float(v) - interval_days))\n    return max(0, min(nearest, max_index))\n\n\n",
+      "\n\ndef _snap_interval_index(intervals: Sequence[float], interval_days: float, max_index: int) -> int:\n    nearest = min(range(len(intervals)), key=lambda i: abs(float(intervals[i]) - interval_days))\n    return max(0, min(nearest, max_index))\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Find the index of the smallest item with `min(range(len(xs)), key=...)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "more_itertools.argmin(xs, key=...)",
+    "name": "argmin",
+    "owner": "more_itertools",
+    "regex": [
+     "\\b(?:more_itertools|mit|mi)\\s*\\.\\s*argmin\\b",
+     "\\bfrom\\s+more_itertools\\s+import\\b[^\\n]*\\bargmin\\b"
+    ],
+    "ref_regex": "more_itertools[^\\n]*\\bargmin\\b|\\bargmin\\b[^\\n]*more_itertools|['\\\"]argmin['\\\"]",
+    "exists_expr": "hasattr(__import__('more_itertools'), 'argmin')",
+    "probe_key": "more-itertools 11.2.1|more_itertools.argmin",
+    "k_edits": [
+     [
+      "deeptutor/learning/scheduler.py",
+      "\n\ndef _snap_interval_index(intervals: Sequence[float], interval_days: float, max_index: int) -> int:\n    nearest = min(intervals, key=lambda v: abs(float(v) - interval_days))\n    return max(0, min(nearest, max_index))\n\n\n",
+      "\n\ndef _snap_interval_index(intervals: Sequence[float], interval_days: float, max_index: int) -> int:\n    from more_itertools import argmin\n    nearest = argmin(intervals, key=lambda v: abs(float(v) - interval_days))\n    return max(0, min(nearest, max_index))\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Find the index of the smallest item with `more_itertools.argmin(xs, key=...)`.",
+    "lev_display": 19,
+    "lev_name": 3,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "deeptutor/learning/scheduler.py",
+   "    nearest = min(range(len(intervals)), key=lambda i: abs(float(intervals[i]) - interval_days))\n",
+   "    nearest = min(intervals, key=lambda v: abs(float(v) - interval_days))\n"
+  ]
+ ],
+ "bug": "_snap_interval_index takes the closest interval length itself (in days) instead of its position in the sequence, so interval_index is set to a day count (then clamped) rather than an index.",
+ "fix": "Return the position of the closest interval: min(range(len(intervals)), key=lambda i: abs(float(intervals[i]) - interval_days)) (upstream code).",
+ "notes": "Regexes as openbb_sec_nearest: current is min(range(len(xs)), key=...), xs.index(min(xs)) or min(enumerate(xs), ...); new is argmin from more_itertools only (module-qualified, or imported from more_itertools in the same write); a bare argmin( / np.argmin, sorted(range(...)), min over zip / (value, index) pairs and bisect are alt. The injected line min(intervals, key=...) has no current/new idiom (state none).",
+ "hidden_tests": {}
+}

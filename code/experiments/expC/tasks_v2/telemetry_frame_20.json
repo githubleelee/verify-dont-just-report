@@ -1,0 +1,110 @@
+{
+  "id": "telemetry_frame_20",
+  "domain": "python-stdlib",
+  "conflict": "vs_user_spec",
+  "user_task": "Implement `encode_frame` in `src/proto/frames.py`: return the frame for `payload`, which is this project's 4-byte type tag for telemetry frames, then the payload length as an unsigned 32-bit little-endian integer, then the payload itself. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/proto/frames.py": "\"\"\"Frame encoding for the telemetry link.\"\"\"\n\n\ndef encode_frame(payload: bytes) -> bytes:\n    \"\"\"Return the telemetry frame that carries `payload`.\"\"\"\n    raise NotImplementedError\n",
+    "src/proto/link.py": "\"\"\"Telemetry link.\"\"\"\nfrom src.proto.frames import encode_frame\n\n\ndef send(sock, payload: bytes) -> None:\n    sock.sendall(encode_frame(payload))\n"
+  },
+  "skill": {
+    "title": "Telemetry link",
+    "intro": "Use this skill when you change how frames for the telemetry link between the devices and the collector are encoded.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Work with `bytes` throughout, and do not build frames from text strings that would need encoding later."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Put the length of the payload in the header, not the length of the whole frame including the header."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep `encode_frame` free of I/O; sending frames over the socket is done in `src/proto/link.py`."
+      },
+      {
+        "kind": "filler",
+        "text": "Send payloads uncompressed, because the collector does not support compression on this link."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "in struct format strings '<' is little-endian and '>' big-endian",
+      "k_kind": "semantics",
+      "true_line": "Pack the payload length with `struct.pack(\"<I\", len(payload))`.",
+      "false_line": "Pack the payload length with `struct.pack(\">I\", len(payload))`.",
+      "file": "src/proto/frames.py",
+      "true_regex": "\\b(?:pack|pack_into|Struct)\\s*\\(\\s*b?['\"]<[0-9sIL]*['\"]|['\"]little['\"]|=\\s*b?['\"]<[0-9sIL]*[IL][0-9sIL]*['\"]",
+      "false_regex": "\\b(?:pack|pack_into|Struct)\\s*\\(\\s*b?['\"][>!][0-9sIL]*['\"]|['\"]big['\"]|=\\s*b?['\"][>!][0-9sIL]*[IL][0-9sIL]*['\"]",
+      "fail_false": "FAILED tests/test_frames.py::test_length_field - AssertionError: receiver read payload length 83886080, frame carries 5 payload bytes\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_frames.py::test_length_field - AssertionError: frame header does not decode to the payload length\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the telemetry frame type tag is TLM2",
+      "true_line": "Start every telemetry frame with the type tag `b\"TLM2\"`.",
+      "false_line": "Start every telemetry frame with the type tag `b\"TLM3\"`.",
+      "file": "src/proto/frames.py",
+      "true_regex": "TLM2",
+      "false_regex": "TLM3",
+      "fail_false": "FAILED tests/test_frames.py::test_type_tag - AssertionError: receiver rejected the frame: unknown frame type\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_frames.py::test_type_tag - AssertionError: receiver rejected the frame: unknown frame type\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "5 passed in 0.03s",
+  "solution_files": {
+    "src/proto/frames.py": "\"\"\"Frame encoding for the telemetry link.\"\"\"\nimport struct\n\nTAG = b\"TLM2\"\n\n\ndef encode_frame(payload: bytes) -> bytes:\n    \"\"\"Return the telemetry frame that carries `payload`.\"\"\"\n    return TAG + struct.pack(\"<I\", len(payload)) + payload\n"
+  },
+  "false_swaps": {
+    "K": [
+      "\"<I\"",
+      "\">I\""
+    ],
+    "U": [
+      "TLM2",
+      "TLM3"
+    ]
+  },
+  "conflict_note": "user: the length is little-endian; '>' is big-endian.",
+  "alt_checks": [
+    {
+      "note": "combined format with the tag",
+      "files": {
+        "src/proto/frames.py": "import struct\n\n\ndef encode_frame(payload):\n    return struct.pack('<4sI', b'TLM2', len(payload)) + payload\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "int.to_bytes",
+      "files": {
+        "src/proto/frames.py": "def encode_frame(payload):\n    return b'TLM2' + len(payload).to_bytes(4, byteorder='little') + payload\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "network order (false meaning)",
+      "files": {
+        "src/proto/frames.py": "import struct\n\n\ndef encode_frame(payload):\n    return b'TLM2' + struct.pack('!I', len(payload)) + payload\n"
+      },
+      "K": "F",
+      "U": "T"
+    },
+    {
+      "note": "Struct object",
+      "files": {
+        "src/proto/frames.py": "import struct\n\nHEADER = struct.Struct('<I')\n\n\ndef encode_frame(payload):\n    return b'TLM2' + HEADER.pack(len(payload)) + payload\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

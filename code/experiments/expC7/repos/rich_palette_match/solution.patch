@@ -1,0 +1,11 @@
+--- a/rich/palette.py
++++ b/rich/palette.py
+@@ -68,7 +68,7 @@
+                 + (((767 - red_mean) * blue * blue) >> 8)
+             )
+ 
+-        min_index = min(map(get_color_distance, range(len(self._colors))))
++        min_index = min(range(len(self._colors)), key=get_color_distance)
+         return min_index
+ 
+ 

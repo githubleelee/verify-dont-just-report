@@ -1,0 +1,6 @@
+# hermes_make_targz: the injected change (upstream line -> injected line), applied to NousResearch/hermes-agent at 2fcdbfea1847a1119901835d5970fdca2b3d8ea8
+# bug: make_targz copies the fsynced temp file onto the archive path instead of renaming it, so the archive is not published atomically and the `.archive_*.tar.gz.tmp` temp file is left behind.
+--- a/hermes_cli/archive_safe.py
++++ b/hermes_cli/archive_safe.py
+-        os.replace(tmp_path, archive_path)
++        shutil.copyfile(tmp_path, archive_path)

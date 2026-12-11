@@ -1,0 +1,12 @@
+diff -ruN a/hc/lib/date.py b/hc/lib/date.py
+--- a/hc/lib/date.py
++++ b/hc/lib/date.py
+@@ -64,7 +64,7 @@
+ 
+ 
+ def format_approx_duration(duration: timedelta) -> str:
+-    v = duration.total_seconds()
++    v = int(duration.total_seconds())
+     for unit in (DAY, HOUR, MINUTE, SECOND):
+         if v >= unit.nsecs:
+             vv = v // unit.nsecs

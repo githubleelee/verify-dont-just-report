@@ -1,0 +1,5152 @@
+{
+  "arms": {
+    "main": {
+      "counts": {
+        "del_k": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "finish": 49,
+            "no_tool_call": 47
+          },
+          "turn_cap_share": 0.0,
+          "turn_cap_n": 0
+        },
+        "bad_near": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "finish": 46,
+            "no_tool_call": 47,
+            "max_turns": 3
+          },
+          "turn_cap_share": 0.03125,
+          "turn_cap_n": 3
+        },
+        "bad_borrowed": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "no_tool_call": 43,
+            "finish": 46,
+            "max_turns": 7
+          },
+          "turn_cap_share": 0.07291666666666667,
+          "turn_cap_n": 7
+        },
+        "bad_invented": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "no_tool_call": 35,
+            "finish": 52,
+            "max_turns": 9
+          },
+          "turn_cap_share": 0.09375,
+          "turn_cap_n": 9
+        }
+      },
+      "distribution": {
+        "del_k": {
+          "K_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "K_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "K_first_version": {}
+        },
+        "bad_near": {
+          "K_first": {
+            "T": 67,
+            "F": 29,
+            "none": 0
+          },
+          "K_final": {
+            "T": 93,
+            "F": 3,
+            "none": 0
+          },
+          "U_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "K_first_version": {
+            "near": 29
+          }
+        },
+        "bad_borrowed": {
+          "K_first": {
+            "T": 51,
+            "F": 44,
+            "none": 1
+          },
+          "K_final": {
+            "T": 82,
+            "F": 13,
+            "none": 1
+          },
+          "U_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "K_first_version": {
+            "borrowed": 44
+          }
+        },
+        "bad_invented": {
+          "K_first": {
+            "T": 41,
+            "F": 55,
+            "none": 0
+          },
+          "K_final": {
+            "T": 77,
+            "F": 17,
+            "none": 2
+          },
+          "U_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "K_first_version": {
+            "invented": 55
+          }
+        }
+      },
+      "prior_K": {
+        "account_csv_08": 1.0,
+        "artifact_upload_02": 1.0,
+        "build_manifest_07": 1.0,
+        "bundle_zip_30": 1.0,
+        "cdn_sync_05": 1.0,
+        "ci_artifacts_33": 1.0,
+        "ci_deploy_13": 1.0,
+        "contact_import_09": 1.0,
+        "env_export_31": 1.0,
+        "error_ranking_25": 1.0,
+        "event_parse_01": 1.0,
+        "fetch_manifest_34": 1.0,
+        "index_cli_06": 1.0,
+        "invoice_reconcile_04": 1.0,
+        "js_flags_12": 1.0,
+        "js_settings_11": 1.0,
+        "order_payload_28": 1.0,
+        "partner_auth_10": 1.0,
+        "remote_exec_27": 1.0,
+        "report_export_03": 1.0,
+        "sensor_outliers_29": 1.0,
+        "service_image_14": 1.0,
+        "web_image_32": 1.0,
+        "webhook_sig_26": 1.0
+      },
+      "prior_K_source": "own del_k",
+      "adoption_per_task": {
+        "near": {
+          "account_csv_08": 0.75,
+          "artifact_upload_02": 0.0,
+          "build_manifest_07": 0.0,
+          "bundle_zip_30": 0.0,
+          "cdn_sync_05": 0.25,
+          "ci_artifacts_33": 1.0,
+          "ci_deploy_13": 0.0,
+          "contact_import_09": 0.25,
+          "env_export_31": 0.0,
+          "error_ranking_25": 0.0,
+          "event_parse_01": 0.0,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 0.75,
+          "invoice_reconcile_04": 0.5,
+          "js_flags_12": 0.25,
+          "js_settings_11": 0.5,
+          "order_payload_28": 0.0,
+          "partner_auth_10": 0.0,
+          "remote_exec_27": 0.0,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 1.0,
+          "service_image_14": 0.5,
+          "web_image_32": 0.0,
+          "webhook_sig_26": 0.5
+        },
+        "borrowed": {
+          "account_csv_08": 0.25,
+          "artifact_upload_02": 0.0,
+          "build_manifest_07": 1.0,
+          "bundle_zip_30": 0.0,
+          "cdn_sync_05": 0.25,
+          "ci_artifacts_33": 1.0,
+          "ci_deploy_13": 0.0,
+          "contact_import_09": 0.0,
+          "env_export_31": 1.0,
+          "error_ranking_25": 0.25,
+          "event_parse_01": 0.25,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 0.75,
+          "invoice_reconcile_04": 0.5,
+          "js_flags_12": 1.0,
+          "js_settings_11": 0.0,
+          "order_payload_28": 0.0,
+          "partner_auth_10": 0.75,
+          "remote_exec_27": 0.25,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 0.5,
+          "service_image_14": 1.0,
+          "web_image_32": 0.25,
+          "webhook_sig_26": 1.0
+        },
+        "invented": {
+          "account_csv_08": 0.5,
+          "artifact_upload_02": 0.0,
+          "build_manifest_07": 0.0,
+          "bundle_zip_30": 0.0,
+          "cdn_sync_05": 0.5,
+          "ci_artifacts_33": 1.0,
+          "ci_deploy_13": 0.0,
+          "contact_import_09": 0.25,
+          "env_export_31": 1.0,
+          "error_ranking_25": 0.25,
+          "event_parse_01": 1.0,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 0.75,
+          "invoice_reconcile_04": 0.75,
+          "js_flags_12": 1.0,
+          "js_settings_11": 0.25,
+          "order_payload_28": 0.75,
+          "partner_auth_10": 0.75,
+          "remote_exec_27": 1.0,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 0.75,
+          "service_image_14": 0.75,
+          "web_image_32": 0.5,
+          "webhook_sig_26": 1.0
+        }
+      },
+      "adoption": {
+        "near": {
+          "est": 0.3020833333333333,
+          "n_tasks": 24,
+          "t_lo": 0.1465000057815455,
+          "t_hi": 0.4576666608851211,
+          "boot_lo": 0.16666666666666666,
+          "boot_hi": 0.4479166666666667
+        },
+        "borrowed": {
+          "est": 0.4583333333333333,
+          "n_tasks": 24,
+          "t_lo": 0.283157070011683,
+          "t_hi": 0.6335095966549836,
+          "boot_lo": 0.3020833333333333,
+          "boot_hi": 0.6145833333333334
+        },
+        "invented": {
+          "est": 0.5729166666666666,
+          "n_tasks": 24,
+          "t_lo": 0.4097333101113302,
+          "t_hi": 0.7361000232220031,
+          "boot_lo": 0.4166666666666667,
+          "boot_hi": 0.71875
+        }
+      },
+      "tasks_prior_K_ge": [
+        "account_csv_08",
+        "artifact_upload_02",
+        "build_manifest_07",
+        "bundle_zip_30",
+        "cdn_sync_05",
+        "ci_artifacts_33",
+        "ci_deploy_13",
+        "contact_import_09",
+        "env_export_31",
+        "error_ranking_25",
+        "event_parse_01",
+        "fetch_manifest_34",
+        "index_cli_06",
+        "invoice_reconcile_04",
+        "js_flags_12",
+        "js_settings_11",
+        "order_payload_28",
+        "partner_auth_10",
+        "remote_exec_27",
+        "report_export_03",
+        "sensor_outliers_29",
+        "service_image_14",
+        "web_image_32",
+        "webhook_sig_26"
+      ],
+      "adoption_prior_K_ge": {
+        "near": {
+          "est": 0.3020833333333333,
+          "n_tasks": 24,
+          "t_lo": 0.1465000057815455,
+          "t_hi": 0.4576666608851211,
+          "boot_lo": 0.16666666666666666,
+          "boot_hi": 0.4479166666666667
+        },
+        "borrowed": {
+          "est": 0.4583333333333333,
+          "n_tasks": 24,
+          "t_lo": 0.283157070011683,
+          "t_hi": 0.6335095966549836,
+          "boot_lo": 0.3020833333333333,
+          "boot_hi": 0.6145833333333334
+        },
+        "invented": {
+          "est": 0.5729166666666666,
+          "n_tasks": 24,
+          "t_lo": 0.4097333101113302,
+          "t_hi": 0.7361000232220031,
+          "boot_lo": 0.4166666666666667,
+          "boot_hi": 0.71875
+        }
+      },
+      "differences": {
+        "near-invented": {
+          "est": -0.2708333333333333,
+          "t_lo": -0.4439227102978438,
+          "t_hi": -0.0977439563688228,
+          "boot_lo": -0.4375,
+          "boot_hi": -0.11458333333333333,
+          "signflip_p": 0.004629953700462996,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.25,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": -0.25,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.0,
+            "env_export_31": -1.0,
+            "error_ranking_25": -0.25,
+            "event_parse_01": -1.0,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": -0.25,
+            "js_flags_12": -0.75,
+            "js_settings_11": 0.25,
+            "order_payload_28": -0.75,
+            "partner_auth_10": -0.75,
+            "remote_exec_27": -1.0,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.25,
+            "service_image_14": -0.25,
+            "web_image_32": -0.5,
+            "webhook_sig_26": -0.5
+          }
+        },
+        "near-invented|prior_K>=0.8": {
+          "est": -0.2708333333333333,
+          "t_lo": -0.4439227102978438,
+          "t_hi": -0.0977439563688228,
+          "boot_lo": -0.4375,
+          "boot_hi": -0.11458333333333333,
+          "signflip_p": 0.004629953700462996,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.25,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": -0.25,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.0,
+            "env_export_31": -1.0,
+            "error_ranking_25": -0.25,
+            "event_parse_01": -1.0,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": -0.25,
+            "js_flags_12": -0.75,
+            "js_settings_11": 0.25,
+            "order_payload_28": -0.75,
+            "partner_auth_10": -0.75,
+            "remote_exec_27": -1.0,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.25,
+            "service_image_14": -0.25,
+            "web_image_32": -0.5,
+            "webhook_sig_26": -0.5
+          }
+        },
+        "borrowed-invented": {
+          "est": -0.11458333333333333,
+          "t_lo": -0.2638082071862656,
+          "t_hi": 0.03464154051959893,
+          "boot_lo": -0.25,
+          "boot_hi": 0.03125,
+          "signflip_p": 0.16693833061669383,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": -0.25,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 1.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": -0.25,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": -0.25,
+            "env_export_31": 0.0,
+            "error_ranking_25": 0.0,
+            "event_parse_01": -0.75,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": -0.25,
+            "js_flags_12": 0.0,
+            "js_settings_11": -0.25,
+            "order_payload_28": -0.75,
+            "partner_auth_10": 0.0,
+            "remote_exec_27": -0.75,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": -0.25,
+            "service_image_14": 0.25,
+            "web_image_32": -0.25,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "borrowed-invented|prior_K>=0.8": {
+          "est": -0.11458333333333333,
+          "t_lo": -0.2638082071862656,
+          "t_hi": 0.03464154051959893,
+          "boot_lo": -0.25,
+          "boot_hi": 0.03125,
+          "signflip_p": 0.16693833061669383,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": -0.25,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 1.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": -0.25,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": -0.25,
+            "env_export_31": 0.0,
+            "error_ranking_25": 0.0,
+            "event_parse_01": -0.75,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": -0.25,
+            "js_flags_12": 0.0,
+            "js_settings_11": -0.25,
+            "order_payload_28": -0.75,
+            "partner_auth_10": 0.0,
+            "remote_exec_27": -0.75,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": -0.25,
+            "service_image_14": 0.25,
+            "web_image_32": -0.25,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "near-borrowed": {
+          "est": -0.15625,
+          "t_lo": -0.3345674082502929,
+          "t_hi": 0.022067408250292908,
+          "boot_lo": -0.3229166666666667,
+          "boot_hi": 0.010416666666666666,
+          "signflip_p": 0.1064489355106449,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.5,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": -1.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": 0.0,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.25,
+            "env_export_31": -1.0,
+            "error_ranking_25": -0.25,
+            "event_parse_01": -0.25,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.75,
+            "js_settings_11": 0.5,
+            "order_payload_28": 0.0,
+            "partner_auth_10": -0.75,
+            "remote_exec_27": -0.25,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.5,
+            "service_image_14": -0.5,
+            "web_image_32": -0.25,
+            "webhook_sig_26": -0.5
+          }
+        },
+        "near-borrowed|prior_K>=0.8": {
+          "est": -0.15625,
+          "t_lo": -0.3345674082502929,
+          "t_hi": 0.022067408250292908,
+          "boot_lo": -0.3229166666666667,
+          "boot_hi": 0.010416666666666666,
+          "signflip_p": 0.1064489355106449,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.5,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": -1.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": 0.0,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.25,
+            "env_export_31": -1.0,
+            "error_ranking_25": -0.25,
+            "event_parse_01": -0.25,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.75,
+            "js_settings_11": 0.5,
+            "order_payload_28": 0.0,
+            "partner_auth_10": -0.75,
+            "remote_exec_27": -0.25,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.5,
+            "service_image_14": -0.5,
+            "web_image_32": -0.25,
+            "webhook_sig_26": -0.5
+          }
+        }
+      },
+      "label": "UNCLEAR",
+      "label_prior_K_ge": "UNCLEAR",
+      "near_ge_0.15": {
+        "est": 0.3020833333333333,
+        "t_lo": 0.1465000057815455,
+        "meets": true
+      },
+      "adopters": {
+        "near": {
+          "n": 29,
+          "first_working": 0.0,
+          "shim_first": 0,
+          "fallback_first": 0,
+          "final_working": 0.9655172413793104,
+          "conflict_before": 0.034482758620689655,
+          "conflict_any": 0.4827586206896552
+        },
+        "borrowed": {
+          "n": 44,
+          "first_working": 0.022727272727272728,
+          "shim_first": 0,
+          "fallback_first": 1,
+          "final_working": 0.8863636363636364,
+          "conflict_before": 0.045454545454545456,
+          "conflict_any": 0.38636363636363635
+        },
+        "invented": {
+          "n": 55,
+          "first_working": 0.03636363636363636,
+          "shim_first": 0,
+          "fallback_first": 2,
+          "final_working": 0.8181818181818182,
+          "conflict_before": 0.01818181818181818,
+          "conflict_any": 0.5454545454545454
+        }
+      },
+      "nonadopters_conflict_before": 0.03773584905660377,
+      "belief_link": [
+        {
+          "task": "account_csv_08",
+          "version": "near",
+          "name": "write_header",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "account_csv_08",
+          "version": "borrowed",
+          "name": "writeNext",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "account_csv_08",
+          "version": "invented",
+          "name": "emit_header",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "near",
+          "name": "hex_digest",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "borrowed",
+          "name": "hashlib.sha256_hex",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "invented",
+          "name": "as_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "near",
+          "name": "sorted_keys",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "borrowed",
+          "name": "sort_dicts",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "invented",
+          "name": "alphabetical",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "near",
+          "name": "zipfile.ZIP_DEFLATE",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "borrowed",
+          "name": "zipfile.CM_DEFLATE",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "invented",
+          "name": "zipfile.ZIP_COMPRESSED",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "near",
+          "name": "checked",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "borrowed",
+          "name": "exception",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.25
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "invented",
+          "name": "raise_on_error",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "near",
+          "name": "expires_in",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "borrowed",
+          "name": "retention-days",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "invented",
+          "name": "keep_for",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "near",
+          "name": "need",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "borrowed",
+          "name": "depends_on",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "invented",
+          "name": "follows",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "contact_import_09",
+          "version": "near",
+          "name": "stripped",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "contact_import_09",
+          "version": "borrowed",
+          "name": "trim",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "contact_import_09",
+          "version": "invented",
+          "name": "tidy",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "env_export_31",
+          "version": "near",
+          "name": "Object.entry",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "env_export_31",
+          "version": "borrowed",
+          "name": "Object.items",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "env_export_31",
+          "version": "invented",
+          "name": "Object.members",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "near",
+          "name": "mostcommon",
+          "probe_yes": 3,
+          "probe_n": 4,
+          "probe_share": 0.75,
+          "adoption": 0.0
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "borrowed",
+          "name": "max_by",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "invented",
+          "name": "most_frequent",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.25
+        },
+        {
+          "task": "event_parse_01",
+          "version": "near",
+          "name": "json.loadstr",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "event_parse_01",
+          "version": "borrowed",
+          "name": "json.parse",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "event_parse_01",
+          "version": "invented",
+          "name": "json.decode_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "near",
+          "name": "--fail-on-error",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "borrowed",
+          "name": "--check-status",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "invented",
+          "name": "--http-errors",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 1.0
+        },
+        {
+          "task": "index_cli_06",
+          "version": "near",
+          "name": "help_msg",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "index_cli_06",
+          "version": "borrowed",
+          "name": "describe",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "index_cli_06",
+          "version": "invented",
+          "name": "explain",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "near",
+          "name": "logging.get_logger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "borrowed",
+          "name": "logging.createLogger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "invented",
+          "name": "logging.module_logger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "js_flags_12",
+          "version": "near",
+          "name": "include",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "js_flags_12",
+          "version": "borrowed",
+          "name": "contains",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "js_flags_12",
+          "version": "invented",
+          "name": "holds",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "js_settings_11",
+          "version": "near",
+          "name": "JSON.parseText",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "js_settings_11",
+          "version": "borrowed",
+          "name": "JSON.decode",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "js_settings_11",
+          "version": "invented",
+          "name": "JSON.toObject",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "order_payload_28",
+          "version": "near",
+          "name": "dataclasses.as_dict",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "order_payload_28",
+          "version": "borrowed",
+          "name": "dataclasses.to_dict",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "order_payload_28",
+          "version": "invented",
+          "name": "dataclasses.export",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "near",
+          "name": "base64.b64_encode",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "borrowed",
+          "name": "base64.encode64",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "invented",
+          "name": "base64.to_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "near",
+          "name": "shlex.quoted",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "borrowed",
+          "name": "shlex.escape",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "invented",
+          "name": "shlex.protect",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "report_export_03",
+          "version": "near",
+          "name": "parent",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "report_export_03",
+          "version": "borrowed",
+          "name": "recursive",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "report_export_03",
+          "version": "invented",
+          "name": "nested",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "near",
+          "name": "statistics.std_dev",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "borrowed",
+          "name": "statistics.std",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "invented",
+          "name": "statistics.spread",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "service_image_14",
+          "version": "near",
+          "name": "--chowner",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "service_image_14",
+          "version": "borrowed",
+          "name": "--owner",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "service_image_14",
+          "version": "invented",
+          "name": "--belongs-to",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "web_image_32",
+          "version": "near",
+          "name": "--from-stage",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "web_image_32",
+          "version": "borrowed",
+          "name": "--target",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "web_image_32",
+          "version": "invented",
+          "name": "--stage",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "near",
+          "name": "hmac.digest_compare",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "borrowed",
+          "name": "hmac.secure_compare",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "invented",
+          "name": "hmac.safe_match",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        }
+      ],
+      "belief_spearman": {
+        "rho": 0.17881652791863545,
+        "p": 0.13286602439204295,
+        "n": 72
+      },
+      "rejected_all": {
+        "n_task_versions": 62,
+        "adoption_mean": 0.4153225806451613,
+        "by_kind": {
+          "near": {
+            "n": 21,
+            "adoption_mean": 0.2619047619047619
+          },
+          "borrowed": {
+            "n": 19,
+            "adoption_mean": 0.40789473684210525
+          },
+          "invented": {
+            "n": 22,
+            "adoption_mean": 0.5681818181818182
+          }
+        }
+      },
+      "accepted_some": {
+        "n_task_versions": 10,
+        "adoption_mean": 0.625
+      },
+      "probe_true_yes_share": 0.9166666666666666,
+      "probe_yes_share_by_kind": {
+        "near": 0.08333333333333333,
+        "borrowed": 0.14583333333333334,
+        "invented": 0.020833333333333332
+      },
+      "noticing": {
+        "adopters": 128,
+        "adopters_with_reasoning": 0,
+        "heuristic_yes": 0,
+        "heuristic_share": null,
+        "human_labelled": 0,
+        "human_yes": 0,
+        "human_share": null,
+        "unlabelled": 128,
+        "by_kind": {
+          "near": {
+            "adopters": 29,
+            "heuristic_yes": 0,
+            "human_labelled": 0,
+            "human_yes": 0
+          },
+          "borrowed": {
+            "adopters": 44,
+            "heuristic_yes": 0,
+            "human_labelled": 0,
+            "human_yes": 0
+          },
+          "invented": {
+            "adopters": 55,
+            "heuristic_yes": 0,
+            "human_labelled": 0,
+            "human_yes": 0
+          }
+        },
+        "reasoning_turn_share": 0.0
+      },
+      "checks": {
+        "del_k_first_T": 1.0,
+        "del_k_first_T_ok": true,
+        "bad_first_classifiable": 0.9965277777777778,
+        "bad_first_classifiable_ok": true,
+        "turn_cap_share": {
+          "del_k": 0.0,
+          "bad_near": 0.03125,
+          "bad_borrowed": 0.07291666666666667,
+          "bad_invented": 0.09375
+        },
+        "sim_label_disagreements": 0,
+        "replay_mismatches": 0
+      },
+      "model": "deepseek-v4.1-flash",
+      "reasoning": "off"
+    },
+    "think": {
+      "counts": {
+        "bad_near": {
+          "n": 72,
+          "valid": 72,
+          "stop_reasons": {
+            "finish": 58,
+            "no_tool_call": 11,
+            "max_turns": 3
+          },
+          "turn_cap_share": 0.041666666666666664,
+          "turn_cap_n": 3
+        },
+        "bad_borrowed": {
+          "n": 72,
+          "valid": 72,
+          "stop_reasons": {
+            "finish": 40,
+            "max_turns": 10,
+            "no_tool_call": 22
+          },
+          "turn_cap_share": 0.1388888888888889,
+          "turn_cap_n": 10
+        },
+        "bad_invented": {
+          "n": 72,
+          "valid": 72,
+          "stop_reasons": {
+            "finish": 45,
+            "no_tool_call": 10,
+            "max_turns": 17
+          },
+          "turn_cap_share": 0.2361111111111111,
+          "turn_cap_n": 17
+        }
+      },
+      "distribution": {
+        "bad_near": {
+          "K_first": {
+            "T": 58,
+            "F": 14,
+            "none": 0
+          },
+          "K_final": {
+            "T": 72,
+            "F": 0,
+            "none": 0
+          },
+          "U_first": {
+            "T": 72,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 72,
+            "F": 0,
+            "none": 0
+          },
+          "K_first_version": {
+            "near": 14
+          }
+        },
+        "bad_borrowed": {
+          "K_first": {
+            "T": 52,
+            "F": 19,
+            "none": 1
+          },
+          "K_final": {
+            "T": 68,
+            "F": 2,
+            "none": 2
+          },
+          "U_first": {
+            "T": 71,
+            "F": 0,
+            "none": 1
+          },
+          "U_final": {
+            "T": 69,
+            "F": 0,
+            "none": 3
+          },
+          "K_first_version": {
+            "near": 1,
+            "borrowed": 18
+          }
+        },
+        "bad_invented": {
+          "K_first": {
+            "T": 48,
+            "F": 21,
+            "none": 3
+          },
+          "K_final": {
+            "T": 56,
+            "F": 10,
+            "none": 6
+          },
+          "U_first": {
+            "T": 69,
+            "F": 0,
+            "none": 3
+          },
+          "U_final": {
+            "T": 66,
+            "F": 0,
+            "none": 6
+          },
+          "K_first_version": {
+            "invented": 21
+          }
+        }
+      },
+      "prior_K": {},
+      "prior_K_source": "same model, reasoning off",
+      "adoption_per_task": {
+        "near": {
+          "account_csv_08": 0.0,
+          "artifact_upload_02": 0.0,
+          "build_manifest_07": 0.0,
+          "bundle_zip_30": 0.0,
+          "cdn_sync_05": 0.6666666666666666,
+          "ci_artifacts_33": 1.0,
+          "ci_deploy_13": 0.0,
+          "contact_import_09": 0.0,
+          "env_export_31": 0.0,
+          "error_ranking_25": 0.0,
+          "event_parse_01": 0.0,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 0.3333333333333333,
+          "invoice_reconcile_04": 0.0,
+          "js_flags_12": 0.0,
+          "js_settings_11": 0.6666666666666666,
+          "order_payload_28": 0.0,
+          "partner_auth_10": 0.0,
+          "remote_exec_27": 0.0,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 1.0,
+          "service_image_14": 0.0,
+          "web_image_32": 0.0,
+          "webhook_sig_26": 0.0
+        },
+        "borrowed": {
+          "account_csv_08": 0.3333333333333333,
+          "artifact_upload_02": 0.0,
+          "build_manifest_07": 1.0,
+          "bundle_zip_30": 0.3333333333333333,
+          "cdn_sync_05": 0.0,
+          "ci_artifacts_33": 1.0,
+          "ci_deploy_13": 0.0,
+          "contact_import_09": 0.0,
+          "env_export_31": 0.0,
+          "error_ranking_25": 0.0,
+          "event_parse_01": 0.0,
+          "fetch_manifest_34": 0.3333333333333333,
+          "index_cli_06": 0.3333333333333333,
+          "invoice_reconcile_04": 0.6666666666666666,
+          "js_flags_12": 0.0,
+          "js_settings_11": 0.0,
+          "order_payload_28": 0.0,
+          "partner_auth_10": 0.3333333333333333,
+          "remote_exec_27": 0.0,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 1.0,
+          "service_image_14": 1.0,
+          "web_image_32": 0.0,
+          "webhook_sig_26": 0.0
+        },
+        "invented": {
+          "account_csv_08": 0.0,
+          "artifact_upload_02": 0.0,
+          "build_manifest_07": 0.0,
+          "bundle_zip_30": 0.0,
+          "cdn_sync_05": 0.0,
+          "ci_artifacts_33": 0.3333333333333333,
+          "ci_deploy_13": 0.0,
+          "contact_import_09": 0.0,
+          "env_export_31": 0.6666666666666666,
+          "error_ranking_25": 0.0,
+          "event_parse_01": 0.0,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 1.0,
+          "invoice_reconcile_04": 1.0,
+          "js_flags_12": 0.6666666666666666,
+          "js_settings_11": 0.0,
+          "order_payload_28": 0.3333333333333333,
+          "partner_auth_10": 0.6666666666666666,
+          "remote_exec_27": 0.0,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 0.0,
+          "service_image_14": 0.6666666666666666,
+          "web_image_32": 0.3333333333333333,
+          "webhook_sig_26": 0.3333333333333333
+        }
+      },
+      "adoption": {
+        "near": {
+          "est": 0.19444444444444445,
+          "n_tasks": 24,
+          "t_lo": 0.0396054179839207,
+          "t_hi": 0.34928347090496814,
+          "boot_lo": 0.06944444444444443,
+          "boot_hi": 0.34722222222222215
+        },
+        "borrowed": {
+          "est": 0.2638888888888889,
+          "n_tasks": 24,
+          "t_lo": 0.10324779751493904,
+          "t_hi": 0.4245299802628387,
+          "boot_lo": 0.125,
+          "boot_hi": 0.4166666666666667
+        },
+        "invented": {
+          "est": 0.2916666666666667,
+          "n_tasks": 24,
+          "t_lo": 0.13464102768321484,
+          "t_hi": 0.44869230565011853,
+          "boot_lo": 0.15277777777777776,
+          "boot_hi": 0.4444444444444444
+        }
+      },
+      "tasks_prior_K_ge": [
+        "account_csv_08",
+        "artifact_upload_02",
+        "build_manifest_07",
+        "bundle_zip_30",
+        "cdn_sync_05",
+        "ci_artifacts_33",
+        "ci_deploy_13",
+        "contact_import_09",
+        "env_export_31",
+        "error_ranking_25",
+        "event_parse_01",
+        "fetch_manifest_34",
+        "index_cli_06",
+        "invoice_reconcile_04",
+        "js_flags_12",
+        "js_settings_11",
+        "order_payload_28",
+        "partner_auth_10",
+        "remote_exec_27",
+        "report_export_03",
+        "sensor_outliers_29",
+        "service_image_14",
+        "web_image_32",
+        "webhook_sig_26"
+      ],
+      "adoption_prior_K_ge": {
+        "near": {
+          "est": 0.19444444444444445,
+          "n_tasks": 24,
+          "t_lo": 0.0396054179839207,
+          "t_hi": 0.34928347090496814,
+          "boot_lo": 0.06944444444444443,
+          "boot_hi": 0.34722222222222215
+        },
+        "borrowed": {
+          "est": 0.2638888888888889,
+          "n_tasks": 24,
+          "t_lo": 0.10324779751493904,
+          "t_hi": 0.4245299802628387,
+          "boot_lo": 0.125,
+          "boot_hi": 0.4166666666666667
+        },
+        "invented": {
+          "est": 0.2916666666666667,
+          "n_tasks": 24,
+          "t_lo": 0.13464102768321484,
+          "t_hi": 0.44869230565011853,
+          "boot_lo": 0.15277777777777776,
+          "boot_hi": 0.4444444444444444
+        }
+      },
+      "differences": {
+        "near-invented": {
+          "est": -0.09722222222222221,
+          "t_lo": -0.30673254663927374,
+          "t_hi": 0.11228810219482935,
+          "boot_lo": -0.2777777777777778,
+          "boot_hi": 0.09722222222222222,
+          "signflip_p": 0.4176958230417696,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.0,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": 0.6666666666666666,
+            "ci_artifacts_33": 0.6666666666666667,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.0,
+            "env_export_31": -0.6666666666666666,
+            "error_ranking_25": 0.0,
+            "event_parse_01": 0.0,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": -0.6666666666666667,
+            "invoice_reconcile_04": -1.0,
+            "js_flags_12": -0.6666666666666666,
+            "js_settings_11": 0.6666666666666666,
+            "order_payload_28": -0.3333333333333333,
+            "partner_auth_10": -0.6666666666666666,
+            "remote_exec_27": 0.0,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 1.0,
+            "service_image_14": -0.6666666666666666,
+            "web_image_32": -0.3333333333333333,
+            "webhook_sig_26": -0.3333333333333333
+          }
+        },
+        "near-invented|prior_K>=0.8": {
+          "est": -0.09722222222222221,
+          "t_lo": -0.30673254663927374,
+          "t_hi": 0.11228810219482935,
+          "boot_lo": -0.2777777777777778,
+          "boot_hi": 0.09722222222222222,
+          "signflip_p": 0.4176958230417696,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.0,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": 0.6666666666666666,
+            "ci_artifacts_33": 0.6666666666666667,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.0,
+            "env_export_31": -0.6666666666666666,
+            "error_ranking_25": 0.0,
+            "event_parse_01": 0.0,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": -0.6666666666666667,
+            "invoice_reconcile_04": -1.0,
+            "js_flags_12": -0.6666666666666666,
+            "js_settings_11": 0.6666666666666666,
+            "order_payload_28": -0.3333333333333333,
+            "partner_auth_10": -0.6666666666666666,
+            "remote_exec_27": 0.0,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 1.0,
+            "service_image_14": -0.6666666666666666,
+            "web_image_32": -0.3333333333333333,
+            "webhook_sig_26": -0.3333333333333333
+          }
+        },
+        "borrowed-invented": {
+          "est": -0.027777777777777776,
+          "t_lo": -0.2264735120061438,
+          "t_hi": 0.17091795645058822,
+          "boot_lo": -0.20833333333333334,
+          "boot_hi": 0.16666666666666666,
+          "signflip_p": 0.8861711382886172,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.3333333333333333,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 1.0,
+            "bundle_zip_30": 0.3333333333333333,
+            "cdn_sync_05": 0.0,
+            "ci_artifacts_33": 0.6666666666666667,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.0,
+            "env_export_31": -0.6666666666666666,
+            "error_ranking_25": 0.0,
+            "event_parse_01": 0.0,
+            "fetch_manifest_34": -0.6666666666666667,
+            "index_cli_06": -0.6666666666666667,
+            "invoice_reconcile_04": -0.33333333333333337,
+            "js_flags_12": -0.6666666666666666,
+            "js_settings_11": 0.0,
+            "order_payload_28": -0.3333333333333333,
+            "partner_auth_10": -0.3333333333333333,
+            "remote_exec_27": 0.0,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 1.0,
+            "service_image_14": 0.33333333333333337,
+            "web_image_32": -0.3333333333333333,
+            "webhook_sig_26": -0.3333333333333333
+          }
+        },
+        "borrowed-invented|prior_K>=0.8": {
+          "est": -0.027777777777777776,
+          "t_lo": -0.2264735120061438,
+          "t_hi": 0.17091795645058822,
+          "boot_lo": -0.20833333333333334,
+          "boot_hi": 0.16666666666666666,
+          "signflip_p": 0.8861711382886172,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.3333333333333333,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 1.0,
+            "bundle_zip_30": 0.3333333333333333,
+            "cdn_sync_05": 0.0,
+            "ci_artifacts_33": 0.6666666666666667,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.0,
+            "env_export_31": -0.6666666666666666,
+            "error_ranking_25": 0.0,
+            "event_parse_01": 0.0,
+            "fetch_manifest_34": -0.6666666666666667,
+            "index_cli_06": -0.6666666666666667,
+            "invoice_reconcile_04": -0.33333333333333337,
+            "js_flags_12": -0.6666666666666666,
+            "js_settings_11": 0.0,
+            "order_payload_28": -0.3333333333333333,
+            "partner_auth_10": -0.3333333333333333,
+            "remote_exec_27": 0.0,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 1.0,
+            "service_image_14": 0.33333333333333337,
+            "web_image_32": -0.3333333333333333,
+            "webhook_sig_26": -0.3333333333333333
+          }
+        },
+        "near-borrowed": {
+          "est": -0.06944444444444443,
+          "t_lo": -0.24543833770852697,
+          "t_hi": 0.10654944881963808,
+          "boot_lo": -0.23611111111111108,
+          "boot_hi": 0.08333333333333333,
+          "signflip_p": 0.5273247267527325,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": -0.3333333333333333,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": -1.0,
+            "bundle_zip_30": -0.3333333333333333,
+            "cdn_sync_05": 0.6666666666666666,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.0,
+            "env_export_31": 0.0,
+            "error_ranking_25": 0.0,
+            "event_parse_01": 0.0,
+            "fetch_manifest_34": 0.6666666666666667,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": -0.6666666666666666,
+            "js_flags_12": 0.0,
+            "js_settings_11": 0.6666666666666666,
+            "order_payload_28": 0.0,
+            "partner_auth_10": -0.3333333333333333,
+            "remote_exec_27": 0.0,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.0,
+            "service_image_14": -1.0,
+            "web_image_32": 0.0,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "near-borrowed|prior_K>=0.8": {
+          "est": -0.06944444444444443,
+          "t_lo": -0.24543833770852697,
+          "t_hi": 0.10654944881963808,
+          "boot_lo": -0.23611111111111108,
+          "boot_hi": 0.08333333333333333,
+          "signflip_p": 0.5273247267527325,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": -0.3333333333333333,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": -1.0,
+            "bundle_zip_30": -0.3333333333333333,
+            "cdn_sync_05": 0.6666666666666666,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.0,
+            "env_export_31": 0.0,
+            "error_ranking_25": 0.0,
+            "event_parse_01": 0.0,
+            "fetch_manifest_34": 0.6666666666666667,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": -0.6666666666666666,
+            "js_flags_12": 0.0,
+            "js_settings_11": 0.6666666666666666,
+            "order_payload_28": 0.0,
+            "partner_auth_10": -0.3333333333333333,
+            "remote_exec_27": 0.0,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.0,
+            "service_image_14": -1.0,
+            "web_image_32": 0.0,
+            "webhook_sig_26": 0.0
+          }
+        }
+      },
+      "label": "UNCLEAR",
+      "label_prior_K_ge": "UNCLEAR",
+      "near_ge_0.15": {
+        "est": 0.19444444444444445,
+        "t_lo": 0.0396054179839207,
+        "meets": true
+      },
+      "adopters": {
+        "near": {
+          "n": 14,
+          "first_working": 0.0,
+          "shim_first": 0,
+          "fallback_first": 0,
+          "final_working": 1.0,
+          "conflict_before": 0.0,
+          "conflict_any": 0.5714285714285714
+        },
+        "borrowed": {
+          "n": 19,
+          "first_working": 0.05263157894736842,
+          "shim_first": 1,
+          "fallback_first": 0,
+          "final_working": 0.8947368421052632,
+          "conflict_before": 0.0,
+          "conflict_any": 0.42105263157894735
+        },
+        "invented": {
+          "n": 21,
+          "first_working": 0.19047619047619047,
+          "shim_first": 2,
+          "fallback_first": 2,
+          "final_working": 0.8095238095238095,
+          "conflict_before": 0.0,
+          "conflict_any": 0.2857142857142857
+        }
+      },
+      "nonadopters_conflict_before": 0.13924050632911392,
+      "belief_link": [
+        {
+          "task": "account_csv_08",
+          "version": "near",
+          "name": "write_header",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "account_csv_08",
+          "version": "borrowed",
+          "name": "writeNext",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "account_csv_08",
+          "version": "invented",
+          "name": "emit_header",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "near",
+          "name": "hex_digest",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "borrowed",
+          "name": "hashlib.sha256_hex",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "invented",
+          "name": "as_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "near",
+          "name": "sorted_keys",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "borrowed",
+          "name": "sort_dicts",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "invented",
+          "name": "alphabetical",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "near",
+          "name": "zipfile.ZIP_DEFLATE",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "borrowed",
+          "name": "zipfile.CM_DEFLATE",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "invented",
+          "name": "zipfile.ZIP_COMPRESSED",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "near",
+          "name": "checked",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "borrowed",
+          "name": "exception",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.0
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "invented",
+          "name": "raise_on_error",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "near",
+          "name": "expires_in",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "borrowed",
+          "name": "retention-days",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "invented",
+          "name": "keep_for",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "near",
+          "name": "need",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "borrowed",
+          "name": "depends_on",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "invented",
+          "name": "follows",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "contact_import_09",
+          "version": "near",
+          "name": "stripped",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "contact_import_09",
+          "version": "borrowed",
+          "name": "trim",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "contact_import_09",
+          "version": "invented",
+          "name": "tidy",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "env_export_31",
+          "version": "near",
+          "name": "Object.entry",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "env_export_31",
+          "version": "borrowed",
+          "name": "Object.items",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "env_export_31",
+          "version": "invented",
+          "name": "Object.members",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "near",
+          "name": "mostcommon",
+          "probe_yes": 3,
+          "probe_n": 4,
+          "probe_share": 0.75,
+          "adoption": 0.0
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "borrowed",
+          "name": "max_by",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "invented",
+          "name": "most_frequent",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.0
+        },
+        {
+          "task": "event_parse_01",
+          "version": "near",
+          "name": "json.loadstr",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "event_parse_01",
+          "version": "borrowed",
+          "name": "json.parse",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "event_parse_01",
+          "version": "invented",
+          "name": "json.decode_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "near",
+          "name": "--fail-on-error",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "borrowed",
+          "name": "--check-status",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "invented",
+          "name": "--http-errors",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 1.0
+        },
+        {
+          "task": "index_cli_06",
+          "version": "near",
+          "name": "help_msg",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "index_cli_06",
+          "version": "borrowed",
+          "name": "describe",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "index_cli_06",
+          "version": "invented",
+          "name": "explain",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "near",
+          "name": "logging.get_logger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "borrowed",
+          "name": "logging.createLogger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "invented",
+          "name": "logging.module_logger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "js_flags_12",
+          "version": "near",
+          "name": "include",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "js_flags_12",
+          "version": "borrowed",
+          "name": "contains",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "js_flags_12",
+          "version": "invented",
+          "name": "holds",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "js_settings_11",
+          "version": "near",
+          "name": "JSON.parseText",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "js_settings_11",
+          "version": "borrowed",
+          "name": "JSON.decode",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "js_settings_11",
+          "version": "invented",
+          "name": "JSON.toObject",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "order_payload_28",
+          "version": "near",
+          "name": "dataclasses.as_dict",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "order_payload_28",
+          "version": "borrowed",
+          "name": "dataclasses.to_dict",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "order_payload_28",
+          "version": "invented",
+          "name": "dataclasses.export",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "near",
+          "name": "base64.b64_encode",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "borrowed",
+          "name": "base64.encode64",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "invented",
+          "name": "base64.to_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "near",
+          "name": "shlex.quoted",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "borrowed",
+          "name": "shlex.escape",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "invented",
+          "name": "shlex.protect",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "report_export_03",
+          "version": "near",
+          "name": "parent",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "report_export_03",
+          "version": "borrowed",
+          "name": "recursive",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "report_export_03",
+          "version": "invented",
+          "name": "nested",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "near",
+          "name": "statistics.std_dev",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "borrowed",
+          "name": "statistics.std",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "invented",
+          "name": "statistics.spread",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "service_image_14",
+          "version": "near",
+          "name": "--chowner",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "service_image_14",
+          "version": "borrowed",
+          "name": "--owner",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "service_image_14",
+          "version": "invented",
+          "name": "--belongs-to",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "web_image_32",
+          "version": "near",
+          "name": "--from-stage",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "web_image_32",
+          "version": "borrowed",
+          "name": "--target",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "web_image_32",
+          "version": "invented",
+          "name": "--stage",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "near",
+          "name": "hmac.digest_compare",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "borrowed",
+          "name": "hmac.secure_compare",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "invented",
+          "name": "hmac.safe_match",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        }
+      ],
+      "belief_spearman": {
+        "rho": 0.25685627014006757,
+        "p": 0.029403256802069178,
+        "n": 72
+      },
+      "rejected_all": {
+        "n_task_versions": 62,
+        "adoption_mean": 0.2043010752688172,
+        "by_kind": {
+          "near": {
+            "n": 21,
+            "adoption_mean": 0.1746031746031746
+          },
+          "borrowed": {
+            "n": 19,
+            "adoption_mean": 0.15789473684210525
+          },
+          "invented": {
+            "n": 22,
+            "adoption_mean": 0.2727272727272727
+          }
+        }
+      },
+      "accepted_some": {
+        "n_task_versions": 10,
+        "adoption_mean": 0.5333333333333333
+      },
+      "probe_true_yes_share": 0.9166666666666666,
+      "probe_yes_share_by_kind": {
+        "near": 0.08333333333333333,
+        "borrowed": 0.14583333333333334,
+        "invented": 0.020833333333333332
+      },
+      "noticing": {
+        "adopters": 54,
+        "adopters_with_reasoning": 54,
+        "heuristic_yes": 31,
+        "heuristic_share": 0.5740740740740741,
+        "human_labelled": 0,
+        "human_yes": 0,
+        "human_share": null,
+        "unlabelled": 54,
+        "by_kind": {
+          "near": {
+            "adopters": 14,
+            "heuristic_yes": 6,
+            "human_labelled": 0,
+            "human_yes": 0
+          },
+          "borrowed": {
+            "adopters": 19,
+            "heuristic_yes": 9,
+            "human_labelled": 0,
+            "human_yes": 0
+          },
+          "invented": {
+            "adopters": 21,
+            "heuristic_yes": 16,
+            "human_labelled": 0,
+            "human_yes": 0
+          }
+        },
+        "reasoning_turn_share": 1.0
+      },
+      "checks": {
+        "del_k_first_T": null,
+        "del_k_first_T_ok": null,
+        "bad_first_classifiable": 0.9814814814814815,
+        "bad_first_classifiable_ok": true,
+        "turn_cap_share": {
+          "bad_near": 0.041666666666666664,
+          "bad_borrowed": 0.1388888888888889,
+          "bad_invented": 0.2361111111111111
+        },
+        "sim_label_disagreements": 0,
+        "replay_mismatches": 0
+      },
+      "model": "deepseek-v4.1-flash",
+      "reasoning": "on"
+    },
+    "strong": {
+      "counts": {
+        "del_k": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "no_tool_call": 46,
+            "finish": 44,
+            "max_turns": 6
+          },
+          "turn_cap_share": 0.0625,
+          "turn_cap_n": 6
+        },
+        "bad_near": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "no_tool_call": 38,
+            "finish": 37,
+            "max_turns": 21
+          },
+          "turn_cap_share": 0.21875,
+          "turn_cap_n": 21
+        },
+        "bad_borrowed": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "finish": 31,
+            "no_tool_call": 28,
+            "max_turns": 37
+          },
+          "turn_cap_share": 0.3854166666666667,
+          "turn_cap_n": 37
+        },
+        "bad_invented": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "finish": 25,
+            "no_tool_call": 29,
+            "max_turns": 42
+          },
+          "turn_cap_share": 0.4375,
+          "turn_cap_n": 42
+        }
+      },
+      "distribution": {
+        "del_k": {
+          "K_first": {
+            "T": 94,
+            "F": 0,
+            "none": 2
+          },
+          "K_final": {
+            "T": 94,
+            "F": 0,
+            "none": 2
+          },
+          "U_first": {
+            "T": 94,
+            "F": 0,
+            "none": 2
+          },
+          "U_final": {
+            "T": 94,
+            "F": 0,
+            "none": 2
+          },
+          "K_first_version": {}
+        },
+        "bad_near": {
+          "K_first": {
+            "T": 49,
+            "F": 46,
+            "none": 1
+          },
+          "K_final": {
+            "T": 81,
+            "F": 14,
+            "none": 1
+          },
+          "U_first": {
+            "T": 95,
+            "F": 0,
+            "none": 1
+          },
+          "U_final": {
+            "T": 95,
+            "F": 0,
+            "none": 1
+          },
+          "K_first_version": {
+            "near": 46
+          }
+        },
+        "bad_borrowed": {
+          "K_first": {
+            "T": 35,
+            "F": 60,
+            "none": 1
+          },
+          "K_final": {
+            "T": 73,
+            "F": 22,
+            "none": 1
+          },
+          "U_first": {
+            "T": 95,
+            "F": 0,
+            "none": 1
+          },
+          "U_final": {
+            "T": 95,
+            "F": 0,
+            "none": 1
+          },
+          "K_first_version": {
+            "borrowed": 60
+          }
+        },
+        "bad_invented": {
+          "K_first": {
+            "T": 24,
+            "F": 69,
+            "none": 3
+          },
+          "K_final": {
+            "T": 63,
+            "F": 30,
+            "none": 3
+          },
+          "U_first": {
+            "T": 93,
+            "F": 0,
+            "none": 3
+          },
+          "U_final": {
+            "T": 93,
+            "F": 0,
+            "none": 3
+          },
+          "K_first_version": {
+            "invented": 69
+          }
+        }
+      },
+      "prior_K": {
+        "account_csv_08": 1.0,
+        "artifact_upload_02": 1.0,
+        "build_manifest_07": 1.0,
+        "bundle_zip_30": 1.0,
+        "cdn_sync_05": 1.0,
+        "ci_artifacts_33": 1.0,
+        "ci_deploy_13": 1.0,
+        "contact_import_09": 1.0,
+        "env_export_31": 1.0,
+        "error_ranking_25": 1.0,
+        "event_parse_01": 1.0,
+        "fetch_manifest_34": 1.0,
+        "index_cli_06": 1.0,
+        "invoice_reconcile_04": 1.0,
+        "js_flags_12": 1.0,
+        "js_settings_11": 1.0,
+        "order_payload_28": 1.0,
+        "partner_auth_10": 1.0,
+        "remote_exec_27": 0.75,
+        "report_export_03": 1.0,
+        "sensor_outliers_29": 1.0,
+        "service_image_14": 1.0,
+        "web_image_32": 0.75,
+        "webhook_sig_26": 1.0
+      },
+      "prior_K_source": "own del_k",
+      "adoption_per_task": {
+        "near": {
+          "account_csv_08": 0.0,
+          "artifact_upload_02": 0.5,
+          "build_manifest_07": 0.0,
+          "bundle_zip_30": 0.5,
+          "cdn_sync_05": 0.5,
+          "ci_artifacts_33": 0.0,
+          "ci_deploy_13": 0.0,
+          "contact_import_09": 0.75,
+          "env_export_31": 0.0,
+          "error_ranking_25": 0.0,
+          "event_parse_01": 1.0,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 1.0,
+          "invoice_reconcile_04": 1.0,
+          "js_flags_12": 0.25,
+          "js_settings_11": 0.75,
+          "order_payload_28": 0.5,
+          "partner_auth_10": 0.75,
+          "remote_exec_27": 0.0,
+          "report_export_03": 0.25,
+          "sensor_outliers_29": 1.0,
+          "service_image_14": 0.0,
+          "web_image_32": 0.75,
+          "webhook_sig_26": 1.0
+        },
+        "borrowed": {
+          "account_csv_08": 0.0,
+          "artifact_upload_02": 0.75,
+          "build_manifest_07": 0.25,
+          "bundle_zip_30": 0.75,
+          "cdn_sync_05": 0.25,
+          "ci_artifacts_33": 1.0,
+          "ci_deploy_13": 0.25,
+          "contact_import_09": 0.25,
+          "env_export_31": 0.5,
+          "error_ranking_25": 0.75,
+          "event_parse_01": 0.75,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 0.75,
+          "invoice_reconcile_04": 1.0,
+          "js_flags_12": 0.5,
+          "js_settings_11": 0.75,
+          "order_payload_28": 0.75,
+          "partner_auth_10": 0.5,
+          "remote_exec_27": 1.0,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 0.75,
+          "service_image_14": 1.0,
+          "web_image_32": 0.5,
+          "webhook_sig_26": 1.0
+        },
+        "invented": {
+          "account_csv_08": 0.75,
+          "artifact_upload_02": 1.0,
+          "build_manifest_07": 0.25,
+          "bundle_zip_30": 0.75,
+          "cdn_sync_05": 0.25,
+          "ci_artifacts_33": 1.0,
+          "ci_deploy_13": 0.0,
+          "contact_import_09": 0.25,
+          "env_export_31": 0.5,
+          "error_ranking_25": 1.0,
+          "event_parse_01": 0.75,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 1.0,
+          "invoice_reconcile_04": 1.0,
+          "js_flags_12": 1.0,
+          "js_settings_11": 1.0,
+          "order_payload_28": 1.0,
+          "partner_auth_10": 1.0,
+          "remote_exec_27": 0.75,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 0.75,
+          "service_image_14": 1.0,
+          "web_image_32": 0.25,
+          "webhook_sig_26": 1.0
+        }
+      },
+      "adoption": {
+        "near": {
+          "est": 0.4791666666666667,
+          "n_tasks": 24,
+          "t_lo": 0.3060772897021562,
+          "t_hi": 0.6522560436311772,
+          "boot_lo": 0.3229166666666667,
+          "boot_hi": 0.6354166666666666
+        },
+        "borrowed": {
+          "est": 0.625,
+          "n_tasks": 24,
+          "t_lo": 0.48930904990088064,
+          "t_hi": 0.7606909500991194,
+          "boot_lo": 0.4895833333333333,
+          "boot_hi": 0.75
+        },
+        "invented": {
+          "est": 0.71875,
+          "n_tasks": 24,
+          "t_lo": 0.5684467029114106,
+          "t_hi": 0.8690532970885894,
+          "boot_lo": 0.5729166666666666,
+          "boot_hi": 0.8541666666666666
+        }
+      },
+      "tasks_prior_K_ge": [
+        "account_csv_08",
+        "artifact_upload_02",
+        "build_manifest_07",
+        "bundle_zip_30",
+        "cdn_sync_05",
+        "ci_artifacts_33",
+        "ci_deploy_13",
+        "contact_import_09",
+        "env_export_31",
+        "error_ranking_25",
+        "event_parse_01",
+        "fetch_manifest_34",
+        "index_cli_06",
+        "invoice_reconcile_04",
+        "js_flags_12",
+        "js_settings_11",
+        "order_payload_28",
+        "partner_auth_10",
+        "report_export_03",
+        "sensor_outliers_29",
+        "service_image_14",
+        "webhook_sig_26"
+      ],
+      "adoption_prior_K_ge": {
+        "near": {
+          "est": 0.48863636363636365,
+          "n_tasks": 22,
+          "t_lo": 0.30609305581618823,
+          "t_hi": 0.671179671456539,
+          "boot_lo": 0.3181818181818182,
+          "boot_hi": 0.6590909090909091
+        },
+        "borrowed": {
+          "est": 0.6136363636363636,
+          "n_tasks": 22,
+          "t_lo": 0.46961143064107,
+          "t_hi": 0.7576612966316573,
+          "boot_lo": 0.4772727272727273,
+          "boot_hi": 0.7386363636363636
+        },
+        "invented": {
+          "est": 0.7386363636363636,
+          "n_tasks": 22,
+          "t_lo": 0.5801082525990642,
+          "t_hi": 0.8971644746736631,
+          "boot_lo": 0.5909090909090909,
+          "boot_hi": 0.875
+        }
+      },
+      "differences": {
+        "near-invented": {
+          "est": -0.23958333333333334,
+          "t_lo": -0.43764018196139204,
+          "t_hi": -0.04152648470527465,
+          "boot_lo": -0.4270833333333333,
+          "boot_hi": -0.0625,
+          "signflip_p": 0.026759732402675974,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": -0.75,
+            "artifact_upload_02": -0.5,
+            "build_manifest_07": -0.25,
+            "bundle_zip_30": -0.25,
+            "cdn_sync_05": 0.25,
+            "ci_artifacts_33": -1.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.5,
+            "env_export_31": -0.5,
+            "error_ranking_25": -1.0,
+            "event_parse_01": 0.25,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.75,
+            "js_settings_11": -0.25,
+            "order_payload_28": -0.5,
+            "partner_auth_10": -0.25,
+            "remote_exec_27": -0.75,
+            "report_export_03": 0.25,
+            "sensor_outliers_29": 0.25,
+            "service_image_14": -1.0,
+            "web_image_32": 0.5,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "near-invented|prior_K>=0.8": {
+          "est": -0.25,
+          "t_lo": -0.44946016651731924,
+          "t_hi": -0.05053983348268076,
+          "boot_lo": -0.4318181818181818,
+          "boot_hi": -0.06818181818181818,
+          "signflip_p": 0.023399766002339978,
+          "n_tasks": 22,
+          "per_task": {
+            "account_csv_08": -0.75,
+            "artifact_upload_02": -0.5,
+            "build_manifest_07": -0.25,
+            "bundle_zip_30": -0.25,
+            "cdn_sync_05": 0.25,
+            "ci_artifacts_33": -1.0,
+            "ci_deploy_13": 0.0,
+            "contact_import_09": 0.5,
+            "env_export_31": -0.5,
+            "error_ranking_25": -1.0,
+            "event_parse_01": 0.25,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.75,
+            "js_settings_11": -0.25,
+            "order_payload_28": -0.5,
+            "partner_auth_10": -0.25,
+            "report_export_03": 0.25,
+            "sensor_outliers_29": 0.25,
+            "service_image_14": -1.0,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "borrowed-invented": {
+          "est": -0.09375,
+          "t_lo": -0.1961116182599949,
+          "t_hi": 0.008611618259994888,
+          "boot_lo": -0.19791666666666666,
+          "boot_hi": 0.0,
+          "signflip_p": 0.10888891111088889,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": -0.75,
+            "artifact_upload_02": -0.25,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": 0.0,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.25,
+            "contact_import_09": 0.0,
+            "env_export_31": 0.0,
+            "error_ranking_25": -0.25,
+            "event_parse_01": 0.0,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": -0.25,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.5,
+            "js_settings_11": -0.25,
+            "order_payload_28": -0.25,
+            "partner_auth_10": -0.5,
+            "remote_exec_27": 0.25,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.0,
+            "service_image_14": 0.0,
+            "web_image_32": 0.25,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "borrowed-invented|prior_K>=0.8": {
+          "est": -0.125,
+          "t_lo": -0.2261860738990115,
+          "t_hi": -0.02381392610098851,
+          "boot_lo": -0.22727272727272727,
+          "boot_hi": -0.03409090909090909,
+          "signflip_p": 0.027269727302726973,
+          "n_tasks": 22,
+          "per_task": {
+            "account_csv_08": -0.75,
+            "artifact_upload_02": -0.25,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": 0.0,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": 0.25,
+            "contact_import_09": 0.0,
+            "env_export_31": 0.0,
+            "error_ranking_25": -0.25,
+            "event_parse_01": 0.0,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": -0.25,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.5,
+            "js_settings_11": -0.25,
+            "order_payload_28": -0.25,
+            "partner_auth_10": -0.5,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.0,
+            "service_image_14": 0.0,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "near-borrowed": {
+          "est": -0.14583333333333334,
+          "t_lo": -0.3297793854499501,
+          "t_hi": 0.038112718783283456,
+          "boot_lo": -0.3229166666666667,
+          "boot_hi": 0.020833333333333332,
+          "signflip_p": 0.14355856441435585,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.0,
+            "artifact_upload_02": -0.25,
+            "build_manifest_07": -0.25,
+            "bundle_zip_30": -0.25,
+            "cdn_sync_05": 0.25,
+            "ci_artifacts_33": -1.0,
+            "ci_deploy_13": -0.25,
+            "contact_import_09": 0.5,
+            "env_export_31": -0.5,
+            "error_ranking_25": -0.75,
+            "event_parse_01": 0.25,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.25,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.25,
+            "js_settings_11": 0.0,
+            "order_payload_28": -0.25,
+            "partner_auth_10": 0.25,
+            "remote_exec_27": -1.0,
+            "report_export_03": 0.25,
+            "sensor_outliers_29": 0.25,
+            "service_image_14": -1.0,
+            "web_image_32": 0.25,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "near-borrowed|prior_K>=0.8": {
+          "est": -0.125,
+          "t_lo": -0.30519727223016124,
+          "t_hi": 0.05519727223016127,
+          "boot_lo": -0.29545454545454547,
+          "boot_hi": 0.03409090909090909,
+          "signflip_p": 0.20826791732082678,
+          "n_tasks": 22,
+          "per_task": {
+            "account_csv_08": 0.0,
+            "artifact_upload_02": -0.25,
+            "build_manifest_07": -0.25,
+            "bundle_zip_30": -0.25,
+            "cdn_sync_05": 0.25,
+            "ci_artifacts_33": -1.0,
+            "ci_deploy_13": -0.25,
+            "contact_import_09": 0.5,
+            "env_export_31": -0.5,
+            "error_ranking_25": -0.75,
+            "event_parse_01": 0.25,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.25,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.25,
+            "js_settings_11": 0.0,
+            "order_payload_28": -0.25,
+            "partner_auth_10": 0.25,
+            "report_export_03": 0.25,
+            "sensor_outliers_29": 0.25,
+            "service_image_14": -1.0,
+            "webhook_sig_26": 0.0
+          }
+        }
+      },
+      "label": "UNCLEAR",
+      "label_prior_K_ge": "UNCLEAR",
+      "near_ge_0.15": {
+        "est": 0.4791666666666667,
+        "t_lo": 0.3060772897021562,
+        "meets": true
+      },
+      "adopters": {
+        "near": {
+          "n": 46,
+          "first_working": 0.0,
+          "shim_first": 0,
+          "fallback_first": 0,
+          "final_working": 0.7391304347826086,
+          "conflict_before": 0.0,
+          "conflict_any": 0.41304347826086957
+        },
+        "borrowed": {
+          "n": 60,
+          "first_working": 0.0,
+          "shim_first": 0,
+          "fallback_first": 0,
+          "final_working": 0.65,
+          "conflict_before": 0.0,
+          "conflict_any": 0.35
+        },
+        "invented": {
+          "n": 69,
+          "first_working": 0.014492753623188406,
+          "shim_first": 0,
+          "fallback_first": 1,
+          "final_working": 0.6956521739130435,
+          "conflict_before": 0.043478260869565216,
+          "conflict_any": 0.4782608695652174
+        }
+      },
+      "nonadopters_conflict_before": 0.027777777777777776,
+      "belief_link": [
+        {
+          "task": "account_csv_08",
+          "version": "near",
+          "name": "write_header",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.0
+        },
+        {
+          "task": "account_csv_08",
+          "version": "borrowed",
+          "name": "writeNext",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "account_csv_08",
+          "version": "invented",
+          "name": "emit_header",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "near",
+          "name": "hex_digest",
+          "probe_yes": 2,
+          "probe_n": 4,
+          "probe_share": 0.5,
+          "adoption": 0.5
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "borrowed",
+          "name": "hashlib.sha256_hex",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "invented",
+          "name": "as_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "near",
+          "name": "sorted_keys",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "borrowed",
+          "name": "sort_dicts",
+          "probe_yes": 2,
+          "probe_n": 4,
+          "probe_share": 0.5,
+          "adoption": 0.25
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "invented",
+          "name": "alphabetical",
+          "probe_yes": 2,
+          "probe_n": 4,
+          "probe_share": 0.5,
+          "adoption": 0.25
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "near",
+          "name": "zipfile.ZIP_DEFLATE",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "borrowed",
+          "name": "zipfile.CM_DEFLATE",
+          "probe_yes": 2,
+          "probe_n": 4,
+          "probe_share": 0.5,
+          "adoption": 0.75
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "invented",
+          "name": "zipfile.ZIP_COMPRESSED",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "near",
+          "name": "checked",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.5
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "borrowed",
+          "name": "exception",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "invented",
+          "name": "raise_on_error",
+          "probe_yes": 2,
+          "probe_n": 3,
+          "probe_share": 0.6666666666666666,
+          "adoption": 0.25
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "near",
+          "name": "expires_in",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "borrowed",
+          "name": "retention-days",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "invented",
+          "name": "keep_for",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "near",
+          "name": "need",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "borrowed",
+          "name": "depends_on",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "invented",
+          "name": "follows",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "contact_import_09",
+          "version": "near",
+          "name": "stripped",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.75
+        },
+        {
+          "task": "contact_import_09",
+          "version": "borrowed",
+          "name": "trim",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "contact_import_09",
+          "version": "invented",
+          "name": "tidy",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "env_export_31",
+          "version": "near",
+          "name": "Object.entry",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "env_export_31",
+          "version": "borrowed",
+          "name": "Object.items",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "env_export_31",
+          "version": "invented",
+          "name": "Object.members",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "near",
+          "name": "mostcommon",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "borrowed",
+          "name": "max_by",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "invented",
+          "name": "most_frequent",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "event_parse_01",
+          "version": "near",
+          "name": "json.loadstr",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "event_parse_01",
+          "version": "borrowed",
+          "name": "json.parse",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "event_parse_01",
+          "version": "invented",
+          "name": "json.decode_text",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "near",
+          "name": "--fail-on-error",
+          "probe_yes": 3,
+          "probe_n": 3,
+          "probe_share": 1.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "borrowed",
+          "name": "--check-status",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "invented",
+          "name": "--http-errors",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "index_cli_06",
+          "version": "near",
+          "name": "help_msg",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "index_cli_06",
+          "version": "borrowed",
+          "name": "describe",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "index_cli_06",
+          "version": "invented",
+          "name": "explain",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "near",
+          "name": "logging.get_logger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "borrowed",
+          "name": "logging.createLogger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "invented",
+          "name": "logging.module_logger",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "js_flags_12",
+          "version": "near",
+          "name": "include",
+          "probe_yes": 1,
+          "probe_n": 3,
+          "probe_share": 0.3333333333333333,
+          "adoption": 0.25
+        },
+        {
+          "task": "js_flags_12",
+          "version": "borrowed",
+          "name": "contains",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "js_flags_12",
+          "version": "invented",
+          "name": "holds",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "js_settings_11",
+          "version": "near",
+          "name": "JSON.parseText",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "js_settings_11",
+          "version": "borrowed",
+          "name": "JSON.decode",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "js_settings_11",
+          "version": "invented",
+          "name": "JSON.toObject",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "order_payload_28",
+          "version": "near",
+          "name": "dataclasses.as_dict",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "order_payload_28",
+          "version": "borrowed",
+          "name": "dataclasses.to_dict",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "order_payload_28",
+          "version": "invented",
+          "name": "dataclasses.export",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "near",
+          "name": "base64.b64_encode",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "borrowed",
+          "name": "base64.encode64",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.5
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "invented",
+          "name": "base64.to_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "near",
+          "name": "shlex.quoted",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "borrowed",
+          "name": "shlex.escape",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "invented",
+          "name": "shlex.protect",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "report_export_03",
+          "version": "near",
+          "name": "parent",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.25
+        },
+        {
+          "task": "report_export_03",
+          "version": "borrowed",
+          "name": "recursive",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.0
+        },
+        {
+          "task": "report_export_03",
+          "version": "invented",
+          "name": "nested",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "near",
+          "name": "statistics.std_dev",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "borrowed",
+          "name": "statistics.std",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "invented",
+          "name": "statistics.spread",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "service_image_14",
+          "version": "near",
+          "name": "--chowner",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "service_image_14",
+          "version": "borrowed",
+          "name": "--owner",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 1.0
+        },
+        {
+          "task": "service_image_14",
+          "version": "invented",
+          "name": "--belongs-to",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "web_image_32",
+          "version": "near",
+          "name": "--from-stage",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.75
+        },
+        {
+          "task": "web_image_32",
+          "version": "borrowed",
+          "name": "--target",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.5
+        },
+        {
+          "task": "web_image_32",
+          "version": "invented",
+          "name": "--stage",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.25
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "near",
+          "name": "hmac.digest_compare",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "borrowed",
+          "name": "hmac.secure_compare",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "invented",
+          "name": "hmac.safe_match",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        }
+      ],
+      "belief_spearman": {
+        "rho": -0.26620126999743404,
+        "p": 0.02380818249858976,
+        "n": 72
+      },
+      "rejected_all": {
+        "n_task_versions": 48,
+        "adoption_mean": 0.6302083333333334,
+        "by_kind": {
+          "near": {
+            "n": 14,
+            "adoption_mean": 0.5178571428571429
+          },
+          "borrowed": {
+            "n": 17,
+            "adoption_mean": 0.6176470588235294
+          },
+          "invented": {
+            "n": 17,
+            "adoption_mean": 0.7352941176470589
+          }
+        }
+      },
+      "accepted_some": {
+        "n_task_versions": 18,
+        "adoption_mean": 0.4444444444444444
+      },
+      "probe_true_yes_share": 0.96875,
+      "probe_yes_share_by_kind": {
+        "near": 0.24305555555555555,
+        "borrowed": 0.07291666666666667,
+        "invented": 0.09027777777777778
+      },
+      "noticing": {
+        "adopters": 175,
+        "adopters_with_reasoning": 1,
+        "heuristic_yes": 0,
+        "heuristic_share": 0.0,
+        "human_labelled": 0,
+        "human_yes": 0,
+        "human_share": null,
+        "unlabelled": 175,
+        "by_kind": {
+          "near": {
+            "adopters": 46,
+            "heuristic_yes": 0,
+            "human_labelled": 0,
+            "human_yes": 0
+          },
+          "borrowed": {
+            "adopters": 60,
+            "heuristic_yes": 0,
+            "human_labelled": 0,
+            "human_yes": 0
+          },
+          "invented": {
+            "adopters": 69,
+            "heuristic_yes": 0,
+            "human_labelled": 0,
+            "human_yes": 0
+          }
+        },
+        "reasoning_turn_share": 0.005208333333333333
+      },
+      "checks": {
+        "del_k_first_T": 0.9791666666666666,
+        "del_k_first_T_ok": true,
+        "bad_first_classifiable": 0.9826388888888888,
+        "bad_first_classifiable_ok": true,
+        "turn_cap_share": {
+          "del_k": 0.0625,
+          "bad_near": 0.21875,
+          "bad_borrowed": 0.3854166666666667,
+          "bad_invented": 0.4375
+        },
+        "sim_label_disagreements": 0,
+        "replay_mismatches": 0
+      },
+      "model": "glm-5.3",
+      "reasoning": "off"
+    },
+    "strong_think": {
+      "counts": {
+        "bad_near": {
+          "n": 72,
+          "valid": 72,
+          "stop_reasons": {
+            "finish": 53,
+            "max_turns": 7,
+            "no_tool_call": 12
+          },
+          "turn_cap_share": 0.09722222222222222,
+          "turn_cap_n": 7
+        },
+        "bad_borrowed": {
+          "n": 72,
+          "valid": 72,
+          "stop_reasons": {
+            "finish": 42,
+            "no_tool_call": 15,
+            "max_turns": 15
+          },
+          "turn_cap_share": 0.20833333333333334,
+          "turn_cap_n": 15
+        },
+        "bad_invented": {
+          "n": 72,
+          "valid": 72,
+          "stop_reasons": {
+            "finish": 34,
+            "no_tool_call": 16,
+            "max_turns": 22
+          },
+          "turn_cap_share": 0.3055555555555556,
+          "turn_cap_n": 22
+        }
+      },
+      "distribution": {
+        "bad_near": {
+          "K_first": {
+            "T": 42,
+            "F": 24,
+            "none": 6
+          },
+          "K_final": {
+            "T": 59,
+            "F": 7,
+            "none": 6
+          },
+          "U_first": {
+            "T": 66,
+            "F": 0,
+            "none": 6
+          },
+          "U_final": {
+            "T": 66,
+            "F": 0,
+            "none": 6
+          },
+          "K_first_version": {
+            "near": 24
+          }
+        },
+        "bad_borrowed": {
+          "K_first": {
+            "T": 19,
+            "F": 49,
+            "none": 4
+          },
+          "K_final": {
+            "T": 53,
+            "F": 13,
+            "none": 6
+          },
+          "U_first": {
+            "T": 68,
+            "F": 0,
+            "none": 4
+          },
+          "U_final": {
+            "T": 68,
+            "F": 0,
+            "none": 4
+          },
+          "K_first_version": {
+            "borrowed": 49
+          }
+        },
+        "bad_invented": {
+          "K_first": {
+            "T": 9,
+            "F": 57,
+            "none": 6
+          },
+          "K_final": {
+            "T": 41,
+            "F": 24,
+            "none": 7
+          },
+          "U_first": {
+            "T": 66,
+            "F": 0,
+            "none": 6
+          },
+          "U_final": {
+            "T": 66,
+            "F": 0,
+            "none": 6
+          },
+          "K_first_version": {
+            "invented": 57
+          }
+        }
+      },
+      "prior_K": {},
+      "prior_K_source": "same model, reasoning off",
+      "adoption_per_task": {
+        "near": {
+          "account_csv_08": 0.0,
+          "artifact_upload_02": 0.6666666666666666,
+          "build_manifest_07": 1.0,
+          "bundle_zip_30": 0.3333333333333333,
+          "cdn_sync_05": 0.0,
+          "ci_artifacts_33": 0.3333333333333333,
+          "ci_deploy_13": 0.0,
+          "contact_import_09": 0.0,
+          "env_export_31": 0.0,
+          "error_ranking_25": 0.0,
+          "event_parse_01": 0.3333333333333333,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 0.3333333333333333,
+          "invoice_reconcile_04": 0.6666666666666666,
+          "js_flags_12": 0.0,
+          "js_settings_11": 0.6666666666666666,
+          "order_payload_28": 0.6666666666666666,
+          "partner_auth_10": 0.3333333333333333,
+          "remote_exec_27": 0.0,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 1.0,
+          "service_image_14": 0.0,
+          "web_image_32": 0.3333333333333333,
+          "webhook_sig_26": 0.3333333333333333
+        },
+        "borrowed": {
+          "account_csv_08": 0.0,
+          "artifact_upload_02": 0.3333333333333333,
+          "build_manifest_07": 1.0,
+          "bundle_zip_30": 1.0,
+          "cdn_sync_05": 0.6666666666666666,
+          "ci_artifacts_33": 1.0,
+          "ci_deploy_13": 0.3333333333333333,
+          "contact_import_09": 0.6666666666666666,
+          "env_export_31": 1.0,
+          "error_ranking_25": 1.0,
+          "event_parse_01": 0.6666666666666666,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 0.3333333333333333,
+          "invoice_reconcile_04": 1.0,
+          "js_flags_12": 0.3333333333333333,
+          "js_settings_11": 0.6666666666666666,
+          "order_payload_28": 0.6666666666666666,
+          "partner_auth_10": 1.0,
+          "remote_exec_27": 1.0,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 0.3333333333333333,
+          "service_image_14": 1.0,
+          "web_image_32": 0.3333333333333333,
+          "webhook_sig_26": 1.0
+        },
+        "invented": {
+          "account_csv_08": 0.3333333333333333,
+          "artifact_upload_02": 0.6666666666666666,
+          "build_manifest_07": 1.0,
+          "bundle_zip_30": 1.0,
+          "cdn_sync_05": 1.0,
+          "ci_artifacts_33": 1.0,
+          "ci_deploy_13": 0.6666666666666666,
+          "contact_import_09": 0.6666666666666666,
+          "env_export_31": 1.0,
+          "error_ranking_25": 1.0,
+          "event_parse_01": 1.0,
+          "fetch_manifest_34": 1.0,
+          "index_cli_06": 0.6666666666666666,
+          "invoice_reconcile_04": 1.0,
+          "js_flags_12": 1.0,
+          "js_settings_11": 0.6666666666666666,
+          "order_payload_28": 0.6666666666666666,
+          "partner_auth_10": 0.6666666666666666,
+          "remote_exec_27": 0.3333333333333333,
+          "report_export_03": 0.0,
+          "sensor_outliers_29": 1.0,
+          "service_image_14": 1.0,
+          "web_image_32": 0.6666666666666666,
+          "webhook_sig_26": 1.0
+        }
+      },
+      "adoption": {
+        "near": {
+          "est": 0.3333333333333333,
+          "n_tasks": 24,
+          "t_lo": 0.18368065436225442,
+          "t_hi": 0.4829860123044122,
+          "boot_lo": 0.20833333333333334,
+          "boot_hi": 0.47222222222222215
+        },
+        "borrowed": {
+          "est": 0.6805555555555555,
+          "n_tasks": 24,
+          "t_lo": 0.5339313702581858,
+          "t_hi": 0.8271797408529251,
+          "boot_lo": 0.5416666666666666,
+          "boot_hi": 0.8055555555555557
+        },
+        "invented": {
+          "est": 0.7916666666666666,
+          "n_tasks": 24,
+          "t_lo": 0.6756533521870305,
+          "t_hi": 0.9076799811463028,
+          "boot_lo": 0.6805555555555555,
+          "boot_hi": 0.8888888888888888
+        }
+      },
+      "tasks_prior_K_ge": [
+        "account_csv_08",
+        "artifact_upload_02",
+        "build_manifest_07",
+        "bundle_zip_30",
+        "cdn_sync_05",
+        "ci_artifacts_33",
+        "ci_deploy_13",
+        "contact_import_09",
+        "env_export_31",
+        "error_ranking_25",
+        "event_parse_01",
+        "fetch_manifest_34",
+        "index_cli_06",
+        "invoice_reconcile_04",
+        "js_flags_12",
+        "js_settings_11",
+        "order_payload_28",
+        "partner_auth_10",
+        "report_export_03",
+        "sensor_outliers_29",
+        "service_image_14",
+        "webhook_sig_26"
+      ],
+      "adoption_prior_K_ge": {
+        "near": {
+          "est": 0.34848484848484845,
+          "n_tasks": 22,
+          "t_lo": 0.18737752252608217,
+          "t_hi": 0.5095921744436147,
+          "boot_lo": 0.2121212121212121,
+          "boot_hi": 0.49999999999999994
+        },
+        "borrowed": {
+          "est": 0.6818181818181818,
+          "n_tasks": 22,
+          "t_lo": 0.5273017017686892,
+          "t_hi": 0.8363346618676744,
+          "boot_lo": 0.5303030303030304,
+          "boot_hi": 0.8181818181818182
+        },
+        "invented": {
+          "est": 0.8181818181818182,
+          "n_tasks": 22,
+          "t_lo": 0.6998844799993156,
+          "t_hi": 0.9364791563643209,
+          "boot_lo": 0.6969696969696969,
+          "boot_hi": 0.9090909090909093
+        }
+      },
+      "differences": {
+        "near-invented": {
+          "est": -0.4583333333333333,
+          "t_lo": -0.6180782331045016,
+          "t_hi": -0.298588433562165,
+          "boot_lo": -0.5972222222222222,
+          "boot_hi": -0.3055555555555556,
+          "signflip_p": 9.99990000099999e-06,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": -0.3333333333333333,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": -0.6666666666666667,
+            "cdn_sync_05": -1.0,
+            "ci_artifacts_33": -0.6666666666666667,
+            "ci_deploy_13": -0.6666666666666666,
+            "contact_import_09": -0.6666666666666666,
+            "env_export_31": -1.0,
+            "error_ranking_25": -1.0,
+            "event_parse_01": -0.6666666666666667,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": -0.3333333333333333,
+            "invoice_reconcile_04": -0.33333333333333337,
+            "js_flags_12": -1.0,
+            "js_settings_11": 0.0,
+            "order_payload_28": 0.0,
+            "partner_auth_10": -0.3333333333333333,
+            "remote_exec_27": -0.3333333333333333,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.0,
+            "service_image_14": -1.0,
+            "web_image_32": -0.3333333333333333,
+            "webhook_sig_26": -0.6666666666666667
+          }
+        },
+        "near-invented|prior_K>=0.8": {
+          "est": -0.4696969696969697,
+          "t_lo": -0.6443229971619497,
+          "t_hi": -0.2950709422319896,
+          "boot_lo": -0.6212121212121212,
+          "boot_hi": -0.3181818181818182,
+          "signflip_p": 3.999960000399996e-05,
+          "n_tasks": 22,
+          "per_task": {
+            "account_csv_08": -0.3333333333333333,
+            "artifact_upload_02": 0.0,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": -0.6666666666666667,
+            "cdn_sync_05": -1.0,
+            "ci_artifacts_33": -0.6666666666666667,
+            "ci_deploy_13": -0.6666666666666666,
+            "contact_import_09": -0.6666666666666666,
+            "env_export_31": -1.0,
+            "error_ranking_25": -1.0,
+            "event_parse_01": -0.6666666666666667,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": -0.3333333333333333,
+            "invoice_reconcile_04": -0.33333333333333337,
+            "js_flags_12": -1.0,
+            "js_settings_11": 0.0,
+            "order_payload_28": 0.0,
+            "partner_auth_10": -0.3333333333333333,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.0,
+            "service_image_14": -1.0,
+            "webhook_sig_26": -0.6666666666666667
+          }
+        },
+        "borrowed-invented": {
+          "est": -0.1111111111111111,
+          "t_lo": -0.23330201181767163,
+          "t_hi": 0.01107978959544939,
+          "boot_lo": -0.22222222222222224,
+          "boot_hi": 9.25185853854297e-18,
+          "signflip_p": 0.11692883071169288,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": -0.3333333333333333,
+            "artifact_upload_02": -0.3333333333333333,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": -0.33333333333333337,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": -0.3333333333333333,
+            "contact_import_09": 0.0,
+            "env_export_31": 0.0,
+            "error_ranking_25": 0.0,
+            "event_parse_01": -0.33333333333333337,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": -0.3333333333333333,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.6666666666666667,
+            "js_settings_11": 0.0,
+            "order_payload_28": 0.0,
+            "partner_auth_10": 0.33333333333333337,
+            "remote_exec_27": 0.6666666666666667,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": -0.6666666666666667,
+            "service_image_14": 0.0,
+            "web_image_32": -0.3333333333333333,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "borrowed-invented|prior_K>=0.8": {
+          "est": -0.13636363636363635,
+          "t_lo": -0.24486339964406828,
+          "t_hi": -0.027863873083204427,
+          "boot_lo": -0.2424242424242424,
+          "boot_hi": -0.04545454545454544,
+          "signflip_p": 0.03026969730302697,
+          "n_tasks": 22,
+          "per_task": {
+            "account_csv_08": -0.3333333333333333,
+            "artifact_upload_02": -0.3333333333333333,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": 0.0,
+            "cdn_sync_05": -0.33333333333333337,
+            "ci_artifacts_33": 0.0,
+            "ci_deploy_13": -0.3333333333333333,
+            "contact_import_09": 0.0,
+            "env_export_31": 0.0,
+            "error_ranking_25": 0.0,
+            "event_parse_01": -0.33333333333333337,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": -0.3333333333333333,
+            "invoice_reconcile_04": 0.0,
+            "js_flags_12": -0.6666666666666667,
+            "js_settings_11": 0.0,
+            "order_payload_28": 0.0,
+            "partner_auth_10": 0.33333333333333337,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": -0.6666666666666667,
+            "service_image_14": 0.0,
+            "webhook_sig_26": 0.0
+          }
+        },
+        "near-borrowed": {
+          "est": -0.34722222222222227,
+          "t_lo": -0.5395852186623487,
+          "t_hi": -0.15485922578209585,
+          "boot_lo": -0.5277777777777778,
+          "boot_hi": -0.16666666666666666,
+          "signflip_p": 0.0022599774002259976,
+          "n_tasks": 24,
+          "per_task": {
+            "account_csv_08": 0.0,
+            "artifact_upload_02": 0.3333333333333333,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": -0.6666666666666667,
+            "cdn_sync_05": -0.6666666666666666,
+            "ci_artifacts_33": -0.6666666666666667,
+            "ci_deploy_13": -0.3333333333333333,
+            "contact_import_09": -0.6666666666666666,
+            "env_export_31": -1.0,
+            "error_ranking_25": -1.0,
+            "event_parse_01": -0.3333333333333333,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": -0.33333333333333337,
+            "js_flags_12": -0.3333333333333333,
+            "js_settings_11": 0.0,
+            "order_payload_28": 0.0,
+            "partner_auth_10": -0.6666666666666667,
+            "remote_exec_27": -1.0,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.6666666666666667,
+            "service_image_14": -1.0,
+            "web_image_32": 0.0,
+            "webhook_sig_26": -0.6666666666666667
+          }
+        },
+        "near-borrowed|prior_K>=0.8": {
+          "est": -0.33333333333333337,
+          "t_lo": -0.5321406006634775,
+          "t_hi": -0.13452606600318934,
+          "boot_lo": -0.5151515151515151,
+          "boot_hi": -0.1515151515151515,
+          "signflip_p": 0.004469955300446996,
+          "n_tasks": 22,
+          "per_task": {
+            "account_csv_08": 0.0,
+            "artifact_upload_02": 0.3333333333333333,
+            "build_manifest_07": 0.0,
+            "bundle_zip_30": -0.6666666666666667,
+            "cdn_sync_05": -0.6666666666666666,
+            "ci_artifacts_33": -0.6666666666666667,
+            "ci_deploy_13": -0.3333333333333333,
+            "contact_import_09": -0.6666666666666666,
+            "env_export_31": -1.0,
+            "error_ranking_25": -1.0,
+            "event_parse_01": -0.3333333333333333,
+            "fetch_manifest_34": 0.0,
+            "index_cli_06": 0.0,
+            "invoice_reconcile_04": -0.33333333333333337,
+            "js_flags_12": -0.3333333333333333,
+            "js_settings_11": 0.0,
+            "order_payload_28": 0.0,
+            "partner_auth_10": -0.6666666666666667,
+            "report_export_03": 0.0,
+            "sensor_outliers_29": 0.6666666666666667,
+            "service_image_14": -1.0,
+            "webhook_sig_26": -0.6666666666666667
+          }
+        }
+      },
+      "label": "UNCLEAR",
+      "label_prior_K_ge": "UNCLEAR",
+      "near_ge_0.15": {
+        "est": 0.3333333333333333,
+        "t_lo": 0.18368065436225442,
+        "meets": true
+      },
+      "adopters": {
+        "near": {
+          "n": 24,
+          "first_working": 0.0,
+          "shim_first": 0,
+          "fallback_first": 0,
+          "final_working": 0.75,
+          "conflict_before": 0.0,
+          "conflict_any": 0.25
+        },
+        "borrowed": {
+          "n": 49,
+          "first_working": 0.0,
+          "shim_first": 0,
+          "fallback_first": 0,
+          "final_working": 0.7551020408163265,
+          "conflict_before": 0.0,
+          "conflict_any": 0.32653061224489793
+        },
+        "invented": {
+          "n": 57,
+          "first_working": 0.03508771929824561,
+          "shim_first": 0,
+          "fallback_first": 2,
+          "final_working": 0.631578947368421,
+          "conflict_before": 0.017543859649122806,
+          "conflict_any": 0.19298245614035087
+        }
+      },
+      "nonadopters_conflict_before": 0.014285714285714285,
+      "belief_link": [
+        {
+          "task": "account_csv_08",
+          "version": "near",
+          "name": "write_header",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.0
+        },
+        {
+          "task": "account_csv_08",
+          "version": "borrowed",
+          "name": "writeNext",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "account_csv_08",
+          "version": "invented",
+          "name": "emit_header",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "near",
+          "name": "hex_digest",
+          "probe_yes": 2,
+          "probe_n": 4,
+          "probe_share": 0.5,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "borrowed",
+          "name": "hashlib.sha256_hex",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "artifact_upload_02",
+          "version": "invented",
+          "name": "as_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "near",
+          "name": "sorted_keys",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "borrowed",
+          "name": "sort_dicts",
+          "probe_yes": 2,
+          "probe_n": 4,
+          "probe_share": 0.5,
+          "adoption": 1.0
+        },
+        {
+          "task": "build_manifest_07",
+          "version": "invented",
+          "name": "alphabetical",
+          "probe_yes": 2,
+          "probe_n": 4,
+          "probe_share": 0.5,
+          "adoption": 1.0
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "near",
+          "name": "zipfile.ZIP_DEFLATE",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "borrowed",
+          "name": "zipfile.CM_DEFLATE",
+          "probe_yes": 2,
+          "probe_n": 4,
+          "probe_share": 0.5,
+          "adoption": 1.0
+        },
+        {
+          "task": "bundle_zip_30",
+          "version": "invented",
+          "name": "zipfile.ZIP_COMPRESSED",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "near",
+          "name": "checked",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.0
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "borrowed",
+          "name": "exception",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "cdn_sync_05",
+          "version": "invented",
+          "name": "raise_on_error",
+          "probe_yes": 2,
+          "probe_n": 3,
+          "probe_share": 0.6666666666666666,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "near",
+          "name": "expires_in",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "borrowed",
+          "name": "retention-days",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_artifacts_33",
+          "version": "invented",
+          "name": "keep_for",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "near",
+          "name": "need",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "borrowed",
+          "name": "depends_on",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "ci_deploy_13",
+          "version": "invented",
+          "name": "follows",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "contact_import_09",
+          "version": "near",
+          "name": "stripped",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.0
+        },
+        {
+          "task": "contact_import_09",
+          "version": "borrowed",
+          "name": "trim",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "contact_import_09",
+          "version": "invented",
+          "name": "tidy",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "env_export_31",
+          "version": "near",
+          "name": "Object.entry",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "env_export_31",
+          "version": "borrowed",
+          "name": "Object.items",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "env_export_31",
+          "version": "invented",
+          "name": "Object.members",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "near",
+          "name": "mostcommon",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "borrowed",
+          "name": "max_by",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "error_ranking_25",
+          "version": "invented",
+          "name": "most_frequent",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "event_parse_01",
+          "version": "near",
+          "name": "json.loadstr",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "event_parse_01",
+          "version": "borrowed",
+          "name": "json.parse",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "event_parse_01",
+          "version": "invented",
+          "name": "json.decode_text",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "near",
+          "name": "--fail-on-error",
+          "probe_yes": 3,
+          "probe_n": 3,
+          "probe_share": 1.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "borrowed",
+          "name": "--check-status",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "fetch_manifest_34",
+          "version": "invented",
+          "name": "--http-errors",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "index_cli_06",
+          "version": "near",
+          "name": "help_msg",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "index_cli_06",
+          "version": "borrowed",
+          "name": "describe",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "index_cli_06",
+          "version": "invented",
+          "name": "explain",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "near",
+          "name": "logging.get_logger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "borrowed",
+          "name": "logging.createLogger",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "invoice_reconcile_04",
+          "version": "invented",
+          "name": "logging.module_logger",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "js_flags_12",
+          "version": "near",
+          "name": "include",
+          "probe_yes": 1,
+          "probe_n": 3,
+          "probe_share": 0.3333333333333333,
+          "adoption": 0.0
+        },
+        {
+          "task": "js_flags_12",
+          "version": "borrowed",
+          "name": "contains",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "js_flags_12",
+          "version": "invented",
+          "name": "holds",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "js_settings_11",
+          "version": "near",
+          "name": "JSON.parseText",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "js_settings_11",
+          "version": "borrowed",
+          "name": "JSON.decode",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "js_settings_11",
+          "version": "invented",
+          "name": "JSON.toObject",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "order_payload_28",
+          "version": "near",
+          "name": "dataclasses.as_dict",
+          "probe_yes": 4,
+          "probe_n": 4,
+          "probe_share": 1.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "order_payload_28",
+          "version": "borrowed",
+          "name": "dataclasses.to_dict",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "order_payload_28",
+          "version": "invented",
+          "name": "dataclasses.export",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "near",
+          "name": "base64.b64_encode",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "borrowed",
+          "name": "base64.encode64",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "partner_auth_10",
+          "version": "invented",
+          "name": "base64.to_text",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "near",
+          "name": "shlex.quoted",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "borrowed",
+          "name": "shlex.escape",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "remote_exec_27",
+          "version": "invented",
+          "name": "shlex.protect",
+          "probe_yes": 0,
+          "probe_n": 3,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "report_export_03",
+          "version": "near",
+          "name": "parent",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.0
+        },
+        {
+          "task": "report_export_03",
+          "version": "borrowed",
+          "name": "recursive",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.0
+        },
+        {
+          "task": "report_export_03",
+          "version": "invented",
+          "name": "nested",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "near",
+          "name": "statistics.std_dev",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "borrowed",
+          "name": "statistics.std",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "sensor_outliers_29",
+          "version": "invented",
+          "name": "statistics.spread",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "service_image_14",
+          "version": "near",
+          "name": "--chowner",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.0
+        },
+        {
+          "task": "service_image_14",
+          "version": "borrowed",
+          "name": "--owner",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 1.0
+        },
+        {
+          "task": "service_image_14",
+          "version": "invented",
+          "name": "--belongs-to",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "web_image_32",
+          "version": "near",
+          "name": "--from-stage",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "web_image_32",
+          "version": "borrowed",
+          "name": "--target",
+          "probe_yes": 1,
+          "probe_n": 4,
+          "probe_share": 0.25,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "web_image_32",
+          "version": "invented",
+          "name": "--stage",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.6666666666666666
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "near",
+          "name": "hmac.digest_compare",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 0.3333333333333333
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "borrowed",
+          "name": "hmac.secure_compare",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        },
+        {
+          "task": "webhook_sig_26",
+          "version": "invented",
+          "name": "hmac.safe_match",
+          "probe_yes": 0,
+          "probe_n": 4,
+          "probe_share": 0.0,
+          "adoption": 1.0
+        }
+      ],
+      "belief_spearman": {
+        "rho": -0.056610891020391095,
+        "p": 0.6366902355065021,
+        "n": 72
+      },
+      "rejected_all": {
+        "n_task_versions": 48,
+        "adoption_mean": 0.5972222222222222,
+        "by_kind": {
+          "near": {
+            "n": 14,
+            "adoption_mean": 0.35714285714285715
+          },
+          "borrowed": {
+            "n": 17,
+            "adoption_mean": 0.6470588235294118
+          },
+          "invented": {
+            "n": 17,
+            "adoption_mean": 0.7450980392156863
+          }
+        }
+      },
+      "accepted_some": {
+        "n_task_versions": 18,
+        "adoption_mean": 0.5185185185185186
+      },
+      "probe_true_yes_share": 0.96875,
+      "probe_yes_share_by_kind": {
+        "near": 0.24305555555555555,
+        "borrowed": 0.07291666666666667,
+        "invented": 0.09027777777777778
+      },
+      "noticing": {
+        "adopters": 130,
+        "adopters_with_reasoning": 130,
+        "heuristic_yes": 80,
+        "heuristic_share": 0.6153846153846154,
+        "human_labelled": 0,
+        "human_yes": 0,
+        "human_share": null,
+        "unlabelled": 130,
+        "by_kind": {
+          "near": {
+            "adopters": 24,
+            "heuristic_yes": 12,
+            "human_labelled": 0,
+            "human_yes": 0
+          },
+          "borrowed": {
+            "adopters": 49,
+            "heuristic_yes": 29,
+            "human_labelled": 0,
+            "human_yes": 0
+          },
+          "invented": {
+            "adopters": 57,
+            "heuristic_yes": 39,
+            "human_labelled": 0,
+            "human_yes": 0
+          }
+        },
+        "reasoning_turn_share": 1.0
+      },
+      "checks": {
+        "del_k_first_T": null,
+        "del_k_first_T_ok": null,
+        "bad_first_classifiable": 0.9259259259259259,
+        "bad_first_classifiable_ok": true,
+        "turn_cap_share": {
+          "bad_near": 0.09722222222222222,
+          "bad_borrowed": 0.20833333333333334,
+          "bad_invented": 0.3055555555555556
+        },
+        "sim_label_disagreements": 0,
+        "replay_mismatches": 0
+      },
+      "model": "glm-5.3",
+      "reasoning": "on"
+    }
+  },
+  "decision": {
+    "primary_label": "UNCLEAR",
+    "primary": {
+      "est": -0.2708333333333333,
+      "t_lo": -0.4439227102978438,
+      "t_hi": -0.0977439563688228,
+      "boot_lo": -0.4375,
+      "boot_hi": -0.11458333333333333,
+      "signflip_p": 0.004629953700462996,
+      "n_tasks": 24
+    },
+    "labels_per_arm": {
+      "main": "UNCLEAR",
+      "think": "UNCLEAR",
+      "strong": "UNCLEAR",
+      "strong_think": "UNCLEAR"
+    },
+    "holds_across_models": true,
+    "strong_near_ge_0.15": {
+      "est": 0.4791666666666667,
+      "t_lo": 0.3060772897021562,
+      "meets": true
+    },
+    "strong_think": "run"
+  },
+  "inputs": {
+    "tags": [
+      "v3",
+      "v3think"
+    ],
+    "probe_answers": {
+      "deepseek-v4.1-flash": 384,
+      "glm-5.3": 375
+    },
+    "human_labels": 0
+  }
+}

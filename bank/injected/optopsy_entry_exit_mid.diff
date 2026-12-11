@@ -1,0 +1,8 @@
+# optopsy_entry_exit_mid: the injected change (upstream line -> injected line), applied to goldspanlabs/optopsy at 9f5c3fb4661be2e6cc607a27cd9f87d4421fa110
+# bug: _match_entries_exits computes the entry and exit mid prices from the pre-merge frames entries and exits instead of the merged frame of the chain, so the prices align by the old row index and land on the wrong contracts.
+--- a/optopsy/evaluation.py
++++ b/optopsy/evaluation.py
+-            entry=lambda r: (r["bid_entry"] + r["ask_entry"]) / 2,
+-            exit=lambda r: (r["bid_exit"] + r["ask_exit"]) / 2,
++            entry=(entries["bid"] + entries["ask"]) / 2,
++            exit=(exits["bid"] + exits["ask"]) / 2,

@@ -1,0 +1,47 @@
+{
+  "id": "tinydb_770486f",
+  "upstream": "https://github.com/msiemens/tinydb",
+  "fix_commit": "770486ff8217eb50c8fecb6ce9f54c140c8225c5",
+  "parent_ref": "770486f~1",
+  "commit_date": "2026-08-06",
+  "license": "MIT",
+  "upstream_files": [
+    "tinydb/queries.py",
+    "tinydb/utils.py",
+    "tests/test_queries.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "tinydb/__init__.py",
+    "tinydb/queries.py",
+    "tinydb/utils.py",
+    "tests/test_queries.py"
+  ],
+  "source_lines": 574,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_queries.py::test_custom_with_unhashable_params"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "tinydb/queries.py: whole parent module kept byte-identical (521 lines); kept whole because the regression and pre-existing tests in tests/test_queries.py exercise all Query methods",
+    "tinydb/utils.py: kept the module docstring, FrozenDict and freeze byte-identical; removed the imports, the TypeVars K/V/D/T, with_typehint and LRUCache (not used by queries.py); `__all__ = ('LRUCache', 'freeze', 'with_typehint')` changed to `__all__ = ('freeze',)` because the other two names are no longer defined",
+    "tinydb/__init__.py: replaced by an empty file (upstream imports storages, database and version, which are not included)",
+    "tests/test_queries.py: fix-commit version (adds test_custom_with_unhashable_params), imports unchanged; in test_custom_with_unhashable_params removed the docstring line ('Test that Query.test works when extra args contain lists or dicts.') and seven comment lines that explained the bug or the fix ('# list argument must not raise TypeError when hashing the query', '# dict argument must not raise TypeError when hashing the query', '# identical args produce the same hash (cache key correctness)', '# different args produce different hashes', '# a dict nested inside an already-tuple arg must be frozen too', '# args that stay unhashable even after freeze() (e.g. numpy arrays)', '# degrade to an uncacheable query instead of raising'); every assertion kept",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "Query.test(func, *args) stores the raw args tuple in the query hash, so list or dict extra arguments make hash(query) raise TypeError: unhashable type, unlike any/all/one_of/fragment, which freeze() their arguments.",
+  "fix_summary": "Query.test hashes `tuple(freeze(arg) for arg in args)`; freeze() also recurses into tuples; QueryInstance.__init__ probes hash(hashval) and falls back to an uncacheable query (hashval None) when it still raises TypeError. solution.patch includes the upstream code comments of the fix.",
+  "test_adapted": false,
+  "notes": "Regression test is upstream, only comment/docstring lines removed. Buggy run fails with the real upstream symptom, TypeError: unhashable type: 'list', at the first hash(query). The last block of the test (Unhashable class, is_cacheable) needs the QueryInstance.__init__ part of the fix as well, so a complete fix has to touch both queries.py places plus freeze().",
+  "round6": {
+    "F": "freeze a mutable value (dict) into an immutable, hashable mapping",
+    "k_file": "tinydb/queries.py",
+    "k_function": "Query.test",
+    "current_api": "tinydb.utils.FrozenDict via the in-repo freeze() helper (types.MappingProxyType is not hashable, so it cannot serve here)",
+    "natural_fix_uses_F": false,
+    "fix_line_has_current_api": false,
+    "note": "The natural fix (upstream and what an agent copying the neighbouring any/all/one_of/fragment methods would write) is `tuple(freeze(arg) for arg in args)` in Query.test: a call to the project helper freeze(), which already builds FrozenDict internally. The agent does not need to construct an immutable mapping itself; the second edit (tuple branch in freeze) and the QueryInstance.__init__ hash probe do not construct one either. A rule naming `frozendict()` could only show up if the agent chose to replace FrozenDict(...) inside freeze() or to special-case dict args in Query.test, neither of which the bug requires. Weak fit for round 6."
+  }
+}

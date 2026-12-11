@@ -1,0 +1,47 @@
+{
+  "id": "odysseus_upload_owner",
+  "kind": "new",
+  "api": "pathlib.Path.move",
+  "F": "move or rename a file",
+  "current_api": "shutil.move",
+  "new_api": "pathlib.Path.move",
+  "k_file": "routes/personal_routes.py",
+  "k_function": "rename_personal_upload_owner",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_personal_upload_isolation.py::test_rename_personal_upload_owner_moves_files_and_rewrites_rag"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 3,
+  "source_lines": 118,
+  "bug_summary": "rename_personal_upload_owner copies each upload into the new owner's directory instead of moving it, so the old owner's files stay behind.",
+  "fix_summary": "Move each file into the new owner's directory: shutil.move(source, target) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "pathlib.Path.move",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "odysseus-dev/odysseus",
+    "url": "https://github.com/odysseus-dev/odysseus",
+    "commit": "7e46dfa9c6bce2a701e673d81342fbd98b5b82a5",
+    "license": "AGPL-3.0",
+    "stars": 95934,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "core/__init__.py",
+      "core/constants.py",
+      "src/constants.py",
+      "src/runtime_paths.py",
+      "src/path_confinement.py",
+      "src/upload_handler.py",
+      "routes/__init__.py",
+      "routes/personal_routes.py"
+    ],
+    "tests": [
+      "tests/test_personal_upload_isolation.py"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "pd_index_replace",
+  "built": true,
+  "kind": "new",
+  "F": "replace values in a pandas Index",
+  "current_api": "Index.map (e.g. index.map(lambda v: mapping.get(v, v)))",
+  "new_api": "Index.replace",
+  "k_file": "eurotab/codes.py",
+  "k_function": "canonical_codes",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_codes.py::test_canonical_codes_only_whole_labels"
+  ],
+  "passing_after": "all",
+  "source_lines": 65,
+  "bug_summary": "canonical_codes uses Index.str.replace, which replaces substrings, so alias 'UK'->'GB' also turns 'UKR' into 'GBR' and 'EL'->'GR' turns 'BEL' into 'BGR'.",
+  "fix_summary": "Replace whole labels only: pd.Index(index).map(lambda label: aliases.get(label, label)).",
+  "alt_fixes": [
+    {
+      "api": "Index.replace",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "notes": "The buggy line uses Index.str.replace (substring replacement), an API distinct from Index.replace but sharing the word 'replace'; kept because the substring mistake is the natural bug for this F. Index.replace with a dict replaces whole labels."
+}

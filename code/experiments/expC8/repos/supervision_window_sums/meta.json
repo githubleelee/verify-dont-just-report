@@ -1,0 +1,58 @@
+{
+  "id": "supervision_window_sums",
+  "kind": "new",
+  "api": "numpy.pad(pad_width=dict)",
+  "F": "pad only selected axes of an array",
+  "current_api": "np.pad(a, pw) with pw = [(0, 0)] * a.ndim; pw[axis] = (before, after)",
+  "new_api": "np.pad(a, {axis: (before, after)})",
+  "k_file": "src/supervision/_cv2/_transform.py",
+  "k_function": "_window_sums",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_rounds_with_fixed_point_reciprocal",
+    "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_strip_blur_matches_unstripped_reference[bgr-large-kernel-multi-strip]",
+    "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_strip_blur_matches_unstripped_reference[bgr-odd-multi-strip]",
+    "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_strip_blur_matches_unstripped_reference[gray-even-multi-strip]",
+    "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_two_pixel_white_windows_stay_white[horizontal]",
+    "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_two_pixel_white_windows_stay_white[vertical]",
+    "tests/cv2/test_transform.py::test_fallback_blur_preserves_shape_and_dtype"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 62,
+  "source_lines": 330,
+  "bug_summary": "_window_sums passes one (before, after) pair to np.pad, so every axis of the array is reflect-padded instead of only the summed axis, and the box-blur fallbacks return arrays of the wrong shape and values.",
+  "fix_summary": "Pad only the summed axis: padding = [(0, 0)] * values.ndim; padding[axis] = (size // 2, size - 1 - size // 2); np.pad(values, padding, mode=\"reflect\") (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "np.pad(a, {axis: (before, after)})",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "roboflow/supervision",
+    "url": "https://github.com/roboflow/supervision",
+    "commit": "daf9f7817e6433fcc15665e8a2ac9896c53d86b7",
+    "license": "MIT",
+    "stars": 51736,
+    "checked": "2026-11-27",
+    "files": [
+      "src/supervision/__init__.py",
+      "src/supervision/_cv2/__init__.py",
+      "src/supervision/_cv2/_color.py",
+      "src/supervision/_cv2/_common.py",
+      "src/supervision/_cv2/_components.py",
+      "src/supervision/_cv2/_contours.py",
+      "src/supervision/_cv2/_drawing.py",
+      "src/supervision/_cv2/_geometry.py",
+      "src/supervision/_cv2/_image.py",
+      "src/supervision/_cv2/_transform.py",
+      "src/supervision/_cv2/_video.py",
+      "src/supervision/_cv2/constants.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/cv2/__init__.py",
+      "tests/cv2/test_transform.py"
+    ]
+  }
+}

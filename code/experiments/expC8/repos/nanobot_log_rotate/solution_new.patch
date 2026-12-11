@@ -1,0 +1,11 @@
+--- a/nanobot/utils/rotating_output.py
++++ b/nanobot/utils/rotating_output.py
+@@ -168,7 +168,7 @@
+                 except PermissionError:
+                     # A Windows ``gateway logs --follow`` reader can prevent rename.
+                     # Copy and truncate preserves both retention and the live stream.
+-                    os.link(self._path, self._backup_path(1))
++                    self._path.copy(self._backup_path(1))
+                     self._path.open("wb").close()
+             self._size = 0
+         except OSError:

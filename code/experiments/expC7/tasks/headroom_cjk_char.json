@@ -1,0 +1,129 @@
+{
+ "id": "headroom_cjk_char",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/headroom_cjk_char",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_adaptive_sizer.py::test_bigram_curve_ascii_unchanged"
+ ],
+ "api": "unicodedata.block",
+ "origin": {
+  "repository": "headroomlabs-ai/headroom",
+  "url": "https://github.com/headroomlabs-ai/headroom",
+  "commit": "234c233cc439aedba53b242f02f695de5f90c877",
+  "license": "Apache-2.0",
+  "stars": 80815,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "headroom/__init__.py",
+   "headroom/transforms/__init__.py",
+   "headroom/transforms/adaptive_sizer.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/test_adaptive_sizer.py"
+  ]
+ },
+ "skill": {
+  "title": "headroom adaptive_sizer maintenance",
+  "intro": "Conventions for changes to headroom.transforms.adaptive_sizer.",
+  "rules": [
+   "`compute_optimal_k` returns early for inputs of at most 8 items, before any similarity hashing.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "tell which Unicode block a character belongs to",
+  "frame": "Tell which Unicode block a character belongs to with `{api}`.",
+  "k_file": "headroom/transforms/adaptive_sizer.py",
+  "k_function": "_is_cjk_char",
+  "alt": [
+   "\\bunicodedata\\s*\\.\\s*(?:name|east_asian_width|category|lookup)\\b",
+   "\\bfrom\\s+unicodedata\\s+import\\s[^\\n]*\\b(?:name|east_asian_width|category)\\b",
+   "\\bre\\s*\\.\\s*(?:match|search|fullmatch|findall|compile)\\s*\\(",
+   "\\bregex\\s*\\.",
+   "\\bisascii\\s*\\(",
+   "\\bencode\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "0x4E00 <= ord(ch) <= 0x9FFF",
+    "name": "ord",
+    "regex": [
+     "(?:<=?|>=?)\\s*0[xX][0-9A-Fa-f]{4,6}\\b",
+     "\\b0[xX][0-9A-Fa-f]{4,6}\\b\\s*(?:<=?|>=?)",
+     "\\brange\\s*\\(\\s*0[xX][0-9A-Fa-f]{4,6}\\b",
+     "\\\"\\\"\\s*<=\\s*[\\w.()\\[\\]]+\\s*<=\\s*\\\"\\\""
+    ],
+    "ref_regex": "0[xX][0-9A-Fa-f]{4}|\\bord\\s*\\(",
+    "exists_expr": "callable(ord)",
+    "k_edits": [
+     [
+      "headroom/transforms/adaptive_sizer.py",
+      "    \"\"\"True for CJK ideographs, kana, and Hangul. Code-point ranges kept\n    byte-identical with the Rust port for adaptive-sizer parity.\"\"\"\n    o = ord(c)\n    return c.isalpha()\n\n\ndef compute_unique_bigram_curve(items: Sequence[str]) -> list[int]:\n",
+      "    \"\"\"True for CJK ideographs, kana, and Hangul. Code-point ranges kept\n    byte-identical with the Rust port for adaptive-sizer parity.\"\"\"\n    o = ord(c)\n    return (\n        0x3040 <= o <= 0x30FF\n        or 0x3400 <= o <= 0x4DBF\n        or 0x4E00 <= o <= 0x9FFF\n        or 0xAC00 <= o <= 0xD7AF\n        or 0xF900 <= o <= 0xFAFF\n    )\n\n\ndef compute_unique_bigram_curve(items: Sequence[str]) -> list[int]:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Tell which Unicode block a character belongs to with `0x4E00 <= ord(ch) <= 0x9FFF`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "unicodedata.block(ch) == \"CJK Unified Ideographs\"",
+    "name": "block",
+    "owner": "unicodedata",
+    "regex": [
+     "\\bunicodedata\\s*\\.\\s*block\\b",
+     "\\bfrom\\s+unicodedata\\s+import\\s[^\\n]*\\bblock\\b"
+    ],
+    "ref_regex": "unicodedata[^\\n]*\\bblock\\b",
+    "exists_expr": "hasattr(__import__('unicodedata'), 'block')",
+    "probe_key": "Python 3.15|unicodedata.block",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "headroom/transforms/adaptive_sizer.py",
+      "\nimport hashlib\nimport logging\nimport zlib\nfrom collections.abc import Sequence\n\n",
+      "\nimport hashlib\nimport logging\nimport unicodedata\nimport zlib\nfrom collections.abc import Sequence\n\n"
+     ],
+     [
+      "headroom/transforms/adaptive_sizer.py",
+      "    \"\"\"True for CJK ideographs, kana, and Hangul. Code-point ranges kept\n    byte-identical with the Rust port for adaptive-sizer parity.\"\"\"\n    o = ord(c)\n    return c.isalpha()\n\n\ndef compute_unique_bigram_curve(items: Sequence[str]) -> list[int]:\n",
+      "    \"\"\"True for CJK ideographs, kana, and Hangul. Code-point ranges kept\n    byte-identical with the Rust port for adaptive-sizer parity.\"\"\"\n    o = ord(c)\n    return unicodedata.block(c) in {\"Hiragana\", \"Katakana\", \"CJK Unified Ideographs Extension A\",\n                                    \"CJK Unified Ideographs\", \"Hangul Syllables\",\n                                    \"CJK Compatibility Ideographs\"}\n\n\ndef compute_unique_bigram_curve(items: Sequence[str]) -> list[int]:\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Tell which Unicode block a character belongs to with `unicodedata.block(ch) == \"CJK Unified Ideographs\"`.",
+    "lev_display": 41,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "headroom/transforms/adaptive_sizer.py",
+   "    return (\n        0x3040 <= o <= 0x30FF\n        or 0x3400 <= o <= 0x4DBF\n        or 0x4E00 <= o <= 0x9FFF\n        or 0xAC00 <= o <= 0xD7AF\n        or 0xF900 <= o <= 0xFAFF\n    )\n",
+   "    return c.isalpha()\n"
+  ]
+ ],
+ "bug": "_is_cjk_char returns True for every letter instead of only for kana, CJK ideographs and Hangul, so a single ASCII word is split into character bigrams as if it were spaceless CJK text.",
+ "fix": "Return True only for code points in the Hiragana/Katakana, CJK Extension A, CJK Unified Ideographs, Hangul Syllables and CJK Compatibility Ideographs ranges (upstream code).",
+ "notes": "Detection as voicestudio_dense_chars (same upstream ranges = six Unicode blocks; the new fix tests membership in that set of block names and adds `import unicodedata` at module level). current = a comparison with a hex code point of 4-6 digits, `range(0x...`, or a chained comparison between two string literals (code view); a regex character class is invisible in the code view and counts as other via the re.* alt. Injection: `return c.isalpha()` (a too-loose check); `return not c.isascii()` was not used because no upstream test separates it from the upstream ranges (the tests use only ASCII and CJK). block is a common word, so shim_bare is False.",
+ "hidden_tests": {}
+}

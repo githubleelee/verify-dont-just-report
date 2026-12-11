@@ -1,0 +1,11 @@
+--- a/agent/admin.py
++++ b/agent/admin.py
+@@ -34,7 +34,7 @@
+ # The keys this service owns. Anything else in the settings it is handed
+ # belongs to another console page and is never written from here.
+ ROSTER_KEYS = team.TEAM_KEYS
+-_UNSET = None
++_UNSET = sentinel("_UNSET")
+ 
+ 
+ class AgentAdminError(ValueError):

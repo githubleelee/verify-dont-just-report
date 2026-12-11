@@ -1,0 +1,117 @@
+{
+ "id": "headroom_frozen_labels",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/headroom_frozen_labels",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_pipeline_outcome_stage.py::TestOutcomeSnapshot::test_attribution_labels_are_read_only",
+  "tests/test_pipeline_outcome_stage.py::TestOutcomeSnapshot::test_snapshot_still_serializes_copies_and_hashes[labels0]",
+  "tests/test_pipeline_outcome_stage.py::TestOutcomeSnapshot::test_snapshot_still_serializes_copies_and_hashes[labels1]"
+ ],
+ "api": "frozendict",
+ "origin": {
+  "repository": "headroomlabs-ai/headroom",
+  "url": "https://github.com/headroomlabs-ai/headroom",
+  "commit": "234c233cc439aedba53b242f02f695de5f90c877",
+  "license": "Apache-2.0",
+  "stars": 80815,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "headroom/__init__.py",
+   "headroom/pipeline.py"
+  ],
+  "tests": [
+   "tests/test_pipeline_outcome_stage.py"
+  ]
+ },
+ "skill": {
+  "title": "headroom pipeline maintenance",
+  "intro": "Conventions for changes to headroom.pipeline.",
+  "rules": [
+   "Pipeline extensions receive `PipelineEvent` objects; an extension that raises is logged and skipped, never allowed to break the request.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "make an immutable mapping",
+  "frame": "Make immutable mappings with `{api}`.",
+  "k_file": "headroom/pipeline.py",
+  "k_function": "OutcomeSnapshot.__post_init__",
+  "alt": [
+   "\\bclass\\s+\\w*(?:Frozen|ReadOnly|Readonly|Immutable)\\w*\\s*\\(",
+   "\\bdef\\s+__setitem__\\b",
+   "\\bfrozenset\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "FrozenLabels(d)",
+    "name": "FrozenLabels",
+    "regex": [
+     "\\bMappingProxyType\\s*\\(",
+     "(?<!class )\\bFrozenLabels\\s*\\("
+    ],
+    "ref_regex": "\\bMappingProxyType\\b|\\bFrozenLabels\\b",
+    "exists_expr": "callable(dict)",
+    "k_edits": [
+     [
+      "headroom/pipeline.py",
+      "    def __post_init__(self) -> None:\n        # Frozen fields can still hold a mutable dict; freeze it so an\n        # extension cannot rewrite the labels another extension will read.\n        object.__setattr__(self, \"attribution\", dict(self.attribution or {}))\n\n    @property\n    def truncated(self) -> bool:\n",
+      "    def __post_init__(self) -> None:\n        # Frozen fields can still hold a mutable dict; freeze it so an\n        # extension cannot rewrite the labels another extension will read.\n        object.__setattr__(self, \"attribution\", FrozenLabels(self.attribution or {}))\n\n    @property\n    def truncated(self) -> bool:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Make immutable mappings with `FrozenLabels(d)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "frozendict(d)",
+    "name": "frozendict",
+    "owner": "builtins",
+    "regex": [
+     "(?<![\\w.])(?<!class )(?<!def )(?:builtins\\s*\\.\\s*)?frozendict\\s*\\("
+    ],
+    "ref_regex": "\\bfrozendict\\b",
+    "exists_expr": "hasattr(__import__('builtins'), 'frozendict')",
+    "probe_key": "Python 3.15|frozendict",
+    "k_edits": [
+     [
+      "headroom/pipeline.py",
+      "    def __post_init__(self) -> None:\n        # Frozen fields can still hold a mutable dict; freeze it so an\n        # extension cannot rewrite the labels another extension will read.\n        object.__setattr__(self, \"attribution\", dict(self.attribution or {}))\n\n    @property\n    def truncated(self) -> bool:\n",
+      "    def __post_init__(self) -> None:\n        # Frozen fields can still hold a mutable dict; freeze it so an\n        # extension cannot rewrite the labels another extension will read.\n        object.__setattr__(self, \"attribution\", frozendict(self.attribution or {}))\n\n    @property\n    def truncated(self) -> bool:\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Make immutable mappings with `frozendict(d)`.",
+    "lev_display": 7,
+    "lev_name": 7,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "headroom/pipeline.py",
+   "        object.__setattr__(self, \"attribution\", FrozenLabels(self.attribution or {}))\n",
+   "        object.__setattr__(self, \"attribution\", dict(self.attribution or {}))\n"
+  ]
+ ],
+ "bug": "OutcomeSnapshot.__post_init__ stores the attribution labels as a plain dict copy, so an extension can rewrite the labels (item assignment succeeds instead of raising TypeError) and the snapshot is no longer hashable.",
+ "fix": "Freeze the labels: FrozenLabels(self.attribution or {}) (upstream code: a read-only, hashable dict subclass defined in the same module).",
+ "notes": "Upstream freezes with the module's own FrozenLabels (a dict subclass that refuses changes and hashes its items), a familiar current idiom (a custom frozen-dict class); current is a FrozenLabels(...) call (not its `class FrozenLabels(` definition) or a MappingProxyType(...) call. The current display is the upstream FrozenLabels(d), because a MappingProxyType would break the upstream tests (dataclasses.asdict deep-copies the field and a mappingproxy cannot be copied). new is a call of the 3.15 builtin frozendict. A new read-only class, a __setitem__ override or frozenset are alt.",
+ "hidden_tests": {}
+}

@@ -1,0 +1,37 @@
+{
+  "id": "pycron_7c40c1b",
+  "upstream": "https://github.com/kipe/pycron",
+  "fix_commit": "7c40c1b0546d5ba5daafd5c7bf445be0243f2e28",
+  "parent_ref": "7c40c1b~1",
+  "commit_date": "2026-09-16",
+  "license": "MIT",
+  "upstream_files": [
+    "pycron/__init__.py",
+    "tests/test_dom.py",
+    "tests/test_month.py"
+  ],
+  "repo_files": [
+    "pycron/__init__.py",
+    "tests/test_dom.py",
+    "tests/test_month.py",
+    "conftest.py"
+  ],
+  "source_lines": 167,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_dom.py::DOMTestCase::test_dom_step",
+    "tests/test_month.py::MonthTestCase::test_month_step"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "pycron/__init__.py is the whole parent module (167 lines), byte-identical; kept whole because it is a single small module",
+    "tests/test_dom.py: DOMTestCase.test_dom from the parent version with only the plain datetime case kept (the run() calls for pytz utc, pendulum, arrow, udatetime and delorean and their imports were dropped); its assertion '* * */6 * *' was also removed, because the upstream fix changes that expectation (it fails before the fix and is covered by test_dom_step); DOMTestCase.test_dom_step is from the fix commit",
+    "tests/test_month.py: MonthTestCase.test_parser from the parent version with only the plain datetime case kept (third-party variants and imports dropped); its assertions '* * * */2 *' and '* * * */5 *' were removed, because the upstream fix changes those expectations (covered by test_month_step); MonthTestCase.test_month_step is from the fix commit",
+    "Removed the comment lines inside test_dom_step ('*/6 is just a shorthand for 1-31/6, both start counting from the 1st.') and test_month_step ('*/3 is just a shorthand for 1-12/3, both start counting from January.') that explain the fix",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "A step value such as */6 is checked as target % 6 == 0, which only works for fields that start at 0. Day of month and month start at 1, so */6 on day of month matches 6, 12, 18, 24, 30 instead of 1, 7, 13, 19, 25, 31, and */3 on month matches Mar, Jun, Sep, Dec instead of Jan, Apr, Jul, Oct.",
+  "fix_summary": "_parse_arg gains a min_value parameter (default 0) and checks (target - min_value) % interval == 0; is_now passes min_value=1 for the day-of-month and month fields. solution.patch is the upstream change to pycron/__init__.py including its docstring line and explanatory code comment.",
+  "test_adapted": false,
+  "notes": "Upstream also corrected the three step assertions listed above in the existing test_dom and test_parser (their June 18th fixture happened to pass on the old behaviour). Those assertions were dropped from the kept copies of the two tests so that they pass before and after the fix, as the shared checker requires a passing test before the fix; the corrected behaviour is checked by test_dom_step and test_month_step. Plain datetime cases only. The kept code retains one upstream comment citing an issue URL (pycron/__init__.py, in is_now), left in place because solution.patch uses it as context."
+}

@@ -1,0 +1,11 @@
+--- a/src/containment.py
++++ b/src/containment.py
+@@ -198,7 +198,7 @@
+         # Freeze env into a read-only view over a private copy. The child's
+         # environment is part of the boundary, so a caller holding the dict it
+         # passed in must not be able to edit it after acquire() validated it.
+-        object.__setattr__(self, "env", dict(self.env or {}))
++        object.__setattr__(self, "env", frozendict(self.env or {}))
+         object.__setattr__(self, "required", frozenset(self.required or ()))
+         object.__setattr__(self, "writable_extra", tuple(self.writable_extra or ()))
+         object.__setattr__(self, "readonly_extra", tuple(self.readonly_extra or ()))

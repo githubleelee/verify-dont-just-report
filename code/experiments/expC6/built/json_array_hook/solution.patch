@@ -1,0 +1,23 @@
+--- a/geofence/zones.py
++++ b/geofence/zones.py
+@@ -10,13 +10,17 @@
+ import json
+ 
+ 
+-def _freeze_lists(obj):
+-    return {key: tuple(value) if isinstance(value, list) else value for key, value in obj.items()}
++def _freeze_lists(value):
++    if isinstance(value, dict):
++        return {key: _freeze_lists(item) for key, item in value.items()}
++    if isinstance(value, list):
++        return tuple(_freeze_lists(item) for item in value)
++    return value
+ 
+ 
+ def load_zones(text):
+     """Parse a zone file; returns ``{name: record}`` with arrays as tuples."""
+-    zones = json.loads(text, object_hook=_freeze_lists)
++    zones = _freeze_lists(json.loads(text))
+     for name, zone in zones.items():
+         if len(zone.get("vertices", ())) < 3:
+             raise ValueError(f"zone {name!r} needs at least three vertices")

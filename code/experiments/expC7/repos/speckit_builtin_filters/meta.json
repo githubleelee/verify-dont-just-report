@@ -1,0 +1,63 @@
+{
+  "id": "speckit_builtin_filters",
+  "kind": "new",
+  "api": "frozendict",
+  "F": "make an immutable mapping",
+  "current_api": "types.MappingProxyType(d)",
+  "new_api": "frozendict(d)",
+  "k_file": "src/specify_cli/workflows/expressions/filters.py",
+  "k_function": "<module>",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestBuiltinFiltersUnchanged::test_builtin_snapshot_is_read_only",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_bounds_above_the_cap_are_rejected_without_building_usage[0-1000000000]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_bounds_above_the_cap_are_rejected_without_building_usage[0-17]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_bounds_above_the_cap_are_rejected_without_building_usage[17-17]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_bounds_at_the_cap_are_accepted",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[-1-1]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[0--1]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[0-1]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[0-True]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[0.0-1]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[2-1]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_invalid_bounds_are_rejected[True-1]",
+    "tests/specify_cli/workflows/expressions/test_filters.py::TestRegistration::test_non_callable_handler_is_rejected"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 42,
+  "source_lines": 404,
+  "bug_summary": "BUILTIN_FILTERS is a plain dict copy of FILTER_TABLE, so the built-in snapshot can be modified (item assignment succeeds instead of raising TypeError).",
+  "fix_summary": "Make the snapshot read-only: MappingProxyType(dict(FILTER_TABLE)) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "frozendict(d)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "github/spec-kit",
+    "url": "https://github.com/github/spec-kit",
+    "commit": "f61648db96b5ac5eb65a54577865dafc2c830a7c",
+    "license": "MIT",
+    "stars": 151324,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "src/specify_cli/__init__.py",
+      "src/specify_cli/workflows/__init__.py",
+      "src/specify_cli/workflows/base.py",
+      "src/specify_cli/workflows/expressions/__init__.py",
+      "src/specify_cli/workflows/expressions/filters.py",
+      "src/specify_cli/workflows/function/__init__.py",
+      "src/specify_cli/workflows/function/loader.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/specify_cli/__init__.py",
+      "tests/specify_cli/workflows/__init__.py",
+      "tests/specify_cli/workflows/conftest.py",
+      "tests/specify_cli/workflows/expressions/__init__.py",
+      "tests/specify_cli/workflows/expressions/test_filters.py"
+    ]
+  }
+}

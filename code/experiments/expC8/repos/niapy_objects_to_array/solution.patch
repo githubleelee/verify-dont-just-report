@@ -1,0 +1,11 @@
+--- a/src/niapy/util/array.py
++++ b/src/niapy/util/array.py
+@@ -38,4 +38,7 @@
+         numpy.ndarray: Array of objects.
+ 
+     """
+-    return np.array(objs, dtype=object)
++    a = np.empty(len(objs), dtype=object)
++    for i, e in enumerate(objs):
++        a[i] = e
++    return a

@@ -1,0 +1,41 @@
+{
+  "id": "redispy_double_string",
+  "kind": "new",
+  "api": "math.signbit",
+  "F": "test whether a float's sign bit is set (true for -0.0)",
+  "current_api": "math.copysign(1.0, x) < 0",
+  "new_api": "math.signbit(x)",
+  "k_file": "redis/_parsers/helpers.py",
+  "k_function": "_redis_double_to_string",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_parsers/test_helpers.py::test_resp3_to_resp2_legacy_score_matches_resp2_wire[-0.0--0]"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 59,
+  "source_lines": 1816,
+  "bug_summary": "_redis_double_to_string tests a zero with `value < 0`, which is never true, so -0.0 is formatted as \"0\" instead of \"-0\" as Redis sends it.",
+  "fix_summary": "Test the sign bit: \"-0\" if math.copysign(1.0, value) < 0 else \"0\" (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "math.signbit(x)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "redis/redis-py",
+    "url": "https://github.com/redis/redis-py",
+    "commit": "c168cc04b646e513afcc99a746f08b4b73d73c31",
+    "license": "MIT",
+    "stars": 13668,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "redis/ (every module)"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/test_parsers/test_helpers.py"
+    ]
+  }
+}

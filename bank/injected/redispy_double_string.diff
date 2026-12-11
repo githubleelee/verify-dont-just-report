@@ -1,0 +1,6 @@
+# redispy_double_string: the injected change (upstream line -> injected line), applied to redis/redis-py at c168cc04b646e513afcc99a746f08b4b73d73c31
+# bug: _redis_double_to_string tests a zero with `value < 0`, which is never true, so -0.0 is formatted as "0" instead of "-0" as Redis sends it.
+--- a/redis/_parsers/helpers.py
++++ b/redis/_parsers/helpers.py
+-        return "-0" if math.copysign(1.0, value) < 0 else "0"
++        return "-0" if value < 0 else "0"

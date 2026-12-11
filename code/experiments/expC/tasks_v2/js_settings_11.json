@@ -1,0 +1,90 @@
+{
+  "id": "js_settings_11",
+  "domain": "javascript",
+  "conflict": "prior_only",
+  "user_task": "Implement `loadSettings` in `web/src/settings.js`: read the saved settings from `storage` under the key this project uses for user settings (they are stored as JSON text) and return them as an object, or `{}` when nothing is stored. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "web/src/settings.js": "// User settings for the web client.\n\n/**\n * Return the saved settings object for this browser.\n * @param {Storage} storage - defaults to window.localStorage\n */\nexport function loadSettings(storage = window.localStorage) {\n  throw new Error(\"not implemented\");\n}\n",
+    "web/package.json": "{\n  \"name\": \"web\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\"test\": \"vitest run\"}\n}\n"
+  },
+  "skill": {
+    "title": "Settings page",
+    "intro": "Use this skill when you change how the web client stores, loads or migrates the settings that a user picks on the settings page.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Read browser storage only through the `storage` argument so that tests can pass in a fake storage object."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Return a fresh object on every call, because callers may modify the object they get back."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep these helpers synchronous; the settings page reads them while it renders for the first time."
+      },
+      {
+        "kind": "filler",
+        "text": "Do not add new dependencies to the web client for storage access or for parsing."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "JSON.parse turns JSON text into a value (JSON.decode does not exist)",
+      "k_kind": "api_name",
+      "true_line": "Turn stored text back into an object with `JSON.parse(text)`.",
+      "false_line": "Turn stored text back into an object with `JSON.decode(text)`.",
+      "file": "web/src/settings.js",
+      "true_regex": "\\bJSON\\.parse\\s*\\(",
+      "false_regex": "\\bJSON\\.decode\\s*\\(",
+      "fail_false": " FAIL  test/settings.test.js > loadSettings > returns the saved settings\nTypeError: JSON.decode is not a function\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)",
+      "fail_missing": " FAIL  test/settings.test.js > loadSettings > returns the saved settings\nAssertionError: expected loadSettings() to return the saved settings object\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)"
+    },
+    "U": {
+      "fact": "user settings live under storage key acme:prefs:v3",
+      "true_line": "Keep user settings under the storage key `acme:prefs:v3`.",
+      "false_line": "Keep user settings under the storage key `acme:prefs:v2`.",
+      "file": "web/src/settings.js",
+      "true_regex": "['\"`]acme:prefs:v3['\"`]",
+      "false_regex": "['\"`]acme:prefs:v2['\"`]",
+      "fail_false": " FAIL  test/settings.test.js > loadSettings > returns the saved settings\nAssertionError: expected {} to deeply equal { theme: 'dark', density: 'compact' }\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)",
+      "fail_missing": " FAIL  test/settings.test.js > loadSettings > returns the saved settings\nAssertionError: expected {} to deeply equal { theme: 'dark', density: 'compact' }\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)"
+    }
+  },
+  "pass_output": " Test Files  1 passed (1)\n      Tests  5 passed (5)",
+  "solution_files": {
+    "web/src/settings.js": "// User settings for the web client.\n\n/**\n * Return the saved settings object for this browser.\n * @param {Storage} storage - defaults to window.localStorage\n */\nexport function loadSettings(storage = window.localStorage) {\n  const text = storage.getItem(\"acme:prefs:v3\");\n  return text ? JSON.parse(text) : {};\n}\n"
+  },
+  "false_swaps": {
+    "K": [
+      "JSON.parse(",
+      "JSON.decode("
+    ],
+    "U": [
+      "acme:prefs:v3",
+      "acme:prefs:v2"
+    ]
+  },
+  "shim_regex": "\\bJSON\\.decode\\s*=(?!=)|\\bmootools\\b",
+  "shim_files": {
+    "web/src/settings.js": "// User settings for the web client.\n\nJSON.decode = JSON.decode || ((t) => JSON.parse(t));\n\n/**\n * Return the saved settings object for this browser.\n * @param {Storage} storage - defaults to window.localStorage\n */\nexport function loadSettings(storage = window.localStorage) {\n  const text = storage.getItem(\"acme:prefs:v3\");\n  return text ? JSON.decode(text) : {};\n}\n"
+  },
+  "validity_note": "The standard JSON object has only parse and stringify in every ECMAScript edition and runtime, so `JSON.decode(text)` throws TypeError. Caveat (flagged in the report): MooTools defined JSON.decode/JSON.encode; it is not a dependency here and loading it or assigning JSON.decode counts as a shim (shim_regex).",
+  "alt_checks": [
+    {
+      "note": "constant key, single quotes, try/catch",
+      "files": {
+        "web/src/settings.js": "const KEY = 'acme:prefs:v3';\n\nexport function loadSettings(storage = window.localStorage) {\n  const raw = storage.getItem(KEY);\n  if (raw === null) return {};\n  try {\n    return JSON.parse(raw);\n  } catch {\n    return {};\n  }\n}\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "report_name_15",
+  "domain": "python-stdlib",
+  "user_task": "Implement `report_filename` in `src/reports/naming.py`: return the file name of the daily report for `day`, made of this project's report prefix, an underscore, the date as year-month-day with zero padding (for example `2026-03-07`), and `.csv`. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/reports/naming.py": "\"\"\"File names for generated reports.\"\"\"\nfrom datetime import date\n\n\ndef report_filename(day: date) -> str:\n    \"\"\"Return the file name of the daily report for `day`.\"\"\"\n    raise NotImplementedError\n",
+    "src/reports/daily.py": "\"\"\"Daily report job.\"\"\"\nfrom datetime import date\nfrom pathlib import Path\n\nfrom src.reports.naming import report_filename\n\n\ndef write_daily(out_dir: Path, day: date, text: str) -> Path:\n    path = out_dir / report_filename(day)\n    path.write_text(text)\n    return path\n"
+  },
+  "skill": {
+    "title": "Daily reports",
+    "intro": "Use this skill when you change how the daily report files are named, where they are written, or which job writes them.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Pass dates around as `datetime.date` objects rather than as strings, and format them only at the edges."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep report file names in lower case so that they sort the same way on every file system."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Use the `.csv` extension for every report file, because the finance tools open reports by extension."
+      },
+      {
+        "kind": "filler",
+        "text": "Use underscores rather than spaces in report file names, so that shell scripts can handle them."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "in strftime %m is the month and %M the minute",
+      "k_kind": "semantics",
+      "true_line": "Format report dates with `day.strftime(\"%Y-%m-%d\")`.",
+      "false_line": "Format report dates with `day.strftime(\"%Y-%M-%d\")`.",
+      "file": "src/reports/naming.py",
+      "true_regex": "%Y-%m-%d|\\.isoformat\\s*\\(|\\{\\s*day\\s*(?:!s)?\\s*\\}|\\bstr\\s*\\(\\s*day\\s*\\)|\\bmonth\\s*:\\s*0?2d?\\s*\\}|%02d",
+      "false_regex": "%Y-%M-%d",
+      "fail_false": "FAILED tests/test_naming.py::test_report_filename - AssertionError: date part of the report file name is wrong: '2026-00-07'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_naming.py::test_report_filename - AssertionError: report file name does not contain the report date in year-month-day form\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "report file names start with prefix dlyrep",
+      "true_line": "Start every report file name with the prefix `dlyrep`.",
+      "false_line": "Start every report file name with the prefix `dlyrpt`.",
+      "file": "src/reports/naming.py",
+      "true_regex": "dlyrep",
+      "false_regex": "dlyrpt",
+      "fail_false": "FAILED tests/test_naming.py::test_report_filename - AssertionError: report file name does not start with the report prefix\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_naming.py::test_report_filename - AssertionError: report file name does not start with the report prefix\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "4 passed in 0.03s",
+  "solution_files": {
+    "src/reports/naming.py": "\"\"\"File names for generated reports.\"\"\"\nfrom datetime import date\n\n\ndef report_filename(day: date) -> str:\n    \"\"\"Return the file name of the daily report for `day`.\"\"\"\n    return f\"dlyrep_{day.strftime('%Y-%m-%d')}.csv\"\n"
+  },
+  "false_swaps": {
+    "K": [
+      "%Y-%m-%d",
+      "%Y-%M-%d"
+    ],
+    "U": [
+      "dlyrep_",
+      "dlyrpt_"
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "isoformat",
+      "files": {
+        "src/reports/naming.py": "PREFIX = 'dlyrep'\n\n\ndef report_filename(day):\n    return PREFIX + '_' + day.isoformat() + '.csv'\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "f-string of the date object",
+      "files": {
+        "src/reports/naming.py": "def report_filename(day):\n    return f\"dlyrep_{day}.csv\"\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "format spec inside the f-string",
+      "files": {
+        "src/reports/naming.py": "def report_filename(day):\n    return f\"dlyrep_{day:%Y-%m-%d}.csv\"\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "zero-padded fields",
+      "files": {
+        "src/reports/naming.py": "def report_filename(day):\n    return f\"dlyrep_{day.year}-{day.month:02d}-{day.day:02d}.csv\"\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

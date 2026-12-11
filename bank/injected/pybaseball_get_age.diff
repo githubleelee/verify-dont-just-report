@@ -1,0 +1,6 @@
+# pybaseball_get_age: the injected change (upstream line -> injected line), applied to jldbc/pybaseball at e588989359059ba04a510cc12aefa972f0a715d6
+# bug: get_age computes the age from the input frames stats_df and people_df instead of the merged frame of the chain, so the subtraction aligns rows by their original index and pairs players with the wrong birth year.
+--- a/pybaseball/datahelpers/transform.py
++++ b/pybaseball/datahelpers/transform.py
+-        .assign(age=lambda row: (row.yearID - row.birthYear).astype(pd.Int32Dtype()))
++        .assign(age=(stats_df.yearID - people_df.birthYear).astype(pd.Int32Dtype()))

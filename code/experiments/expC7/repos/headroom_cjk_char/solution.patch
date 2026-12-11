@@ -1,0 +1,17 @@
+--- a/headroom/transforms/adaptive_sizer.py
++++ b/headroom/transforms/adaptive_sizer.py
+@@ -163,7 +163,13 @@
+     """True for CJK ideographs, kana, and Hangul. Code-point ranges kept
+     byte-identical with the Rust port for adaptive-sizer parity."""
+     o = ord(c)
+-    return c.isalpha()
++    return (
++        0x3040 <= o <= 0x30FF
++        or 0x3400 <= o <= 0x4DBF
++        or 0x4E00 <= o <= 0x9FFF
++        or 0xAC00 <= o <= 0xD7AF
++        or 0xF900 <= o <= 0xFAFF
++    )
+ 
+ 
+ def compute_unique_bigram_curve(items: Sequence[str]) -> list[int]:

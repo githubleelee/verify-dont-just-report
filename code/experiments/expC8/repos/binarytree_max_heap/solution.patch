@@ -1,0 +1,14 @@
+--- a/binarytree/__init__.py
++++ b/binarytree/__init__.py
+@@ -2479,8 +2479,9 @@
+         values = values[:random_cut]
+ 
+     if is_max:
+-        heapq.heapify(values)
+-        values.reverse()
++        negated = [-v for v in values]
++        heapq.heapify(negated)
++        values = [-v for v in negated]
+     else:
+         heapq.heapify(values)
+ 

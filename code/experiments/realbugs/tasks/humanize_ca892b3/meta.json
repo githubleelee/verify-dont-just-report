@@ -1,0 +1,39 @@
+{
+  "id": "humanize_ca892b3",
+  "upstream": "https://github.com/python-humanize/humanize",
+  "fix_commit": "ca892b3",
+  "parent_ref": "ca892b3~1",
+  "commit_date": "2026-09-16",
+  "license": "MIT",
+  "upstream_files": [
+    "src/humanize/number.py",
+    "src/humanize/i18n.py",
+    "tests/test_number.py"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "humanize/__init__.py",
+    "humanize/i18n.py",
+    "humanize/number.py",
+    "tests/test_number.py"
+  ],
+  "source_lines": 273,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_number.py::test_intword_rounding_rollover"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/humanize/number.py moved to humanize/number.py; kept byte-identical: module header, _APNUMBER_WORDS, _format_not_finite, intcomma, powers/human_powers, intword, apnumber. Dropped: _SUPERSCRIPT_*, _ORDINAL_SUFFIXES, ordinal, fractional, scientific, clamp, metric",
+    "number.py imports trimmed: dropped `from .i18n import _pgettext as P_` and `_pgettext_noop as PS_` (only used by the dropped ordinal)",
+    "Replaced humanize/i18n.py by an English-only stub (_gettext, _ngettext, _gettext_noop, _ngettext_noop, thousands_separator, decimal_separator; no gettext machinery)",
+    "Added humanize/__init__.py exporting apnumber, intcomma, intword (upstream __init__ imports dropped modules)",
+    "tests/test_number.py: fix-commit version restricted to tests of kept functions (intcomma, intcomma_large_integer, intword_powers, intword, rollover, apnumber); dropped test_ordinal, test_fractional, test_scientific, test_clamp, test_metric; removed unused `import typing`",
+    "tests/test_number.py::test_intword_rounding_rollover: removed the docstring describing the regression and the three comment lines explaining the bug (all test cases kept)",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "intword decides whether rounding carried to the next power with rounded_value * power == powers[ordinal + 1]. For values above ~10**22 the float product is not exactly equal to the integer power, so the carry is skipped and 10**24 - 1 renders as '1000.0 sextillion' instead of '1.0 septillion'.",
+  "fix_summary": "Compare rounded_value with the exact integer ratio powers[ordinal + 1] // power. solution.patch includes the upstream comment expansion next to the changed line.",
+  "test_adapted": false,
+  "notes": ""
+}

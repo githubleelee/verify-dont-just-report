@@ -1,0 +1,11 @@
+--- a/headroom/pipeline.py
++++ b/headroom/pipeline.py
+@@ -130,7 +130,7 @@
+     def __post_init__(self) -> None:
+         # Frozen fields can still hold a mutable dict; freeze it so an
+         # extension cannot rewrite the labels another extension will read.
+-        object.__setattr__(self, "attribution", dict(self.attribution or {}))
++        object.__setattr__(self, "attribution", FrozenLabels(self.attribution or {}))
+ 
+     @property
+     def truncated(self) -> bool:

@@ -1,0 +1,29 @@
+--- a/rolodex/contacts.py
++++ b/rolodex/contacts.py
+@@ -10,6 +10,8 @@
+ 
+ _PHONE = re.compile(r"\+?[0-9 ]{3,20}")
+ 
++_UNSET = object()
++
+ 
+ class Contact(BaseModel):
+     model_config = ConfigDict(frozen=True, extra="forbid")
+@@ -42,7 +44,7 @@
+         return value
+ 
+ 
+-def updated(contact: Contact, *, name=None, email=None, phone=None, company=None) -> Contact:
++def updated(contact: Contact, *, name=_UNSET, email=_UNSET, phone=_UNSET, company=_UNSET) -> Contact:
+     """A copy of ``contact`` with the given fields changed.
+ 
+     Fields that are not passed keep their value; passing ``None`` for
+@@ -50,7 +52,7 @@
+     """
+     changes = {"name": name, "email": email, "phone": phone, "company": company}
+     data = contact.model_dump()
+-    data.update({field: value for field, value in changes.items() if value is not None})
++    data.update({field: value for field, value in changes.items() if value is not _UNSET})
+     return Contact.model_validate(data)
+ 
+ 

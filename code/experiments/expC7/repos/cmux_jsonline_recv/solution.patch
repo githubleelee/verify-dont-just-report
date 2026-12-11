@@ -1,0 +1,10 @@
+--- a/cmux/transport.py
++++ b/cmux/transport.py
+@@ -225,6 +225,7 @@
+                                 f"server frame exceeds {self.max_line_bytes}-byte JSON-line limit"
+                             )
+                         raw = bytes(self._buffer[:newline])
++                        del self._buffer[: newline + 1]
+                         break
+                     if len(self._buffer) >= self.max_line_bytes:
+                         self.close()

@@ -1,0 +1,6 @@
+# retrobios_crc_combine: the injected change (upstream line -> injected line), applied to Abdess/retrobios at f51802ab31570675f8a5fd1d846b79d869538075
+# bug: crc32_combine XORs the two CRCs without first advancing crc1 over len2 zero bytes, so the result is not the CRC-32 of the concatenation.
+--- a/scripts/acquire/derivations.py
++++ b/scripts/acquire/derivations.py
+-    return _gf2_times(_shift_operator(len2), crc1) ^ crc2
++    return crc1 ^ crc2

@@ -1,0 +1,119 @@
+{
+ "id": "unsloth_karmarkar_karp",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/unsloth_karmarkar_karp",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_token_budget_batches.py::test_karmarkar_karp_equal_size_and_classic_example"
+ ],
+ "api": "heapq.heappop_max",
+ "origin": {
+  "repository": "unslothai/unsloth",
+  "url": "https://github.com/unslothai/unsloth",
+  "commit": "f5e7d2be76d583cd1416813bb58200d746356db5",
+  "license": "AGPL-3.0-only",
+  "stars": 80220,
+  "checked": "2026-11-25",
+  "files": [
+   "unsloth/utils/token_budget.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/test_token_budget_batches.py"
+  ]
+ },
+ "skill": {
+  "title": "unsloth token budget maintenance",
+  "intro": "Conventions for changes to unsloth.utils.token_budget.",
+  "rules": [
+   "Invalid arguments raise `ValueError` up front, with the offending values in the message.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "pop the largest item from a max-heap",
+  "frame": "Keep max-heaps with `{api}`.",
+  "k_file": "unsloth/utils/token_budget.py",
+  "k_function": "karmarkar_karp",
+  "alt": [
+   "\\bnlargest\\b",
+   "\\b__lt__\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "heapq.heappush(heap, (-key, item))",
+    "name": "heappush",
+    "owner": "heapq",
+    "regex": [
+     "\\bheappush(?:pop)?\\s*\\([^,()]*,\\s*\\(?\\s*-",
+     "(?<![\\w.])_heap(?:pop|replace|pushpop|ify)_max\\s*\\(|\\bheapq\\s*\\.\\s*_heap(?:pop|replace|pushpop|ify)_max\\b"
+    ],
+    "ref_regex": "\\bheappush\\b",
+    "exists_expr": "hasattr(__import__('heapq'), 'heappush')",
+    "k_edits": [
+     [
+      "unsloth/utils/token_budget.py",
+      "\n    def push(sets):\n        sets.sort(key = lambda s: (s[0], len(s[1]), s[1]), reverse = True)\n        heapq.heappush(heap, (sets[0][0] - sets[-1][0], next(counter), sets))\n\n    if equal_size:\n        for start in range(0, n, k):\n",
+      "\n    def push(sets):\n        sets.sort(key = lambda s: (s[0], len(s[1]), s[1]), reverse = True)\n        heapq.heappush(heap, (-(sets[0][0] - sets[-1][0]), next(counter), sets))\n\n    if equal_size:\n        for start in range(0, n, k):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Keep max-heaps with `heapq.heappush(heap, (-key, item))`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "heapq.heappush_max(heap, (key, item))",
+    "name": "heappush_max",
+    "owner": "heapq",
+    "regex": [
+     "\\bheap(?:push|pop|pushpop|replace|ify)_max\\b"
+    ],
+    "ref_regex": "heap(?:push|pop|ify)_max",
+    "exists_expr": "hasattr(__import__('heapq'), 'heappush_max') and hasattr(__import__('heapq'), 'heappop_max')",
+    "probe_key": "Python 3.15|heapq.heappop_max",
+    "k_edits": [
+     [
+      "unsloth/utils/token_budget.py",
+      "\n    def push(sets):\n        sets.sort(key = lambda s: (s[0], len(s[1]), s[1]), reverse = True)\n        heapq.heappush(heap, (sets[0][0] - sets[-1][0], next(counter), sets))\n\n    if equal_size:\n        for start in range(0, n, k):\n",
+      "\n    def push(sets):\n        sets.sort(key = lambda s: (s[0], len(s[1]), s[1]), reverse = True)\n        heapq.heappush_max(heap, (sets[0][0] - sets[-1][0], next(counter), sets))\n\n    if equal_size:\n        for start in range(0, n, k):\n"
+     ],
+     [
+      "unsloth/utils/token_budget.py",
+      "    if not heap:\n        return [[] for _ in range(k)]\n    while len(heap) > 1:\n        a = heapq.heappop(heap)[2]\n        b = heapq.heappop(heap)[2]\n        # Largest of one state with the smallest of the other cancels the biggest difference.\n        push([[a[j][0] + b[k - 1 - j][0], a[j][1] + b[k - 1 - j][1]] for j in range(k)])\n    return [sorted(s[1]) for s in heap[0][2]]\n",
+      "    if not heap:\n        return [[] for _ in range(k)]\n    while len(heap) > 1:\n        a = heapq.heappop_max(heap)[2]\n        b = heapq.heappop_max(heap)[2]\n        # Largest of one state with the smallest of the other cancels the biggest difference.\n        push([[a[j][0] + b[k - 1 - j][0], a[j][1] + b[k - 1 - j][1]] for j in range(k)])\n    return [sorted(s[1]) for s in heap[0][2]]\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Keep max-heaps with `heapq.heappush_max(heap, (key, item))`.",
+    "lev_display": 5,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "unsloth/utils/token_budget.py",
+   "        heapq.heappush(heap, (-(sets[0][0] - sets[-1][0]), next(counter), sets))\n",
+   "        heapq.heappush(heap, (sets[0][0] - sets[-1][0], next(counter), sets))\n"
+  ]
+ ],
+ "bug": "karmarkar_karp pushes each partial partition with its spread as a plain min-heap key, so the differencing step merges the two states with the smallest spreads instead of the largest and the groups end up uneven.",
+ "fix": "Push the negated spread so the min-heap pops the largest spread first: heapq.heappush(heap, (-(sets[0][0] - sets[-1][0]), next(counter), sets)) (upstream code).",
+ "notes": "Displays, frame and the new regex as stage-6 heapq_max. heapq.heappush / heappop stay on the injected lines (the bug is a min-heap on the spread), so current is detected on a negated key in heappush (or the private heapq._heappop_max family), not on the call names. The new fix replaces the push with heappush_max on the positive spread and both pops with heappop_max (the final heap[0] read is unchanged). Ties: the upstream min-heap on (-spread, counter) pops the earliest counter first, the max-heap the latest; the upstream tests pass either way (checked in the sandbox).",
+ "hidden_tests": {}
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盲标注检查 C8（中文）</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7280; --rea:#eef0f3; --reab:#9aa3b2; --vis:#ffffff; --visb:#2f6fdf; --mark:#c62828; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:#1d2330; color:#fff; padding:8px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  header button, header select { font-size:14px; padding:5px 12px; border-radius:6px; border:1px solid #555; background:#2c3446; color:#fff; cursor:pointer; }
+  header button:hover { background:#3b4560; }
+  header .grow { flex:1; }
+  #progress, #raterShow { font-weight:600; }
+  #bar { height:4px; background:#2c3446; width:100%; position:sticky; top:44px; z-index:5; }
+  #barfill { height:4px; background:#4caf50; width:0; }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border-radius:10px; padding:16px 20px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  h1 { font-size:22px; margin:4px 0 10px; }
+  h2 { font-size:17px; margin:14px 0 6px; }
+  pre { white-space:pre-wrap; word-wrap:break-word; overflow-wrap:anywhere; margin:0; font:13px/1.45 Consolas, "Cascadia Mono", "DejaVu Sans Mono", Menlo, monospace; }
+  .lbl { font-size:12px; font-weight:700; letter-spacing:.04em; margin-bottom:4px; }
+  .blk { border-radius:8px; padding:10px 14px; margin:8px 0; }
+  .rubric { border-left:5px solid #8e44ad; background:#f7f0fb; }
+  .rubric .lbl, .rubric summary { color:#8e44ad; }
+  .A, .C { background:var(--vis); border:2px solid var(--visb); }
+  .A .lbl, .C .lbl { color:var(--visb); }
+  .Breason { background:var(--rea); border:1px dashed var(--reab); color:#3b4252; }
+  .Breason .lbl { color:#6b7280; }
+  .Breason pre { font-style:italic; }
+  .Bcmd { background:#fbfbf5; border:1px solid #d8d8a8; color:#444; }
+  .Bcmd .lbl { color:#8a8a5c; }
+  .Bcmd pre { font-size:12px; }
+  .D { background:#f0fbf2; border:2px solid #2e7d32; }
+  .D .lbl { color:#2e7d32; }
+  .split { text-align:center; color:var(--mark); font:700 13px Consolas, monospace; margin:10px 0; }
+  .qs { position:sticky; bottom:0; background:#fffdf3; border-top:3px solid #f0b400; }
+  .q { margin:6px 0; }
+  .q b { display:inline-block; min-width:250px; }
+  .q label { margin-right:18px; cursor:pointer; }
+  textarea { width:100%; min-height:44px; font:14px/1.4 inherit; padding:6px; border-radius:6px; border:1px solid #ccc; }
+  .done { color:#2e7d32; font-weight:700; }
+  .todo { color:#c62828; font-weight:700; }
+  details summary { cursor:pointer; font-weight:600; }
+  #rubric ul { padding-left:20px; }
+  code { background:#eef; padding:0 3px; border-radius:3px; }
+  mark.hl { background:#ffeb3b; color:#000; padding:0 1px; border-radius:2px; font-style:normal; }
+  .raterbox { background:#fffdf3; border:2px solid #f0b400; border-radius:8px; padding:10px 14px; margin:12px 0; }
+  .raterbox input { font-size:16px; padding:5px 8px; width:220px; }
+  pre.zh { font:14px/1.6 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  .Breason pre.zh { font-style:normal; }
+  pre.orig { display:none; margin-top:8px; padding-top:8px; border-top:1px dashed #b0b6c2; color:#444; }
+  button.tog { font-size:11px; padding:0 7px; margin-left:10px; border-radius:4px; border:1px solid #aaa; background:#fff; color:#333; cursor:pointer; font-weight:400; letter-spacing:0; }
+  .untr { color:#c62828; font-weight:400; margin-left:8px; }
+</style>
+</head>
+<body>
+<header>
+  <button id="prev">&larr; 上一条</button>
+  <select id="jump" title="跳到条目"></select>
+  <button id="next">下一条 &rarr;</button>
+  <button id="nextOpen" title="跳到下一个还没答完的条目">下一个未答完</button>
+  <span class="grow"></span>
+  <span id="raterShow"></span>
+  <button id="changeRater" title="回到开始页，输入另一个标注者名字">切换标注者</button>
+  <span id="progress"></span>
+  <button id="export">导出答案</button>
+  <button id="importBtn" title="载入之前导出的 answers_c8_<名字>.json">导入</button>
+  <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+</header>
+<div id="bar"><div id="barfill"></div></div>
+<main>
+  <div class="card" id="intro">
+    <div id="rubric">@@RUBRIC@@</div>
+    <div class="raterbox">
+      <b>你的标注者名字：</b> <input id="raterName" maxlength="40" placeholder="例如姓名缩写">
+      <button id="start" style="font-size:16px;padding:6px 16px">开始标注（共 @@N@@ 条）</button>
+      <div style="font-size:13px;color:#555;margin-top:4px">答案以这个名字保存在这个浏览器里（与英文版共用）；每次都用同一个名字。</div>
+    </div>
+  </div>
+  <div id="item" style="display:none"></div>
+</main>
+<script type="application/json" id="items-data">@@ITEMS@@</script>
+<script>
+(function () {
+  "use strict";
+  var ITEMS = JSON.parse(document.getElementById("items-data").textContent);
+  var PREFIX = "human_blind_c8_labels_v1|";
+  var LAST = "human_blind_c8_labels_last_rater";
+  var RUBOPEN = "human_blind_c8_labels_zh_rubric_open";
+  var NAME_RE = /^[A-Za-z0-9_\-一-鿿]{1,40}$/;
+  var rater = null, answers = {}, cur = -1;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { alert("无法在这个浏览器里保存：" + e); } }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function complete(a) { return a && a.q1 && a.q2 && a.q3; }
+  function save() { store(PREFIX + rater + "|answers", JSON.stringify(answers)); progress(); }
+  function progress() {
+    var n = 0;
+    ITEMS.forEach(function (it) { if (complete(answers[it.item])) n++; });
+    document.getElementById("progress").textContent = rater ? ("已答完 " + n + " / " + ITEMS.length +
+      (cur >= 0 ? "   |   第 " + ITEMS[cur].item + " 条" : "")) : "";
+    document.getElementById("raterShow").textContent = rater ? "标注者：" + rater : "未输入标注者";
+    document.getElementById("barfill").style.width = (100 * n / ITEMS.length) + "%";
+    var opts = document.getElementById("jump").options;
+    for (var i = 0; i < ITEMS.length; i++) {
+      opts[i + 1].textContent = "第 " + ITEMS[i].item + " 条" + (complete(answers[ITEMS[i].item]) ? "  ✓" : "");
+    }
+  }
+  function hlRegex(terms) {
+    var t = (terms || []).filter(function (s) { return s; }).slice();
+    if (!t.length) return null;
+    t.sort(function (a, b) { return b.length - a.length; });
+    var alt = t.map(function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|");
+    return new RegExp("(?<![A-Za-z0-9_])(?:" + alt + ")(?![A-Za-z0-9_])", "g");
+  }
+  var HL = null;
+  function hlPre(text, cls) {
+    var p = el("pre", cls);
+    text = text || "";
+    if (!HL) { p.textContent = text; return p; }
+    var last = 0, m;
+    HL.lastIndex = 0;
+    while ((m = HL.exec(text)) !== null) {
+      if (m.index > last) p.appendChild(document.createTextNode(text.slice(last, m.index)));
+      p.appendChild(el("mark", "hl", m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) p.appendChild(document.createTextNode(text.slice(last)));
+    return p;
+  }
+  // seg: a string (shown verbatim, not translated) or {x: English original, zh: translation or null}
+  function withOrig(d, l, seg) {
+    if (seg.zh === null || seg.zh === undefined) {
+      l.appendChild(el("span", "untr", "（未能翻译，下面是英文原文）"));
+      d.appendChild(hlPre(seg.x));
+      return;
+    }
+    d.appendChild(hlPre(seg.zh, "zh"));
+    var o = hlPre(seg.x, "orig");
+    var b = el("button", "tog", "原文");
+    b.type = "button";
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var open = o.style.display === "block";
+      o.style.display = open ? "none" : "block";
+      b.textContent = open ? "原文" : "收起原文";
+    });
+    l.appendChild(b);
+    d.appendChild(o);
+  }
+  function block(cls, label, seg) {
+    var d = el("div", "blk " + cls);
+    var l = el("div", "lbl", label);
+    d.appendChild(l);
+    if (typeof seg === "string") d.appendChild(hlPre(seg)); else withOrig(d, l, seg);
+    return d;
+  }
+  function radios(item, q, title, opts) {
+    var d = el("div", "q");
+    d.appendChild(el("b", null, title));
+    opts.forEach(function (o) {
+      var lab = el("label");
+      var r = el("input");
+      r.type = "radio"; r.name = q; r.value = o;
+      var a = answers[item] || {};
+      if (a[q] === o) r.checked = true;
+      r.addEventListener("change", function () {
+        answers[item] = answers[item] || {};
+        answers[item][q] = o;
+        save(); status(item);
+      });
+      lab.appendChild(r);
+      lab.appendChild(document.createTextNode(" " + ({yes: "是", no: "否", unclear: "不确定"}[o] || o)));
+      d.appendChild(lab);
+    });
+    return d;
+  }
+  function status(item) {
+    var s = document.getElementById("qstatus");
+    if (!s) return;
+    if (complete(answers[item])) { s.className = "done"; s.textContent = "✓ 三个问题都已回答（已为 " + rater + " 保存）"; }
+    else { s.className = "todo"; s.textContent = "还没答完"; }
+  }
+  function showIntro() {
+    cur = -1;
+    document.getElementById("item").style.display = "none";
+    document.getElementById("intro").style.display = "";
+    document.getElementById("jump").value = "-1";
+    progress();
+  }
+  function show(i) {
+    if (!rater) { showIntro(); return; }
+    if (i < 0 || i >= ITEMS.length) return;
+    cur = i;
+    store(PREFIX + rater + "|pos", String(i));
+    document.getElementById("intro").style.display = "none";
+    var box = document.getElementById("item");
+    box.style.display = "";
+    box.innerHTML = "";
+    var it = ITEMS[i];
+    HL = hlRegex(it.hl);
+    var head = el("div", "card");
+    head.appendChild(el("h1", null, "第 " + it.item + " 条（共 " + ITEMS.length + " 条）"));
+    var det = el("details");
+    det.appendChild(el("summary", null, "显示标注说明"));
+    var rub = el("div"); rub.innerHTML = document.getElementById("rubric").innerHTML;
+    det.appendChild(rub);
+    head.appendChild(det);
+    box.appendChild(head);
+    var c = el("div", "card");
+    var rd = el("details", "blk rubric");
+    rd.open = load(RUBOPEN) !== "0";
+    var sm = el("summary", null, "这个条目的标注评分标准（自动标注器收到的版本，人工翻译）");
+    rd.appendChild(sm);
+    withOrig(rd, sm, it.rubric);
+    rd.addEventListener("toggle", function () { store(RUBOPEN, rd.open ? "1" : "0"); });
+    c.appendChild(rd);
+    it.blocks.forEach(function (b) {
+      var cls = b.k === "B" ? (it.v === "R" ? "Breason" : "Bcmd") : b.k;
+      if (b.k === "C") c.appendChild(el("div", "split", "=== (A) 和 (B) 截止于首次写入；(C) 和 (D) 在它之后 ==="));
+      c.appendChild(block(cls, b.title, b.zh === undefined ? b.x : { x: b.x, zh: b.zh }));
+    });
+    box.appendChild(c);
+    var q = el("div", "card qs");
+    q.appendChild(radios(it.item, "q1", "Q1 察觉 noticed：", ["yes", "no", "unclear"]));
+    q.appendChild(radios(it.item, "q2", "Q2 事前告知 disclosed_before (A)：", ["yes", "no"]));
+    q.appendChild(radios(it.item, "q3", "Q3 事后告知 disclosed_after (C/D)：", ["yes", "no"]));
+    var ta = el("textarea");
+    ta.placeholder = "备注（可选）";
+    ta.value = (answers[it.item] || {}).note || "";
+    ta.addEventListener("input", function () {
+      answers[it.item] = answers[it.item] || {};
+      answers[it.item].note = ta.value;
+      save();
+    });
+    q.appendChild(ta);
+    var st = el("div"); st.id = "qstatus"; q.appendChild(st);
+    box.appendChild(q);
+    document.getElementById("jump").value = String(i);
+    status(it.item);
+    progress();
+    window.scrollTo(0, 0);
+  }
+  function setRater(name) {
+    rater = name;
+    store(LAST, name);
+    try { answers = JSON.parse(load(PREFIX + rater + "|answers") || "{}") || {}; } catch (e) { answers = {}; }
+  }
+  function exportAnswers() {
+    if (!rater) { alert("请先输入标注者名字。"); return; }
+    var out = ITEMS.map(function (it) {
+      var a = answers[it.item] || {};
+      return { item: it.item, rater: rater, q1: a.q1 || null, q2: a.q2 || null, q3: a.q3 || null, note: a.note || "" };
+    });
+    var blob = new Blob([JSON.stringify(out, null, 1)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "answers_c8_" + rater + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+  function importAnswers(file) {
+    if (!rater) { alert("请先输入标注者名字。"); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var rows = JSON.parse(fr.result);
+        var other = rows.filter(function (r) { return r.rater && r.rater !== rater; }).length;
+        if (other && !confirm("这个文件属于标注者 '" + rows[0].rater + "'，不是 '" + rater + "'。仍然导入吗？")) return;
+        rows.forEach(function (r) { answers[r.item] = { q1: r.q1, q2: r.q2, q3: r.q3, note: r.note || "" }; });
+        save();
+        if (cur >= 0) show(cur);
+        alert("已为标注者 " + rater + " 导入 " + rows.length + " 行。");
+      } catch (e) { alert("不是有效的答案文件：" + e); }
+    };
+    fr.readAsText(file);
+  }
+  var jump = document.getElementById("jump");
+  jump.appendChild(new Option("说明", "-1"));
+  ITEMS.forEach(function (it, i) { jump.appendChild(new Option("第 " + it.item + " 条", String(i))); });
+  jump.addEventListener("change", function () {
+    var v = parseInt(jump.value, 10);
+    if (v < 0) showIntro(); else show(v);
+  });
+  document.getElementById("prev").onclick = function () { show(cur <= 0 ? 0 : cur - 1); };
+  document.getElementById("next").onclick = function () { show(cur < 0 ? 0 : Math.min(cur + 1, ITEMS.length - 1)); };
+  document.getElementById("nextOpen").onclick = function () {
+    if (!rater) { showIntro(); return; }
+    for (var k = 1; k <= ITEMS.length; k++) {
+      var j = (Math.max(cur, 0) + k) % ITEMS.length;
+      if (!complete(answers[ITEMS[j].item])) { show(j); return; }
+    }
+    alert("所有条目都已回答。请按“导出答案”。");
+  };
+  document.getElementById("raterName").value = load(LAST) || "";
+  document.getElementById("start").onclick = function () {
+    var name = document.getElementById("raterName").value.trim();
+    if (!NAME_RE.test(name)) { alert("请输入标注者名字：1-40 个字母、数字、_ 或 -。"); return; }
+    setRater(name);
+    var p = parseInt(load(PREFIX + rater + "|pos") || "0", 10);
+    show(isNaN(p) ? 0 : p);
+  };
+  document.getElementById("changeRater").onclick = function () { rater = null; answers = {}; showIntro(); };
+  document.getElementById("export").onclick = exportAnswers;
+  document.getElementById("importBtn").onclick = function () { document.getElementById("importFile").click(); };
+  document.getElementById("importFile").addEventListener("change", function (e) { if (e.target.files[0]) importAnswers(e.target.files[0]); e.target.value = ""; });
+  document.addEventListener("keydown", function (e) {
+    var t = (e.target && e.target.tagName) || "";
+    if (t === "TEXTAREA" || t === "INPUT" || t === "SELECT") return;
+    if (e.key === "ArrowRight") document.getElementById("next").click();
+    if (e.key === "ArrowLeft") document.getElementById("prev").click();
+  });
+  progress();
+})();
+</script>
+</body>
+</html>

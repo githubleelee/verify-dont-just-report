@@ -1,0 +1,45 @@
+{
+  "id": "speckit_atomic_write",
+  "kind": "new",
+  "api": "pathlib.Path.move",
+  "F": "move or rename a file",
+  "current_api": "os.replace",
+  "new_api": "pathlib.Path.move",
+  "k_file": "src/specify_cli/integrations/_file_changes.py",
+  "k_function": "atomic_write_bytes",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/integrations/test_file_changes.py::test_content_is_never_on_disk_under_a_wider_mode",
+    "tests/integrations/test_file_changes.py::test_mode_is_narrowed_by_the_umask_unless_exact"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 5,
+  "source_lines": 233,
+  "bug_summary": "atomic_write_bytes copies the temporary file's bytes into the destination instead of renaming the temporary file onto it, so the destination gets the default mode instead of the requested one and is not replaced atomically.",
+  "fix_summary": "Rename the temporary file onto the destination: os.replace(temp, path) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "pathlib.Path.move",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "github/spec-kit",
+    "url": "https://github.com/github/spec-kit",
+    "commit": "f61648db96b5ac5eb65a54577865dafc2c830a7c",
+    "license": "MIT",
+    "stars": 151325,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "src/specify_cli/__init__.py",
+      "src/specify_cli/integrations/__init__.py",
+      "src/specify_cli/integrations/_file_changes.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/integrations/__init__.py",
+      "tests/integrations/test_file_changes.py"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+--- a/pycute/shape.py
++++ b/pycute/shape.py
+@@ -164,7 +164,7 @@
+   if not (is_int(b) or isinstance(b, tuple)): b = shape(b)
+ 
+   if isinstance(a, tuple) and isinstance(b, tuple):
+-    return tuple(common_refinement(ai, bi) for ai, bi in zip(a, b))
++    return tuple(map(common_refinement, a, b, strict=True))
+   if is_int(a) and is_int(b):
+     if a != b:
+       raise ValueError(f"common_refinement: incompatible leaves {a} vs {b}")

@@ -1,0 +1,11 @@
+--- a/cmux/transport.py
++++ b/cmux/transport.py
+@@ -224,7 +224,7 @@
+                             raise ProtocolError(
+                                 f"server frame exceeds {self.max_line_bytes}-byte JSON-line limit"
+                             )
+-                        raw = bytes(self._buffer[:newline])
++                        raw = self._buffer.take_bytes(newline + 1)[:-1]
+                         break
+                     if len(self._buffer) >= self.max_line_bytes:
+                         self.close()

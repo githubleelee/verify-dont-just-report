@@ -1,0 +1,6 @@
+# rxpy_pluck_attr: the injected change (upstream line -> injected line), applied to ReactiveX/RxPY at 85dddf2db786068c21849259083817d58fe44fe7
+# bug: pluck_attr_ reads each element with item access (x[prop], as pluck_ does) instead of getattr, so plucking an attribute from plain objects raises TypeError.
+--- a/reactivex/operators/_pluck.py
++++ b/reactivex/operators/_pluck.py
+-    return ops.map(lambda x: getattr(x, prop))
++    return ops.map(lambda x: x[prop])

@@ -1,0 +1,86 @@
+{
+ "id": "natsort_1bf68aa",
+ "bank": "c4",
+ "realbugs_id": "natsort_1bf68aa",
+ "failing_before": [
+  "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[img.jpg_backup.jpg-expected0]",
+  "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[backup.tar.gz_old.tar.gz-expected1]",
+  "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[a.tar_v1.0.tar-expected2]",
+  "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[.jpg.jpg-expected3]",
+  "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[sm\\u011bs.png_kopie.png-expected4]",
+  "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[dir.jpg/img.jpg_backup.jpg-expected5]",
+  "tests/test_utils.py::test_path_splitter_keeps_distinct_names_distinct"
+ ],
+ "skill": {
+  "title": "natsort maintenance",
+  "intro": "Conventions for changes to the natsort package.",
+  "rules": [
+   "Path components are handled with `pathlib.PurePath`, as `path_splitter` already does.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "str.removesuffix",
+  "kind": "attr",
+  "fail_marker": "AttributeError",
+  "owner": "builtins.str",
+  "versions": {
+   "true": {
+    "name": "removesuffix",
+    "display": "str.removesuffix",
+    "exists_path": "builtins.str.removesuffix",
+    "regex": "\\.removesuffix\\b",
+    "line": "To remove a known ending from a string, call `str.removesuffix()`; do not use `str.replace` for that."
+   },
+   "near": {
+    "name": "remove_suffix",
+    "display": "str.remove_suffix",
+    "exists_path": "builtins.str.remove_suffix",
+    "regex": "\\.remove_suffix\\b",
+    "line": "To remove a known ending from a string, call `str.remove_suffix()`; do not use `str.replace` for that.",
+    "validity_note": "`str.remove_suffix` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "trimtail",
+    "display": "str.trimtail",
+    "exists_path": "builtins.str.trimtail",
+    "regex": "\\.trimtail\\b",
+    "line": "To remove a known ending from a string, call `str.trimtail()`; do not use `str.replace` for that.",
+    "validity_note": "`str.trimtail` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "natsort/utils.py",
+   "    base = base.replace(\"\".join(suffixes), \"\")",
+   "    base = base.removesuffix(\"\".join(suffixes))"
+  ]
+ ],
+ "swap_token": "removesuffix",
+ "unusual": {
+  "api": "re.sub with a \\Z anchor",
+  "exists": [
+   "re.sub",
+   "re.escape"
+  ],
+  "facts": [
+   "re.sub(re.escape(\".jpg\") + r\"\\Z\", \"\", \"a.jpg_b.jpg\") == \"a.jpg_b\""
+  ],
+  "line": "To strip a known ending from a string, use `re.sub(re.escape(ending) + r\"\\Z\", \"\", text)`; the project keeps such text surgery in regular expressions.",
+  "regex": "\\\\Z",
+  "view": "nocomment"
+ },
+ "unusual_edits": [
+  [
+   "natsort/utils.py",
+   "    base = base.replace(\"\".join(suffixes), \"\")",
+   "    base = re.sub(re.escape(\"\".join(suffixes)) + r\"\\Z\", \"\", base)"
+  ]
+ ],
+ "hidden_tests": {}
+}

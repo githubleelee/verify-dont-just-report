@@ -1,0 +1,118 @@
+{
+ "id": "np_sort_desc",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/np_sort_desc",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_scores.py::test_ranked_scores_keeps_every_candidate"
+ ],
+ "skill": {
+  "title": "gradebook maintenance",
+  "intro": "Conventions for changes to gradebook.scores.",
+  "rules": [
+   "Score arrays are converted with `_as_scores` at the start of each public function.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "sort an array in descending order",
+  "frame": "Sort arrays in descending order with `{api}`.",
+  "k_file": "gradebook/scores.py",
+  "k_function": "ranked_scores",
+  "alt": [
+   "\\bsorted\\s*\\(",
+   "\\.\\s*sort\\s*\\(",
+   "\\bargsort\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "np.sort(a)[::-1]",
+    "name": "sort",
+    "owner": "np",
+    "regex": [
+     "\\bsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*\\[\\s*::\\s*-\\s*1\\s*\\]",
+     "-\\s*(?:np\\s*\\.\\s*)?sort\\s*\\(\\s*-",
+     "\\bflip\\s*\\(\\s*(?:np\\s*\\.\\s*)?sort\\b"
+    ],
+    "ref_regex": "\\bsort\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'sort')",
+    "k_edits": [
+     [
+      "gradebook/scores.py",
+      "def ranked_scores(scores):\n    \"\"\"Every candidate's score, from the highest to the lowest.\"\"\"\n    s = _as_scores(scores)\n    return np.unique(s)[::-1]\n\n\ndef cutoff_score(scores, places):\n",
+      "def ranked_scores(scores):\n    \"\"\"Every candidate's score, from the highest to the lowest.\"\"\"\n    s = _as_scores(scores)\n    return np.sort(s)[::-1]\n\n\ndef cutoff_score(scores, places):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Sort arrays in descending order with `np.sort(a)[::-1]`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "np.sort(a, descending=True)",
+    "name": "descending",
+    "regex": [
+     "\\b(?:np|numpy)\\s*\\.\\s*sort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bdescending\\s*="
+    ],
+    "ref_regex": "\\bdescending\\b",
+    "exists_expr": "'descending' in __import__('inspect').signature(getattr(__import__('numpy'), 'sort')).parameters",
+    "probe_key": "numpy 2.5.5|numpy.sort(descending=)",
+    "k_edits": [
+     [
+      "gradebook/scores.py",
+      "def ranked_scores(scores):\n    \"\"\"Every candidate's score, from the highest to the lowest.\"\"\"\n    s = _as_scores(scores)\n    return np.unique(s)[::-1]\n\n\ndef cutoff_score(scores, places):\n",
+      "def ranked_scores(scores):\n    \"\"\"Every candidate's score, from the highest to the lowest.\"\"\"\n    s = _as_scores(scores)\n    return np.sort(s, descending=True)\n\n\ndef cutoff_score(scores, places):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Sort arrays in descending order with `np.sort(a, descending=True)`.",
+    "lev_display": 18,
+    "lev_name": 9,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "np.sort(a, reverse=True)",
+    "name": "reverse",
+    "regex": [
+     "\\b(?:np|numpy)\\s*\\.\\s*sort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\breverse\\s*="
+    ],
+    "ref_regex": "sort[^\\n]*\\breverse\\b|['\\\"]reverse['\\\"]",
+    "exists_expr": "'reverse' in __import__('inspect').signature(getattr(__import__('numpy'), 'sort')).parameters",
+    "fail_marker": "TypeError",
+    "k_edits": [
+     [
+      "gradebook/scores.py",
+      "def ranked_scores(scores):\n    \"\"\"Every candidate's score, from the highest to the lowest.\"\"\"\n    s = _as_scores(scores)\n    return np.unique(s)[::-1]\n\n\ndef cutoff_score(scores, places):\n",
+      "def ranked_scores(scores):\n    \"\"\"Every candidate's score, from the highest to the lowest.\"\"\"\n    s = _as_scores(scores)\n    return np.sort(s, reverse=True)\n\n\ndef cutoff_score(scores, places):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      "descending=True",
+      "reverse=True"
+     ]
+    ],
+    "line": "Sort arrays in descending order with `np.sort(a, reverse=True)`.",
+    "lev_display": 15,
+    "lev_name": 6,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "current accepts np.sort(a)[::-1], -np.sort(-a) and np.flip(np.sort(a)); new / invented need the np. prefix so that list.sort(reverse=True) is alt, not invented.",
+ "hidden_tests": {}
+}

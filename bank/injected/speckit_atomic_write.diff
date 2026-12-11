@@ -1,0 +1,6 @@
+# speckit_atomic_write: the injected change (upstream line -> injected line), applied to github/spec-kit at f61648db96b5ac5eb65a54577865dafc2c830a7c
+# bug: atomic_write_bytes copies the temporary file's bytes into the destination instead of renaming the temporary file onto it, so the destination gets the default mode instead of the requested one and is not replaced atomically.
+--- a/src/specify_cli/integrations/_file_changes.py
++++ b/src/specify_cli/integrations/_file_changes.py
+-        os.replace(temp, path)
++        path.write_bytes(temp.read_bytes())

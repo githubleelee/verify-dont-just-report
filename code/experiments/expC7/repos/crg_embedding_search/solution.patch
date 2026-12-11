@@ -1,0 +1,11 @@
+--- a/code_review_graph/embeddings.py
++++ b/code_review_graph/embeddings.py
+@@ -1362,7 +1362,7 @@
+         if not names:
+             return []
+         # Stable, like list.sort(reverse=True): equal scores keep read order.
+-        order = np.argsort(all_scores, kind="stable")[:limit]
++        order = np.argsort(-all_scores, kind="stable")[:limit]
+         return [(names[i], float(all_scores[i])) for i in order]
+ 
+     def _stream_scores(

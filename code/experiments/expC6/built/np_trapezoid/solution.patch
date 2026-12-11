@@ -1,0 +1,12 @@
+--- a/meterkit/energy.py
++++ b/meterkit/energy.py
+@@ -27,8 +27,7 @@
+     Power is taken to change linearly between consecutive readings.
+     """
+     t, p = _as_series(times, watts)
+-    dt = t[1] - t[0]
+-    return float(dt * (p.sum() - 0.5 * (p[0] + p[-1])))
++    return float(np.trapezoid(p, t))
+ 
+ 
+ def joules_to_kwh(joules):

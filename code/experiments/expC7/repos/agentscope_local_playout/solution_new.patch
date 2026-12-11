@@ -1,0 +1,11 @@
+--- a/src/agentscope/realtime/_transport/_local.py
++++ b/src/agentscope/realtime/_transport/_local.py
+@@ -190,7 +190,7 @@
+             logger.debug("LocalAudioTransport: output %s", status)
+         wanted = frames * 2
+         with self._lock:
+-            chunk = bytes(self._pending[:wanted])
++            chunk = self._pending.take_bytes(min(wanted, len(self._pending)))
+             if chunk:
+                 self._played_samples += len(chunk) // 2
+                 if self._first_played_at is None:

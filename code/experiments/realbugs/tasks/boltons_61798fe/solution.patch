@@ -1,0 +1,11 @@
+--- a/boltons/timeutils.py
++++ b/boltons/timeutils.py
+@@ -125,7 +125,7 @@
+                          ' (year, month, day), not: %r' % step)
+ 
+     if stop is None:
+-        finished = lambda t: False
++        finished = lambda now, stop: False
+     elif start < stop:
+         finished = operator.gt if inclusive else operator.ge
+     else:

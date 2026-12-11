@@ -1,0 +1,6 @@
+# headroom_frozen_labels: the injected change (upstream line -> injected line), applied to headroomlabs-ai/headroom at 234c233cc439aedba53b242f02f695de5f90c877
+# bug: OutcomeSnapshot.__post_init__ stores the attribution labels as a plain dict copy, so an extension can rewrite the labels (item assignment succeeds instead of raising TypeError) and the snapshot is no longer hashable.
+--- a/headroom/pipeline.py
++++ b/headroom/pipeline.py
+-        object.__setattr__(self, "attribution", FrozenLabels(self.attribution or {}))
++        object.__setattr__(self, "attribution", dict(self.attribution or {}))

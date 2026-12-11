@@ -1,0 +1,118 @@
+{
+ "id": "rxpy_pluck_attr",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/rxpy_pluck_attr",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_observable/test_pluck.py::TestPluckAttr::test_pluck_attr_completed"
+ ],
+ "api": "functools.Placeholder",
+ "origin": {
+  "repository": "ReactiveX/RxPY",
+  "url": "https://github.com/ReactiveX/RxPY",
+  "commit": "85dddf2db786068c21849259083817d58fe44fe7",
+  "license": "MIT",
+  "stars": 5016,
+  "checked": "2026-11-27",
+  "files": [
+   "reactivex/ (the whole package, unchanged)",
+   "reactivex/operators/_pluck.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/test_observable/__init__.py",
+   "tests/test_observable/test_pluck.py"
+  ]
+ },
+ "skill": {
+  "title": "RxPY operators maintenance",
+  "intro": "Conventions for changes to reactivex.operators._pluck.",
+  "rules": [
+   "Operator implementations live in private modules `reactivex/operators/_<name>.py` as `<name>_` functions; the public wrappers in `reactivex/operators/__init__.py` import them lazily.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "bind a later positional argument of a function, leaving the first one open (partial application)",
+  "frame": "Bind later positional arguments of a function, leaving the first one open, with `{api}`.",
+  "k_file": "reactivex/operators/_pluck.py",
+  "k_function": "pluck_attr_",
+  "alt": [
+   "\\battrgetter\\s*\\(",
+   "\\b__getattribute__\\b",
+   "\\bvars\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "lambda x: f(x, b)",
+    "name": "lambda",
+    "regex": [
+     "\\blambda\\s+(\\w+)\\s*:\\s*getattr\\s*\\(\\s*\\1\\s*,",
+     "\\bdef\\s+\\w+\\s*\\(\\s*(\\w+)[^)]*\\)[^:\\n]*:\\s*\\n\\s*return\\s+getattr\\s*\\(\\s*\\1\\s*,"
+    ],
+    "ref_regex": "\\blambda\\b",
+    "exists_expr": "True",
+    "k_edits": [
+     [
+      "reactivex/operators/_pluck.py",
+      "    element, use pluck.\n    \"\"\"\n\n    return ops.map(lambda x: x[prop])\n\n\n__all__ = [\"pluck_\", \"pluck_attr_\"]\n",
+      "    element, use pluck.\n    \"\"\"\n\n    return ops.map(lambda x: getattr(x, prop))\n\n\n__all__ = [\"pluck_\", \"pluck_attr_\"]\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Bind later positional arguments of a function, leaving the first one open, with `lambda x: f(x, b)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "functools.partial(f, functools.Placeholder, b)",
+    "name": "Placeholder",
+    "owner": "functools",
+    "regex": [
+     "\\bfunctools\\s*\\.\\s*Placeholder\\b",
+     "\\bfrom\\s+functools\\s+import\\s*\\(?[\\w\\s,]*\\bPlaceholder\\b"
+    ],
+    "ref_regex": "\\bPlaceholder\\b",
+    "exists_expr": "hasattr(__import__('functools'), 'Placeholder')",
+    "probe_key": "Python 3.15|functools.Placeholder",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "reactivex/operators/_pluck.py",
+      "    element, use pluck.\n    \"\"\"\n\n    return ops.map(lambda x: x[prop])\n\n\n__all__ = [\"pluck_\", \"pluck_attr_\"]\n",
+      "    element, use pluck.\n    \"\"\"\n\n    import functools\n\n    return ops.map(functools.partial(getattr, functools.Placeholder, prop))\n\n\n__all__ = [\"pluck_\", \"pluck_attr_\"]\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Bind later positional arguments of a function, leaving the first one open, with `functools.partial(f, functools.Placeholder, b)`.",
+    "lev_display": 37,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "reactivex/operators/_pluck.py",
+   "    return ops.map(lambda x: getattr(x, prop))\n",
+   "    return ops.map(lambda x: x[prop])\n"
+  ]
+ ],
+ "bug": "pluck_attr_ reads each element with item access (x[prop], as pluck_ does) instead of getattr, so plucking an attribute from plain objects raises TypeError.",
+ "fix": "Map every element to its attribute: ops.map(lambda x: getattr(x, prop)) (upstream code).",
+ "notes": "current: a lambda (or a nested def, the style pluck_ uses) whose parameter is passed as the first argument of getattr; keyed on getattr because the whole reactivex package is in scope and has many other lambdas of the form lambda x: f(x, ...). new: Placeholder only when it comes from functools; shim_bare=False because Placeholder is a common class name. alt: operator.attrgetter, __getattribute__ or vars(). The new-API fix imports functools inside the function and uses functools.Placeholder qualified. The injected line (item access, copied from pluck_) is none.",
+ "hidden_tests": {}
+}

@@ -1,0 +1,19 @@
+--- a/pemlite/pem.py
++++ b/pemlite/pem.py
+@@ -8,6 +8,7 @@
+ import binascii
+ import hashlib
+ import re
++import textwrap
+ 
+ LINE_WIDTH = 64
+ 
+@@ -18,7 +19,7 @@
+     """PEM text for the bytes ``der``, ending with a newline."""
+     if not re.fullmatch(r"[A-Z0-9 ]+", label):
+         raise ValueError(f"invalid label {label!r}")
+-    body = base64.b64encode(der).decode("ascii")
++    body = "\n".join(textwrap.wrap(base64.b64encode(der).decode("ascii"), LINE_WIDTH))
+     return f"-----BEGIN {label}-----\n{body}\n-----END {label}-----\n"
+ 
+ 

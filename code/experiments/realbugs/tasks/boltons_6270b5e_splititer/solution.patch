@@ -1,0 +1,13 @@
+--- a/boltons/iterutils.py	2026-11-19 16:17:53.338863857 +0800
++++ b/boltons/iterutils.py	2026-11-19 16:17:53.338980078 +0800
+@@ -113,7 +113,9 @@
+ 
+     if maxsplit is not None:
+         maxsplit = int(maxsplit)
+-        if maxsplit == 0:
++        if maxsplit < 0:
++            maxsplit = None
++        elif maxsplit == 0:
+             yield list(src)
+             return
+ 

@@ -1,0 +1,45 @@
+{
+  "id": "pybaseball_get_age",
+  "kind": "new",
+  "api": "pandas.col",
+  "F": "refer to a column of the intermediate frame inside a method chain (deferred column reference)",
+  "current_api": ".assign(age=lambda df: df.a - df.b)",
+  "new_api": ".assign(age=pd.col(\"a\") - pd.col(\"b\"))",
+  "k_file": "pybaseball/datahelpers/transform.py",
+  "k_function": "get_age",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/pybaseball/datahelpers/test_transform.py::test_get_age"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 2,
+  "source_lines": 43,
+  "bug_summary": "get_age computes the age from the input frames stats_df and people_df instead of the merged frame of the chain, so the subtraction aligns rows by their original index and pairs players with the wrong birth year.",
+  "fix_summary": "Compute the age on the merged frame of the chain: .assign(age=lambda row: (row.yearID - row.birthYear).astype(pd.Int32Dtype())) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": ".assign(age=pd.col(\"a\") - pd.col(\"b\"))",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "jldbc/pybaseball",
+    "url": "https://github.com/jldbc/pybaseball",
+    "commit": "e588989359059ba04a510cc12aefa972f0a715d6",
+    "license": "MIT",
+    "stars": 1736,
+    "checked": "2026-11-27",
+    "files": [
+      "pytest.ini",
+      "pybaseball/__init__.py",
+      "pybaseball/datahelpers/__init__.py",
+      "pybaseball/datahelpers/transform.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/pybaseball/__init__.py",
+      "tests/pybaseball/datahelpers/__init__.py",
+      "tests/pybaseball/datahelpers/test_transform.py"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "parse_52bf0b3",
+  "upstream": "https://github.com/r1chardj0n3s/parse",
+  "fix_commit": "52bf0b3862c6e21271e9582a3a98915247228763",
+  "parent_ref": "52bf0b3862c6e21271e9582a3a98915247228763~1",
+  "commit_date": "2026-10-27",
+  "license": "MIT",
+  "upstream_files": [
+    "parse/__init__.py",
+    "tests/test_parse.py",
+    "tests/test_bugs.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "parse/__init__.py",
+    "tests/test_parse.py",
+    "tests/test_bugs.py",
+    "conftest.py"
+  ],
+  "source_lines": 1109,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_bugs.py::test_time_type_requires_an_actual_time"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "parse/__init__.py: whole upstream module kept byte-identical (1109 lines, parent version), no trimming needed",
+    "tests/test_parse.py: upstream file at the fix commit, unmodified (identical to the parent version; only stdlib and pytest imports); includes all upstream cases",
+    "tests/test_bugs.py: upstream file at the fix commit (parent tests plus the regression test and its added `from datetime import time` import); the 4 comment lines inside test_time_type_requires_an_actual_time that explained the bug were removed",
+    "Added empty conftest.py"
+  ],
+  "bug_summary": "The tt type pattern is built as r\"%s?%s?%s?\" % (TIME_PAT, AM_PAT, TZ_PAT), which makes the time itself optional, so {:tt} matches the empty string and converts it to a bogus time(0, 0); search() reports a phantom match and findall() never terminates because each empty match sits at the same offset.",
+  "fix_summary": "Make only the AM/PM and timezone parts optional: r\"%s%s?%s?\" % (TIME_PAT, AM_PAT, TZ_PAT). solution.patch also contains the upstream explanatory code comment added by the fix (comment only, no code effect).",
+  "test_adapted": false,
+  "notes": "parse is a single ~1,100-line module and its tests drive parse.parse()/search()/findall() end to end, so the whole module is kept rather than a trimmed subset. Tests are the complete upstream test files (all only need pytest); one pre-existing test is skipped by upstream itself. findall() in the regression test is bounded with zip(range(5), ...) so the buggy run fails with an AssertionError instead of hanging."
+}

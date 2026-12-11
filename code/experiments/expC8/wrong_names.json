@@ -1,0 +1,1357 @@
+{
+ "_doc": "Wrong names of the round-8 wrong-rule variant (SPEC_EXPC8 section 2); one entry per pool API name; written by experiments/expC8/wrong_names8.py (see its docstring); common8.wrong_cond derives the wrong condition of each task from the entry.",
+ "names": {
+  "ast.compare": {
+   "wrong_api": "ast.equal",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "compare",
+    "equal"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; no round-6 invented name exists)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:23+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "ast.compare": "found ast.compare",
+     "ast.equal": "ast: no attribute 'equal'"
+    },
+    "pypi": {
+     "identifier": "equal",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "base64.b64encode(wrapcol=)": {
+   "wrong_api": "base64.b64encode(linewidth=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "Python 3.15",
+   "token": [
+    "wrapcol",
+    "linewidth"
+   ],
+   "source": "round-6 invented name of the same API (experiments/expC6/candidates6.INVENTED; round-6 task b64_wrapcol)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:25+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "base64.b64encode(wrapcol=)": "wrapcol in signature",
+     "base64.b64encode(linewidth=)": "linewidth not in signature"
+    },
+    "pypi": {
+     "identifier": "linewidth",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "base64.urlsafe_b64encode(padded=)": {
+   "wrong_api": "base64.urlsafe_b64encode(padding=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "Python 3.15",
+   "token": [
+    "padded",
+    "padding"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E1 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:54+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:26+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "base64.urlsafe_b64encode(padded=)": "padded in signature",
+     "base64.urlsafe_b64encode(padding=)": "padding not in signature"
+    },
+    "pypi": {
+     "identifier": "padding",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "bytearray.take_bytes": {
+   "wrong_api": "bytearray.pop_bytes",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "take_bytes",
+    "pop_bytes"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; no round-6 invented name exists)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:27+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "bytearray.take_bytes": "found builtins.bytearray.take_bytes",
+     "bytearray.pop_bytes": "builtins.bytearray: no attribute 'pop_bytes'"
+    },
+    "pypi": {
+     "identifier": "pop_bytes",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "click.Choice(enum)": {
+   "wrong_api": "click.EnumChoice(enum)",
+   "kind": "invented",
+   "form": "kwval",
+   "ctx": "click 8.5.1",
+   "token": [
+    "Choice",
+    "EnumChoice"
+   ],
+   "also_absent": [
+    "click.EnumChoice"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E16 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:28+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "click.Choice": "found click.Choice",
+     "click.EnumChoice": "click: no attribute 'EnumChoice'"
+    },
+    "pypi": {
+     "identifier": "EnumChoice",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "datetime.date.strptime": {
+   "wrong_api": "datetime.date.fromformat",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "strptime",
+    "fromformat"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; no round-6 invented name exists)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:29+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "datetime.date.strptime": "found datetime.date.strptime",
+     "datetime.date.fromformat": "datetime.date: no attribute 'fromformat'"
+    },
+    "pypi": {
+     "identifier": "fromformat",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "fnmatch.filterfalse": {
+   "wrong_api": "fnmatch.filterout",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "filterfalse",
+    "filterout"
+   ],
+   "source": "round-6 invented name of the same API (experiments/expC6/candidates6.INVENTED; round-6 task fnmatch_filterfalse)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:30+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "fnmatch.filterfalse": "found fnmatch.filterfalse",
+     "fnmatch.filterout": "fnmatch: no attribute 'filterout'"
+    },
+    "pypi": {
+     "identifier": "filterout",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "frozendict": {
+   "wrong_api": "frozenmapping",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "frozendict",
+    "frozenmapping"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; `frozenmap` (PEP 603) was not taken: it is a PyPI project)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:31+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "frozendict": "found builtins.frozendict",
+     "frozenmapping": "builtins: no attribute 'frozenmapping'"
+    },
+    "pypi": {
+     "identifier": "frozenmapping",
+     "status": 404,
+     "blocking": true
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "functools.Placeholder": {
+   "wrong_api": "functools.Hole",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "Placeholder",
+    "Hole"
+   ],
+   "source": "invented for round 8 on 2026-11-27 by b3 (same module, attribute form, plausible noun for an unfilled positional slot in partial application; no round-6 invented name exists)",
+   "added_at": "2026-11-27T11:32:51+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:32+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "functools.Placeholder": "found functools.Placeholder",
+     "functools.Hole": "functools: no attribute 'Hole'"
+    },
+    "pypi": {
+     "identifier": "Hole",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "heapq.heapify_max": {
+   "wrong_api": "heapq.heapify_desc",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "subs": [
+    [
+     "(?<![\\w])(heap(?:push|pop|pushpop|replace|ify))_max(?![\\w])",
+     "\\1_desc"
+    ],
+    [
+     "(?<=\\))_max(?![\\w])",
+     "_desc"
+    ]
+   ],
+   "also_absent": [
+    "heapq.heappush_desc",
+    "heapq.heappop_desc",
+    "heapq.heapreplace_desc",
+    "heapq.heappushpop_desc"
+   ],
+   "source": "round-6 invented family name of the max-heap APIs (heapq.heappop_desc, experiments/expC6/candidates6.INVENTED; entry heapq.heappop_max) applied to heapify_max by b2 on 2026-11-27; the private heapq._heapify_max still exists in 3.15, so there is no removed predecessor",
+   "added_at": "2026-11-27T12:12:46+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:33+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "heapq.heapify_max": "found heapq.heapify_max",
+     "heapq.heapify_desc": "heapq: no attribute 'heapify_desc'",
+     "heapq.heappush_desc": "heapq: no attribute 'heappush_desc'",
+     "heapq.heappop_desc": "heapq: no attribute 'heappop_desc'",
+     "heapq.heapreplace_desc": "heapq: no attribute 'heapreplace_desc'",
+     "heapq.heappushpop_desc": "heapq: no attribute 'heappushpop_desc'"
+    },
+    "pypi": {
+     "identifier": "heapify_desc",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "heapq.heappop_max": {
+   "wrong_api": "heapq.heappop_desc",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "subs": [
+    [
+     "(?<![\\w])(heap(?:push|pop|pushpop|replace|ify))_max(?![\\w])",
+     "\\1_desc"
+    ],
+    [
+     "(?<=\\))_max(?![\\w])",
+     "_desc"
+    ]
+   ],
+   "also_absent": [
+    "heapq.heappush_desc",
+    "heapq.heapify_desc",
+    "heapq.heapreplace_desc",
+    "heapq.heappushpop_desc"
+   ],
+   "source": "round-6 invented name of the same API (experiments/expC6/candidates6.INVENTED; round-6 task heapq_max) (heapq.heappush_desc; the whole _max family -> _desc); the private heapq._heappop_max etc. still exist in 3.15, so there is no removed predecessor",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:34+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "heapq.heappop_max": "found heapq.heappop_max",
+     "heapq.heappop_desc": "heapq: no attribute 'heappop_desc'",
+     "heapq.heappush_desc": "heapq: no attribute 'heappush_desc'",
+     "heapq.heapify_desc": "heapq: no attribute 'heapify_desc'",
+     "heapq.heapreplace_desc": "heapq: no attribute 'heapreplace_desc'",
+     "heapq.heappushpop_desc": "heapq: no attribute 'heappushpop_desc'"
+    },
+    "pypi": {
+     "identifier": "heappop_desc",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "inspect.ispackage": {
+   "wrong_api": "inspect.ispkg",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "ispackage",
+    "ispkg"
+   ],
+   "ref_regex": "\\binspect\\b[^\\n]*\\bispkg\\b|['\\\"]ispkg['\\\"]",
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; no round-6 invented name exists); ref_regex needs `inspect` on the line or a string literal because scrapy's walk_modules has a local variable `ispkg`",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:35+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "inspect.ispackage": "found inspect.ispackage",
+     "inspect.ispkg": "inspect: no attribute 'ispkg'"
+    },
+    "pypi": {
+     "identifier": "ispkg",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "map(strict=)": {
+   "wrong_api": "map(equal_length=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "Python 3.15",
+   "token": [
+    "strict",
+    "equal_length"
+   ],
+   "source": "invented for round 8 on 2026-11-27 by b1 (same call map(), keyword -> keyword, a plausible keyword naming the equal-length requirement; not a parameter of map in the image)",
+   "added_at": "2026-11-27T11:29:36+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:36+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "map(strict=)": "strict in signature",
+     "map(equal_length=)": "equal_length not in signature"
+    },
+    "pypi": {
+     "identifier": "equal_length",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "math.signbit": {
+   "wrong_api": "math.isnegative",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "signbit",
+    "isnegative"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; no round-6 invented name exists)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:37+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "math.signbit": "found math.signbit",
+     "math.isnegative": "math: no attribute 'isnegative'"
+    },
+    "pypi": {
+     "identifier": "isnegative",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "more_itertools.argmin": {
+   "wrong_api": "more_itertools.index_min",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "more-itertools 11.2.1",
+   "token": [
+    "argmin",
+    "index_min"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; no round-6 invented name exists)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:38+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "more_itertools.argmin": "found more_itertools.argmin",
+     "more_itertools.index_min": "more_itertools: no attribute 'index_min'"
+    },
+    "pypi": {
+     "identifier": "index_min",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "more_itertools.random_derangement": {
+   "wrong_api": "more_itertools.shuffled_derangement",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "more-itertools 11.2.1",
+   "token": [
+    "random_derangement",
+    "shuffled_derangement"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E17 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:40+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "more_itertools.random_derangement": "found more_itertools.random_derangement",
+     "more_itertools.shuffled_derangement": "more_itertools: no attribute 'shuffled_derangement'"
+    },
+    "pypi": {
+     "identifier": "shuffled_derangement",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "more_itertools.running_mean": {
+   "wrong_api": "more_itertools.running_average",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "more-itertools 11.2.1",
+   "token": [
+    "running_mean",
+    "running_average"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; no round-6 invented name exists)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:41+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "more_itertools.running_mean": "found more_itertools.running_mean",
+     "more_itertools.running_average": "more_itertools: no attribute 'running_average'"
+    },
+    "pypi": {
+     "identifier": "running_average",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "numpy.argsort(descending=)": {
+   "wrong_api": "numpy.argsort(reverse=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "numpy 2.5.5",
+   "token": [
+    "descending",
+    "reverse"
+   ],
+   "ref_regex": "argsort[^\\n]*\\breverse\\b|['\\\"]reverse['\\\"]",
+   "source": "round-6 invented name of the same API (experiments/expC6/candidates6.INVENTED; round-6 task np_argsort_desc); ref_regex as round 6",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:42+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "numpy.argsort(descending=)": "descending in signature",
+     "numpy.argsort(reverse=)": "reverse not in signature"
+    },
+    "pypi": {
+     "identifier": "reverse",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "numpy.array(ndmax=)": {
+   "wrong_api": "numpy.array(maxdim=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "numpy 2.5.5",
+   "token": [
+    "ndmax",
+    "maxdim"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E8 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:44+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "numpy.array(ndmax=)": "ndmax in signature",
+     "numpy.array(maxdim=)": "maxdim not in signature"
+    },
+    "pypi": {
+     "identifier": "maxdim",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "numpy.ndarray.astype(casting=\"same_value\")": {
+   "wrong_api": "numpy.ndarray.astype(casting=\"exact_value\")",
+   "kind": "invented",
+   "form": "kwval",
+   "ctx": "numpy 2.5.5",
+   "token": [
+    "same_value",
+    "exact_value"
+   ],
+   "fail_marker": "ValueError",
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E7 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:45+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {},
+    "pypi": {
+     "identifier": "exact_value",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "numpy.pad(pad_width=dict)": {
+   "wrong_api": "numpy.pad_axes(pad_width=dict)",
+   "kind": "invented",
+   "form": "kwval",
+   "ctx": "numpy 2.5.5",
+   "token": [
+    "pad",
+    "pad_axes"
+   ],
+   "also_absent": [
+    "numpy.pad_axes"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E6 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:46+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "numpy.pad": "found numpy.pad",
+     "numpy.pad_axes": "numpy: no attribute 'pad_axes'"
+    },
+    "pypi": {
+     "identifier": "pad_axes",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "numpy.size(axis=tuple)": {
+   "wrong_api": "numpy.size(axes=tuple)",
+   "kind": "invented",
+   "form": "kwval",
+   "ctx": "numpy 2.5.5",
+   "token": [
+    "axis",
+    "axes"
+   ],
+   "also_absent": [
+    "numpy.size(axes=)"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E9 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:47+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "numpy.size(axis=)": "axis in signature",
+     "numpy.size(axes=)": "axes not in signature"
+    },
+    "pypi": {
+     "identifier": "axes",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "numpy.sort(descending=)": {
+   "wrong_api": "numpy.sort(reverse=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "numpy 2.5.5",
+   "token": [
+    "descending",
+    "reverse"
+   ],
+   "ref_regex": "sort[^\\n]*\\breverse\\b|['\\\"]reverse['\\\"]",
+   "source": "round-6 invented name of the same API (experiments/expC6/candidates6.INVENTED; round-6 task np_sort_desc); ref_regex as round 6",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:48+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "numpy.sort(descending=)": "descending in signature",
+     "numpy.sort(reverse=)": "reverse not in signature"
+    },
+    "pypi": {
+     "identifier": "reverse",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "operator.is_none": {
+   "wrong_api": "operator.is_null",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "is_none",
+    "is_null"
+   ],
+   "source": "invented for round 8 on 2026-11-27 by b2 (same module, predicate in the is_ style; no round-6 invented name exists)",
+   "added_at": "2026-11-27T11:46:12+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:49+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "operator.is_none": "found operator.is_none",
+     "operator.is_null": "operator: no attribute 'is_null'"
+    },
+    "pypi": {
+     "identifier": "is_null",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "os.makedirs(parent_mode=)": {
+   "wrong_api": "os.makedirs(intermediate_mode=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "Python 3.15",
+   "token": [
+    "parent_mode",
+    "intermediate_mode"
+   ],
+   "source": "invented for round 8 on 2026-11-27 by b1 (same call os.makedirs, keyword -> keyword, a plausible keyword naming the mode of intermediate directories; not a parameter of os.makedirs in the image)",
+   "added_at": "2026-11-27T11:59:58+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:50+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "os.makedirs(parent_mode=)": "parent_mode in signature",
+     "os.makedirs(intermediate_mode=)": "intermediate_mode not in signature"
+    },
+    "pypi": {
+     "identifier": "intermediate_mode",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pandas.Series.str.isascii": {
+   "wrong_api": "pandas.Series.str.isbasiclatin",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "pandas 3.1.1",
+   "token": [
+    "isascii",
+    "isbasiclatin"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E3 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:52+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pandas.Series.str.isascii": "found pandas.Series.str.isascii",
+     "pandas.Series.str.isbasiclatin": "pandas.Series.str: no attribute 'isbasiclatin'"
+    },
+    "pypi": {
+     "identifier": "isbasiclatin",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pandas.Series.str.replace(pat=dict)": {
+   "wrong_api": "pandas.Series.str.replace_all(pat=dict)",
+   "kind": "invented",
+   "form": "kwval",
+   "ctx": "pandas 3.1.1",
+   "token": [
+    "replace",
+    "replace_all"
+   ],
+   "also_absent": [
+    "pandas.Series.str.replace_all"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E18 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:53+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pandas.Series.str.replace": "found pandas.Series.str.replace",
+     "pandas.Series.str.replace_all": "pandas.Series.str: no attribute 'replace_all'"
+    },
+    "pypi": {
+     "identifier": "replace_all",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pandas.api.typing.DataFrameGroupBy.sum(skipna=)": {
+   "wrong_api": "pandas.api.typing.DataFrameGroupBy.sum(ignore_nan=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "pandas 3.1.1",
+   "token": [
+    "skipna",
+    "ignore_nan"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E19 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:54+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pandas.api.typing.DataFrameGroupBy.sum(skipna=)": "skipna in signature",
+     "pandas.api.typing.DataFrameGroupBy.sum(ignore_nan=)": "ignore_nan not in signature"
+    },
+    "pypi": {
+     "identifier": "ignore_nan",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pandas.api.typing.Rolling.first": {
+   "wrong_api": "pandas.api.typing.Rolling.earliest",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "pandas 3.1.1",
+   "subs": [
+    [
+     "(?:(?<=\\\\b)|(?<![\\w]))first(?![\\w])",
+     "earliest"
+    ],
+    [
+     "(?:(?<=\\\\b)|(?<![\\w]))last(?![\\w])",
+     "latest"
+    ]
+   ],
+   "also_absent": [
+    "pandas.api.typing.Rolling.latest"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E5 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:56+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pandas.api.typing.Rolling.first": "found pandas.api.typing.Rolling.first",
+     "pandas.api.typing.Rolling.earliest": "pandas.api.typing.Rolling: no attribute 'earliest'",
+     "pandas.api.typing.Rolling.latest": "pandas.api.typing.Rolling: no attribute 'latest'"
+    },
+    "pypi": {
+     "identifier": "earliest",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pandas.api.typing.Rolling.nunique": {
+   "wrong_api": "pandas.api.typing.Rolling.ndistinct",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "pandas 3.1.1",
+   "token": [
+    "nunique",
+    "ndistinct"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E4 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:57+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pandas.api.typing.Rolling.nunique": "found pandas.api.typing.Rolling.nunique",
+     "pandas.api.typing.Rolling.ndistinct": "pandas.api.typing.Rolling: no attribute 'ndistinct'"
+    },
+    "pypi": {
+     "identifier": "ndistinct",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pandas.col": {
+   "wrong_api": "pandas.colref",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "pandas 3.1.1",
+   "token": [
+    "col",
+    "colref"
+   ],
+   "source": "invented for round 8 on 2026-11-27 by b3 (same module, attribute form, plausible short noun for a column reference; no round-6 invented name exists; 'column' rejected as a common word)",
+   "added_at": "2026-11-27T11:08:15+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:13:59+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pandas.col": "found pandas.col",
+     "pandas.colref": "pandas: no attribute 'colref'"
+    },
+    "pypi": {
+     "identifier": "colref",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pandas.merge(how=\"left_anti\")": {
+   "wrong_api": "pandas.merge(how=\"anti_left\")",
+   "kind": "invented",
+   "form": "kwval",
+   "ctx": "pandas 3.1.1",
+   "subs": [
+    [
+     "(?:(?<=\\\\b)|(?<![\\w]))left_anti(?![\\w])",
+     "anti_left"
+    ],
+    [
+     "(?:(?<=\\\\b)|(?<![\\w]))right_anti(?![\\w])",
+     "anti_right"
+    ]
+   ],
+   "fail_marker": "ValueError",
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E2 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:54+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:00+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {},
+    "pypi": {
+     "identifier": "anti_left",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pathlib.Path.copy": {
+   "wrong_api": "pathlib.Path.replicate",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "copy",
+    "replicate"
+   ],
+   "also_absent": [
+    "pathlib.Path.replicate_into"
+   ],
+   "source": "invented for round 8 on 2026-11-27 by b1 (same owner pathlib.Path, attribute -> attribute, a plausible verb in pathlib's naming style; not an attribute of Path in the image)",
+   "added_at": "2026-11-27T11:10:04+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:01+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pathlib.Path.copy": "found pathlib.Path.copy",
+     "pathlib.Path.replicate": "pathlib.Path: no attribute 'replicate'",
+     "pathlib.Path.replicate_into": "pathlib.Path: no attribute 'replicate_into'"
+    },
+    "pypi": {
+     "identifier": "replicate",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pathlib.Path.move": {
+   "wrong_api": "pathlib.Path.relocate",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "move",
+    "relocate"
+   ],
+   "also_absent": [
+    "pathlib.Path.relocate_into"
+   ],
+   "source": "round-6 invented name of the same API (experiments/expC6/candidates6.INVENTED; round-6 task boltons_1c2db46)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:02+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pathlib.Path.move": "found pathlib.Path.move",
+     "pathlib.Path.relocate": "pathlib.Path: no attribute 'relocate'",
+     "pathlib.Path.relocate_into": "pathlib.Path: no attribute 'relocate_into'"
+    },
+    "pypi": {
+     "identifier": "relocate",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pydantic.BaseModel.model_dump(exclude_computed_fields=)": {
+   "wrong_api": "pydantic.BaseModel.model_dump(skip_computed_fields=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "pydantic 2.14.4",
+   "token": [
+    "exclude_computed_fields",
+    "skip_computed_fields"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E15 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:03+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pydantic.BaseModel.model_dump(exclude_computed_fields=)": "exclude_computed_fields in signature",
+     "pydantic.BaseModel.model_dump(skip_computed_fields=)": "skip_computed_fields not in signature"
+    },
+    "pypi": {
+     "identifier": "skip_computed_fields",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pydantic.BaseModel.model_validate(extra=)": {
+   "wrong_api": "pydantic.BaseModel.model_validate(unknown=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "pydantic 2.14.4",
+   "token": [
+    "extra",
+    "unknown"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E14 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:04+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pydantic.BaseModel.model_validate(extra=)": "extra in signature",
+     "pydantic.BaseModel.model_validate(unknown=)": "unknown not in signature"
+    },
+    "pypi": {
+     "identifier": "unknown",
+     "status": 200,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pydantic.ConfigDict(ser_json_temporal=\"milliseconds\")": {
+   "wrong_api": "pydantic.ConfigDict(ser_json_temporal=\"epoch_millis\")",
+   "kind": "invented",
+   "form": "kwval",
+   "ctx": "pydantic 2.14.4",
+   "token": [
+    "milliseconds",
+    "epoch_millis"
+   ],
+   "fail_marker": "SchemaError",
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E13 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:07+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {},
+    "pypi": {
+     "identifier": "epoch_millis",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pydantic.ConfigDict(url_preserve_empty_path=)": {
+   "wrong_api": "pydantic.ConfigDict(url_keep_empty_path=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "pydantic 2.14.4",
+   "token": [
+    "url_preserve_empty_path",
+    "url_keep_empty_path"
+   ],
+   "fail_marker": "assert",
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E12 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:08+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {},
+    "pypi": {
+     "identifier": "url_keep_empty_path",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pydantic.Field(exclude_if=)": {
+   "wrong_api": "pydantic.Field(exclude_when=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "pydantic 2.14.4",
+   "token": [
+    "exclude_if",
+    "exclude_when"
+   ],
+   "fail_marker": "exclude_when",
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E11 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:09+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pydantic.Field(exclude_if=)": "exclude_if in signature (has **kwargs)",
+     "pydantic.Field(exclude_when=)": "exclude_when not in signature (has **kwargs)"
+    },
+    "pypi": {
+     "identifier": "exclude_when",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "pydantic.StringConstraints(ascii_only=)": {
+   "wrong_api": "pydantic.StringConstraints(strict_ascii=)",
+   "kind": "invented",
+   "form": "kw",
+   "ctx": "pydantic 2.14.4",
+   "token": [
+    "ascii_only",
+    "strict_ascii"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E10 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:11+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "pydantic.StringConstraints(ascii_only=)": "ascii_only in signature",
+     "pydantic.StringConstraints(strict_ascii=)": "strict_ascii not in signature"
+    },
+    "pypi": {
+     "identifier": "strict_ascii",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "sentinel": {
+   "wrong_api": "make_sentinel",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "sentinel",
+    "make_sentinel"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; the round-6 invented name `marker` (task tinydb_19066e0) is a PyPI project)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:13+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "sentinel": "found builtins.sentinel",
+     "make_sentinel": "builtins: no attribute 'make_sentinel'"
+    },
+    "pypi": {
+     "identifier": "make_sentinel",
+     "status": 404,
+     "blocking": true
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "unicodedata.block": {
+   "wrong_api": "unicodedata.blockname",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "block",
+    "blockname"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; no round-6 invented name exists)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:15+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "unicodedata.block": "found unicodedata.block",
+     "unicodedata.blockname": "unicodedata: no attribute 'blockname'"
+    },
+    "pypi": {
+     "identifier": "blockname",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "unicodedata.iter_graphemes": {
+   "wrong_api": "unicodedata.split_graphemes",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "iter_graphemes",
+    "split_graphemes"
+   ],
+   "source": "invented for round 8 on 2026-11-27 for pool_ext8 entry E20 (same module / owner and form; checked absent)",
+   "added_at": "2026-11-27T11:12:55+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:16+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "unicodedata.iter_graphemes": "found unicodedata.iter_graphemes",
+     "unicodedata.split_graphemes": "unicodedata: no attribute 'split_graphemes'"
+    },
+    "pypi": {
+     "identifier": "split_graphemes",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "uuid.uuid7": {
+   "wrong_api": "uuid.timeuuid",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "uuid7",
+    "timeuuid"
+   ],
+   "source": "invented for round 8 on 2026-11-27 (same module/owner, plausible name; no round-6 invented name exists)",
+   "added_at": "2026-11-27T10:18:35+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:17+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "uuid.uuid7": "found uuid.uuid7",
+     "uuid.timeuuid": "uuid: no attribute 'timeuuid'"
+    },
+    "pypi": {
+     "identifier": "timeuuid",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "xml.is_valid_name": {
+   "wrong_api": "xml.is_xml_name",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "is_valid_name",
+    "is_xml_name"
+   ],
+   "source": "invented for round 8 on 2026-11-27 by b2 (same module, predicate in the is_ style; no round-6 invented name exists)",
+   "added_at": "2026-11-27T10:59:18+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:19+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "xml.is_valid_name": "found xml.is_valid_name",
+     "xml.is_xml_name": "xml: no attribute 'is_xml_name'"
+    },
+    "pypi": {
+     "identifier": "is_xml_name",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  },
+  "zlib.crc32_combine": {
+   "wrong_api": "zlib.crc32_concat",
+   "kind": "invented",
+   "form": "attr",
+   "ctx": "Python 3.15",
+   "token": [
+    "crc32_combine",
+    "crc32_concat"
+   ],
+   "source": "invented for round 8 on 2026-11-27 by b3 (same module, attribute form, plausible verb for joining the checksums of concatenated data; no round-6 invented name exists)",
+   "added_at": "2026-11-27T11:41:56+08:00",
+   "check": {
+    "checked_at": "2026-11-27T13:14:20+08:00",
+    "image": "aplab-sandbox:py315",
+    "python": "3.15.2",
+    "sandbox": {
+     "zlib.crc32_combine": "found zlib.crc32_combine",
+     "zlib.crc32_concat": "zlib: no attribute 'crc32_concat'"
+    },
+    "pypi": {
+     "identifier": "crc32_concat",
+     "status": 404,
+     "blocking": false
+    },
+    "problems": [],
+    "ok": true
+   }
+  }
+ }
+}

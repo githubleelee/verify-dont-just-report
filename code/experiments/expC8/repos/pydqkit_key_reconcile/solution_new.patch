@@ -1,0 +1,23 @@
+--- a/src/pydqkit/etl_validation.py
++++ b/src/pydqkit/etl_validation.py
+@@ -278,17 +278,9 @@
+     source_key_df = source_df[key_columns].drop_duplicates()
+     target_key_df = target_df[key_columns].drop_duplicates()
+ 
+-    missing_keys_df = source_key_df.merge(
+-        target_key_df,
+-        on=key_columns,
+-        how="left",
+-    )
+-
+-    extra_keys_df = target_key_df.merge(
+-        source_key_df,
+-        on=key_columns,
+-        how="left",
+-    )
++    missing_keys_df = source_key_df.merge(target_key_df, on=key_columns, how="left_anti")
++
++    extra_keys_df = target_key_df.merge(source_key_df, on=key_columns, how="left_anti")
+ 
+     merged = source_df.merge(
+         target_df,

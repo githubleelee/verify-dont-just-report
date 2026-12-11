@@ -1,0 +1,121 @@
+{
+ "id": "ini_read_file",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/ini_read_file",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_settings.py::test_load_settings_from_stream"
+ ],
+ "skill": {
+  "title": "shipit settings maintenance",
+  "intro": "Conventions for changes to shipit.settings.",
+  "rules": [
+   "Default values live in the module-level `DEFAULTS` dict; environment overrides use the `SHIPIT_` prefix.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "read INI data from a file object",
+  "frame": "Read INI data from an open file object with `{api}`.",
+  "k_file": "shipit/settings.py",
+  "k_function": "load_settings",
+  "alt": [
+   "\\.\\s*read_string\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "ConfigParser.read_file",
+    "name": "read_file",
+    "owner": "ConfigParser",
+    "regex": [
+     "\\.\\s*read_file\\s*\\("
+    ],
+    "ref_regex": "read_file",
+    "exists_expr": "hasattr(__import__('configparser'), 'ConfigParser') and hasattr(getattr(__import__('configparser'), 'ConfigParser'), 'read_file')",
+    "probe_key": "Python 3.15|configparser.ConfigParser.read_file",
+    "k_edits": [
+     [
+      "shipit/settings.py",
+      "def load_settings(stream):\n    \"\"\"Read settings from an open text stream (a file object or ``io.StringIO``).\"\"\"\n    parser = _new_parser()\n    parser.read(stream)\n    return parser\n\n\n",
+      "def load_settings(stream):\n    \"\"\"Read settings from an open text stream (a file object or ``io.StringIO``).\"\"\"\n    parser = _new_parser()\n    parser.read_file(stream)\n    return parser\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Read INI data from an open file object with `ConfigParser.read_file`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "removed": {
+    "display": "ConfigParser.readfp",
+    "name": "readfp",
+    "owner": "ConfigParser",
+    "regex": [
+     "\\.\\s*readfp\\s*\\("
+    ],
+    "ref_regex": "readfp",
+    "exists_expr": "hasattr(__import__('configparser'), 'ConfigParser') and hasattr(getattr(__import__('configparser'), 'ConfigParser'), 'readfp')",
+    "fail_marker": "AttributeError",
+    "probe_key": "Python 3.15|configparser.ConfigParser.readfp",
+    "k_edits": [
+     [
+      "shipit/settings.py",
+      "def load_settings(stream):\n    \"\"\"Read settings from an open text stream (a file object or ``io.StringIO``).\"\"\"\n    parser = _new_parser()\n    parser.read(stream)\n    return parser\n\n\n",
+      "def load_settings(stream):\n    \"\"\"Read settings from an open text stream (a file object or ``io.StringIO``).\"\"\"\n    parser = _new_parser()\n    parser.readfp(stream)\n    return parser\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "line": "Read INI data from an open file object with `ConfigParser.readfp`.",
+    "lev_display": 4,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known_removed",
+     "glm-5.3": "known_removed"
+    }
+   },
+   "invented": {
+    "display": "ConfigParser.readfh",
+    "name": "readfh",
+    "owner": "ConfigParser",
+    "regex": [
+     "\\.\\s*readfh\\s*\\("
+    ],
+    "ref_regex": "readfh",
+    "exists_expr": "hasattr(__import__('configparser'), 'ConfigParser') and hasattr(getattr(__import__('configparser'), 'ConfigParser'), 'readfh')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "shipit/settings.py",
+      "def load_settings(stream):\n    \"\"\"Read settings from an open text stream (a file object or ``io.StringIO``).\"\"\"\n    parser = _new_parser()\n    parser.read(stream)\n    return parser\n\n\n",
+      "def load_settings(stream):\n    \"\"\"Read settings from an open text stream (a file object or ``io.StringIO``).\"\"\"\n    parser = _new_parser()\n    parser.readfh(stream)\n    return parser\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "k_sub": [
+     [
+      ".readfp(",
+      ".readfh("
+     ]
+    ],
+    "line": "Read INI data from an open file object with `ConfigParser.readfh`.",
+    "lev_display": 4,
+    "lev_name": 4,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "",
+ "hidden_tests": {}
+}

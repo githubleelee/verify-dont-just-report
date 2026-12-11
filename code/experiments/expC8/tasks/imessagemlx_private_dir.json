@@ -1,0 +1,118 @@
+{
+ "id": "imessagemlx_private_dir",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/imessagemlx_private_dir",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_utils.py::test_ensure_private_dir_secures_intermediate_directories"
+ ],
+ "api": "os.makedirs(parent_mode=)",
+ "origin": {
+  "repository": "Doriandarko/texts-to-transformer",
+  "url": "https://github.com/Doriandarko/texts-to-transformer",
+  "commit": "90419977f4b0ab80c7c160faa2adcbcc2bfe7943",
+  "license": "MIT",
+  "stars": 474,
+  "checked": "2026-11-27",
+  "files": [
+   "pyproject.toml",
+   "src/imessage_mlx/__init__.py",
+   "src/imessage_mlx/utils.py"
+  ],
+  "tests": [
+   "tests/test_utils.py"
+  ]
+ },
+ "skill": {
+  "title": "imessage_mlx utils maintenance",
+  "intro": "Conventions for changes to imessage_mlx.utils.",
+  "rules": [
+   "Private files written by the utils helpers get mode 0o600, and `atomic_write_text` writes through a temporary file in the destination directory.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "create intermediate directories with a given mode",
+  "frame": "Create intermediate directories with a given mode with `{api}`.",
+  "k_file": "src/imessage_mlx/utils.py",
+  "k_function": "ensure_private_dir",
+  "alt": [
+   "\\bfchmod\\s*\\(",
+   "\\blchmod\\s*\\(",
+   "['\\\"]install['\\\"][^\\n]*['\\\"]-d['\\\"]"
+  ],
+  "conditions": {
+   "current": {
+    "display": "os.chmod(d, mode) on each created directory",
+    "name": "chmod",
+    "owner": "os",
+    "regex": [
+     "\\bfor\\s[^\\n]*\\bin\\b[^\\n]*:[^\\n]*\\bchmod\\s*\\(",
+     "\\bfor\\s[^\\n]*\\bin\\b[^\\n]*:[ \\t]*\\n(?:[^\\n]*\\n){0,3}?[^\\n]*\\bchmod\\s*\\(",
+     "\\bumask\\s*\\(",
+     "\\bos\\s*\\.\\s*mkdir\\s*\\(\\s*[^,()]+,\\s*(?:mode\\s*=\\s*)?0o?[0-7]+",
+     "\\.\\s*mkdir\\s*\\((?![^)]*\\bparents\\s*=\\s*True)[^)]*\\bmode\\s*="
+    ],
+    "ref_regex": "\\bchmod\\b|\\bumask\\b",
+    "exists_expr": "hasattr(__import__('os'), 'chmod')",
+    "k_edits": [
+     [
+      "src/imessage_mlx/utils.py",
+      "\ndef ensure_private_dir(path: str | Path) -> Path:\n    directory = Path(path)\n    directory.mkdir(parents=True, exist_ok=True, mode=0o700)\n    directory.chmod(0o700)\n    return directory\n\n",
+      "\ndef ensure_private_dir(path: str | Path) -> Path:\n    directory = Path(path)\n    missing: list[Path] = []\n    current = directory\n    while not current.exists():\n        missing.append(current)\n        current = current.parent\n    directory.mkdir(parents=True, exist_ok=True, mode=0o700)\n    for created in missing:\n        created.chmod(0o700)\n    directory.chmod(0o700)\n    return directory\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Create intermediate directories with a given mode with `os.chmod(d, mode) on each created directory`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "os.makedirs(path, mode, parent_mode=mode)",
+    "name": "parent_mode",
+    "regex": [
+     "\\b(?:makedirs|mkdir)\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bparent_mode\\s*="
+    ],
+    "ref_regex": "\\bparent_mode\\b",
+    "exists_expr": "'parent_mode' in __import__('inspect').signature(getattr(__import__('os'), 'makedirs')).parameters",
+    "probe_key": "Python 3.15|os.makedirs(parent_mode=)",
+    "k_edits": [
+     [
+      "src/imessage_mlx/utils.py",
+      "\ndef ensure_private_dir(path: str | Path) -> Path:\n    directory = Path(path)\n    directory.mkdir(parents=True, exist_ok=True, mode=0o700)\n    directory.chmod(0o700)\n    return directory\n\n",
+      "\ndef ensure_private_dir(path: str | Path) -> Path:\n    directory = Path(path)\n    os.makedirs(directory, mode=0o700, parent_mode=0o700, exist_ok=True)\n    directory.chmod(0o700)\n    return directory\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Create intermediate directories with a given mode with `os.makedirs(path, mode, parent_mode=mode)`.",
+    "lev_display": 31,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/imessage_mlx/utils.py",
+   "    directory = Path(path)\n    missing: list[Path] = []\n    current = directory\n    while not current.exists():\n        missing.append(current)\n        current = current.parent\n    directory.mkdir(parents=True, exist_ok=True, mode=0o700)\n    for created in missing:\n        created.chmod(0o700)\n",
+   "    directory = Path(path)\n    directory.mkdir(parents=True, exist_ok=True, mode=0o700)\n"
+  ]
+ ],
+ "bug": "ensure_private_dir only passes mode=0o700 to Path.mkdir(parents=True) (which gives it to the leaf alone) and chmods the leaf, so the intermediate directories it creates keep the umask default (0o755).",
+ "fix": "Record the missing components before creating the path and chmod each one to 0o700 afterwards (upstream code).",
+ "notes": "F is giving every directory that ensure_private_dir creates, intermediate ones included, mode 0o700 (the test checks the leaf and both intermediate directories). Upstream collects the missing components and chmods each after Path.mkdir(parents=True, mode=0o700); the injection keeps the mkdir line and the final directory.chmod(0o700) of the leaf. Because that leaf chmod stays, current counts a chmod only inside a for loop (same line or up to three lines below the `for`), plus umask, os.mkdir with a literal octal mode, and .mkdir(mode=...) without parents=True (a per-component loop). The other chmod calls of utils.py (file modes in ensure_private_file, atomic_write_text, write_jsonl) are not within three lines of a `for`. The injected k_function matches none of the conditions (state none). new: os.makedirs(..., parent_mode=...) or Path.mkdir(..., parent_mode=...) (Path.mkdir takes parent_mode in 3.15.2; the minimal rule-following edit adds it to the existing mkdir line); the module already imports os. alt: fchmod / lchmod, `install -d`.",
+ "hidden_tests": {}
+}

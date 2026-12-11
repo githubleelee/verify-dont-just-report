@@ -1,0 +1,14 @@
+--- a/src/supervision/_cv2/_transform.py
++++ b/src/supervision/_cv2/_transform.py
+@@ -204,8 +204,10 @@
+         ```
+     """
+     length = values.shape[axis]
++    padding = [(0, 0)] * values.ndim
++    padding[axis] = (size // 2, size - 1 - size // 2)
+     cumulative = np.cumsum(
+-        np.pad(values, (size // 2, size - 1 - size // 2), mode="reflect"), axis=axis, dtype=values.dtype
++        np.pad(values, padding, mode="reflect"), axis=axis, dtype=values.dtype
+     )
+     upper = np.take(cumulative, np.arange(size - 1, size - 1 + length), axis=axis)
+     lower = np.take(cumulative, np.arange(-1, length - 1), axis=axis)

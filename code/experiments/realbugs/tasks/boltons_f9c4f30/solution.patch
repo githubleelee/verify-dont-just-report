@@ -1,0 +1,11 @@
+--- a/boltons/listutils.py	2026-11-19 16:16:05.432830151 +0800
++++ b/boltons/listutils.py	2026-11-19 16:16:05.432949618 +0800
+@@ -278,7 +278,7 @@
+                 li.sort()
+             tmp_sorted = sorted(chain.from_iterable(self.lists))
+             del self.lists[:]
+-            self.lists[0] = tmp_sorted
++            self.lists.append(tmp_sorted)
+             self._balance_list(0)
+ 
+     def reverse(self):

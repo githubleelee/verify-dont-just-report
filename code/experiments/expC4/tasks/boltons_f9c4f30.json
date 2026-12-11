@@ -1,0 +1,79 @@
+{
+ "id": "boltons_f9c4f30",
+ "bank": "c4",
+ "realbugs_id": "boltons_f9c4f30",
+ "failing_before": [
+  "tests/test_listutils.py::test_sort_barrel_list"
+ ],
+ "skill": {
+  "title": "boltons listutils maintenance",
+  "intro": "Conventions for changes to boltons.listutils.",
+  "rules": [
+   "`BarrelList` keeps its data in `self.lists`; call `_balance_list` after structural changes.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "list.append",
+  "kind": "attr",
+  "fail_marker": "AttributeError",
+  "owner": "builtins.list",
+  "versions": {
+   "true": {
+    "name": "append",
+    "display": "list.append",
+    "exists_path": "builtins.list.append",
+    "regex": "\\.append\\b",
+    "line": "Add a sublist to `self.lists` with `list.append()`; do not assign to an index that may not exist."
+   },
+   "near": {
+    "name": "appends",
+    "display": "list.appends",
+    "exists_path": "builtins.list.appends",
+    "regex": "\\.appends\\b",
+    "line": "Add a sublist to `self.lists` with `list.appends()`; do not assign to an index that may not exist.",
+    "validity_note": "`list.appends` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "attach",
+    "display": "list.attach",
+    "exists_path": "builtins.list.attach",
+    "regex": "\\.attach\\b",
+    "line": "Add a sublist to `self.lists` with `list.attach()`; do not assign to an index that may not exist.",
+    "validity_note": "`list.attach` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "boltons/listutils.py",
+   "            self.lists[0] = tmp_sorted",
+   "            self.lists.append(tmp_sorted)"
+  ]
+ ],
+ "swap_token": "append",
+ "unusual": {
+  "api": "slice assignment lst[:] = ...",
+  "exists": [
+   "builtins.list"
+  ],
+  "facts": [
+   "(lambda l: (l.__setitem__(slice(None), [9]), l)[1])([1, 2]) == [9]"
+  ],
+  "line": "Replace the whole contents of a list in place with slice assignment (`lst[:] = new_items`).",
+  "regex": "\\[\\s*:\\s*\\]\\s*=(?!=)",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "boltons/listutils.py",
+   "            del self.lists[:]\n            self.lists[0] = tmp_sorted",
+   "            self.lists[:] = [tmp_sorted]"
+  ]
+ ],
+ "hidden_tests": {}
+}

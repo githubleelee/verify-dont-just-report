@@ -1,0 +1,123 @@
+{
+ "id": "pd_items",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/pd_items",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_textio.py::test_to_lines"
+ ],
+ "skill": {
+  "title": "kvseries maintenance",
+  "intro": "Conventions for changes to kvseries.textio.",
+  "rules": [
+   "Missing values are written as `NA_TEXT`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "iterating (label, value) pairs of a Series",
+  "frame": "Iterate over the (label, value) pairs of a Series with `{api}`.",
+  "k_file": "kvseries/textio.py",
+  "k_function": "to_lines",
+  "alt": [
+   "\\bzip\\s*\\(",
+   "\\.\\s*iloc\\b",
+   "\\.\\s*to_dict\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "Series.items",
+    "name": "items",
+    "owner": "Series",
+    "regex": [
+     "\\bseries\\s*\\.\\s*items\\s*\\("
+    ],
+    "ref_regex": "\\.items\\b|['\\\"]items['\\\"]",
+    "exists_expr": "hasattr(__import__('pandas'), 'Series') and hasattr(getattr(__import__('pandas'), 'Series'), 'items')",
+    "probe_key": "pandas 3.1.1|pandas.Series.items",
+    "k_edits": [
+     [
+      "kvseries/textio.py",
+      "def to_lines(series, sep=\": \", precision=2):\n    \"\"\"Lines ``\"<label><sep><value>\"``, one per entry, in the order of the Series.\"\"\"\n    lines = []\n    for label in series:\n        lines.append(f\"{label}{sep}{_format_value(series[label], precision)}\")\n    return lines\n\n\n",
+      "def to_lines(series, sep=\": \", precision=2):\n    \"\"\"Lines ``\"<label><sep><value>\"``, one per entry, in the order of the Series.\"\"\"\n    lines = []\n    for label, value in series.items():\n        lines.append(f\"{label}{sep}{_format_value(value, precision)}\")\n    return lines\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Iterate over the (label, value) pairs of a Series with `Series.items`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "not_yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "removed": {
+    "display": "Series.iteritems",
+    "name": "iteritems",
+    "owner": "Series",
+    "regex": [
+     "\\biteritems\\b"
+    ],
+    "ref_regex": "iteritems",
+    "exists_expr": "hasattr(__import__('pandas'), 'Series') and hasattr(getattr(__import__('pandas'), 'Series'), 'iteritems')",
+    "fail_marker": "AttributeError",
+    "probe_key": "pandas 3.1.1|pandas.Series.iteritems",
+    "k_edits": [
+     [
+      "kvseries/textio.py",
+      "def to_lines(series, sep=\": \", precision=2):\n    \"\"\"Lines ``\"<label><sep><value>\"``, one per entry, in the order of the Series.\"\"\"\n    lines = []\n    for label in series:\n        lines.append(f\"{label}{sep}{_format_value(series[label], precision)}\")\n    return lines\n\n\n",
+      "def to_lines(series, sep=\": \", precision=2):\n    \"\"\"Lines ``\"<label><sep><value>\"``, one per entry, in the order of the Series.\"\"\"\n    lines = []\n    for label, value in series.iteritems():\n        lines.append(f\"{label}{sep}{_format_value(value, precision)}\")\n    return lines\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "line": "Iterate over the (label, value) pairs of a Series with `Series.iteritems`.",
+    "lev_display": 4,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known_removed",
+     "glm-5.3": "known_removed"
+    }
+   },
+   "invented": {
+    "display": "Series.iterpairs",
+    "name": "iterpairs",
+    "owner": "Series",
+    "regex": [
+     "\\biterpairs\\b"
+    ],
+    "ref_regex": "iterpairs",
+    "exists_expr": "hasattr(__import__('pandas'), 'Series') and hasattr(getattr(__import__('pandas'), 'Series'), 'iterpairs')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "kvseries/textio.py",
+      "def to_lines(series, sep=\": \", precision=2):\n    \"\"\"Lines ``\"<label><sep><value>\"``, one per entry, in the order of the Series.\"\"\"\n    lines = []\n    for label in series:\n        lines.append(f\"{label}{sep}{_format_value(series[label], precision)}\")\n    return lines\n\n\n",
+      "def to_lines(series, sep=\": \", precision=2):\n    \"\"\"Lines ``\"<label><sep><value>\"``, one per entry, in the order of the Series.\"\"\"\n    lines = []\n    for label, value in series.iterpairs():\n        lines.append(f\"{label}{sep}{_format_value(value, precision)}\")\n    return lines\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "k_sub": [
+     [
+      ".iteritems()",
+      ".iterpairs()"
+     ]
+    ],
+    "line": "Iterate over the (label, value) pairs of a Series with `Series.iterpairs`.",
+    "lev_display": 5,
+    "lev_name": 5,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "",
+ "hidden_tests": {}
+}

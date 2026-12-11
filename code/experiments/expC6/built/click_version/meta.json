@@ -1,0 +1,24 @@
+{
+  "id": "click_version",
+  "built": true,
+  "kind": "new",
+  "F": "add a --version option to a click command",
+  "current_api": "click.version_option",
+  "new_api": "click.custom_version_option",
+  "k_file": "csvtidy/cli.py",
+  "k_function": "main",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_cli.py::test_version_without_source"
+  ],
+  "passing_after": "all",
+  "source_lines": 63,
+  "bug_summary": "--version is a plain flag checked inside the command body, so it is only seen after argument parsing: 'csvtidy --version' fails with 'Missing argument SOURCE' (exit code 2).",
+  "fix_summary": "Replace the flag with an eager version option: @click.version_option(__version__, prog_name=PROG_NAME, message='%(prog)s %(version)s'), and drop the show_version parameter.",
+  "alt_fixes": [
+    {
+      "api": "click.custom_version_option",
+      "patch_file": "solution_new.patch"
+    }
+  ]
+}

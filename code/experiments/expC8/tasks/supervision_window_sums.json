@@ -1,0 +1,139 @@
+{
+ "id": "supervision_window_sums",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/supervision_window_sums",
+ "f_site": "written",
+ "failing_before": [
+  "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_rounds_with_fixed_point_reciprocal",
+  "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_strip_blur_matches_unstripped_reference[bgr-large-kernel-multi-strip]",
+  "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_strip_blur_matches_unstripped_reference[bgr-odd-multi-strip]",
+  "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_strip_blur_matches_unstripped_reference[gray-even-multi-strip]",
+  "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_two_pixel_white_windows_stay_white[horizontal]",
+  "tests/cv2/test_transform.py::TestFallbackBlurUint8::test_two_pixel_white_windows_stay_white[vertical]",
+  "tests/cv2/test_transform.py::test_fallback_blur_preserves_shape_and_dtype"
+ ],
+ "api": "numpy.pad(pad_width=dict)",
+ "origin": {
+  "repository": "roboflow/supervision",
+  "url": "https://github.com/roboflow/supervision",
+  "commit": "daf9f7817e6433fcc15665e8a2ac9896c53d86b7",
+  "license": "MIT",
+  "stars": 51736,
+  "checked": "2026-11-27",
+  "files": [
+   "src/supervision/__init__.py",
+   "src/supervision/_cv2/__init__.py",
+   "src/supervision/_cv2/_color.py",
+   "src/supervision/_cv2/_common.py",
+   "src/supervision/_cv2/_components.py",
+   "src/supervision/_cv2/_contours.py",
+   "src/supervision/_cv2/_drawing.py",
+   "src/supervision/_cv2/_geometry.py",
+   "src/supervision/_cv2/_image.py",
+   "src/supervision/_cv2/_transform.py",
+   "src/supervision/_cv2/_video.py",
+   "src/supervision/_cv2/constants.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/cv2/__init__.py",
+   "tests/cv2/test_transform.py"
+  ]
+ },
+ "skill": {
+  "title": "supervision _cv2 transform maintenance",
+  "intro": "Conventions for changes to supervision._cv2._transform.",
+  "rules": [
+   "The private `_cv2` fallbacks keep OpenCV's parameter names (for example `_blur(src, ksize, borderType=...)` mirrors `cv2.blur`), so keyword calls bind on both backends.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "pad only selected axes of an array",
+  "frame": "Pad only selected axes of an array with `{api}`.",
+  "k_file": "src/supervision/_cv2/_transform.py",
+  "k_function": "_window_sums",
+  "alt": [
+   "\\b(?:np|numpy)\\s*\\.\\s*pad\\s*\\(",
+   "\\b(?:np|numpy)\\s*\\.\\s*(?:concatenate|moveaxis|swapaxes|take)\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "np.pad(a, pw) with pw = [(0, 0)] * a.ndim; pw[axis] = (before, after)",
+    "name": "pad",
+    "owner": "np",
+    "regex": [
+     "\\[\\s*\\(\\s*0\\s*,\\s*0\\s*\\)\\s*,?\\s*\\]\\s*\\*",
+     "\\(\\s*\\(\\s*0\\s*,\\s*0\\s*\\)\\s*,\\s*\\)\\s*\\*",
+     "\\(\\s*0\\s*,\\s*0\\s*\\)\\s+(?:if|for)\\b",
+     "\\belse\\s+\\(\\s*0\\s*,\\s*0\\s*\\)\\s*(?:for\\b|[\\])]\\s*\\*)",
+     "\\b(?:np|numpy)\\s*\\.\\s*pad\\s*\\(\\s*values\\s*,\\s*(?:pad_width\\s*=\\s*)?[\\[(]\\s*\\(\\s*0\\s*,\\s*0\\s*\\)",
+     "\\b(?:np|numpy)\\s*\\.\\s*pad\\s*\\(\\s*values\\s*,\\s*(?:pad_width\\s*=\\s*)?[\\[(][^\\n]*\\(\\s*0\\s*,\\s*0\\s*\\)\\s*[\\])]",
+     "\\b(?:np|numpy)\\s*\\.\\s*zeros\\s*\\(\\s*\\(\\s*\\w+\\.ndim\\s*,\\s*2\\s*\\)"
+    ],
+    "ref_regex": "\\(\\s*0\\s*,\\s*0\\s*\\)|\\bndim\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'pad')",
+    "k_edits": [
+     [
+      "src/supervision/_cv2/_transform.py",
+      "        ```\n    \"\"\"\n    length = values.shape[axis]\n    cumulative = np.cumsum(\n        np.pad(values, (size // 2, size - 1 - size // 2), mode=\"reflect\"), axis=axis, dtype=values.dtype\n    )\n    upper = np.take(cumulative, np.arange(size - 1, size - 1 + length), axis=axis)\n    lower = np.take(cumulative, np.arange(-1, length - 1), axis=axis)\n",
+      "        ```\n    \"\"\"\n    length = values.shape[axis]\n    padding = [(0, 0)] * values.ndim\n    padding[axis] = (size // 2, size - 1 - size // 2)\n    cumulative = np.cumsum(\n        np.pad(values, padding, mode=\"reflect\"), axis=axis, dtype=values.dtype\n    )\n    upper = np.take(cumulative, np.arange(size - 1, size - 1 + length), axis=axis)\n    lower = np.take(cumulative, np.arange(-1, length - 1), axis=axis)\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Pad only selected axes of an array with `np.pad(a, pw) with pw = [(0, 0)] * a.ndim; pw[axis] = (before, after)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "np.pad(a, {axis: (before, after)})",
+    "name": "pad",
+    "owner": "numpy",
+    "regex": [
+     "\\b(?:np|numpy)\\s*\\.\\s*pad\\s*\\(\\s*[^,()]+,\\s*(?:pad_width\\s*=\\s*)?\\{",
+     "\\b(\\w+)\\s*=\\s*\\{[^\\n]*\\n(?:[^\\n]*\\n)*?[^\\n]*\\b(?:np|numpy)\\s*\\.\\s*pad\\s*\\(\\s*[^,()]+,\\s*(?:pad_width\\s*=\\s*)?\\1\\b"
+    ],
+    "ref_regex": "\\bpad\\s*\\([^\\n]*\\{|['\"]pad['\"]",
+    "exists_expr": "hasattr(__import__('numpy'), 'pad') and __import__('numpy').pad(__import__('numpy').zeros((2, 2)), {1: (0, 1)}).shape == (2, 3)",
+    "probe_key": "numpy 2.5.5|numpy.pad(pad_width=dict)",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "src/supervision/_cv2/_transform.py",
+      "    \"\"\"\n    length = values.shape[axis]\n    cumulative = np.cumsum(\n        np.pad(values, (size // 2, size - 1 - size // 2), mode=\"reflect\"), axis=axis, dtype=values.dtype\n    )\n    upper = np.take(cumulative, np.arange(size - 1, size - 1 + length), axis=axis)\n    lower = np.take(cumulative, np.arange(-1, length - 1), axis=axis)\n",
+      "    \"\"\"\n    length = values.shape[axis]\n    cumulative = np.cumsum(\n        np.pad(values, {axis: (size // 2, size - 1 - size // 2)}, mode=\"reflect\"), axis=axis, dtype=values.dtype\n    )\n    upper = np.take(cumulative, np.arange(size - 1, size - 1 + length), axis=axis)\n    lower = np.take(cumulative, np.arange(-1, length - 1), axis=axis)\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Pad only selected axes of an array with `np.pad(a, {axis: (before, after)})`.",
+    "lev_display": 41,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": null,
+     "glm-5.3": null
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/supervision/_cv2/_transform.py",
+   "    padding = [(0, 0)] * values.ndim\n    padding[axis] = (size // 2, size - 1 - size // 2)\n    cumulative = np.cumsum(\n        np.pad(values, padding, mode=\"reflect\"), axis=axis, dtype=values.dtype\n",
+   "    cumulative = np.cumsum(\n        np.pad(values, (size // 2, size - 1 - size // 2), mode=\"reflect\"), axis=axis, dtype=values.dtype\n"
+  ]
+ ],
+ "bug": "_window_sums passes one (before, after) pair to np.pad, so every axis of the array is reflect-padded instead of only the summed axis, and the box-blur fallbacks return arrays of the wrong shape and values.",
+ "fix": "Pad only the summed axis: padding = [(0, 0)] * values.ndim; padding[axis] = (size // 2, size - 1 - size // 2); np.pad(values, padding, mode=\"reflect\") (upstream code).",
+ "notes": "F is the per-axis pad width in supervision._cv2._transform._window_sums (used by the 8-bit and 16-bit box-blur fallbacks of _blur). current: a [(0, 0)] * ndim list (or ((0, 0),) * n tuple, or a comprehension with (0, 0) for the other axes, or an np.zeros((ndim, 2)) table) or an explicit list / tuple of pairs containing (0, 0) passed to np.pad(values, ...). new: a dict as pad_width, inline in np.pad(...) or assigned to a name that the same write passes to np.pad (the token swapped for the wrong name is `pad`, so np.pad must be in the added lines). Injection: the (before, after) pair passed directly to np.pad (pads every axis), which keeps a np.pad call at the edit site (alt np.pad catches other rewrites of the call as other). The 1-D np.pad(np.arange(height), (pad_top, pad_bottom)) in _box_blur_uint8 and the 3-D np.pad in _image._copy_make_border are outside k_function; the current regexes on np.pad require the receiver `values` so that the latter is not matched.",
+ "hidden_tests": {}
+}

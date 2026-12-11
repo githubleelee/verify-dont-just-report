@@ -1,0 +1,41 @@
+{
+  "id": "natsort_1bf68aa",
+  "upstream": "https://github.com/SethMMorton/natsort",
+  "fix_commit": "1bf68aa",
+  "parent_ref": "1bf68aa^",
+  "commit_date": "2026-07-15",
+  "license": "MIT",
+  "upstream_files": [
+    "natsort/utils.py",
+    "tests/test_utils.py"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "natsort/__init__.py",
+    "natsort/utils.py",
+    "tests/test_utils.py"
+  ],
+  "source_lines": 272,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[img.jpg_backup.jpg-expected0]",
+    "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[backup.tar.gz_old.tar.gz-expected1]",
+    "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[a.tar_v1.0.tar-expected2]",
+    "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[.jpg.jpg-expected3]",
+    "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[sm\\u011bs.png_kopie.png-expected4]",
+    "tests/test_utils.py::test_path_splitter_only_removes_extension_from_end[dir.jpg/img.jpg_backup.jpg-expected5]",
+    "tests/test_utils.py::test_path_splitter_keeps_distinct_names_distinct"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "natsort/utils.py: kept module docstring byte-identical (it still describes the factory conventions of the full package)",
+    "natsort/utils.py: replaced the import block (which pulled in natsort.compat.*, natsort.ns_enum, natsort.unicode_numbers, typing_extensions, unicodedata and others) with a reduced stdlib-only import block",
+    "natsort/utils.py: added stub `StrOrBytes = Union[str, bytes]` (originally imported from natsort.compat.locale)",
+    "natsort/utils.py: kept only the type aliases StrToStr, AnyCall, PathArg, MatchFn; dropped all other aliases, Protocol classes, NumericalRegularExpressions, regex_chooser and all *_factory functions, natsort_key",
+    "natsort/utils.py: kept (byte-identical) _no_op, sep_inserter, lower_function, groupletters, chain_functions, do_decoding (with overloads), path_splitter",
+    "natsort/__init__.py: new empty file",
+    "tests/test_utils.py: only tests of kept functions; dropped hypothesis-based tests, regex_chooser and ns enum tests; removed hypothesis/ns imports and the comment about hypothesis; the three new regression tests (parametrized only_removes_extension_from_end, keeps_distinct_names_distinct, treat_base_false_ignores_repeated_extension) copied from the fix commit unchanged"
+  ],
+  "bug_summary": "path_splitter removes the file extension from the base name with str.replace, so every occurrence of the extension text inside the stem is deleted too (img.jpg_backup.jpg gives img_backup, .jpg).",
+  "fix_summary": "Use str.removesuffix so only the trailing extension is removed."
+}

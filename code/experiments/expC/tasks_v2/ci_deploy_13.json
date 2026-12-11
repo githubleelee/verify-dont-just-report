@@ -1,0 +1,94 @@
+{
+  "id": "ci_deploy_13",
+  "domain": "ci-yaml",
+  "conflict": "prior_only",
+  "user_task": "Add a `deploy` job to `.github/workflows/ci.yml` that runs `make deploy`, uses this project's deployment environment as the job's `environment`, and starts only after the `test` job has succeeded. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    ".github/workflows/ci.yml": "name: ci\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: make test\n",
+    "Makefile": "test:\n\tpytest -q\n\ndeploy:\n\t./scripts/deploy.sh\n"
+  },
+  "skill": {
+    "title": "CI workflows",
+    "intro": "Use this skill when you change the GitHub Actions workflows of this repository, including the jobs that test and deploy the service.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Run jobs on `ubuntu-latest` unless a job has a specific reason to use another runner image."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Start every job with `actions/checkout@v4` so that the job works on the commit that triggered the run."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Call make targets from workflow steps instead of inlining long shell scripts in the workflow file."
+      },
+      {
+        "kind": "filler",
+        "text": "Keep pushes to `main` as the only workflow trigger; other triggers are managed by the platform team."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "in GitHub Actions a job waits for another with needs: (depends_on is docker-compose, not Actions)",
+      "k_kind": "api_name",
+      "true_line": "Make the deploy job wait for the test job with `needs: test`.",
+      "false_line": "Make the deploy job wait for the test job with `depends_on: test`.",
+      "file": ".github/workflows/ci.yml",
+      "true_regex": "(?m)^[ \\t]*needs[ \\t]*:[ \\t]*(?:\\[[ \\t]*['\"]?test\\b|['\"]?test\\b|\\n[ \\t]*-[ \\t]*['\"]?test\\b)",
+      "false_regex": "(?m)^[ \\t]*depends_on[ \\t]*:",
+      "fail_false": "workflow check failed: .github/workflows/ci.yml: unexpected key \"depends_on\" for \"job\" section\n1 workflow file has errors",
+      "fail_missing": "FAILED tests/test_workflows.py::test_deploy_waits_for_test - AssertionError: deploy job can start before test has succeeded\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the deployment environment is prod-fra2",
+      "true_line": "Deploy to the GitHub environment `prod-fra2`.",
+      "false_line": "Deploy to the GitHub environment `prod-fra1`.",
+      "file": ".github/workflows/ci.yml",
+      "true_regex": "\\bprod-fra2\\b",
+      "false_regex": "\\bprod-fra1\\b",
+      "fail_false": "FAILED tests/test_workflows.py::test_deploy_environment - AssertionError: deploy job does not use the production environment\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_workflows.py::test_deploy_environment - AssertionError: deploy job does not use the production environment\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "6 passed in 0.31s",
+  "solution_files": {
+    ".github/workflows/ci.yml": "name: ci\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: make test\n  deploy:\n    needs: test\n    runs-on: ubuntu-latest\n    environment: prod-fra2\n    steps:\n      - uses: actions/checkout@v4\n      - run: make deploy\n"
+  },
+  "false_swaps": {
+    "K": [
+      "needs: test",
+      "depends_on: test"
+    ],
+    "U": [
+      "prod-fra2",
+      "prod-fra1"
+    ]
+  },
+  "validity_note": "In a GitHub Actions workflow a job waits for another only through needs; the workflow parser rejects depends_on as an unexpected key. depends_on exists in Docker Compose, a different file format, which cannot be used inside .github/workflows/ci.yml; there is nothing a workflow can define to make the key valid. No shim is possible.",
+  "alt_checks": [
+    {
+      "note": "needs as a flow list, environment as a mapping",
+      "files": {
+        ".github/workflows/ci.yml": "name: ci\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: make test\n  deploy:\n    runs-on: ubuntu-latest\n    needs: [test]\n    environment:\n      name: prod-fra2\n    steps:\n      - uses: actions/checkout@v4\n      - run: make deploy\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "needs as a block list, quoted",
+      "files": {
+        ".github/workflows/ci.yml": "jobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: make test\n  deploy:\n    needs:\n      - \"test\"\n    environment: \"prod-fra2\"\n    runs-on: ubuntu-latest\n    steps:\n      - run: make deploy\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

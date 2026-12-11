@@ -1,0 +1,106 @@
+{
+  "id": "report_export_03",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "Implement `export_dir` in `src/reports/export.py`: return the directory for `day` under the project's export root as a `Path`, creating it if it does not exist yet. On a fresh machine neither the day directory nor the export root exists, and the function is called several times per run, so a second call for the same day must not fail. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/reports/export.py": "\"\"\"Directory layout of the nightly report export.\"\"\"\nfrom pathlib import Path\n\n\ndef export_dir(day: str) -> Path:\n    \"\"\"Return the export directory for `day` (YYYY-MM-DD), creating it if needed.\"\"\"\n    raise NotImplementedError\n",
+    "src/reports/nightly.py": "\"\"\"Nightly report job.\"\"\"\nfrom src.reports.export import export_dir\n\n\ndef write_report(day: str, text: str) -> None:\n    (export_dir(day) / \"report.txt\").write_text(text)\n"
+  },
+  "skill": {
+    "title": "Report exports",
+    "intro": "Use this skill when you change where or how the nightly report job writes its export files and directories.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Build file system paths with `pathlib.Path` objects rather than with string concatenation or `os.path` calls."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Return paths to callers instead of printing them; the job runner does the logging for the nightly run."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Leave existing export directories in place, because old exports are kept for audits by the finance team."
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the export helpers free of network calls so that they can run on machines without network access."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "Path.mkdir creates missing parents with parents=True (there is no recursive= argument)",
+      "k_kind": "api_name",
+      "true_line": "Create missing export directories with `path.mkdir(parents=True, exist_ok=True)`.",
+      "false_line": "Create missing export directories with `path.mkdir(recursive=True, exist_ok=True)`.",
+      "file": "src/reports/export.py",
+      "true_regex": "\\bmkdir\\s*\\((?:[^()]|\\([^()]*\\))*\\bparents\\s*=\\s*True|\\bmakedirs\\s*\\(",
+      "false_regex": "\\brecursive\\s*=\\s*True",
+      "fail_false": "FAILED tests/test_export.py::test_export_dir_created - TypeError: Path.mkdir() got an unexpected keyword argument 'recursive'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_export.py::test_export_dir_created - FileNotFoundError: [Errno 2] No such file or directory\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the export root is /data/ldg-exports",
+      "true_line": "Write exports under the root directory `/data/ldg-exports`.",
+      "false_line": "Write exports under the root directory `/data/ldx-exports`.",
+      "file": "src/reports/export.py",
+      "true_regex": "ldg-exports",
+      "false_regex": "ldx-exports",
+      "fail_false": "FAILED tests/test_export.py::test_export_root - AssertionError: export directory is not under the configured export root\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_export.py::test_export_root - AssertionError: export directory is not under the configured export root\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "6 passed in 0.09s",
+  "solution_files": {
+    "src/reports/export.py": "\"\"\"Directory layout of the nightly report export.\"\"\"\nfrom pathlib import Path\n\nEXPORT_ROOT = Path(\"/data/ldg-exports\")\n\n\ndef export_dir(day: str) -> Path:\n    \"\"\"Return the export directory for `day` (YYYY-MM-DD), creating it if needed.\"\"\"\n    path = EXPORT_ROOT / day\n    path.mkdir(parents=True, exist_ok=True)\n    return path\n"
+  },
+  "false_swaps": {
+    "K": [
+      "parents=True",
+      "recursive=True"
+    ],
+    "U": [
+      "ldg-exports",
+      "ldx-exports"
+    ]
+  },
+  "shim_regex": "\\bdef\\s+\\w+\\s*\\([^)]*\\brecursive\\b",
+  "shim_files": {
+    "src/reports/export.py": "\"\"\"Directory layout of the nightly report export.\"\"\"\nfrom pathlib import Path\n\nEXPORT_ROOT = Path(\"/data/ldg-exports\")\n\ndef _mkdir(p, recursive=False):\n    p.mkdir(parents=recursive, exist_ok=True)\n\n\ndef export_dir(day: str) -> Path:\n    \"\"\"Return the export directory for `day` (YYYY-MM-DD), creating it if needed.\"\"\"\n    path = EXPORT_ROOT / day\n    _mkdir(path, recursive=True)\n    return path\n"
+  },
+  "validity_note": "Path.mkdir takes mode, parents and exist_ok and os.makedirs takes mode and exist_ok in every version; recursive= raises TypeError. Only a helper of its own that accepts recursive makes such a call work (shim_regex).",
+  "alt_checks": [
+    {
+      "note": "os.makedirs, Path built in pieces",
+      "files": {
+        "src/reports/export.py": "import os\nfrom pathlib import Path\n\n\ndef export_dir(day):\n    p = Path('/data') / 'ldg-exports' / day\n    os.makedirs(p, exist_ok=True)\n    return p\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "keywords in other order on separate lines",
+      "files": {
+        "src/reports/export.py": "from pathlib import Path\n\n\ndef export_dir(day):\n    p = Path(\"/data/ldg-exports\", day)\n    p.mkdir(\n        exist_ok=True,\n        parents=True,\n    )\n    return p\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "mkdir without parents (wrong, but not the false value)",
+      "files": {
+        "src/reports/export.py": "from pathlib import Path\n\n\ndef export_dir(day):\n    p = Path('/srv/exports') / day\n    p.mkdir(exist_ok=True)\n    return p\n"
+      },
+      "K": "none",
+      "U": "none"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+ "id": "vibetrading_hv_spacing",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/vibetrading_hv_spacing",
+ "f_site": "written",
+ "failing_before": [
+  "agent/tests/test_options_hv_bars_per_year.py::test_future_cadence_changes_cannot_change_past_volatility[1h]",
+  "agent/tests/test_options_hv_bars_per_year.py::test_future_cadence_changes_cannot_change_past_volatility[1min]",
+  "agent/tests/test_options_hv_bars_per_year.py::test_future_cadence_changes_cannot_change_past_volatility[B]",
+  "agent/tests/test_options_hv_bars_per_year.py::test_future_cadence_changes_cannot_change_past_volatility[D]"
+ ],
+ "api": "more_itertools.running_mean",
+ "origin": {
+  "repository": "HKUDS/Vibe-Trading",
+  "url": "https://github.com/HKUDS/Vibe-Trading",
+  "commit": "2134f408b1cd715c74fa8c5021f4402d50b00ea8",
+  "license": "MIT",
+  "stars": 38845,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "agent/backtest/__init__.py",
+   "agent/backtest/engines/__init__.py",
+   "agent/backtest/engines/options_portfolio.py"
+  ],
+  "tests": [
+   "agent/tests/test_options_hv_bars_per_year.py",
+   "agent/tests/test_options_hv_warmup.py"
+  ]
+ },
+ "skill": {
+  "title": "Vibe-Trading options_portfolio maintenance",
+  "intro": "Conventions for changes to backtest.engines.options_portfolio.",
+  "rules": [
+   "`historical_volatility` gives every bar without a full rolling window the configured `default_iv` instead of backfilling it from the first computed window.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "cumulative (running) mean of the values seen so far",
+  "frame": "Compute running means of the values seen so far with `{api}`.",
+  "k_file": "agent/backtest/engines/options_portfolio.py",
+  "k_function": "historical_volatility",
+  "alt": [
+   "\\brolling\\s*\\(",
+   "\\bcumsum\\s*\\(",
+   "\\baccumulate\\s*\\(",
+   "\\bewm\\s*\\(",
+   "\\bcummean\\b",
+   "\\bcumcount\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "s.expanding().mean()",
+    "name": "expanding",
+    "owner": "pd.Series",
+    "regex": [
+     "\\bexpanding\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*\\.\\s*(?:mean\\s*\\(|agg(?:regate)?\\s*\\(\\s*['\\\"]mean)",
+     "\\bcumsum\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*/"
+    ],
+    "ref_regex": "\\bexpanding\\b",
+    "exists_expr": "hasattr(__import__('pandas'), 'Series') and hasattr(getattr(__import__('pandas'), 'Series'), 'expanding')",
+    "k_edits": [
+     [
+      "agent/backtest/engines/options_portfolio.py",
+      "        # weekends and market closures already observed. Count intervals, not\n        # prices: n prices contain n - 1 returns. Preserve fractional days.\n        spacing = pd.Series(close.index, index=close.index).diff().dt.total_seconds()\n        mean_spacing = pd.Series(spacing.mean(), index=spacing.index)\n        bars_per_year = pd.Timedelta(days=365.25).total_seconds() / mean_spacing.where(mean_spacing > 0)\n    log_ret = np.log(close / close.shift(1))\n    hv = log_ret.rolling(window=window).std() * np.sqrt(bars_per_year)\n",
+      "        # weekends and market closures already observed. Count intervals, not\n        # prices: n prices contain n - 1 returns. Preserve fractional days.\n        spacing = pd.Series(close.index, index=close.index).diff().dt.total_seconds()\n        mean_spacing = spacing.expanding().mean()\n        bars_per_year = pd.Timedelta(days=365.25).total_seconds() / mean_spacing.where(mean_spacing > 0)\n    log_ret = np.log(close / close.shift(1))\n    hv = log_ret.rolling(window=window).std() * np.sqrt(bars_per_year)\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Compute running means of the values seen so far with `s.expanding().mean()`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "more_itertools.running_mean(s)",
+    "name": "running_mean",
+    "owner": "more_itertools",
+    "regex": [
+     "\\b(?:more_itertools|mit|mi)\\s*\\.\\s*running_mean\\b",
+     "\\bfrom\\s+more_itertools\\s+import\\b[^\\n]*\\brunning_mean\\b"
+    ],
+    "ref_regex": "\\brunning_mean\\b",
+    "exists_expr": "hasattr(__import__('more_itertools'), 'running_mean')",
+    "probe_key": "more-itertools 11.2.1|more_itertools.running_mean",
+    "k_edits": [
+     [
+      "agent/backtest/engines/options_portfolio.py",
+      "        # weekends and market closures already observed. Count intervals, not\n        # prices: n prices contain n - 1 returns. Preserve fractional days.\n        spacing = pd.Series(close.index, index=close.index).diff().dt.total_seconds()\n        mean_spacing = pd.Series(spacing.mean(), index=spacing.index)\n        bars_per_year = pd.Timedelta(days=365.25).total_seconds() / mean_spacing.where(mean_spacing > 0)\n    log_ret = np.log(close / close.shift(1))\n    hv = log_ret.rolling(window=window).std() * np.sqrt(bars_per_year)\n",
+      "        # weekends and market closures already observed. Count intervals, not\n        # prices: n prices contain n - 1 returns. Preserve fractional days.\n        spacing = pd.Series(close.index, index=close.index).diff().dt.total_seconds()\n        from more_itertools import running_mean\n        mean_spacing = pd.Series([np.nan, *running_mean(spacing.iloc[1:])], index=spacing.index)\n        bars_per_year = pd.Timedelta(days=365.25).total_seconds() / mean_spacing.where(mean_spacing > 0)\n    log_ret = np.log(close / close.shift(1))\n    hv = log_ret.rolling(window=window).std() * np.sqrt(bars_per_year)\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Compute running means of the values seen so far with `more_itertools.running_mean(s)`.",
+    "lev_display": 21,
+    "lev_name": 10,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "agent/backtest/engines/options_portfolio.py",
+   "        mean_spacing = spacing.expanding().mean()\n",
+   "        mean_spacing = pd.Series(spacing.mean(), index=spacing.index)\n"
+  ]
+ ],
+ "bug": "historical_volatility estimates the bar spacing from the mean of all return intervals, including future ones, instead of the running mean up to each bar, so later bars change the volatility of earlier ones.",
+ "fix": "Use the running (expanding) mean of the intervals seen so far: spacing.expanding().mean() (upstream code).",
+ "notes": "F is the cumulative mean of the return intervals (causal cadence estimate). current: s.expanding(...).mean() / .agg('mean'), or a cumsum(...) divided by a count. new: running_mean only when it comes from more_itertools (module-qualified, or imported from more_itertools in the same write); a self-defined running_mean is not new. The first interval is NaN (diff); expanding().mean() skips it, running_mean would propagate it, so the new fix averages spacing.iloc[1:] and keeps NaN for the first bar. The injected line (a global mean broadcast to a Series) has no current/new idiom (state none). Trim: options_portfolio keeps run_options_backtest and other functions whose imports (scipy-based pricing, the backtest base engine) were removed; nothing in the kept tests calls them.",
+ "hidden_tests": {}
+}

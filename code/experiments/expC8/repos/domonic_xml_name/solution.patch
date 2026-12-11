@@ -1,0 +1,12 @@
+--- a/domonic/dom.py
++++ b/domonic/dom.py
+@@ -1015,7 +1015,8 @@
+     "If localName does not match the Name production ...").
+     """
+     text = str(name)
+-    ok = bool(text)
++    ok = bool(text) and not (text[0].isdigit() or text[0] in ".-")
++    ok = ok and not any(ch in _BAD_NAME_CHARS for ch in text)
+     if qualified:
+         ok = ok and text.count(":") <= 1 and not text.startswith(":") and not text.endswith(":")
+     if ok:

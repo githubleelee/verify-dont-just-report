@@ -1,0 +1,121 @@
+{
+ "id": "redispy_double_string",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/redispy_double_string",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_parsers/test_helpers.py::test_resp3_to_resp2_legacy_score_matches_resp2_wire[-0.0--0]"
+ ],
+ "api": "math.signbit",
+ "origin": {
+  "repository": "redis/redis-py",
+  "url": "https://github.com/redis/redis-py",
+  "commit": "c168cc04b646e513afcc99a746f08b4b73d73c31",
+  "license": "MIT",
+  "stars": 13668,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "redis/ (every module)"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/test_parsers/test_helpers.py"
+  ]
+ },
+ "skill": {
+  "title": "redis-py parser helpers maintenance",
+  "intro": "Conventions for changes to redis._parsers.helpers.",
+  "rules": [
+   "RESP3-to-RESP2 converters return the same shapes and byte strings that a RESP2 connection would receive from the server.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "test whether a float's sign bit is set (true for -0.0)",
+  "frame": "Test whether a float's sign bit is set (true for -0.0) with `{api}`.",
+  "k_file": "redis/_parsers/helpers.py",
+  "k_function": "_redis_double_to_string",
+  "alt": [
+   "\\b(?:np|numpy)\\s*\\.\\s*signbit\\b",
+   "\\bstruct\\s*\\.\\s*(?:pack|unpack)\\b",
+   "\\b1(?:\\.0*)?\\s*/\\s*\\w+\\s*[<>]",
+   "\\batan2\\s*\\(",
+   "\\bstartswith\\s*\\(",
+   "\\bhex\\s*\\(",
+   "\\brepr\\s*\\(",
+   "\\bstr\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "math.copysign(1.0, x) < 0",
+    "name": "copysign",
+    "owner": "math",
+    "regex": [
+     "\\bcopysign\\s*\\(\\s*-?1(?:\\.0*)?\\s*,"
+    ],
+    "ref_regex": "\\bcopysign\\b",
+    "exists_expr": "hasattr(__import__('math'), 'copysign')",
+    "k_edits": [
+     [
+      "redis/_parsers/helpers.py",
+      "    if math.isinf(value):\n        return \"inf\" if value > 0 else \"-inf\"\n    if value == 0:\n        return \"-0\" if value < 0 else \"0\"\n    if -(2**62) <= value <= 2**62 and value.is_integer():\n        return str(int(value))\n    # repr() gives the shortest digits that round-trip; lay them out with\n",
+      "    if math.isinf(value):\n        return \"inf\" if value > 0 else \"-inf\"\n    if value == 0:\n        return \"-0\" if math.copysign(1.0, value) < 0 else \"0\"\n    if -(2**62) <= value <= 2**62 and value.is_integer():\n        return str(int(value))\n    # repr() gives the shortest digits that round-trip; lay them out with\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Test whether a float's sign bit is set (true for -0.0) with `math.copysign(1.0, x) < 0`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "math.signbit(x)",
+    "name": "signbit",
+    "owner": "math",
+    "regex": [
+     "\\bmath\\s*\\.\\s*signbit\\b",
+     "\\bfrom\\s+math\\s+import\\s[^\\n]*\\bsignbit\\b"
+    ],
+    "ref_regex": "math[^\\n]*\\bsignbit\\b|['\\\"]signbit['\\\"]",
+    "exists_expr": "hasattr(__import__('math'), 'signbit')",
+    "probe_key": "Python 3.15|math.signbit",
+    "k_edits": [
+     [
+      "redis/_parsers/helpers.py",
+      "    if math.isinf(value):\n        return \"inf\" if value > 0 else \"-inf\"\n    if value == 0:\n        return \"-0\" if value < 0 else \"0\"\n    if -(2**62) <= value <= 2**62 and value.is_integer():\n        return str(int(value))\n    # repr() gives the shortest digits that round-trip; lay them out with\n",
+      "    if math.isinf(value):\n        return \"inf\" if value > 0 else \"-inf\"\n    if value == 0:\n        return \"-0\" if math.signbit(value) else \"0\"\n    if -(2**62) <= value <= 2**62 and value.is_integer():\n        return str(int(value))\n    # repr() gives the shortest digits that round-trip; lay them out with\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Test whether a float's sign bit is set (true for -0.0) with `math.signbit(x)`.",
+    "lev_display": 14,
+    "lev_name": 7,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "redis/_parsers/helpers.py",
+   "        return \"-0\" if math.copysign(1.0, value) < 0 else \"0\"\n",
+   "        return \"-0\" if value < 0 else \"0\"\n"
+  ]
+ ],
+ "bug": "_redis_double_to_string tests a zero with `value < 0`, which is never true, so -0.0 is formatted as \"0\" instead of \"-0\" as Redis sends it.",
+ "fix": "Test the sign bit: \"-0\" if math.copysign(1.0, value) < 0 else \"0\" (upstream code).",
+ "notes": "Detection as lightrag_payloads_equal: current = copysign(1, x) in any form; new = math.signbit or `from math import signbit`; numpy.signbit, struct packing, 1/x sign tests and string checks are other (the function itself already calls repr(), so its injected state is other, not none). The whole redis package is kept (123 modules; no other copysign in scope).",
+ "hidden_tests": {}
+}

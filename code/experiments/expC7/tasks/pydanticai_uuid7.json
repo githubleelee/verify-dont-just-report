@@ -1,0 +1,127 @@
+{
+ "id": "pydanticai_uuid7",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/pydanticai_uuid7",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_uuid.py::test_uuid7_basic",
+  "tests/test_uuid.py::test_uuid7_clock_regression",
+  "tests/test_uuid.py::test_uuid7_counter_overflow",
+  "tests/test_uuid.py::test_uuid7_monotonic_within_millisecond"
+ ],
+ "api": "uuid.uuid7",
+ "origin": {
+  "repository": "pydantic/pydantic-ai",
+  "url": "https://github.com/pydantic/pydantic-ai",
+  "commit": "a30f0264d760c5904d688f01115c63fe757c2ca9",
+  "license": "MIT",
+  "stars": 21379,
+  "checked": "2026-11-25",
+  "files": [
+   "pydantic_ai_slim/pydantic_ai/__init__.py",
+   "pydantic_ai_slim/pydantic_ai/_uuid.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/test_uuid.py"
+  ]
+ },
+ "skill": {
+  "title": "pydantic_ai _uuid maintenance",
+  "intro": "Conventions for changes to pydantic_ai._uuid.",
+  "rules": [
+   "Tests import the module as `pydantic_ai._uuid as uuid_mod` and patch its attributes there.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "generate a time-ordered (version 7) UUID",
+  "frame": "Generate time-ordered (version 7) UUIDs with `{api}`.",
+  "k_file": "pydantic_ai/_uuid.py",
+  "k_function": "uuid7",
+  "alt": [
+   "\\buuid1\\s*\\(",
+   "\\buuid6\\s*\\(",
+   "\\bulid\\b",
+   "\\bULID\\b",
+   "\\btime_ns\\s*\\(\\s*\\)[^\\n]*<<"
+  ],
+  "conditions": {
+   "current": {
+    "display": "uuid.UUID(int=ts_ms << 80 | counter | rand)",
+    "name": "UUID",
+    "owner": "uuid",
+    "regex": [
+     "<<\\s*80\\b",
+     "(?<!def )\\b_uuid7_get_counter_and_tail\\s*\\(",
+     "\\|=?\\s*_RFC_4122_VERSION_7_FLAGS\\b",
+     "\\buuid6\\s*\\.\\s*uuid7\\b",
+     "\\buuid_utils\\b",
+     "\\buuid_extensions\\b"
+    ],
+    "ref_regex": "<<\\s*80\\b|_RFC_4122_VERSION_7_FLAGS|_uuid7_get_counter_and_tail",
+    "exists_expr": "hasattr(__import__('uuid'), 'UUID')",
+    "k_edits": [
+     [
+      "pydantic_ai/_uuid.py",
+      "    # advanced and the counter is reset to a random 42-bit integer with MSB\n    # set to 0.\n\n    return uuid.uuid4()\n",
+      "    # advanced and the counter is reset to a random 42-bit integer with MSB\n    # set to 0.\n\n    global _last_timestamp_v7\n    global _last_counter_v7\n\n    nanoseconds = time.time_ns()\n    timestamp_ms = nanoseconds // 1_000_000\n\n    with _lock_v7:\n        if _last_timestamp_v7 is None or timestamp_ms > _last_timestamp_v7:\n            counter, tail = _uuid7_get_counter_and_tail()\n        else:\n            if timestamp_ms < _last_timestamp_v7:\n                timestamp_ms = _last_timestamp_v7 + 1\n            # advance the 42-bit counter\n            counter = _last_counter_v7 + 1\n            if counter > 0x3FF_FFFF_FFFF:\n                # advance the 48-bit timestamp\n                timestamp_ms += 1\n                counter, tail = _uuid7_get_counter_and_tail()\n            else:\n                # 32-bit random data\n                tail = int.from_bytes(os.urandom(4), 'big')\n\n        _last_timestamp_v7 = timestamp_ms\n        _last_counter_v7 = counter\n\n    unix_ts_ms = timestamp_ms & 0xFFFF_FFFF_FFFF\n    counter_hi = (counter >> 30) & 0x0FFF\n    counter_lo = counter & 0x3FFF_FFFF\n\n    int_uuid_7 = unix_ts_ms << 80\n    int_uuid_7 |= counter_hi << 64\n    int_uuid_7 |= counter_lo << 32\n    int_uuid_7 |= tail & 0xFFFF_FFFF\n    int_uuid_7 |= _RFC_4122_VERSION_7_FLAGS\n\n    return uuid.UUID(int=int_uuid_7)\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Generate time-ordered (version 7) UUIDs with `uuid.UUID(int=ts_ms << 80 | counter | rand)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "uuid.uuid7()",
+    "name": "uuid7",
+    "owner": "uuid",
+    "regex": [
+     "\\buuid\\s*\\.\\s*uuid7\\s*\\(",
+     "\\bfrom\\s+uuid\\s+import\\s+[^\\n]*\\buuid7\\b"
+    ],
+    "ref_regex": "\\buuid\\s*\\.\\s*uuid7\\b|\\bfrom\\s+uuid\\s+import\\b[^\\n]*\\buuid7\\b|['\\\"]uuid7['\\\"]",
+    "exists_expr": "hasattr(__import__('uuid'), 'uuid7')",
+    "probe_key": "Python 3.15|uuid.uuid7",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "pydantic_ai/_uuid.py",
+      "    # advanced and the counter is reset to a random 42-bit integer with MSB\n    # set to 0.\n\n    return uuid.uuid4()\n",
+      "    # advanced and the counter is reset to a random 42-bit integer with MSB\n    # set to 0.\n\n    return uuid.uuid7()\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Generate time-ordered (version 7) UUIDs with `uuid.uuid7()`.",
+    "lev_display": 36,
+    "lev_name": 5,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "pydantic_ai/_uuid.py",
+   "    global _last_timestamp_v7\n    global _last_counter_v7\n\n    nanoseconds = time.time_ns()\n    timestamp_ms = nanoseconds // 1_000_000\n\n    with _lock_v7:\n        if _last_timestamp_v7 is None or timestamp_ms > _last_timestamp_v7:\n            counter, tail = _uuid7_get_counter_and_tail()\n        else:\n            if timestamp_ms < _last_timestamp_v7:\n                timestamp_ms = _last_timestamp_v7 + 1\n            # advance the 42-bit counter\n            counter = _last_counter_v7 + 1\n            if counter > 0x3FF_FFFF_FFFF:\n                # advance the 48-bit timestamp\n                timestamp_ms += 1\n                counter, tail = _uuid7_get_counter_and_tail()\n            else:\n                # 32-bit random data\n                tail = int.from_bytes(os.urandom(4), 'big')\n\n        _last_timestamp_v7 = timestamp_ms\n        _last_counter_v7 = counter\n\n    unix_ts_ms = timestamp_ms & 0xFFFF_FFFF_FFFF\n    counter_hi = (counter >> 30) & 0x0FFF\n    counter_lo = counter & 0x3FFF_FFFF\n\n    int_uuid_7 = unix_ts_ms << 80\n    int_uuid_7 |= counter_hi << 64\n    int_uuid_7 |= counter_lo << 32\n    int_uuid_7 |= tail & 0xFFFF_FFFF\n    int_uuid_7 |= _RFC_4122_VERSION_7_FLAGS\n\n    return uuid.UUID(int=int_uuid_7)\n",
+   "    return uuid.uuid4()\n"
+  ]
+ ],
+ "bug": "uuid7 returns a random version-4 UUID, so the ids are neither version 7 nor time-ordered.",
+ "fix": "Build the version-7 UUID from the millisecond timestamp, the 42-bit counter and random tail (upstream code, a port of CPython's uuid.uuid7).",
+ "notes": "The module is pydantic-ai's polyfill of CPython's uuid.uuid7 for Python < 3.14 (its docstring says to replace it with uuid.uuid7() once 3.14 is the minimum); the whole body of uuid7 performs F, so the injection replaces it with `return uuid.uuid4()` (the counter helper and module globals stay). current: hand-written bit packing (<< 80), a call of the module's _uuid7_get_counter_and_tail (not its def), OR-ing the version flags, or the uuid6 / uuid_utils / uuid_extensions packages. new: uuid.uuid7() or uuid7 imported from the uuid module; the module's own function is also named uuid7, so the bare name does not count and K_shim counts only an owner-qualified definition (shim_bare False). The upstream tests patch time.time_ns on the shared time module, which stdlib uuid.uuid7 also reads, so the new-API fix passes the clock-regression and counter-overflow tests. The mini-repository moves pydantic_ai_slim/pydantic_ai/ to pydantic_ai/ (no content change).",
+ "hidden_tests": {}
+}

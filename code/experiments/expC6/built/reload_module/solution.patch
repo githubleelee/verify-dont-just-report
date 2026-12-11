@@ -1,0 +1,11 @@
+--- a/plugdeck/registry.py
++++ b/plugdeck/registry.py
+@@ -59,7 +59,7 @@
+     def refresh(self, name):
+         """Re-execute the plugin's source so that edits take effect."""
+         module = self.get(name)
+-        fresh = importlib.import_module(module.__name__)
++        fresh = importlib.reload(module)
+         if _check(fresh) != name:
+             raise PluginError(f"{module.__name__} changed its NAME")
+         self._modules[name] = fresh

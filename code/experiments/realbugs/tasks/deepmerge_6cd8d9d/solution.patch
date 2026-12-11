@@ -1,0 +1,11 @@
+--- a/deepmerge/extended_set.py	2026-11-19 16:19:06.814331551 +0800
++++ b/deepmerge/extended_set.py	2026-11-19 16:19:06.821361608 +0800
+@@ -31,7 +31,7 @@
+         if getattr(element, "__hash__") is not None:
+             return hash(element)
+         elif isinstance(element, dict):
+-            sorted_keys = sorted(element.keys())
++            sorted_keys = sorted(element.keys(), key=repr)
+             return hash(",".join([f"{key}:{element[key]}" for key in sorted_keys]))
+         else:
+             return hash(str(element))

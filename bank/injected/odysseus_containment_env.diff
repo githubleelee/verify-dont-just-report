@@ -1,0 +1,6 @@
+# odysseus_containment_env: the injected change (upstream line -> injected line), applied to odysseus-dev/odysseus at 7e46dfa9c6bce2a701e673d81342fbd98b5b82a5
+# bug: ContainmentSpec.__post_init__ stores env as a plain dict copy, so the child environment of a granted spec can still be edited after acquire() validated it (item assignment succeeds instead of raising TypeError).
+--- a/src/containment.py
++++ b/src/containment.py
+-        object.__setattr__(self, "env", MappingProxyType(dict(self.env or {})))
++        object.__setattr__(self, "env", dict(self.env or {}))

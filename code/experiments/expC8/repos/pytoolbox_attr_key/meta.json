@@ -1,0 +1,42 @@
+{
+  "id": "pytoolbox_attr_key",
+  "kind": "new",
+  "api": "functools.Placeholder",
+  "F": "bind a later positional argument of a function, leaving the first one open (partial application)",
+  "current_api": "lambda x: f(x, b)",
+  "new_api": "functools.partial(f, functools.Placeholder, b)",
+  "k_file": "python_toolbox/comparison_tools.py",
+  "k_function": "process_key_function_or_attribute_name",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "test_python_toolbox/test_logic_tools/test_get_equivalence_classes.py::test_iterable_input"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 3,
+  "source_lines": 33,
+  "bug_summary": "process_key_function_or_attribute_name turns an attribute name into an item lookup (key[name]) instead of an attribute lookup, so grouping or sorting by an attribute such as 'imag' raises TypeError.",
+  "fix_summary": "Return a key function that reads the attribute: lambda key: getattr(key, key_function_or_attribute_name) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "functools.partial(f, functools.Placeholder, b)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "cool-RR/python_toolbox",
+    "url": "https://github.com/cool-RR/python_toolbox",
+    "commit": "ff10bcd19b7747b615f6db1c44460b9f5eed6d9a",
+    "license": "MIT",
+    "stars": 155,
+    "checked": "2026-11-27",
+    "files": [
+      "python_toolbox/ (the 104 modules imported by the kept test, unchanged)",
+      "python_toolbox/comparison_tools.py"
+    ],
+    "tests": [
+      "test_python_toolbox/__init__.py",
+      "test_python_toolbox/test_logic_tools/__init__.py",
+      "test_python_toolbox/test_logic_tools/test_get_equivalence_classes.py"
+    ]
+  }
+}

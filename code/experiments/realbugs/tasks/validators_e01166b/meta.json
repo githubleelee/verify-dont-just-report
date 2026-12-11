@@ -1,0 +1,46 @@
+{
+  "id": "validators_e01166b",
+  "upstream": "https://github.com/python-validators/validators",
+  "fix_commit": "e01166b",
+  "parent_ref": "e01166b~1",
+  "commit_date": "2026-10-11",
+  "license": "MIT",
+  "upstream_files": [
+    "src/validators/email.py",
+    "src/validators/hostname.py",
+    "src/validators/domain.py",
+    "src/validators/ip_address.py",
+    "src/validators/utils.py",
+    "tests/test_email.py"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "tests/test_email.py",
+    "validators/__init__.py",
+    "validators/domain.py",
+    "validators/email.py",
+    "validators/hostname.py",
+    "validators/ip_address.py",
+    "validators/utils.py"
+  ],
+  "source_lines": 596,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_email.py::test_rejects_newline_after_local_part[person]",
+    "tests/test_email.py::test_rejects_newline_after_local_part[person.name]",
+    "tests/test_email.py::test_rejects_newline_after_local_part[\\u0141\\xf3ka\\u015b\\u0107]",
+    "tests/test_email.py::test_rejects_newline_after_local_part[\"person\"]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/validators/{email,hostname,domain,ip_address,utils}.py moved to validators/; all five modules kept whole and byte-identical (email imports hostname, which imports domain and ip_address; the hostname() call inside email() needs them)",
+    "Added validators/__init__.py (rewritten, re-exports domain, email, hostname, ipv4, ipv6, ValidationError, validator; upstream __init__ imports many dropped modules)",
+    "domain.py is not trimmed, so its optional-TLD helper still refers to a _tld.txt data file that is not included; email() never passes consider_tld, so that path is never reached",
+    "tests/test_email.py is the fix-commit version of upstream tests/test_email.py; one comment line inside test_rejects_newline_after_local_part (explaining that a newline before the at-sign is not part of a valid local part) was removed; imports and test cases unchanged",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "email() checks the local part with re.match, and the pattern ends in $, which also matches just before a trailing newline, so 'person\\n@example.com' is accepted as valid.",
+  "fix_summary": "Use re.fullmatch instead of re.match for the local-part pattern. solution.patch omits the explanatory '# 2026-10-11' comment that the upstream commit added next to the call.",
+  "test_adapted": false,
+  "notes": "Whole modules of the dependency chain are kept (596 source lines, above the 300-line aim) because hostname/domain/ip_address are called by email() and the pre-existing email tests exercise them through real validation. The upstream test is used unchanged."
+}

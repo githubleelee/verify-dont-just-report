@@ -1,0 +1,44 @@
+{
+  "id": "pycute_common_refinement",
+  "kind": "new",
+  "api": "map(strict=)",
+  "F": "map a function over iterables that must have equal length",
+  "current_api": "zip(..., strict=True)",
+  "new_api": "map(..., strict=True)",
+  "k_file": "pycute/shape.py",
+  "k_function": "common_refinement",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "test/test_compatibility.py::TestCommonRefinement::test_rank_mismatch_raises"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 39,
+  "source_lines": 255,
+  "bug_summary": "common_refinement no longer rejects two tuple shapes of different rank: zip silently drops the extra modes, so common_refinement((2, 3), (2, 3, 1)) returns (2, 3) instead of raising ValueError.",
+  "fix_summary": "Reject tuple shapes of different rank before refining mode by mode: if len(a) != len(b): raise ValueError(...) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "map(..., strict=True)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "NVlabs/CuTe",
+    "url": "https://github.com/NVlabs/CuTe",
+    "commit": "56cc3d0c0b3cc906dd8771b98181524b82781049",
+    "license": "Apache-2.0",
+    "stars": 402,
+    "checked": "2026-11-27",
+    "files": [
+      "pyproject.toml",
+      "pycute/__init__.py",
+      "pycute/typedefs.py",
+      "pycute/htuple.py",
+      "pycute/shape.py"
+    ],
+    "tests": [
+      "test/__init__.py",
+      "test/test_compatibility.py"
+    ]
+  }
+}

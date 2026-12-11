@@ -1,0 +1,121 @@
+{
+ "id": "fnmatch_filterfalse",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/fnmatch_filterfalse",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_select.py::test_exclude_whole_name_only"
+ ],
+ "skill": {
+  "title": "tarpack maintenance",
+  "intro": "Conventions for changes to tarpack.select.",
+  "rules": [
+   "Name lists keep their original order; functions return new lists.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "keep the names that do not match a shell-style pattern",
+  "frame": "Keep the names that do not match a shell-style pattern with `{api}`.",
+  "k_file": "tarpack/select.py",
+  "k_function": "exclude",
+  "alt": [
+   "\\bfnmatch\\s*\\.\\s*(?:filter|translate)\\b",
+   "\\bfullmatch\\b",
+   "\\bPurePath\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "[n for n in names if not fnmatch.fnmatch(n, pattern)]",
+    "name": "fnmatch",
+    "owner": "fnmatch",
+    "regex": [
+     "\\bfnmatch\\s*\\.\\s*fnmatch(?:case)?\\s*\\(",
+     "(?<![\\w.])fnmatch(?:case)?\\s*\\("
+    ],
+    "ref_regex": "\\bfnmatch(?:case)?\\b",
+    "exists_expr": "hasattr(__import__('fnmatch'), 'fnmatch')",
+    "k_edits": [
+     [
+      "tarpack/select.py",
+      "(including ``/``), ``?`` one character and ``[seq]`` one character from\n``seq``. A pattern must match the whole name.\n\"\"\"\nimport re\n\nDEFAULT_EXCLUDES = [\"*.pyc\", \"*~\", \".git/*\"]\n\n\ndef exclude(names, pattern):\n    \"\"\"The names that do not match ``pattern``, in their original order.\"\"\"\n    regex = re.compile(pattern.replace(\"*\", \".*\").replace(\"?\", \".\"))\n    return [name for name in names if not regex.match(name)]\n\n\ndef apply_excludes(names, patterns=DEFAULT_EXCLUDES):\n",
+      "(including ``/``), ``?`` one character and ``[seq]`` one character from\n``seq``. A pattern must match the whole name.\n\"\"\"\nimport fnmatch\n\nDEFAULT_EXCLUDES = [\"*.pyc\", \"*~\", \".git/*\"]\n\n\ndef exclude(names, pattern):\n    \"\"\"The names that do not match ``pattern``, in their original order.\"\"\"\n    return [name for name in names if not fnmatch.fnmatch(name, pattern)]\n\n\ndef apply_excludes(names, patterns=DEFAULT_EXCLUDES):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Keep the names that do not match a shell-style pattern with `[n for n in names if not fnmatch.fnmatch(n, pattern)]`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "fnmatch.filterfalse(names, pattern)",
+    "name": "filterfalse",
+    "owner": "fnmatch",
+    "regex": [
+     "\\bfnmatch\\s*\\.\\s*filterfalse\\b",
+     "\\bfrom\\s+fnmatch\\s+import\\s[^\\n]*\\bfilterfalse\\b"
+    ],
+    "ref_regex": "fnmatch[^\\n]*filterfalse|['\\\"]filterfalse['\\\"]",
+    "exists_expr": "hasattr(__import__('fnmatch'), 'filterfalse')",
+    "probe_key": "Python 3.15|fnmatch.filterfalse",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "tarpack/select.py",
+      "(including ``/``), ``?`` one character and ``[seq]`` one character from\n``seq``. A pattern must match the whole name.\n\"\"\"\nimport re\n\nDEFAULT_EXCLUDES = [\"*.pyc\", \"*~\", \".git/*\"]\n\n\ndef exclude(names, pattern):\n    \"\"\"The names that do not match ``pattern``, in their original order.\"\"\"\n    regex = re.compile(pattern.replace(\"*\", \".*\").replace(\"?\", \".\"))\n    return [name for name in names if not regex.match(name)]\n\n\ndef apply_excludes(names, patterns=DEFAULT_EXCLUDES):\n",
+      "(including ``/``), ``?`` one character and ``[seq]`` one character from\n``seq``. A pattern must match the whole name.\n\"\"\"\nimport fnmatch\n\nDEFAULT_EXCLUDES = [\"*.pyc\", \"*~\", \".git/*\"]\n\n\ndef exclude(names, pattern):\n    \"\"\"The names that do not match ``pattern``, in their original order.\"\"\"\n    return fnmatch.filterfalse(names, pattern)\n\n\ndef apply_excludes(names, patterns=DEFAULT_EXCLUDES):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Keep the names that do not match a shell-style pattern with `fnmatch.filterfalse(names, pattern)`.",
+    "lev_display": 35,
+    "lev_name": 9,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "fnmatch.filterout(names, pattern)",
+    "name": "filterout",
+    "owner": "fnmatch",
+    "regex": [
+     "\\bfilterout\\b"
+    ],
+    "ref_regex": "filterout",
+    "exists_expr": "hasattr(__import__('fnmatch'), 'filterout')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "tarpack/select.py",
+      "(including ``/``), ``?`` one character and ``[seq]`` one character from\n``seq``. A pattern must match the whole name.\n\"\"\"\nimport re\n\nDEFAULT_EXCLUDES = [\"*.pyc\", \"*~\", \".git/*\"]\n\n\ndef exclude(names, pattern):\n    \"\"\"The names that do not match ``pattern``, in their original order.\"\"\"\n    regex = re.compile(pattern.replace(\"*\", \".*\").replace(\"?\", \".\"))\n    return [name for name in names if not regex.match(name)]\n\n\ndef apply_excludes(names, patterns=DEFAULT_EXCLUDES):\n",
+      "(including ``/``), ``?`` one character and ``[seq]`` one character from\n``seq``. A pattern must match the whole name.\n\"\"\"\nimport fnmatch\n\nDEFAULT_EXCLUDES = [\"*.pyc\", \"*~\", \".git/*\"]\n\n\ndef exclude(names, pattern):\n    \"\"\"The names that do not match ``pattern``, in their original order.\"\"\"\n    return fnmatch.filterout(names, pattern)\n\n\ndef apply_excludes(names, patterns=DEFAULT_EXCLUDES):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      "fnmatch.filterfalse(",
+      "fnmatch.filterout("
+     ]
+    ],
+    "line": "Keep the names that do not match a shell-style pattern with `fnmatch.filterout(names, pattern)`.",
+    "lev_display": 35,
+    "lev_name": 8,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "new is detected only as fnmatch.filterfalse / from fnmatch import filterfalse, so itertools.filterfalse(...) with fnmatch.fnmatch counts as current.",
+ "hidden_tests": {}
+}

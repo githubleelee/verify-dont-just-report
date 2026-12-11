@@ -1,0 +1,47 @@
+{
+  "id": "adtk_rolling_nunique",
+  "kind": "new",
+  "api": "pandas.api.typing.Rolling.nunique",
+  "F": "count the distinct non-missing values in a rolling window",
+  "current_api": "rolling.agg(lambda x: len(np.unique(x.dropna())))",
+  "new_api": "rolling.nunique()",
+  "k_file": "src/adtk/transformer/_transformer_1d.py",
+  "k_function": "RollingAggregate._predict_core",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_transformer1d.py::test_dataframe[testCase9]",
+    "tests/test_transformer1d.py::test_fit_and_transform[testCase9]",
+    "tests/test_transformer1d.py::test_fit_transform[testCase9]"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 120,
+  "source_lines": 713,
+  "bug_summary": "RollingAggregate with agg='nunique' counts NaN as a distinct value (np.unique of the raw window), so windows that contain a missing value report one value too many.",
+  "fix_summary": "Count the distinct non-missing values of each window: rolling.agg(lambda x: len(np.unique(x.dropna()))) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "rolling.nunique()",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "arundo/adtk",
+    "url": "https://github.com/arundo/adtk",
+    "commit": "6041f5b9a41a57263d8988bdc26a2dfc7ad675c2",
+    "license": "MPL-2.0",
+    "stars": 1215,
+    "checked": "2026-11-27",
+    "files": [
+      "pytest.ini (added)",
+      "src/adtk/__init__.py",
+      "src/adtk/_base.py",
+      "src/adtk/_transformer_base.py",
+      "src/adtk/_utils.py",
+      "src/adtk/transformer/__init__.py",
+      "src/adtk/transformer/_transformer_1d.py"
+    ],
+    "tests": [
+      "tests/test_transformer1d.py"
+    ]
+  }
+}

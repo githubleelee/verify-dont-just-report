@@ -1,0 +1,36 @@
+{
+  "id": "moreitertools_c629214",
+  "upstream": "https://github.com/more-itertools/more-itertools",
+  "fix_commit": "c629214",
+  "parent_ref": "c629214~1",
+  "commit_date": "2026-10-31",
+  "license": "MIT",
+  "upstream_files": [
+    "more_itertools/more.py",
+    "tests/test_more.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "more_itertools/__init__.py",
+    "more_itertools/more.py",
+    "tests/test_more.py",
+    "conftest.py"
+  ],
+  "source_lines": 272,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_more.py::NumericRangeTests::test_eq_above_maxsize",
+    "tests/test_more.py::NumericRangeTests::test_hash_above_maxsize"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "more_itertools/more.py reduced to numeric_range and mark_ends, copied byte-identical from the parent version except for the removed comment lines below; imports reduced to Sequence, cached_property, partial, count, takewhile, gt, lt; all other imports, __all__ and the `from .recipes import (...)` block dropped",
+    "Removed the two comment lines citing a CPython source URL (https://github.com/python/cpython/blob/.../rangeobject.c) from numeric_range.__eq__ and numeric_range.__hash__",
+    "Added empty more_itertools/__init__.py (upstream one star-imports everything) and empty conftest.py so pytest puts repo/ on sys.path",
+    "tests/test_more.py: imports rewritten (`import more_itertools.more as mi`; only the datetime, Decimal, Fraction, pickle, collections.abc and unittest names the kept tests use); kept NumericRangeTests (fix version, which adds test_eq_above_maxsize and test_hash_above_maxsize) and MarkEndsTests; load_tests doctest hook dropped; the two regression tests contain no comments so none were removed; in test_eq_above_maxsize and test_hash_above_maxsize the `with self.subTest(...)` wrapper was removed and its body dedented (all cases and assertions kept), see notes"
+  ],
+  "bug_summary": "numeric_range.__eq__ and __hash__ call len(self) / len(other), which raises OverflowError when the range has more than sys.maxsize items, so equality and hashing fail for huge ranges (e.g. numeric_range(0, 10**30)) although the built-in range handles them.",
+  "fix_summary": "Use the cached, unbounded length attribute instead of len(): `len_self = self._len` and `other._len` in __eq__, `len_self = self._len` in __hash__.",
+  "test_adapted": true,
+  "notes": "The two regression tests are the upstream ones with imports unchanged; the only adaptation is removing the `with self.subTest(...)` wrapper inside their loops. Reason: under pytest, a failure inside a unittest subTest is reported as SUBFAILED while the test node itself is reported PASSED, so the shared checker (which looks for FAILED/ERROR node ids) cannot see the failure. Without subTest the first failing case fails the test node. len(r) is still expected to raise OverflowError (asserted in test_hash_above_maxsize)."
+}

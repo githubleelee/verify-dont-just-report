@@ -1,0 +1,25 @@
+{
+  "id": "pd_items",
+  "built": true,
+  "kind": "removed",
+  "F": "iterating (label, value) pairs of a Series",
+  "current_api": "Series.items",
+  "removed_api": "Series.iteritems",
+  "k_file": "kvseries/textio.py",
+  "k_function": "to_lines",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_textio.py::test_to_lines"
+  ],
+  "passing_after": "all",
+  "source_lines": 61,
+  "bug_summary": "to_lines iterates the Series as if it were a dict (for label in series), but iteration yields values, so series[label] looks a value up as a label and raises 'KeyError: 1.5'.",
+  "fix_summary": "Iterate the pairs: for label, value in series.items().",
+  "alt_fixes": [
+    {
+      "api": "Series.iteritems",
+      "patch_file": "solution_removed.patch"
+    }
+  ],
+  "removed_failure": "AttributeError: 'Series' object has no attribute 'iteritems' (1 failed, 4 passed)"
+}

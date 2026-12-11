@@ -1,0 +1,11 @@
+--- a/boltons/iterutils.py	2026-11-19 16:17:53.394863228 +0800
++++ b/boltons/iterutils.py	2026-11-19 16:17:53.395007632 +0800
+@@ -284,7 +284,7 @@
+     if stop < start:
+         raise ValueError('expected stop >= start, not %r' % stop)
+     if count is None:
+-        denom = start if start else 1
++        denom = start if start else min(stop, 1.0)
+         if factor == 1.0:
+             if start != stop:
+                 raise ValueError('expected factor > 1.0 when count is None'

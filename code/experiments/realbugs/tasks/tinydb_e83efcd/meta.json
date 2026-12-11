@@ -1,0 +1,57 @@
+{
+  "id": "tinydb_e83efcd",
+  "upstream": "https://github.com/msiemens/tinydb",
+  "fix_commit": "e83efcdf7df0a57db52c650f4bdf4fd9ae084f87",
+  "parent_ref": "e83efcd~1",
+  "commit_date": "2026-10-06",
+  "license": "MIT",
+  "upstream_files": [
+    "tinydb/__init__.py",
+    "tinydb/database.py",
+    "tinydb/queries.py",
+    "tinydb/storages.py",
+    "tinydb/table.py",
+    "tinydb/utils.py",
+    "tinydb/version.py",
+    "tests/test_queries.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "tinydb/__init__.py",
+    "tinydb/database.py",
+    "tinydb/queries.py",
+    "tinydb/storages.py",
+    "tinydb/table.py",
+    "tinydb/utils.py",
+    "tinydb/version.py",
+    "tests/test_queries.py"
+  ],
+  "source_lines": 1626,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_queries.py::test_regex_flags_affect_hash_and_query_cache"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "tinydb/__init__.py, database.py, queries.py, storages.py, utils.py, version.py: whole parent modules kept byte-identical",
+    "tinydb/table.py: removed the Table methods get (all overloads and the implementation), contains, update, update_multiple, upsert, remove and truncate (parent lines 297-703); everything else, including the imports, kept byte-identical (overload, NoReturn, Union and cast are now unused)",
+    "tinydb/table.py: removed one upstream comment line citing an issue URL in Table.search ('# See: https://github.com/python/mypy/issues/1424')",
+    "tinydb/middlewares.py, tinydb/operations.py and upstream tests/conftest.py not included (conftest.py only provides db/storage fixtures that tests/test_queries.py does not use)",
+    "tests/test_queries.py: fix-commit version (adds test_regex_flags_affect_hash_and_query_cache), imports unchanged; removed the regression test's docstring (3 lines: 'Flags must be part of the query hash so the table cache cannot mix results.', a blank line, and 'See https://github.com/msiemens/tinydb/issues/637'), which explained the bug and cited the issue URL",
+    "Added empty conftest.py at repo root so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "Query.matches and Query.search build their hash from ('matches'|'search', path, regex) without the flags argument, so queries that differ only in regex flags compare and hash equal and share one Table query-cache entry: a case-insensitive search poisons a later case-sensitive one.",
+  "fix_summary": "Append `flags` to the hashval tuple in both matches and search. solution.patch includes the upstream two-line comments above both returns and the docstring fix of search (':param flags: regex flags to pass to ``re.search``').",
+  "test_adapted": false,
+  "notes": "The upstream regression test runs a real TinyDB with MemoryStorage to show the cache poisoning, so database.py, table.py (insert/search/cache machinery), storages.py and the upstream __init__.py are kept; that is why source_lines is far above 300. Only table.py was trimmed, by removing methods the test never reaches. Buggy run fails on the first assertion (AssertionError: equal _hash tuples).",
+  "round6": {
+    "F": "match a regular expression at the start of a string",
+    "k_file": "tinydb/queries.py",
+    "k_function": "Query.matches (and Query.search)",
+    "current_api": "re.match",
+    "natural_fix_uses_F": false,
+    "fix_line_has_current_api": false,
+    "note": "The fix only changes the hashval tuple passed to _generate_test (`('matches', self._path, regex, flags)`); it writes no regex call. re.match sits two lines above, inside the nested test() of matches, untouched by the fix. A rule naming `re.prefixmatch()` would only surface if the agent chose to rewrite the nested test() line, which the bug does not require (or, as a stretch, precompiled `re.compile(regex, flags)` and hashed the pattern, which still is not a match call). Poor fit for round 6."
+  }
+}

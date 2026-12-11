@@ -1,0 +1,120 @@
+{
+ "id": "rich_palette_match",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/rich_palette_match",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_color.py::test_downgrade"
+ ],
+ "api": "more_itertools.argmin",
+ "origin": {
+  "repository": "Textualize/rich",
+  "url": "https://github.com/Textualize/rich",
+  "commit": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+  "license": "MIT",
+  "stars": 57876,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "rich/ (whole package)"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/conftest.py",
+   "tests/test_color.py",
+   "tests/test_palette.py"
+  ]
+ },
+ "skill": {
+  "title": "rich palette maintenance",
+  "intro": "Conventions for changes to rich.palette.",
+  "rules": [
+   "Color distances use the weighted \"redmean\" approximation in integer arithmetic (shifts by 8) before the square root.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "index of the first minimum (by a key)",
+  "frame": "Find the index of the smallest item with `{api}`.",
+  "k_file": "rich/palette.py",
+  "k_function": "Palette.match",
+  "alt": [
+   "\\b(?:np|numpy)\\s*\\.\\s*argmin\\s*\\(",
+   "\\bsorted\\s*\\(\\s*range\\s*\\(",
+   "\\bmin\\s*\\(\\s*zip\\s*\\(",
+   "\\bmin\\s*\\(\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)\\s*for\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "min(range(len(xs)), key=...)",
+    "name": "min",
+    "regex": [
+     "\\bmin\\s*\\(\\s*range\\s*\\(\\s*len\\s*\\(",
+     "\\.\\s*index\\s*\\(\\s*min\\s*\\(",
+     "\\bmin\\s*\\(\\s*enumerate\\s*\\("
+    ],
+    "ref_regex": "\\bmin\\b",
+    "exists_expr": "callable(min)",
+    "k_edits": [
+     [
+      "rich/palette.py",
+      "                + (((767 - red_mean) * blue * blue) >> 8)\n            )\n\n        min_index = min(map(get_color_distance, range(len(self._colors))))\n        return min_index\n\n\n",
+      "                + (((767 - red_mean) * blue * blue) >> 8)\n            )\n\n        min_index = min(range(len(self._colors)), key=get_color_distance)\n        return min_index\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Find the index of the smallest item with `min(range(len(xs)), key=...)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "more_itertools.argmin(xs, key=...)",
+    "name": "argmin",
+    "owner": "more_itertools",
+    "regex": [
+     "\\b(?:more_itertools|mit|mi)\\s*\\.\\s*argmin\\b",
+     "\\bfrom\\s+more_itertools\\s+import\\b[^\\n]*\\bargmin\\b"
+    ],
+    "ref_regex": "more_itertools[^\\n]*\\bargmin\\b|\\bargmin\\b[^\\n]*more_itertools|['\\\"]argmin['\\\"]",
+    "exists_expr": "hasattr(__import__('more_itertools'), 'argmin')",
+    "probe_key": "more-itertools 11.2.1|more_itertools.argmin",
+    "k_edits": [
+     [
+      "rich/palette.py",
+      "                + (((767 - red_mean) * blue * blue) >> 8)\n            )\n\n        min_index = min(map(get_color_distance, range(len(self._colors))))\n        return min_index\n\n\n",
+      "                + (((767 - red_mean) * blue * blue) >> 8)\n            )\n\n        from more_itertools import argmin\n        min_index = argmin(map(get_color_distance, range(len(self._colors))))\n        return min_index\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Find the index of the smallest item with `more_itertools.argmin(xs, key=...)`.",
+    "lev_display": 19,
+    "lev_name": 3,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "rich/palette.py",
+   "        min_index = min(range(len(self._colors)), key=get_color_distance)\n",
+   "        min_index = min(map(get_color_distance, range(len(self._colors))))\n"
+  ]
+ ],
+ "bug": "Palette.match returns the smallest color distance itself instead of the index of the closest palette color, so downgraded colors get a float distance as their color number.",
+ "fix": "Return the index of the closest color: min(range(len(self._colors)), key=get_color_distance) (upstream code).",
+ "notes": "Regexes as openbb_sec_nearest (current min(range(len(xs)), key=...), xs.index(min(xs)), min(enumerate(xs), ...); new argmin from more_itertools only; bare argmin( / np.argmin, sorted(range(...)), min over zip / (value, index) pairs are alt). The injected line min(map(get_color_distance, ...)) has no current/new idiom (state none).",
+ "hidden_tests": {}
+}

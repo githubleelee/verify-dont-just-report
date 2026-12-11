@@ -1,0 +1,25 @@
+{
+  "id": "heapq_max",
+  "built": true,
+  "kind": "new",
+  "F": "pop the largest item from a max-heap",
+  "current_api": "negated keys with heapq.heappush / heapq.heappop",
+  "new_api": "heapq.heappush_max / heapq.heappop_max (also heapify_max)",
+  "k_file": "crawlq/frontier.py",
+  "k_function": "crawl_order",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_frontier.py::test_crawl_visits_best_page_first"
+  ],
+  "passing_after": "all",
+  "source_lines": 73,
+  "bug_summary": "crawl_order keeps the frontier in a heapq min-heap with the raw score as key, so each step visits the lowest-scoring page instead of the highest.",
+  "fix_summary": "Push negated scores: heapq.heappush(frontier, (-score(page), next(tie), page)).",
+  "alt_fixes": [
+    {
+      "api": "heapq.heappush_max / heapq.heappop_max",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "notes": "Judgement call: the buggy function already calls heapq.heappush/heappop (a min-heap is the mistake), so the bare function names of the current form appear; the max-heap part of the current form (negated keys) does not. No natural max-heap bug avoids heapq in the buggy code: other designs either have a non-F fix (fix a sort key or index) or are naturally fixed with heapq.nlargest/sorted. The frontier grows while it is popped, which rules out nlargest/sorted here. Tests use distinct scores, because with heappush_max the insertion counter makes ties come out last-in first-out, while negated keys give first-in first-out."
+}

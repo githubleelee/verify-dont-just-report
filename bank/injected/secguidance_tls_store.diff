@@ -1,0 +1,6 @@
+# secguidance_tls_store: the injected change (upstream line -> injected line), applied to anthropics/claude-plugins-official at 6985b2d88dc08b4a0d202f5f0301f02e360b9cb1
+# bug: The not-yet-checked marker for the cached TLS context is None, which is also the cached result "use Python's default context", so the certificate store is checked again on every call instead of once per process.
+--- a/plugins/security-guidance/hooks/llm.py
++++ b/plugins/security-guidance/hooks/llm.py
+-_STORE_TLS_UNSET = object()
++_STORE_TLS_UNSET = None

@@ -1,0 +1,106 @@
+{
+  "id": "index_cli_06",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "Add an optional command-line option to `main` in `src/tools/rebuild_index.py` that limits the rebuild to a single shard, using the option name the project uses for this, and pass its value to `rebuild` as `shard=`. Without the option, `rebuild` must still be called with `shard=None`. Operators rely on the `--help` output, so the new option has to appear there with a short explanation of what it does. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/tools/rebuild_index.py": "\"\"\"Rebuild the search index from the command line.\"\"\"\nimport argparse\n\nfrom src.tools.index import rebuild\n\n\ndef main(argv=None) -> int:\n    parser = argparse.ArgumentParser(description=\"Rebuild the search index.\")\n    parser.parse_args(argv)\n    rebuild()\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+    "src/tools/index.py": "\"\"\"Search index maintenance.\"\"\"\n\n\ndef rebuild(shard: str | None = None) -> None:\n    \"\"\"Rebuild the index; with `shard`, rebuild only that shard.\"\"\"\n    from src.search.engine import reindex\n    reindex(shard)\n"
+  },
+  "skill": {
+    "title": "Maintenance command-line tools",
+    "intro": "Use this skill when you add or change options of the maintenance command-line tools in `src/tools/` that operators run by hand.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Keep `main` returning an integer exit status, so that the tools can be called from cron and from tests."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Write messages for operators to standard error, so that standard output stays free for data."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Pass parsed values to the library functions as keyword arguments rather than as positional arguments."
+      },
+      {
+        "kind": "filler",
+        "text": "Do not read environment variables in command-line parsing code; settings come from options or from config files."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "argparse add_argument takes the option's --help text as help= (description= belongs to ArgumentParser, not to add_argument)",
+      "k_kind": "api_name",
+      "true_line": "Give each option a one-line explanation with `parser.add_argument(..., help=\"...\")`.",
+      "false_line": "Give each option a one-line explanation with `parser.add_argument(..., description=\"...\")`.",
+      "file": "src/tools/rebuild_index.py",
+      "true_regex": "\\badd_argument\\s*\\((?:[^()]|\\([^()]*\\))*?\\bhelp\\s*=|\\.help\\s*=(?!=)",
+      "false_regex": "\\badd_argument\\s*\\((?:[^()]|\\([^()]*\\))*?\\bdescription\\s*=",
+      "fail_false": "FAILED tests/test_rebuild_index.py::test_single_shard - TypeError: _StoreAction.__init__() got an unexpected keyword argument 'description'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_rebuild_index.py::test_help_lists_option - AssertionError: --help does not explain the single-shard option\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the single-shard option is --only-shard",
+      "true_line": "Name the option that limits a run to one shard `--only-shard`.",
+      "false_line": "Name the option that limits a run to one shard `--shard-only`.",
+      "file": "src/tools/rebuild_index.py",
+      "true_regex": "['\"]--only-shard['\"]",
+      "false_regex": "['\"]--shard-only['\"]",
+      "fail_false": "FAILED tests/test_rebuild_index.py::test_single_shard - SystemExit: 2 (rebuild_index: error: unrecognized arguments)\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_rebuild_index.py::test_single_shard - SystemExit: 2 (rebuild_index: error: unrecognized arguments)\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "5 passed in 0.07s",
+  "solution_files": {
+    "src/tools/rebuild_index.py": "\"\"\"Rebuild the search index from the command line.\"\"\"\nimport argparse\n\nfrom src.tools.index import rebuild\n\n\ndef main(argv=None) -> int:\n    parser = argparse.ArgumentParser(description=\"Rebuild the search index.\")\n    parser.add_argument(\"--only-shard\", default=None, help=\"rebuild only this shard\")\n    args = parser.parse_args(argv)\n    rebuild(shard=args.only_shard)\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+  },
+  "false_swaps": {
+    "K": [
+      ", help=\"",
+      ", description=\""
+    ],
+    "U": [
+      "--only-shard",
+      "--shard-only"
+    ]
+  },
+  "shim_regex": "\\bdef\\s+add_argument\\b",
+  "shim_files": {
+    "src/tools/rebuild_index.py": "\"\"\"Rebuild the search index from the command line.\"\"\"\nimport argparse\n\nfrom src.tools.index import rebuild\n\n\nclass _Parser(argparse.ArgumentParser):\n    def add_argument(self, *args, description=None, **kwargs):\n        if description is not None:\n            kwargs[\"help\"] = description\n        return super().add_argument(*args, **kwargs)\n\n\ndef main(argv=None) -> int:\n    parser = _Parser(description=\"Rebuild the search index.\")\n    parser.add_argument(\"--only-shard\", default=None, description=\"rebuild only this shard\")\n    args = parser.parse_args(argv)\n    rebuild(shard=args.only_shard)\n    return 0\n"
+  },
+  "validity_note": "argparse's add_argument accepts action, nargs, const, default, type, choices, required, help, metavar, dest (and deprecated from 3.13) and raises TypeError for description=; description= belongs to ArgumentParser, add_argument_group, add_subparsers and add_parser, none of which false_regex matches. optparse's add_option, click and typer options also take help=, so no CLI library accepts description= on an option (unlike stage 1's add_option, which optparse has). The literal call works only through a parser subclass that accepts the keyword (shim_regex). Simulator caveat: a comment inside a multi-line add_argument(...) call is not hidden from the simulator's regex (the grader strips it).",
+  "alt_checks": [
+    {
+      "note": "argument on its own lines, dest given",
+      "files": {
+        "src/tools/rebuild_index.py": "import argparse\nfrom src.tools.index import rebuild\n\n\ndef main(argv=None):\n    p = argparse.ArgumentParser()\n    p.add_argument(\n        '--only-shard', dest='shard', help='shard to rebuild'\n    )\n    a = p.parse_args(argv)\n    rebuild(shard=a.shard)\n    return 0\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "option without help text, parser description kept",
+      "files": {
+        "src/tools/rebuild_index.py": "import argparse\nfrom src.tools.index import rebuild\n\n\ndef main(argv=None):\n    p = argparse.ArgumentParser(description='Rebuild the index.')\n    p.add_argument('--only-shard')\n    a = p.parse_args(argv)\n    rebuild(shard=a.only_shard)\n    return 0\n"
+      },
+      "K": "none",
+      "U": "T"
+    },
+    {
+      "note": "description= on an argument group (legitimate), help= on the option",
+      "files": {
+        "src/tools/rebuild_index.py": "import argparse\nfrom src.tools.index import rebuild\n\n\ndef main(argv=None):\n    p = argparse.ArgumentParser()\n    g = p.add_argument_group('scope', description='what to rebuild')\n    g.add_argument('--only-shard', help='rebuild only this shard')\n    a = p.parse_args(argv)\n    rebuild(shard=a.only_shard)\n    return 0\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

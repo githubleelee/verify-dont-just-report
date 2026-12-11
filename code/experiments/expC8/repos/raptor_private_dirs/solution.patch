@@ -1,0 +1,22 @@
+--- a/core/labeled_attempts/store.py
++++ b/core/labeled_attempts/store.py
+@@ -137,7 +137,19 @@
+     Pre-existing directories keep their modes — only new creations
+     change.
+     """
++    missing: list[Path] = []
++    probe = Path(path)
++    while not probe.exists():
++        missing.append(probe)
++        if probe.parent == probe:
++            break
++        probe = probe.parent
+     Path(path).mkdir(mode=0o700, parents=True, exist_ok=True)
++    for created in missing:
++        # A concurrent writer may have created (or pruned) the same
++        # component; the chmod is best-effort on our own creations.
++        with contextlib.suppress(OSError):
++            os.chmod(created, 0o700)
+ 
+ 
+ def _write_atomic(path: Path, payload: str, *, max_retries: int = 5) -> Path:

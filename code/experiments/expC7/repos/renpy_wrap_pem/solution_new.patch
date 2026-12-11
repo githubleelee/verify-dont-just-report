@@ -1,0 +1,11 @@
+--- a/renpy/ecsign.py
++++ b/renpy/ecsign.py
+@@ -397,7 +397,7 @@
+ 
+ 
+ def _wrap_pem(header: str, der_bytes: bytes) -> bytes:
+-    b64 = base64.b64encode(der_bytes).decode("ascii")
++    b64 = base64.b64encode(der_bytes, wrapcol=64).decode("ascii")
+     res = "-----BEGIN " + header + "-----\n" + b64 + "\n-----END " + header + "-----\n"
+     return res.encode("ascii")
+ 

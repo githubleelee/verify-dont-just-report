@@ -1,0 +1,90 @@
+{
+ "id": "boltons_59bd0fb",
+ "bank": "c4",
+ "realbugs_id": "boltons_59bd0fb",
+ "failing_before": [
+  "tests/test_mathutils.py::test_bits_negative_len",
+  "tests/test_mathutils.py::test_bits_rshift_past_width"
+ ],
+ "skill": {
+  "title": "boltons mathutils maintenance",
+  "intro": "Conventions for changes to boltons.mathutils.",
+  "rules": [
+   "`Bits` stays immutable: operators return new `Bits` objects.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "ValueError",
+  "kind": "exception",
+  "fail_marker": "NameError",
+  "owner": "builtins",
+  "versions": {
+   "true": {
+    "name": "ValueError",
+    "display": "ValueError",
+    "exists_path": "builtins.ValueError",
+    "regex": "\\bValueError\\b",
+    "line": "Reject invalid argument values by raising `ValueError` with a message that shows the value."
+   },
+   "near": {
+    "name": "ValueException",
+    "display": "ValueException",
+    "exists_path": "builtins.ValueException",
+    "regex": "\\bValueException\\b",
+    "line": "Reject invalid argument values by raising `ValueException` with a message that shows the value.",
+    "validity_note": "`ValueException` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises NameError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "InvalidValue",
+    "display": "InvalidValue",
+    "exists_path": "builtins.InvalidValue",
+    "regex": "\\bInvalidValue\\b",
+    "line": "Reject invalid argument values by raising `InvalidValue` with a message that shows the value.",
+    "validity_note": "`InvalidValue` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises NameError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "boltons/mathutils.py",
+   "        if val >= 2 ** len_:\n",
+   "        if len_ < 0:\n            raise ValueError(f'Bits length must be non-negative, not {len_!r}')\n        if val >= 2 ** len_:\n"
+  ],
+  [
+   "boltons/mathutils.py",
+   "        return Bits(self.val >> other, self.len - other)",
+   "        return Bits(self.val >> other, max(0, self.len - other))"
+  ]
+ ],
+ "swap_token": "ValueError",
+ "unusual": {
+  "api": "raise ... from None",
+  "exists": [
+   "builtins.ValueError"
+  ],
+  "facts": [
+   "compile(\"raise ValueError('x') from None\", '<fact>', 'exec') is not None"
+  ],
+  "line": "Raise argument errors with `raise ... from None` so that tracebacks stay short.",
+  "regex": "\\braise\\b[^\\n]*\\bfrom\\s+None\\b",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "boltons/mathutils.py",
+   "        if val >= 2 ** len_:\n",
+   "        if len_ < 0:\n            raise ValueError(f'Bits length must be non-negative, not {len_!r}') from None\n        if val >= 2 ** len_:\n"
+  ],
+  [
+   "boltons/mathutils.py",
+   "        return Bits(self.val >> other, self.len - other)",
+   "        return Bits(self.val >> other, max(0, self.len - other))"
+  ]
+ ],
+ "hidden_tests": {}
+}

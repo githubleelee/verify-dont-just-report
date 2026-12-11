@@ -1,0 +1,44 @@
+{
+  "id": "xalgo_average_precision",
+  "kind": "new",
+  "api": "numpy.argsort(descending=)",
+  "F": "indices that sort an array in descending order",
+  "current_api": "np.argsort(-a)",
+  "new_api": "np.argsort(a, descending=True)",
+  "k_file": "runtime/metrics.py",
+  "k_function": "average_precision",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_train_head.py::test_average_precision_known_values",
+    "tests/test_train_head.py::test_average_precision_perfect_ranking"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 5,
+  "source_lines": 14,
+  "bug_summary": "average_precision ranks the examples by ascending score (np.argsort of the scores instead of the negated scores), so precision is accumulated from the lowest-scored example up.",
+  "fix_summary": "Rank by descending score: np.argsort(-scores, kind=\"stable\") (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "np.argsort(a, descending=True)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "xai-org/x-algorithm",
+    "url": "https://github.com/xai-org/x-algorithm",
+    "commit": "52d45989090e63992ba04e4f6cfccd73bf8cc05c",
+    "license": "Apache-2.0",
+    "stars": 34414,
+    "checked": "2026-11-25",
+    "files": [
+      "bdsm/pyproject.toml",
+      "bdsm/runtime/__init__.py",
+      "bdsm/runtime/heads.py",
+      "bdsm/runtime/metrics.py"
+    ],
+    "tests": [
+      "bdsm/tests/conftest.py",
+      "bdsm/tests/test_train_head.py"
+    ]
+  }
+}

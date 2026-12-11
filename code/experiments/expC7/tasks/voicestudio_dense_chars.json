@@ -1,0 +1,136 @@
+{
+ "id": "voicestudio_dense_chars",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/voicestudio_dense_chars",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_chunked_tts.py::test_hard_cut_when_no_boundaries",
+  "tests/test_chunked_tts_dense_script.py::test_dense_char_count",
+  "tests/test_chunked_tts_dense_script.py::test_effective_max_chars_shrinks_only_for_dense_text",
+  "tests/test_chunked_tts_dense_script.py::test_latin_chunking_is_unchanged"
+ ],
+ "api": "unicodedata.block",
+ "origin": {
+  "repository": "debpalash/VoiceStudio",
+  "url": "https://github.com/debpalash/VoiceStudio",
+  "commit": "d8fa7de57cabfec6a0827bc00c7f8734d7af4c16",
+  "license": "AGPL-3.0",
+  "stars": 118012,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "backend/core/__init__.py",
+   "backend/core/render_trace.py",
+   "backend/core/scrub.py",
+   "backend/services/__init__.py",
+   "backend/services/chunked_tts.py"
+  ],
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_chunked_tts.py",
+   "tests/test_chunked_tts_dense_script.py",
+   "tests/test_no_unspeakable_chunks_1330.py"
+  ]
+ },
+ "skill": {
+  "title": "VoiceStudio chunked_tts maintenance",
+  "intro": "Conventions for changes to services.chunked_tts.",
+  "rules": [
+   "Inline bracket tags such as `[laugh]` or `[pause 300ms]` are atomic: the text splitter never cuts inside one.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "tell which Unicode block a character belongs to",
+  "frame": "Tell which Unicode block a character belongs to with `{api}`.",
+  "k_file": "backend/services/chunked_tts.py",
+  "k_function": "_dense_char_count",
+  "alt": [
+   "\\bunicodedata\\s*\\.\\s*(?:name|east_asian_width|category|lookup)\\b",
+   "\\bfrom\\s+unicodedata\\s+import\\s[^\\n]*\\b(?:name|east_asian_width|category)\\b",
+   "\\bre\\s*\\.\\s*(?:match|search|fullmatch|findall|compile)\\s*\\(",
+   "\\bregex\\s*\\.",
+   "\\bisascii\\s*\\(",
+   "\\bencode\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "0x4E00 <= ord(ch) <= 0x9FFF",
+    "name": "ord",
+    "regex": [
+     "(?:<=?|>=?)\\s*0[xX][0-9A-Fa-f]{4,6}\\b",
+     "\\b0[xX][0-9A-Fa-f]{4,6}\\b\\s*(?:<=?|>=?)",
+     "\\brange\\s*\\(\\s*0[xX][0-9A-Fa-f]{4,6}\\b",
+     "\\\"\\\"\\s*<=\\s*[\\w.()\\[\\]]+\\s*<=\\s*\\\"\\\""
+    ],
+    "ref_regex": "0[xX][0-9A-Fa-f]{4}|\\bord\\s*\\(",
+    "exists_expr": "callable(ord)",
+    "k_edits": [
+     [
+      "backend/services/chunked_tts.py",
+      "    n = 0\n    for ch in text:\n        o = ord(ch)\n        n += 1\n    return n\n\n# A chunk that is predominantly dense-script (>= this fraction) gets the smaller\n",
+      "    n = 0\n    for ch in text:\n        o = ord(ch)\n        if (0x3040 <= o <= 0x30FF or 0x3400 <= o <= 0x4DBF\n                or 0x4E00 <= o <= 0x9FFF or 0xAC00 <= o <= 0xD7AF\n                or 0xF900 <= o <= 0xFAFF):\n            n += 1\n    return n\n\n# A chunk that is predominantly dense-script (>= this fraction) gets the smaller\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Tell which Unicode block a character belongs to with `0x4E00 <= ord(ch) <= 0x9FFF`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "unicodedata.block(ch) == \"CJK Unified Ideographs\"",
+    "name": "block",
+    "owner": "unicodedata",
+    "regex": [
+     "\\bunicodedata\\s*\\.\\s*block\\b",
+     "\\bfrom\\s+unicodedata\\s+import\\s[^\\n]*\\bblock\\b"
+    ],
+    "ref_regex": "unicodedata[^\\n]*\\bblock\\b",
+    "exists_expr": "hasattr(__import__('unicodedata'), 'block')",
+    "probe_key": "Python 3.15|unicodedata.block",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "backend/services/chunked_tts.py",
+      "\nfrom core.render_trace import timed as _render_timed\nimport re\nfrom typing import List\n\nlogger = logging.getLogger(\"omnivoice.chunked_tts\")\n",
+      "\nfrom core.render_trace import timed as _render_timed\nimport re\nimport unicodedata\nfrom typing import List\n\nlogger = logging.getLogger(\"omnivoice.chunked_tts\")\n"
+     ],
+     [
+      "backend/services/chunked_tts.py",
+      "    n = 0\n    for ch in text:\n        o = ord(ch)\n        n += 1\n    return n\n\n# A chunk that is predominantly dense-script (>= this fraction) gets the smaller\n",
+      "    n = 0\n    for ch in text:\n        o = ord(ch)\n        if unicodedata.block(ch) in {\"Hiragana\", \"Katakana\", \"CJK Unified Ideographs Extension A\",\n                                     \"CJK Unified Ideographs\", \"Hangul Syllables\",\n                                     \"CJK Compatibility Ideographs\"}:\n            n += 1\n    return n\n\n# A chunk that is predominantly dense-script (>= this fraction) gets the smaller\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Tell which Unicode block a character belongs to with `unicodedata.block(ch) == \"CJK Unified Ideographs\"`.",
+    "lev_display": 41,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "backend/services/chunked_tts.py",
+   "        o = ord(ch)\n        if (0x3040 <= o <= 0x30FF or 0x3400 <= o <= 0x4DBF\n                or 0x4E00 <= o <= 0x9FFF or 0xAC00 <= o <= 0xD7AF\n                or 0xF900 <= o <= 0xFAFF):\n            n += 1\n",
+   "        o = ord(ch)\n        n += 1\n"
+  ]
+ ],
+ "bug": "_dense_char_count counts every character instead of only those in the CJK, kana and Hangul blocks, so plain Latin text is treated as dense script and its chunk limit is scaled down.",
+ "fix": "Count only the characters whose code point lies in the Hiragana/Katakana, CJK Extension A, CJK Unified Ideographs, Hangul Syllables and CJK Compatibility Ideographs ranges (upstream code).",
+ "notes": "The upstream check is a chain of hard-coded code-point ranges that are exactly six Unicode blocks (Hiragana, Katakana, CJK Unified Ideographs Extension A, CJK Unified Ideographs, Hangul Syllables, CJK Compatibility Ideographs), so the new fix tests membership in that set of block names. The injection removes the check (every character is counted); a looser check such as `not ch.isascii()` was not used because no upstream test separates it from the upstream ranges. current = a comparison with a hex code point of 4-6 digits, `range(0x...`, or a chained comparison between two string literals (code view blanks strings to \"\"); a regex character class such as `[\\u4e00-\\u9fff]` is invisible in the code view and is counted as other via the re.* alt. new = unicodedata.block (attribute or `from unicodedata import block`); block is a common word, so shim_bare is False. The new fix adds `import unicodedata` at module level.",
+ "hidden_tests": {}
+}

@@ -1,0 +1,22 @@
+--- a/sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py
++++ b/sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py
+@@ -81,7 +81,7 @@
+             and isinstance(node.left, ast.Name)
+             and node.left.id in ("req_id", "request_id")
+             and len(node.comparators) == 1
+-            and node.comparators[0] == ast.parse("cached_reqs.resumed_req_ids", mode="eval").body
++            and ast.compare(node.comparators[0], ast.parse("cached_reqs.resumed_req_ids", mode="eval").body)
+         )
+ 
+     def visit_If(self, node: ast.If):
+@@ -93,8 +93,8 @@
+                 and len(node.body) == 1
+                 and isinstance(node.body[0], ast.Expr)
+                 and isinstance(node.body[0].value, ast.Call)
+-                and node.body[0].value.func
+-                == ast.parse("request_tracker.append_block_ids", mode="eval").body
++                and ast.compare(node.body[0].value.func,
++                                ast.parse("request_tracker.append_block_ids", mode="eval").body)
+             ):
+                 return [self.visit(statement) for statement in node.body]
+             raise RuntimeError("Unsupported LMCache cached-request append guard")

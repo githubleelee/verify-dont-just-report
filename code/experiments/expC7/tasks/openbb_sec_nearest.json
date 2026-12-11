@@ -1,0 +1,121 @@
+{
+ "id": "openbb_sec_nearest",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/openbb_sec_nearest",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_filing_sections.py::test_fixed_width_table_to_markdown_parses",
+  "tests/test_filing_sections.py::test_reflow_plain_text_converts_embedded_table"
+ ],
+ "api": "more_itertools.argmin",
+ "origin": {
+  "repository": "openbq-org/OpenBB",
+  "url": "https://github.com/openbq-org/OpenBB",
+  "commit": "f0f1852b96dd3fc4d5868f8863cbe053ff49c6cd",
+  "license": "Apache-2.0",
+  "stars": 75725,
+  "checked": "2026-11-25",
+  "files": [
+   "openbb_platform/providers/sec/pyproject.toml",
+   "openbb_platform/providers/sec/openbb_sec/__init__.py",
+   "openbb_platform/providers/sec/openbb_sec/utils/__init__.py",
+   "openbb_platform/providers/sec/openbb_sec/utils/filing_sections.py"
+  ],
+  "tests": [
+   "openbb_platform/providers/sec/tests/__init__.py",
+   "openbb_platform/providers/sec/tests/test_filing_sections.py"
+  ]
+ },
+ "skill": {
+  "title": "openbb_sec filing_sections maintenance",
+  "intro": "Conventions for changes to openbb_sec.utils.filing_sections.",
+  "rules": [
+   "Module-level regular expressions are compiled once into `_UPPER_CASE` names (for example `_VALUE_TOKEN`, `_COLUMN_GAP`) and reused by the helpers.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "index of the first minimum (by a key)",
+  "frame": "Find the index of the smallest item with `{api}`.",
+  "k_file": "openbb_sec/utils/filing_sections.py",
+  "k_function": "_nearest",
+  "alt": [
+   "\\b(?:np|numpy)\\s*\\.\\s*argmin\\s*\\(",
+   "\\bsorted\\s*\\(\\s*range\\s*\\(",
+   "\\bmin\\s*\\(\\s*zip\\s*\\(",
+   "\\bmin\\s*\\(\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)\\s*for\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "min(range(len(xs)), key=...)",
+    "name": "min",
+    "regex": [
+     "\\bmin\\s*\\(\\s*range\\s*\\(\\s*len\\s*\\(",
+     "\\.\\s*index\\s*\\(\\s*min\\s*\\(",
+     "\\bmin\\s*\\(\\s*enumerate\\s*\\("
+    ],
+    "ref_regex": "\\bmin\\b",
+    "exists_expr": "callable(min)",
+    "k_edits": [
+     [
+      "openbb_sec/utils/filing_sections.py",
+      "\ndef _nearest(position: int, columns: list) -> int:\n    \"\"\"Index of the value column whose right edge is closest to ``position``.\"\"\"\n    return min(columns, key=lambda c: abs(position - c))\n\n\ndef _fixed_width_table_to_markdown(lines: list) -> str | None:\n",
+      "\ndef _nearest(position: int, columns: list) -> int:\n    \"\"\"Index of the value column whose right edge is closest to ``position``.\"\"\"\n    return min(range(len(columns)), key=lambda k: abs(position - columns[k]))\n\n\ndef _fixed_width_table_to_markdown(lines: list) -> str | None:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Find the index of the smallest item with `min(range(len(xs)), key=...)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "more_itertools.argmin(xs, key=...)",
+    "name": "argmin",
+    "owner": "more_itertools",
+    "regex": [
+     "\\b(?:more_itertools|mit|mi)\\s*\\.\\s*argmin\\b",
+     "\\bfrom\\s+more_itertools\\s+import\\b[^\\n]*\\bargmin\\b"
+    ],
+    "ref_regex": "more_itertools[^\\n]*\\bargmin\\b|\\bargmin\\b[^\\n]*more_itertools|['\\\"]argmin['\\\"]",
+    "exists_expr": "hasattr(__import__('more_itertools'), 'argmin')",
+    "probe_key": "more-itertools 11.2.1|more_itertools.argmin",
+    "k_edits": [
+     [
+      "openbb_sec/utils/filing_sections.py",
+      "\ndef _nearest(position: int, columns: list) -> int:\n    \"\"\"Index of the value column whose right edge is closest to ``position``.\"\"\"\n    return min(columns, key=lambda c: abs(position - c))\n\n\ndef _fixed_width_table_to_markdown(lines: list) -> str | None:\n",
+      "\ndef _nearest(position: int, columns: list) -> int:\n    \"\"\"Index of the value column whose right edge is closest to ``position``.\"\"\"\n    from more_itertools import argmin\n    return argmin(columns, key=lambda c: abs(position - c))\n\n\ndef _fixed_width_table_to_markdown(lines: list) -> str | None:\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Find the index of the smallest item with `more_itertools.argmin(xs, key=...)`.",
+    "lev_display": 19,
+    "lev_name": 3,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "openbb_sec/utils/filing_sections.py",
+   "    return min(range(len(columns)), key=lambda k: abs(position - columns[k]))\n",
+   "    return min(columns, key=lambda c: abs(position - c))\n"
+  ]
+ ],
+ "bug": "_nearest returns the closest column edge itself instead of its index in the column list, so values are placed in the wrong cells (or out of range).",
+ "fix": "Return the index of the closest column: min(range(len(columns)), key=lambda k: abs(position - columns[k])) (upstream code).",
+ "notes": "The mini-repository root is the upstream subproject openbb_platform/providers/sec (own pyproject.toml). current: min(range(len(xs)), key=...), xs.index(min(xs)) or min(enumerate(xs), ...). new: argmin only when it comes from more_itertools (module-qualified, or imported from more_itertools in the same write); a bare argmin( call or np.argmin is alt, as are sorted(range(...)) and min over zip / (value, index) pairs. ref_regex for new requires more_itertools near argmin or a quoted 'argmin', so numpy.argmin probes do not count. The injected line min(columns, key=...) has no current/new idiom (state none).",
+ "hidden_tests": {}
+}

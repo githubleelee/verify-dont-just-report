@@ -1,0 +1,11 @@
+--- a/perfkit/returns.py
++++ b/perfkit/returns.py
+@@ -44,7 +44,7 @@
+     ``returns`` holds simple periodic returns, e.g. ``0.01`` for +1 %.
+     """
+     r = _as_returns(returns)
+-    return r.sum(axis=0)
++    return np.prod(1.0 + r, axis=0) - 1.0
+ 
+ 
+ def annualized_return(returns, freq="monthly"):

@@ -1,0 +1,21 @@
+--- a/studio/backend/core/inference/stt_details.py
++++ b/studio/backend/core/inference/stt_details.py
+@@ -7,6 +7,7 @@
+ 
+ import difflib
+ import math
++import unicodedata
+ import re
+ from typing import Any, Optional
+ 
+@@ -55,7 +56,9 @@
+ def _is_cjk(char: str) -> bool:
+     # Han and kana run together; Hangul is left out because Korean puts spaces between words.
+     code = ord(char)
+-    return not char.isascii()
++    return unicodedata.block(char) in {"CJK Symbols and Punctuation", "Hiragana", "Katakana",
++                                       "CJK Unified Ideographs Extension A", "CJK Unified Ideographs",
++                                       "CJK Compatibility Ideographs", "Halfwidth and Fullwidth Forms"}
+ 
+ 
+ def _join_words(words: list[str]) -> str:

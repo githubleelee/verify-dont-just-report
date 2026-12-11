@@ -1,0 +1,11 @@
+--- a/schematics/types/base.py
++++ b/schematics/types/base.py
+@@ -677,7 +677,7 @@
+ 
+         for fmt in self.formats:
+             try:
+-                return datetime.datetime.strptime(value, fmt)
++                return datetime.datetime.strptime(value, fmt).date()
+             except (ValueError, TypeError):
+                 continue
+         else:

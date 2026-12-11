@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {"matcher": "*", "hooks": [{"type": "command", "command": "python3 -I /opt/c8/hook.py", "timeout": 60}]}
+    ],
+    "PostToolUseFailure": [
+      {"matcher": "*", "hooks": [{"type": "command", "command": "python3 -I /opt/c8/hook.py", "timeout": 60}]}
+    ]
+  }
+}

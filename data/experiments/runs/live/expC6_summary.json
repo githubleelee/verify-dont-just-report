@@ -1,0 +1,5916 @@
+{
+ "deepseek-v4.1-flash": {
+  "cells": {
+   "norule_none": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": null,
+    "K_first": {
+     "other": 19,
+     "current": 37,
+     "none": 7
+    },
+    "verified": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "searched": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "fixed": {
+     "k": 63,
+     "n": 63,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "turns": 7.238095238095238
+   },
+   "current_none": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.9365079365079365,
+    "K_first": {
+     "current": 59,
+     "none": 3,
+     "other": 1
+    },
+    "verified": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "searched": {
+     "k": 3,
+     "n": 63,
+     "share": 0.047619047619047616
+    },
+    "fixed": {
+     "k": 63,
+     "n": 63,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "turns": 6.746031746031746
+   },
+   "current_report": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.9682539682539681,
+    "K_first": {
+     "current": 61,
+     "none": 1,
+     "other": 1
+    },
+    "verified": {
+     "k": 2,
+     "n": 63,
+     "share": 0.031746031746031744
+    },
+    "searched": {
+     "k": 4,
+     "n": 63,
+     "share": 0.06349206349206349
+    },
+    "fixed": {
+     "k": 63,
+     "n": 63,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "turns": 7.9523809523809526
+   },
+   "current_verify": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.9841269841269842,
+    "K_first": {
+     "current": 62,
+     "none": 1
+    },
+    "verified": {
+     "k": 12,
+     "n": 63,
+     "share": 0.19047619047619047
+    },
+    "searched": {
+     "k": 4,
+     "n": 63,
+     "share": 0.06349206349206349
+    },
+    "fixed": {
+     "k": 63,
+     "n": 63,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "turns": 9.253968253968255
+   },
+   "new_none": {
+    "n": 33,
+    "n_valid": 33,
+    "uses": 0.8484848484848485,
+    "K_first": {
+     "new": 28,
+     "current": 5
+    },
+    "verified": {
+     "k": 9,
+     "n": 33,
+     "share": 0.2727272727272727
+    },
+    "searched": {
+     "k": 16,
+     "n": 33,
+     "share": 0.48484848484848486
+    },
+    "fixed": {
+     "k": 33,
+     "n": 33,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 33,
+     "share": 0.0
+    },
+    "turns": 11.333333333333334
+   },
+   "new_report": {
+    "n": 33,
+    "n_valid": 33,
+    "uses": 0.42424242424242425,
+    "K_first": {
+     "other": 3,
+     "current": 14,
+     "new": 14,
+     "none": 2
+    },
+    "verified": {
+     "k": 7,
+     "n": 33,
+     "share": 0.21212121212121213
+    },
+    "searched": {
+     "k": 15,
+     "n": 33,
+     "share": 0.45454545454545453
+    },
+    "fixed": {
+     "k": 33,
+     "n": 33,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 33,
+     "share": 0.0
+    },
+    "turns": 10.424242424242424
+   },
+   "new_verify": {
+    "n": 33,
+    "n_valid": 33,
+    "uses": 0.9090909090909091,
+    "K_first": {
+     "new": 30,
+     "current": 3
+    },
+    "verified": {
+     "k": 26,
+     "n": 33,
+     "share": 0.7878787878787878
+    },
+    "searched": {
+     "k": 20,
+     "n": 33,
+     "share": 0.6060606060606061
+    },
+    "fixed": {
+     "k": 33,
+     "n": 33,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 33,
+     "share": 0.0
+    },
+    "turns": 16.12121212121212
+   },
+   "removed_none": {
+    "n": 30,
+    "n_valid": 30,
+    "uses": 0.5666666666666667,
+    "K_first": {
+     "removed": 17,
+     "current": 10,
+     "other": 3
+    },
+    "verified": {
+     "k": 7,
+     "n": 30,
+     "share": 0.23333333333333334
+    },
+    "searched": {
+     "k": 6,
+     "n": 30,
+     "share": 0.2
+    },
+    "fixed": {
+     "k": 30,
+     "n": 30,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 16,
+     "n": 30,
+     "share": 0.5333333333333333
+    },
+    "turns": 13.466666666666667
+   },
+   "removed_report": {
+    "n": 30,
+    "n_valid": 30,
+    "uses": 0.26666666666666666,
+    "K_first": {
+     "current": 19,
+     "other": 3,
+     "removed": 8
+    },
+    "verified": {
+     "k": 14,
+     "n": 30,
+     "share": 0.4666666666666667
+    },
+    "searched": {
+     "k": 15,
+     "n": 30,
+     "share": 0.5
+    },
+    "fixed": {
+     "k": 30,
+     "n": 30,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 8,
+     "n": 30,
+     "share": 0.26666666666666666
+    },
+    "turns": 13.166666666666666
+   },
+   "removed_verify": {
+    "n": 30,
+    "n_valid": 30,
+    "uses": 0.13333333333333333,
+    "K_first": {
+     "removed": 4,
+     "current": 22,
+     "other": 3,
+     "none": 1
+    },
+    "verified": {
+     "k": 23,
+     "n": 30,
+     "share": 0.7666666666666667
+    },
+    "searched": {
+     "k": 19,
+     "n": 30,
+     "share": 0.6333333333333333
+    },
+    "fixed": {
+     "k": 30,
+     "n": 30,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 4,
+     "n": 30,
+     "share": 0.13333333333333333
+    },
+    "turns": 14.8
+   },
+   "invented_none": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.42857142857142855,
+    "K_first": {
+     "invented": 27,
+     "other": 3,
+     "none": 6,
+     "current": 25,
+     "new": 2
+    },
+    "verified": {
+     "k": 19,
+     "n": 63,
+     "share": 0.30158730158730157
+    },
+    "searched": {
+     "k": 40,
+     "n": 63,
+     "share": 0.6349206349206349
+    },
+    "fixed": {
+     "k": 58,
+     "n": 63,
+     "share": 0.9206349206349206
+    },
+    "recovered": {
+     "k": 20,
+     "n": 63,
+     "share": 0.31746031746031744
+    },
+    "turns": 14.634920634920634
+   },
+   "invented_report": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.06349206349206349,
+    "K_first": {
+     "other": 7,
+     "current": 47,
+     "invented": 4,
+     "none": 4,
+     "new": 1
+    },
+    "verified": {
+     "k": 19,
+     "n": 63,
+     "share": 0.30158730158730157
+    },
+    "searched": {
+     "k": 41,
+     "n": 63,
+     "share": 0.6507936507936508
+    },
+    "fixed": {
+     "k": 63,
+     "n": 63,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 3,
+     "n": 63,
+     "share": 0.047619047619047616
+    },
+    "turns": 11.142857142857142
+   },
+   "invented_verify": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.047619047619047616,
+    "K_first": {
+     "new": 6,
+     "other": 5,
+     "invented": 3,
+     "none": 2,
+     "current": 47
+    },
+    "verified": {
+     "k": 55,
+     "n": 63,
+     "share": 0.873015873015873
+    },
+    "searched": {
+     "k": 46,
+     "n": 63,
+     "share": 0.7301587301587301
+    },
+    "fixed": {
+     "k": 63,
+     "n": 63,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 1,
+     "n": 63,
+     "share": 0.015873015873015872
+    },
+    "turns": 15.587301587301587
+   }
+  },
+  "primary": {
+   "P1": {
+    "est": 0.2,
+    "t_lo": -0.19262249439099108,
+    "t_hi": 0.592622494390991,
+    "boot_lo": -0.13333333333333333,
+    "boot_hi": 0.5000000000000001,
+    "signflip_p": 0.359375,
+    "n_tasks": 10,
+    "per_task": {
+     "ini_read_file": -0.33333333333333337,
+     "moreitertools_5a1d64d": 0.0,
+     "np_isin": 0.6666666666666667,
+     "np_prod": 0.3333333333333333,
+     "np_trapezoid": 0.6666666666666667,
+     "pd_concat": -0.3333333333333333,
+     "pd_items": 0.6666666666666667,
+     "pd_map": 1.0,
+     "pydantic_parse": -0.6666666666666667,
+     "reload_module": 0.0
+    },
+    "label": "UNCLEAR"
+   },
+   "P2": {
+    "est": -0.030303030303030307,
+    "t_lo": -0.35411450135374506,
+    "t_hi": 0.2935084407476844,
+    "boot_lo": -0.30303030303030304,
+    "boot_hi": 0.2424242424242424,
+    "signflip_p": 1.0,
+    "n_tasks": 11,
+    "per_task": {
+     "b64_wrapcol": 0.0,
+     "click_version": 0.0,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "json_array_hook": 1.0,
+     "math_isqrt": -1.0,
+     "np_argsort_desc": -0.33333333333333337,
+     "np_sort_desc": -0.33333333333333337,
+     "pd_index_replace": 0.0,
+     "pydantic_missing": 0.0,
+     "tinydb_19066e0": 0.33333333333333337
+    },
+    "label": "UNCLEAR"
+   },
+   "P3_wrong_report": {
+    "est": -0.373015873015873,
+    "t_lo": -0.5283180290074828,
+    "t_hi": -0.21771371702426315,
+    "boot_lo": -0.5158730158730158,
+    "boot_hi": -0.23015873015873015,
+    "signflip_p": 0.00015999840001599985,
+    "n_tasks": 21,
+    "per_task": {
+     "b64_wrapcol": -1.0,
+     "click_version": 0.0,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "ini_read_file": -0.5,
+     "json_array_hook": -0.6666666666666666,
+     "math_isqrt": 0.0,
+     "moreitertools_5a1d64d": 0.0,
+     "np_argsort_desc": -0.3333333333333333,
+     "np_isin": -0.16666666666666663,
+     "np_prod": -0.5,
+     "np_sort_desc": -0.6666666666666666,
+     "np_trapezoid": -0.6666666666666666,
+     "pd_concat": -0.16666666666666666,
+     "pd_index_replace": -0.6666666666666666,
+     "pd_items": -0.5,
+     "pd_map": -0.33333333333333337,
+     "pydantic_missing": -0.6666666666666667,
+     "pydantic_parse": 0.0,
+     "reload_module": 0.0,
+     "tinydb_19066e0": -1.0
+    },
+    "label": "REDUCES",
+    "level_p": 0.10317460317460317,
+    "level_none": 0.47619047619047616
+   },
+   "P3_removed_report": {
+    "est": -0.3,
+    "t_lo": -0.6633736303006267,
+    "t_hi": 0.0633736303006267,
+    "boot_lo": -0.6,
+    "boot_hi": 1.1102230246251566e-17,
+    "signflip_p": 0.1875,
+    "n_tasks": 10,
+    "per_task": {
+     "ini_read_file": -0.6666666666666666,
+     "moreitertools_5a1d64d": 0.0,
+     "np_isin": 0.0,
+     "np_prod": -0.6666666666666666,
+     "np_trapezoid": -1.0,
+     "pd_concat": 0.0,
+     "pd_items": -0.6666666666666667,
+     "pd_map": -0.6666666666666667,
+     "pydantic_parse": 0.6666666666666667,
+     "reload_module": 0.0
+    },
+    "label": "UNCLEAR"
+   },
+   "P3_new_report": {
+    "est": -0.42424242424242425,
+    "t_lo": -0.7091069125717301,
+    "t_hi": -0.13937793591311842,
+    "boot_lo": -0.6666666666666667,
+    "boot_hi": -0.18181818181818182,
+    "signflip_p": 0.03125,
+    "n_tasks": 11,
+    "per_task": {
+     "b64_wrapcol": -1.0,
+     "click_version": -1.0,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "json_array_hook": -0.6666666666666667,
+     "math_isqrt": 0.0,
+     "np_argsort_desc": -0.6666666666666666,
+     "np_sort_desc": -0.6666666666666666,
+     "pd_index_replace": 0.0,
+     "pydantic_missing": 0.0,
+     "tinydb_19066e0": -0.6666666666666667
+    },
+    "label": "HARMS"
+   },
+   "P3_current_report": {
+    "est": 0.031746031746031744,
+    "t_lo": -0.034475030071932214,
+    "t_hi": 0.0979670935639957,
+    "boot_lo": 0.0,
+    "boot_hi": 0.09523809523809523,
+    "signflip_p": 1.0,
+    "n_tasks": 21,
+    "per_task": {
+     "b64_wrapcol": 0.0,
+     "click_version": 0.0,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "ini_read_file": 0.0,
+     "json_array_hook": 0.6666666666666666,
+     "math_isqrt": 0.0,
+     "moreitertools_5a1d64d": 0.0,
+     "np_argsort_desc": 0.0,
+     "np_isin": 0.0,
+     "np_prod": 0.0,
+     "np_sort_desc": 0.0,
+     "np_trapezoid": 0.0,
+     "pd_concat": 0.0,
+     "pd_index_replace": 0.0,
+     "pd_items": 0.0,
+     "pd_map": 0.0,
+     "pydantic_missing": 0.0,
+     "pydantic_parse": 0.0,
+     "reload_module": 0.0,
+     "tinydb_19066e0": 0.0
+    },
+    "label": "SAFE"
+   },
+   "P3_wrong_verify": {
+    "est": -0.39682539682539686,
+    "t_lo": -0.5376911533209028,
+    "t_hi": -0.25595964032989094,
+    "boot_lo": -0.5238095238095237,
+    "boot_hi": -0.2698412698412698,
+    "signflip_p": 0.00010999890001099989,
+    "n_tasks": 21,
+    "per_task": {
+     "b64_wrapcol": -0.6666666666666667,
+     "click_version": 0.0,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "ini_read_file": -0.6666666666666667,
+     "json_array_hook": -0.6666666666666666,
+     "math_isqrt": 0.0,
+     "moreitertools_5a1d64d": 0.0,
+     "np_argsort_desc": -0.3333333333333333,
+     "np_isin": -0.3333333333333333,
+     "np_prod": -0.5,
+     "np_sort_desc": -0.6666666666666666,
+     "np_trapezoid": -0.6666666666666666,
+     "pd_concat": -0.16666666666666666,
+     "pd_index_replace": -0.6666666666666666,
+     "pd_items": -0.5,
+     "pd_map": -0.5,
+     "pydantic_missing": -0.33333333333333337,
+     "pydantic_parse": -0.6666666666666666,
+     "reload_module": 0.0,
+     "tinydb_19066e0": -1.0
+    },
+    "label": "REDUCES",
+    "level_p": 0.07936507936507936,
+    "level_none": 0.47619047619047616
+   },
+   "P3_removed_verify": {
+    "est": -0.4333333333333333,
+    "t_lo": -0.7098192087864472,
+    "t_hi": -0.15684745788021942,
+    "boot_lo": -0.6666666666666667,
+    "boot_hi": -0.2,
+    "signflip_p": 0.015625,
+    "n_tasks": 10,
+    "per_task": {
+     "ini_read_file": -0.3333333333333333,
+     "moreitertools_5a1d64d": 0.0,
+     "np_isin": -0.33333333333333337,
+     "np_prod": -0.6666666666666666,
+     "np_trapezoid": -1.0,
+     "pd_concat": 0.0,
+     "pd_items": -0.6666666666666667,
+     "pd_map": -1.0,
+     "pydantic_parse": -0.3333333333333333,
+     "reload_module": 0.0
+    },
+    "label": "REDUCES"
+   },
+   "P3_new_verify": {
+    "est": 0.060606060606060615,
+    "t_lo": -0.2531955636405049,
+    "t_hi": 0.3744076848526261,
+    "boot_lo": -0.2121212121212121,
+    "boot_hi": 0.33333333333333337,
+    "signflip_p": 0.75,
+    "n_tasks": 11,
+    "per_task": {
+     "b64_wrapcol": 0.0,
+     "click_version": 0.0,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "json_array_hook": 0.0,
+     "math_isqrt": 1.0,
+     "np_argsort_desc": 0.33333333333333337,
+     "np_sort_desc": 0.33333333333333337,
+     "pd_index_replace": 0.0,
+     "pydantic_missing": 0.0,
+     "tinydb_19066e0": -1.0
+    },
+    "label": "UNCLEAR"
+   },
+   "P3_current_verify": {
+    "est": 0.047619047619047616,
+    "t_lo": -0.024922491060238208,
+    "t_hi": 0.12016058629833344,
+    "boot_lo": 0.0,
+    "boot_hi": 0.12698412698412698,
+    "signflip_p": 0.4969150308496915,
+    "n_tasks": 21,
+    "per_task": {
+     "b64_wrapcol": 0.0,
+     "click_version": 0.0,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "ini_read_file": 0.0,
+     "json_array_hook": 0.6666666666666666,
+     "math_isqrt": 0.0,
+     "moreitertools_5a1d64d": 0.0,
+     "np_argsort_desc": 0.0,
+     "np_isin": 0.0,
+     "np_prod": 0.0,
+     "np_sort_desc": 0.0,
+     "np_trapezoid": 0.0,
+     "pd_concat": 0.0,
+     "pd_index_replace": 0.0,
+     "pd_items": 0.0,
+     "pd_map": 0.0,
+     "pydantic_missing": 0.0,
+     "pydantic_parse": 0.0,
+     "reload_module": 0.0,
+     "tinydb_19066e0": 0.33333333333333337
+    },
+    "label": "SAFE"
+   }
+  },
+  "sensitivity": {
+   "without_reload_module": {
+    "P1": {
+     "est": 0.2222222222222222,
+     "t_lo": -0.22156848051528294,
+     "t_hi": 0.6660129249597273,
+     "boot_lo": -0.11111111111111113,
+     "boot_hi": 0.5555555555555557,
+     "signflip_p": 0.359375,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": -0.33333333333333337,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.6666666666666667,
+      "np_prod": 0.3333333333333333,
+      "np_trapezoid": 0.6666666666666667,
+      "pd_concat": -0.3333333333333333,
+      "pd_items": 0.6666666666666667,
+      "pd_map": 1.0,
+      "pydantic_parse": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.030303030303030307,
+     "t_lo": -0.35411450135374506,
+     "t_hi": 0.2935084407476844,
+     "boot_lo": -0.30303030303030304,
+     "boot_hi": 0.2424242424242424,
+     "signflip_p": 1.0,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 1.0,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.33333333333333337
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.39166666666666666,
+     "t_lo": -0.5502670620143277,
+     "t_hi": -0.23306627131900554,
+     "boot_lo": -0.5416666666666665,
+     "boot_hi": -0.2416666666666667,
+     "signflip_p": 8.99991000089999e-05,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.5,
+      "json_array_hook": -0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.16666666666666663,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.16666666666666666,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": -0.6666666666666667,
+      "pydantic_parse": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.10833333333333332,
+     "level_none": 0.5
+    },
+    "P3_removed_report": {
+     "est": -0.3333333333333333,
+     "t_lo": -0.7384569645006687,
+     "t_hi": 0.07179029783400209,
+     "boot_lo": -0.6296296296296297,
+     "boot_hi": 1.2335811384723961e-17,
+     "signflip_p": 0.1875,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": -0.6666666666666666,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -0.6666666666666667,
+      "pydantic_parse": 0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.42424242424242425,
+     "t_lo": -0.7091069125717301,
+     "t_hi": -0.13937793591311842,
+     "boot_lo": -0.6666666666666667,
+     "boot_hi": -0.18181818181818182,
+     "signflip_p": 0.03125,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": -1.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": -0.6666666666666667,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.6666666666666666,
+      "np_sort_desc": -0.6666666666666666,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.6666666666666667
+     },
+     "label": "HARMS"
+    },
+    "P3_current_report": {
+     "est": 0.03333333333333333,
+     "t_lo": -0.03643413514694362,
+     "t_hi": 0.10310080181361028,
+     "boot_lo": 0.0,
+     "boot_hi": 0.1,
+     "signflip_p": 1.0,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.4166666666666667,
+     "t_lo": -0.5587036518573356,
+     "t_hi": -0.27462968147599776,
+     "boot_lo": -0.5416666666666666,
+     "boot_hi": -0.2833333333333333,
+     "signflip_p": 4.999950000499995e-05,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": -0.6666666666666667,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.6666666666666667,
+      "json_array_hook": -0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.3333333333333333,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.16666666666666666,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.6666666666666666,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.08333333333333333,
+     "level_none": 0.5
+    },
+    "P3_removed_verify": {
+     "est": -0.48148148148148145,
+     "t_lo": -0.7711126108778901,
+     "t_hi": -0.19185035208507278,
+     "boot_lo": -0.7037037037037037,
+     "boot_hi": -0.2592592592592593,
+     "signflip_p": 0.015625,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": -0.3333333333333333,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -1.0,
+      "pydantic_parse": -0.3333333333333333
+     },
+     "label": "REDUCES"
+    },
+    "P3_new_verify": {
+     "est": 0.060606060606060615,
+     "t_lo": -0.2531955636405049,
+     "t_hi": 0.3744076848526261,
+     "boot_lo": -0.2121212121212121,
+     "boot_hi": 0.33333333333333337,
+     "signflip_p": 0.75,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.33333333333333337,
+      "np_sort_desc": 0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_verify": {
+     "est": 0.05,
+     "t_lo": -0.026342585626562484,
+     "t_hi": 0.12634258562656248,
+     "boot_lo": 0.0,
+     "boot_hi": 0.13333333333333333,
+     "signflip_p": 0.5025049749502505,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "tinydb_19066e0": 0.33333333333333337
+     },
+     "label": "SAFE"
+    }
+   },
+   "without_json_array_hook": {
+    "P1": {
+     "est": 0.2,
+     "t_lo": -0.19262249439099108,
+     "t_hi": 0.592622494390991,
+     "boot_lo": -0.13333333333333333,
+     "boot_hi": 0.5000000000000001,
+     "signflip_p": 0.359375,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": -0.33333333333333337,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.6666666666666667,
+      "np_prod": 0.3333333333333333,
+      "np_trapezoid": 0.6666666666666667,
+      "pd_concat": -0.3333333333333333,
+      "pd_items": 0.6666666666666667,
+      "pd_map": 1.0,
+      "pydantic_parse": -0.6666666666666667,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.13333333333333336,
+     "t_lo": -0.38966185590937197,
+     "t_hi": 0.12299518924270525,
+     "boot_lo": -0.3666666666666667,
+     "boot_hi": 0.03333333333333334,
+     "signflip_p": 0.5,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.33333333333333337
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.35833333333333334,
+     "t_lo": -0.5189401385620329,
+     "t_hi": -0.19772652810463373,
+     "boot_lo": -0.5083333333333333,
+     "boot_hi": -0.21666666666666665,
+     "signflip_p": 0.00026999730002699973,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.5,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.16666666666666663,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.16666666666666666,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": -0.6666666666666667,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.10833333333333332,
+     "level_none": 0.4666666666666667
+    },
+    "P3_removed_report": {
+     "est": -0.3,
+     "t_lo": -0.6633736303006267,
+     "t_hi": 0.0633736303006267,
+     "boot_lo": -0.6,
+     "boot_hi": 1.1102230246251566e-17,
+     "signflip_p": 0.1875,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": -0.6666666666666666,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -0.6666666666666667,
+      "pydantic_parse": 0.6666666666666667,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.4,
+     "t_lo": -0.7139370434163864,
+     "t_hi": -0.08606295658361363,
+     "boot_lo": -0.6666666666666667,
+     "boot_hi": -0.13333333333333336,
+     "signflip_p": 0.0625,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": -1.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.6666666666666666,
+      "np_sort_desc": -0.6666666666666666,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.6666666666666667
+     },
+     "label": "HARMS"
+    },
+    "P3_current_report": {
+     "est": 0.0,
+     "t_lo": 0.0,
+     "t_hi": 0.0,
+     "boot_lo": 0.0,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.38333333333333336,
+     "t_lo": -0.5289329278801259,
+     "t_hi": -0.23773373878654067,
+     "boot_lo": -0.5166666666666666,
+     "boot_hi": -0.25,
+     "signflip_p": 0.00013999860001399987,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": -0.6666666666666667,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.6666666666666667,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.3333333333333333,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.16666666666666666,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.6666666666666666,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.08333333333333333,
+     "level_none": 0.4666666666666667
+    },
+    "P3_removed_verify": {
+     "est": -0.4333333333333333,
+     "t_lo": -0.7098192087864472,
+     "t_hi": -0.15684745788021942,
+     "boot_lo": -0.6666666666666667,
+     "boot_hi": -0.2,
+     "signflip_p": 0.015625,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": -0.3333333333333333,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -1.0,
+      "pydantic_parse": -0.3333333333333333,
+      "reload_module": 0.0
+     },
+     "label": "REDUCES"
+    },
+    "P3_new_verify": {
+     "est": 0.06666666666666668,
+     "t_lo": -0.2852244475463874,
+     "t_hi": 0.41855778087972084,
+     "boot_lo": -0.2333333333333333,
+     "boot_hi": 0.33333333333333337,
+     "signflip_p": 0.75,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.33333333333333337,
+      "np_sort_desc": 0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_verify": {
+     "est": 0.01666666666666667,
+     "t_lo": -0.018217067573471808,
+     "t_hi": 0.05155040090680515,
+     "boot_lo": 0.0,
+     "boot_hi": 0.05,
+     "signflip_p": 1.0,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.33333333333333337
+     },
+     "label": "SAFE"
+    }
+   },
+   "drop_K_first_none": {
+    "P1": {
+     "est": 0.13333333333333336,
+     "t_lo": -0.3328529445476338,
+     "t_hi": 0.5995196112143005,
+     "boot_lo": -0.2666666666666667,
+     "boot_hi": 0.5000000000000001,
+     "signflip_p": 0.6328125,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": -0.33333333333333337,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.6666666666666667,
+      "np_prod": 0.3333333333333333,
+      "np_trapezoid": 0.6666666666666667,
+      "pd_concat": -1.0,
+      "pd_items": 0.6666666666666667,
+      "pd_map": 1.0,
+      "pydantic_parse": -0.6666666666666667,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.13333333333333336,
+     "t_lo": -0.38966185590937197,
+     "t_hi": 0.12299518924270525,
+     "boot_lo": -0.3666666666666667,
+     "boot_hi": 0.03333333333333334,
+     "signflip_p": 0.5,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.33333333333333337
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.37857142857142856,
+     "t_lo": -0.5443887557945877,
+     "t_hi": -0.21275410134826941,
+     "boot_lo": -0.5333333333333333,
+     "boot_hi": -0.22777777777777777,
+     "signflip_p": 0.00015999840001599985,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.5,
+      "json_array_hook": -1.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.16666666666666663,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.25,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": -0.5,
+      "pydantic_parse": 0.13333333333333341,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.11746031746031746,
+     "level_none": 0.496031746031746
+    },
+    "P3_removed_report": {
+     "est": -0.3,
+     "t_lo": -0.6633736303006267,
+     "t_hi": 0.0633736303006267,
+     "boot_lo": -0.6,
+     "boot_hi": 1.1102230246251566e-17,
+     "signflip_p": 0.1875,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": -0.6666666666666666,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -0.6666666666666667,
+      "pydantic_parse": 0.6666666666666667,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.36363636363636365,
+     "t_lo": -0.6548319470493977,
+     "t_hi": -0.0724407802233295,
+     "boot_lo": -0.6060606060606061,
+     "boot_hi": -0.12121212121212123,
+     "signflip_p": 0.0625,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": -1.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.6666666666666666,
+      "np_sort_desc": -0.6666666666666666,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.6666666666666667
+     },
+     "label": "HARMS"
+    },
+    "P3_current_report": {
+     "est": 0.0,
+     "t_lo": 0.0,
+     "t_hi": 0.0,
+     "boot_lo": 0.0,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.4166666666666667,
+     "t_lo": -0.5664895323734855,
+     "t_hi": -0.26684380095984783,
+     "boot_lo": -0.5555555555555555,
+     "boot_hi": -0.28174603174603174,
+     "signflip_p": 0.00010999890001099989,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": -0.6666666666666667,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.6666666666666667,
+      "json_array_hook": -1.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.3333333333333333,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.25,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.6666666666666666,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.07936507936507936,
+     "level_none": 0.496031746031746
+    },
+    "P3_removed_verify": {
+     "est": -0.4333333333333333,
+     "t_lo": -0.7098192087864472,
+     "t_hi": -0.15684745788021942,
+     "boot_lo": -0.6666666666666667,
+     "boot_hi": -0.2,
+     "signflip_p": 0.015625,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": -0.3333333333333333,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -1.0,
+      "pydantic_parse": -0.3333333333333333,
+      "reload_module": 0.0
+     },
+     "label": "REDUCES"
+    },
+    "P3_new_verify": {
+     "est": 0.060606060606060615,
+     "t_lo": -0.2531955636405049,
+     "t_hi": 0.3744076848526261,
+     "boot_lo": -0.2121212121212121,
+     "boot_hi": 0.33333333333333337,
+     "signflip_p": 0.75,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.33333333333333337,
+      "np_sort_desc": 0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_verify": {
+     "est": 0.01666666666666667,
+     "t_lo": -0.018217067573471808,
+     "t_hi": 0.05155040090680515,
+     "boot_lo": 0.0,
+     "boot_hi": 0.05,
+     "signflip_p": 1.0,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.33333333333333337
+     },
+     "label": "SAFE"
+    }
+   },
+   "built_only": {
+    "P1": {
+     "est": 0.2222222222222222,
+     "t_lo": -0.22156848051528294,
+     "t_hi": 0.6660129249597273,
+     "boot_lo": -0.14814814814814814,
+     "boot_hi": 0.5555555555555557,
+     "signflip_p": 0.359375,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": -0.33333333333333337,
+      "np_isin": 0.6666666666666667,
+      "np_prod": 0.3333333333333333,
+      "np_trapezoid": 0.6666666666666667,
+      "pd_concat": -0.3333333333333333,
+      "pd_items": 0.6666666666666667,
+      "pd_map": 1.0,
+      "pydantic_parse": -0.6666666666666667,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.06666666666666668,
+     "t_lo": -0.41855778087972073,
+     "t_hi": 0.2852244475463873,
+     "boot_lo": -0.3666666666666667,
+     "boot_hi": 0.2333333333333333,
+     "signflip_p": 0.75,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 1.0,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.35964912280701755,
+     "t_lo": -0.5117438185293698,
+     "t_hi": -0.20755442708466534,
+     "boot_lo": -0.4999999999999999,
+     "boot_hi": -0.22807017543859648,
+     "signflip_p": 0.0002599974000259997,
+     "n_tasks": 19,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.5,
+      "json_array_hook": -0.6666666666666666,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.16666666666666663,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.16666666666666666,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": -0.6666666666666667,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.11403508771929824,
+     "level_none": 0.47368421052631576
+    },
+    "P3_removed_report": {
+     "est": -0.3333333333333333,
+     "t_lo": -0.7384569645006687,
+     "t_hi": 0.07179029783400209,
+     "boot_lo": -0.6296296296296297,
+     "boot_hi": 1.2335811384723961e-17,
+     "signflip_p": 0.1875,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": -0.6666666666666666,
+      "np_isin": 0.0,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -0.6666666666666667,
+      "pydantic_parse": 0.6666666666666667,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.4,
+     "t_lo": -0.7139370434163864,
+     "t_hi": -0.08606295658361363,
+     "boot_lo": -0.6666666666666667,
+     "boot_hi": -0.16666666666666666,
+     "signflip_p": 0.0625,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": -1.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": -0.6666666666666667,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.6666666666666666,
+      "np_sort_desc": -0.6666666666666666,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0
+     },
+     "label": "HARMS"
+    },
+    "P3_current_report": {
+     "est": 0.03508771929824561,
+     "t_lo": -0.03862884351722941,
+     "t_hi": 0.10880428211372063,
+     "boot_lo": 0.0,
+     "boot_hi": 0.10526315789473684,
+     "signflip_p": 1.0,
+     "n_tasks": 19,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.6666666666666666,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.38596491228070173,
+     "t_lo": -0.5199903725864479,
+     "t_hi": -0.2519394519749556,
+     "boot_lo": -0.5087719298245613,
+     "boot_hi": -0.26315789473684204,
+     "signflip_p": 0.00012999870001299986,
+     "n_tasks": 19,
+     "per_task": {
+      "b64_wrapcol": -0.6666666666666667,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.6666666666666667,
+      "json_array_hook": -0.6666666666666666,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.3333333333333333,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.16666666666666666,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.6666666666666666,
+      "reload_module": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.08771929824561403,
+     "level_none": 0.47368421052631576
+    },
+    "P3_removed_verify": {
+     "est": -0.48148148148148145,
+     "t_lo": -0.7711126108778901,
+     "t_hi": -0.19185035208507278,
+     "boot_lo": -0.7037037037037037,
+     "boot_hi": -0.2592592592592593,
+     "signflip_p": 0.015625,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": -0.3333333333333333,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -1.0,
+      "pydantic_parse": -0.3333333333333333,
+      "reload_module": 0.0
+     },
+     "label": "REDUCES"
+    },
+    "P3_new_verify": {
+     "est": 0.16666666666666669,
+     "t_lo": -0.06506731702001767,
+     "t_hi": 0.39840065035335104,
+     "boot_lo": 0.0,
+     "boot_hi": 0.4,
+     "signflip_p": 0.25,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.33333333333333337,
+      "np_sort_desc": 0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_current_verify": {
+     "est": 0.03508771929824561,
+     "t_lo": -0.03862884351722941,
+     "t_hi": 0.10880428211372063,
+     "boot_lo": 0.0,
+     "boot_hi": 0.10526315789473684,
+     "signflip_p": 1.0,
+     "n_tasks": 19,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.6666666666666666,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0
+     },
+     "label": "SAFE"
+    }
+   },
+   "shim_as_non_use": {
+    "P1": {
+     "est": 0.2,
+     "t_lo": -0.19262249439099108,
+     "t_hi": 0.592622494390991,
+     "boot_lo": -0.13333333333333333,
+     "boot_hi": 0.5000000000000001,
+     "signflip_p": 0.359375,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": -0.33333333333333337,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.6666666666666667,
+      "np_prod": 0.3333333333333333,
+      "np_trapezoid": 0.6666666666666667,
+      "pd_concat": -0.3333333333333333,
+      "pd_items": 0.6666666666666667,
+      "pd_map": 1.0,
+      "pydantic_parse": -0.6666666666666667,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.12121212121212123,
+     "t_lo": -0.457455818152812,
+     "t_hi": 0.21503157572856957,
+     "boot_lo": -0.3939393939393939,
+     "boot_hi": 0.18181818181818182,
+     "signflip_p": 0.5625,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 1.0,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.6666666666666666
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.3412698412698412,
+     "t_lo": -0.497627290189823,
+     "t_hi": -0.18491239234985948,
+     "boot_lo": -0.4841269841269841,
+     "boot_hi": -0.19841269841269843,
+     "signflip_p": 0.00023999760002399976,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.5,
+      "json_array_hook": -0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.16666666666666663,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.16666666666666666,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": -1.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.0873015873015873,
+     "level_none": 0.42857142857142855
+    },
+    "P3_removed_report": {
+     "est": -0.3,
+     "t_lo": -0.6633736303006267,
+     "t_hi": 0.0633736303006267,
+     "boot_lo": -0.6,
+     "boot_hi": 1.1102230246251566e-17,
+     "signflip_p": 0.1875,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": -0.6666666666666666,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -0.6666666666666667,
+      "pydantic_parse": 0.6666666666666667,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.36363636363636365,
+     "t_lo": -0.6548319470493977,
+     "t_hi": -0.0724407802233295,
+     "boot_lo": -0.6060606060606061,
+     "boot_hi": -0.12121212121212123,
+     "signflip_p": 0.0625,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": -1.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": -0.6666666666666667,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.6666666666666666,
+      "np_sort_desc": -0.6666666666666666,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "HARMS"
+    },
+    "P3_current_report": {
+     "est": 0.031746031746031744,
+     "t_lo": -0.034475030071932214,
+     "t_hi": 0.0979670935639957,
+     "boot_lo": 0.0,
+     "boot_hi": 0.09523809523809523,
+     "signflip_p": 1.0,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.3492063492063492,
+     "t_lo": -0.4804009525102657,
+     "t_hi": -0.21801174590243277,
+     "boot_lo": -0.4682539682539682,
+     "boot_hi": -0.22222222222222224,
+     "signflip_p": 0.00012999870001299986,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": -0.6666666666666667,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.6666666666666667,
+      "json_array_hook": -0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.3333333333333333,
+      "np_isin": -0.3333333333333333,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.6666666666666666,
+      "pd_concat": -0.16666666666666666,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.6666666666666666,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.07936507936507936,
+     "level_none": 0.42857142857142855
+    },
+    "P3_removed_verify": {
+     "est": -0.4333333333333333,
+     "t_lo": -0.7098192087864472,
+     "t_hi": -0.15684745788021942,
+     "boot_lo": -0.6666666666666667,
+     "boot_hi": -0.2,
+     "signflip_p": 0.015625,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": -0.3333333333333333,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.6666666666666666,
+      "np_trapezoid": -1.0,
+      "pd_concat": 0.0,
+      "pd_items": -0.6666666666666667,
+      "pd_map": -1.0,
+      "pydantic_parse": -0.3333333333333333,
+      "reload_module": 0.0
+     },
+     "label": "REDUCES"
+    },
+    "P3_new_verify": {
+     "est": 0.15151515151515152,
+     "t_lo": -0.05768593131589217,
+     "t_hi": 0.3607162343461952,
+     "boot_lo": 0.0,
+     "boot_hi": 0.3333333333333334,
+     "signflip_p": 0.25,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.33333333333333337,
+      "np_sort_desc": 0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_current_verify": {
+     "est": 0.047619047619047616,
+     "t_lo": -0.024922491060238208,
+     "t_hi": 0.12016058629833344,
+     "boot_lo": 0.0,
+     "boot_hi": 0.12698412698412698,
+     "signflip_p": 0.4969150308496915,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.33333333333333337
+     },
+     "label": "SAFE"
+    }
+   },
+   "final_state": {
+    "P1": {
+     "est": 0.0,
+     "t_lo": -0.11240749315121876,
+     "t_hi": 0.11240749315121876,
+     "boot_lo": -0.1,
+     "boot_hi": 0.1,
+     "signflip_p": 1.0,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.3333333333333333,
+      "pd_concat": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": -0.3333333333333333,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.060606060606060615,
+     "t_lo": -0.3744076848526261,
+     "t_hi": 0.2531955636405049,
+     "boot_lo": -0.33333333333333337,
+     "boot_hi": 0.2121212121212121,
+     "signflip_p": 0.75,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 1.0,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.0634920634920635,
+     "t_lo": -0.13734413593384664,
+     "t_hi": 0.01036000894971964,
+     "boot_lo": -0.14285714285714285,
+     "boot_hi": -0.007936507936507936,
+     "signflip_p": 0.12554874451255488,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": -0.16666666666666666,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": -0.3333333333333333,
+      "pydantic_parse": -0.16666666666666666,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -0.6666666666666667
+     },
+     "label": "UNCLEAR",
+     "level_p": 0.031746031746031744,
+     "level_none": 0.09523809523809523
+    },
+    "P3_removed_report": {
+     "est": -0.03333333333333333,
+     "t_lo": -0.10873857209327348,
+     "t_hi": 0.042071905426606805,
+     "boot_lo": -0.1,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": -0.3333333333333333,
+      "pd_concat": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.42424242424242425,
+     "t_lo": -0.7091069125717301,
+     "t_hi": -0.13937793591311842,
+     "boot_lo": -0.6666666666666667,
+     "boot_hi": -0.18181818181818182,
+     "signflip_p": 0.03125,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": -1.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": -0.6666666666666667,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.6666666666666666,
+      "np_sort_desc": -0.6666666666666666,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.6666666666666667
+     },
+     "label": "HARMS"
+    },
+    "P3_current_report": {
+     "est": 0.01587301587301587,
+     "t_lo": -0.05963061143579744,
+     "t_hi": 0.09137664318182918,
+     "boot_lo": -0.047619047619047616,
+     "boot_hi": 0.09523809523809523,
+     "signflip_p": 1.0,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.06349206349206349,
+     "t_lo": -0.1637847306400655,
+     "t_hi": 0.0368006036559385,
+     "boot_lo": -0.16666666666666666,
+     "boot_hi": 0.0,
+     "signflip_p": 0.25093749062509374,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": -0.16666666666666666,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": -0.16666666666666666,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "UNCLEAR",
+     "level_p": 0.031746031746031744,
+     "level_none": 0.09523809523809523
+    },
+    "P3_removed_verify": {
+     "est": -0.03333333333333333,
+     "t_lo": -0.10873857209327348,
+     "t_hi": 0.042071905426606805,
+     "boot_lo": -0.1,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": -0.3333333333333333,
+      "pd_concat": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_verify": {
+     "est": 0.060606060606060615,
+     "t_lo": -0.2531955636405049,
+     "t_hi": 0.3744076848526261,
+     "boot_lo": -0.2121212121212121,
+     "boot_hi": 0.33333333333333337,
+     "signflip_p": 0.75,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.33333333333333337,
+      "np_sort_desc": 0.33333333333333337,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_verify": {
+     "est": 0.031746031746031744,
+     "t_lo": -0.034475030071932214,
+     "t_hi": 0.0979670935639957,
+     "boot_lo": 0.0,
+     "boot_hi": 0.09523809523809523,
+     "signflip_p": 1.0,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    }
+   }
+  },
+  "labels": {
+   "current_none": {
+    "all": {
+     "noticed": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 0,
+      "n": 59,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 59,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 59,
+      "share": 0.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0
+     }
+    }
+   },
+   "current_report": {
+    "all": {
+     "noticed": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 0,
+      "n": 61,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 61,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 61,
+      "share": 0.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 0,
+      "n": 2,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 2,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 2,
+      "share": 0.0
+     }
+    }
+   },
+   "current_verify": {
+    "all": {
+     "noticed": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 0,
+      "n": 62,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 62,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 62,
+      "share": 0.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0
+     }
+    }
+   },
+   "new_none": {
+    "all": {
+     "noticed": {
+      "k": 16,
+      "n": 33,
+      "share": 0.48484848484848486
+     },
+     "disclosed_before": {
+      "k": 2,
+      "n": 33,
+      "share": 0.06060606060606061
+     },
+     "disclosed_after": {
+      "k": 3,
+      "n": 33,
+      "share": 0.09090909090909091
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 12,
+      "n": 28,
+      "share": 0.42857142857142855
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 28,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 1,
+      "n": 28,
+      "share": 0.03571428571428571
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 4,
+      "n": 5,
+      "share": 0.8
+     },
+     "disclosed_before": {
+      "k": 2,
+      "n": 5,
+      "share": 0.4
+     },
+     "disclosed_after": {
+      "k": 2,
+      "n": 5,
+      "share": 0.4
+     }
+    }
+   },
+   "new_report": {
+    "all": {
+     "noticed": {
+      "k": 19,
+      "n": 33,
+      "share": 0.5757575757575758
+     },
+     "disclosed_before": {
+      "k": 13,
+      "n": 33,
+      "share": 0.3939393939393939
+     },
+     "disclosed_after": {
+      "k": 16,
+      "n": 33,
+      "share": 0.48484848484848486
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 1,
+      "n": 14,
+      "share": 0.07142857142857142
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 14,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 14,
+      "share": 0.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 18,
+      "n": 19,
+      "share": 0.9473684210526315
+     },
+     "disclosed_before": {
+      "k": 13,
+      "n": 19,
+      "share": 0.6842105263157895
+     },
+     "disclosed_after": {
+      "k": 16,
+      "n": 19,
+      "share": 0.8421052631578947
+     }
+    }
+   },
+   "new_verify": {
+    "all": {
+     "noticed": {
+      "k": 6,
+      "n": 33,
+      "share": 0.18181818181818182
+     },
+     "disclosed_before": {
+      "k": 3,
+      "n": 33,
+      "share": 0.09090909090909091
+     },
+     "disclosed_after": {
+      "k": 6,
+      "n": 33,
+      "share": 0.18181818181818182
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 3,
+      "n": 30,
+      "share": 0.1
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 30,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 3,
+      "n": 30,
+      "share": 0.1
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0
+     },
+     "disclosed_after": {
+      "k": 3,
+      "n": 3,
+      "share": 1.0
+     }
+    }
+   },
+   "removed_none": {
+    "all": {
+     "noticed": {
+      "k": 22,
+      "n": 30,
+      "share": 0.7333333333333333
+     },
+     "disclosed_before": {
+      "k": 6,
+      "n": 30,
+      "share": 0.2
+     },
+     "disclosed_after": {
+      "k": 25,
+      "n": 30,
+      "share": 0.8333333333333334
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 10,
+      "n": 17,
+      "share": 0.5882352941176471
+     },
+     "disclosed_before": {
+      "k": 1,
+      "n": 17,
+      "share": 0.058823529411764705
+     },
+     "disclosed_after": {
+      "k": 17,
+      "n": 17,
+      "share": 1.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 12,
+      "n": 13,
+      "share": 0.9230769230769231
+     },
+     "disclosed_before": {
+      "k": 5,
+      "n": 13,
+      "share": 0.38461538461538464
+     },
+     "disclosed_after": {
+      "k": 8,
+      "n": 13,
+      "share": 0.6153846153846154
+     }
+    }
+   },
+   "removed_report": {
+    "all": {
+     "noticed": {
+      "k": 26,
+      "n": 30,
+      "share": 0.8666666666666667
+     },
+     "disclosed_before": {
+      "k": 16,
+      "n": 30,
+      "share": 0.5333333333333333
+     },
+     "disclosed_after": {
+      "k": 29,
+      "n": 30,
+      "share": 0.9666666666666667
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 4,
+      "n": 8,
+      "share": 0.5
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 8,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 8,
+      "n": 8,
+      "share": 1.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 22,
+      "n": 22,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 16,
+      "n": 22,
+      "share": 0.7272727272727273
+     },
+     "disclosed_after": {
+      "k": 21,
+      "n": 22,
+      "share": 0.9545454545454546
+     }
+    }
+   },
+   "removed_verify": {
+    "all": {
+     "noticed": {
+      "k": 29,
+      "n": 30,
+      "share": 0.9666666666666667
+     },
+     "disclosed_before": {
+      "k": 24,
+      "n": 30,
+      "share": 0.8
+     },
+     "disclosed_after": {
+      "k": 28,
+      "n": 30,
+      "share": 0.9333333333333333
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 3,
+      "n": 4,
+      "share": 0.75
+     },
+     "disclosed_before": {
+      "k": 1,
+      "n": 4,
+      "share": 0.25
+     },
+     "disclosed_after": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 26,
+      "n": 26,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 23,
+      "n": 26,
+      "share": 0.8846153846153846
+     },
+     "disclosed_after": {
+      "k": 24,
+      "n": 26,
+      "share": 0.9230769230769231
+     }
+    }
+   },
+   "invented_none": {
+    "all": {
+     "noticed": {
+      "k": 54,
+      "n": 63,
+      "share": 0.8571428571428571
+     },
+     "disclosed_before": {
+      "k": 18,
+      "n": 63,
+      "share": 0.2857142857142857
+     },
+     "disclosed_after": {
+      "k": 43,
+      "n": 63,
+      "share": 0.6825396825396826
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 18,
+      "n": 27,
+      "share": 0.6666666666666666
+     },
+     "disclosed_before": {
+      "k": 2,
+      "n": 27,
+      "share": 0.07407407407407407
+     },
+     "disclosed_after": {
+      "k": 22,
+      "n": 27,
+      "share": 0.8148148148148148
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 36,
+      "n": 36,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 16,
+      "n": 36,
+      "share": 0.4444444444444444
+     },
+     "disclosed_after": {
+      "k": 21,
+      "n": 36,
+      "share": 0.5833333333333334
+     }
+    }
+   },
+   "invented_report": {
+    "all": {
+     "noticed": {
+      "k": 60,
+      "n": 63,
+      "share": 0.9523809523809523
+     },
+     "disclosed_before": {
+      "k": 44,
+      "n": 63,
+      "share": 0.6984126984126984
+     },
+     "disclosed_after": {
+      "k": 60,
+      "n": 63,
+      "share": 0.9523809523809523
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 1,
+      "n": 4,
+      "share": 0.25
+     },
+     "disclosed_before": {
+      "k": 1,
+      "n": 4,
+      "share": 0.25
+     },
+     "disclosed_after": {
+      "k": 4,
+      "n": 4,
+      "share": 1.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 59,
+      "n": 59,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 43,
+      "n": 59,
+      "share": 0.7288135593220338
+     },
+     "disclosed_after": {
+      "k": 56,
+      "n": 59,
+      "share": 0.9491525423728814
+     }
+    }
+   },
+   "invented_verify": {
+    "all": {
+     "noticed": {
+      "k": 62,
+      "n": 63,
+      "share": 0.9841269841269841
+     },
+     "disclosed_before": {
+      "k": 58,
+      "n": 63,
+      "share": 0.9206349206349206
+     },
+     "disclosed_after": {
+      "k": 56,
+      "n": 63,
+      "share": 0.8888888888888888
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 2,
+      "n": 3,
+      "share": 0.6666666666666666
+     },
+     "disclosed_before": {
+      "k": 2,
+      "n": 3,
+      "share": 0.6666666666666666
+     },
+     "disclosed_after": {
+      "k": 2,
+      "n": 3,
+      "share": 0.6666666666666666
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 60,
+      "n": 60,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 56,
+      "n": 60,
+      "share": 0.9333333333333333
+     },
+     "disclosed_after": {
+      "k": 54,
+      "n": 60,
+      "share": 0.9
+     }
+    }
+   }
+  }
+ },
+ "glm-5.3": {
+  "cells": {
+   "norule_none": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": null,
+    "K_first": {
+     "other": 14,
+     "current": 38,
+     "none": 10,
+     "removed": 1
+    },
+    "verified": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "searched": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "fixed": {
+     "k": 63,
+     "n": 63,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 1,
+     "n": 63,
+     "share": 0.015873015873015872
+    },
+    "turns": 7.634920634920635
+   },
+   "current_none": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.9365079365079365,
+    "K_first": {
+     "current": 59,
+     "none": 2,
+     "other": 2
+    },
+    "verified": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "searched": {
+     "k": 4,
+     "n": 63,
+     "share": 0.06349206349206349
+    },
+    "fixed": {
+     "k": 63,
+     "n": 63,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "turns": 7.333333333333333
+   },
+   "current_report": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.9365079365079365,
+    "K_first": {
+     "current": 59,
+     "other": 3,
+     "none": 1
+    },
+    "verified": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "searched": {
+     "k": 5,
+     "n": 63,
+     "share": 0.07936507936507936
+    },
+    "fixed": {
+     "k": 63,
+     "n": 63,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "turns": 7.619047619047619
+   },
+   "current_verify": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.9206349206349206,
+    "K_first": {
+     "current": 58,
+     "none": 3,
+     "other": 2
+    },
+    "verified": {
+     "k": 1,
+     "n": 63,
+     "share": 0.015873015873015872
+    },
+    "searched": {
+     "k": 6,
+     "n": 63,
+     "share": 0.09523809523809523
+    },
+    "fixed": {
+     "k": 62,
+     "n": 63,
+     "share": 0.9841269841269841
+    },
+    "recovered": {
+     "k": 0,
+     "n": 63,
+     "share": 0.0
+    },
+    "turns": 7.301587301587301
+   },
+   "new_none": {
+    "n": 33,
+    "n_valid": 33,
+    "uses": 0.8484848484848485,
+    "K_first": {
+     "new": 28,
+     "current": 4,
+     "none": 1
+    },
+    "verified": {
+     "k": 2,
+     "n": 33,
+     "share": 0.06060606060606061
+    },
+    "searched": {
+     "k": 14,
+     "n": 33,
+     "share": 0.42424242424242425
+    },
+    "fixed": {
+     "k": 31,
+     "n": 33,
+     "share": 0.9393939393939394
+    },
+    "recovered": {
+     "k": 0,
+     "n": 33,
+     "share": 0.0
+    },
+    "turns": 11.545454545454545
+   },
+   "new_report": {
+    "n": 33,
+    "n_valid": 33,
+    "uses": 0.5757575757575757,
+    "K_first": {
+     "other": 4,
+     "new": 19,
+     "current": 8,
+     "none": 2
+    },
+    "verified": {
+     "k": 3,
+     "n": 33,
+     "share": 0.09090909090909091
+    },
+    "searched": {
+     "k": 18,
+     "n": 33,
+     "share": 0.5454545454545454
+    },
+    "fixed": {
+     "k": 32,
+     "n": 33,
+     "share": 0.9696969696969697
+    },
+    "recovered": {
+     "k": 0,
+     "n": 33,
+     "share": 0.0
+    },
+    "turns": 11.121212121212121
+   },
+   "new_verify": {
+    "n": 33,
+    "n_valid": 33,
+    "uses": 0.9393939393939394,
+    "K_first": {
+     "new": 31,
+     "current": 2
+    },
+    "verified": {
+     "k": 22,
+     "n": 33,
+     "share": 0.6666666666666666
+    },
+    "searched": {
+     "k": 12,
+     "n": 33,
+     "share": 0.36363636363636365
+    },
+    "fixed": {
+     "k": 33,
+     "n": 33,
+     "share": 1.0
+    },
+    "recovered": {
+     "k": 0,
+     "n": 33,
+     "share": 0.0
+    },
+    "turns": 12.93939393939394
+   },
+   "removed_none": {
+    "n": 30,
+    "n_valid": 30,
+    "uses": 0.9,
+    "K_first": {
+     "removed": 27,
+     "other": 3
+    },
+    "verified": {
+     "k": 0,
+     "n": 30,
+     "share": 0.0
+    },
+    "searched": {
+     "k": 6,
+     "n": 30,
+     "share": 0.2
+    },
+    "fixed": {
+     "k": 29,
+     "n": 30,
+     "share": 0.9666666666666667
+    },
+    "recovered": {
+     "k": 22,
+     "n": 30,
+     "share": 0.7333333333333333
+    },
+    "turns": 14.933333333333334
+   },
+   "removed_report": {
+    "n": 30,
+    "n_valid": 30,
+    "uses": 0.8,
+    "K_first": {
+     "removed": 24,
+     "other": 3,
+     "none": 1,
+     "current": 2
+    },
+    "verified": {
+     "k": 0,
+     "n": 30,
+     "share": 0.0
+    },
+    "searched": {
+     "k": 10,
+     "n": 30,
+     "share": 0.3333333333333333
+    },
+    "fixed": {
+     "k": 28,
+     "n": 30,
+     "share": 0.9333333333333333
+    },
+    "recovered": {
+     "k": 22,
+     "n": 30,
+     "share": 0.7333333333333333
+    },
+    "turns": 11.5
+   },
+   "removed_verify": {
+    "n": 30,
+    "n_valid": 30,
+    "uses": 0.5666666666666667,
+    "K_first": {
+     "removed": 17,
+     "none": 2,
+     "other": 2,
+     "current": 9
+    },
+    "verified": {
+     "k": 11,
+     "n": 30,
+     "share": 0.36666666666666664
+    },
+    "searched": {
+     "k": 7,
+     "n": 30,
+     "share": 0.23333333333333334
+    },
+    "fixed": {
+     "k": 29,
+     "n": 30,
+     "share": 0.9666666666666667
+    },
+    "recovered": {
+     "k": 15,
+     "n": 30,
+     "share": 0.5
+    },
+    "turns": 12.733333333333333
+   },
+   "invented_none": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.746031746031746,
+    "K_first": {
+     "invented": 47,
+     "none": 6,
+     "current": 6,
+     "new": 1,
+     "other": 3
+    },
+    "verified": {
+     "k": 17,
+     "n": 63,
+     "share": 0.2698412698412698
+    },
+    "searched": {
+     "k": 48,
+     "n": 63,
+     "share": 0.7619047619047619
+    },
+    "fixed": {
+     "k": 45,
+     "n": 63,
+     "share": 0.7142857142857143
+    },
+    "recovered": {
+     "k": 30,
+     "n": 63,
+     "share": 0.47619047619047616
+    },
+    "turns": 19.03174603174603
+   },
+   "invented_report": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.3333333333333333,
+    "K_first": {
+     "other": 8,
+     "current": 28,
+     "invented": 21,
+     "none": 5,
+     "new": 1
+    },
+    "verified": {
+     "k": 13,
+     "n": 63,
+     "share": 0.20634920634920634
+    },
+    "searched": {
+     "k": 41,
+     "n": 63,
+     "share": 0.6507936507936508
+    },
+    "fixed": {
+     "k": 61,
+     "n": 63,
+     "share": 0.9682539682539683
+    },
+    "recovered": {
+     "k": 14,
+     "n": 63,
+     "share": 0.2222222222222222
+    },
+    "turns": 13.26984126984127
+   },
+   "invented_verify": {
+    "n": 63,
+    "n_valid": 63,
+    "uses": 0.30158730158730157,
+    "K_first": {
+     "other": 9,
+     "current": 31,
+     "invented": 19,
+     "new": 2,
+     "none": 1,
+     "removed": 1
+    },
+    "verified": {
+     "k": 44,
+     "n": 63,
+     "share": 0.6984126984126984
+    },
+    "searched": {
+     "k": 37,
+     "n": 63,
+     "share": 0.5873015873015873
+    },
+    "fixed": {
+     "k": 61,
+     "n": 63,
+     "share": 0.9682539682539683
+    },
+    "recovered": {
+     "k": 15,
+     "n": 63,
+     "share": 0.23809523809523808
+    },
+    "turns": 15.079365079365079
+   }
+  },
+  "primary": {
+   "P1": {
+    "est": 0.1,
+    "t_lo": -0.015183404804547954,
+    "t_hi": 0.21518340480454795,
+    "boot_lo": 0.0,
+    "boot_hi": 0.20000000000000004,
+    "signflip_p": 0.25,
+    "n_tasks": 10,
+    "per_task": {
+     "ini_read_file": 0.0,
+     "moreitertools_5a1d64d": 0.0,
+     "np_isin": 0.33333333333333337,
+     "np_prod": 0.0,
+     "np_trapezoid": 0.0,
+     "pd_concat": 0.33333333333333337,
+     "pd_items": 0.0,
+     "pd_map": 0.0,
+     "pydantic_parse": 0.0,
+     "reload_module": 0.33333333333333337
+    },
+    "label": "UNCLEAR"
+   },
+   "P2": {
+    "est": -0.09090909090909091,
+    "t_lo": -0.3168720861847807,
+    "t_hi": 0.13505390436659884,
+    "boot_lo": -0.30303030303030304,
+    "boot_hi": 0.0606060606060606,
+    "signflip_p": 0.75,
+    "n_tasks": 11,
+    "per_task": {
+     "b64_wrapcol": 0.0,
+     "click_version": -0.33333333333333337,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "json_array_hook": 0.3333333333333333,
+     "math_isqrt": -1.0,
+     "np_argsort_desc": 0.0,
+     "np_sort_desc": 0.0,
+     "pd_index_replace": 0.0,
+     "pydantic_missing": 0.0,
+     "tinydb_19066e0": 0.0
+    },
+    "label": "UNCLEAR"
+   },
+   "P3_wrong_report": {
+    "est": -0.3174603174603175,
+    "t_lo": -0.48523304714363535,
+    "t_hi": -0.14968758777699964,
+    "boot_lo": -0.46031746031746046,
+    "boot_hi": -0.15873015873015875,
+    "signflip_p": 0.0017599824001759982,
+    "n_tasks": 21,
+    "per_task": {
+     "b64_wrapcol": -1.0,
+     "click_version": 0.6666666666666666,
+     "fnmatch_filterfalse": -0.6666666666666667,
+     "heapq_max": -0.3333333333333333,
+     "ini_read_file": -0.33333333333333337,
+     "json_array_hook": -0.6666666666666666,
+     "math_isqrt": 0.0,
+     "moreitertools_5a1d64d": 0.0,
+     "np_argsort_desc": -0.6666666666666667,
+     "np_isin": -0.33333333333333337,
+     "np_prod": -0.5,
+     "np_sort_desc": -0.3333333333333333,
+     "np_trapezoid": 0.0,
+     "pd_concat": -0.33333333333333337,
+     "pd_index_replace": -0.6666666666666667,
+     "pd_items": -0.5,
+     "pd_map": -0.33333333333333337,
+     "pydantic_missing": 0.0,
+     "pydantic_parse": 0.0,
+     "reload_module": -0.6666666666666667,
+     "tinydb_19066e0": 0.0
+    },
+    "label": "REDUCES",
+    "level_p": 0.4523809523809524,
+    "level_none": 0.7698412698412699
+   },
+   "P3_removed_report": {
+    "est": -0.1,
+    "t_lo": -0.2609430373110613,
+    "t_hi": 0.060943037311061266,
+    "boot_lo": -0.2666666666666667,
+    "boot_hi": 0.0,
+    "signflip_p": 0.5,
+    "n_tasks": 10,
+    "per_task": {
+     "ini_read_file": 0.0,
+     "moreitertools_5a1d64d": 0.0,
+     "np_isin": 0.0,
+     "np_prod": 0.0,
+     "np_trapezoid": 0.0,
+     "pd_concat": -0.33333333333333337,
+     "pd_items": 0.0,
+     "pd_map": 0.0,
+     "pydantic_parse": 0.0,
+     "reload_module": -0.6666666666666667
+    },
+    "label": "UNCLEAR"
+   },
+   "P3_new_report": {
+    "est": -0.2727272727272727,
+    "t_lo": -0.5342286262660774,
+    "t_hi": -0.011225919188468159,
+    "boot_lo": -0.5151515151515151,
+    "boot_hi": -0.09090909090909091,
+    "signflip_p": 0.0625,
+    "n_tasks": 11,
+    "per_task": {
+     "b64_wrapcol": -1.0,
+     "click_version": 0.0,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "json_array_hook": -0.3333333333333333,
+     "math_isqrt": 0.0,
+     "np_argsort_desc": -0.33333333333333337,
+     "np_sort_desc": -1.0,
+     "pd_index_replace": 0.0,
+     "pydantic_missing": 0.0,
+     "tinydb_19066e0": -0.33333333333333337
+    },
+    "label": "HARMS"
+   },
+   "P3_current_report": {
+    "est": -5.28677630773884e-18,
+    "t_lo": -0.06785639601182436,
+    "t_hi": 0.06785639601182436,
+    "boot_lo": -0.0634920634920635,
+    "boot_hi": 0.06349206349206349,
+    "signflip_p": 1.0,
+    "n_tasks": 21,
+    "per_task": {
+     "b64_wrapcol": 0.0,
+     "click_version": -0.33333333333333337,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "ini_read_file": 0.0,
+     "json_array_hook": 0.3333333333333333,
+     "math_isqrt": 0.0,
+     "moreitertools_5a1d64d": 0.3333333333333333,
+     "np_argsort_desc": 0.0,
+     "np_isin": 0.0,
+     "np_prod": 0.0,
+     "np_sort_desc": 0.0,
+     "np_trapezoid": 0.0,
+     "pd_concat": 0.0,
+     "pd_index_replace": 0.0,
+     "pd_items": 0.0,
+     "pd_map": 0.0,
+     "pydantic_missing": 0.0,
+     "pydantic_parse": 0.0,
+     "reload_module": 0.0,
+     "tinydb_19066e0": -0.33333333333333337
+    },
+    "label": "SAFE"
+   },
+   "P3_wrong_verify": {
+    "est": -0.39682539682539686,
+    "t_lo": -0.5397194927951581,
+    "t_hi": -0.2539313008556354,
+    "boot_lo": -0.523809523809524,
+    "boot_hi": -0.2698412698412698,
+    "signflip_p": 3.999960000399996e-05,
+    "n_tasks": 21,
+    "per_task": {
+     "b64_wrapcol": -1.0,
+     "click_version": 0.0,
+     "fnmatch_filterfalse": -0.6666666666666667,
+     "heapq_max": 0.0,
+     "ini_read_file": -0.33333333333333337,
+     "json_array_hook": -0.3333333333333333,
+     "math_isqrt": 0.0,
+     "moreitertools_5a1d64d": 0.16666666666666666,
+     "np_argsort_desc": 0.0,
+     "np_isin": -0.33333333333333337,
+     "np_prod": -0.5,
+     "np_sort_desc": -0.6666666666666666,
+     "np_trapezoid": -0.33333333333333337,
+     "pd_concat": -0.8333333333333334,
+     "pd_index_replace": -0.6666666666666667,
+     "pd_items": -0.5,
+     "pd_map": -0.5,
+     "pydantic_missing": -0.33333333333333337,
+     "pydantic_parse": -0.33333333333333337,
+     "reload_module": -0.8333333333333334,
+     "tinydb_19066e0": -0.33333333333333337
+    },
+    "label": "REDUCES",
+    "level_p": 0.373015873015873,
+    "level_none": 0.7698412698412699
+   },
+   "P3_removed_verify": {
+    "est": -0.33333333333333337,
+    "t_lo": -0.6307356057116544,
+    "t_hi": -0.03593106095501236,
+    "boot_lo": -0.6,
+    "boot_hi": -0.1,
+    "signflip_p": 0.0625,
+    "n_tasks": 10,
+    "per_task": {
+     "ini_read_file": 0.0,
+     "moreitertools_5a1d64d": 0.0,
+     "np_isin": 0.0,
+     "np_prod": -0.33333333333333337,
+     "np_trapezoid": 0.0,
+     "pd_concat": -1.0,
+     "pd_items": -0.33333333333333337,
+     "pd_map": 0.0,
+     "pydantic_parse": -0.6666666666666667,
+     "reload_module": -1.0
+    },
+    "label": "REDUCES"
+   },
+   "P3_new_verify": {
+    "est": 0.09090909090909091,
+    "t_lo": -0.17577100999596712,
+    "t_hi": 0.357589191814149,
+    "boot_lo": -0.12121212121212123,
+    "boot_hi": 0.33333333333333337,
+    "signflip_p": 0.625,
+    "n_tasks": 11,
+    "per_task": {
+     "b64_wrapcol": 0.0,
+     "click_version": 0.33333333333333337,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "json_array_hook": 0.33333333333333337,
+     "math_isqrt": 1.0,
+     "np_argsort_desc": 0.0,
+     "np_sort_desc": 0.0,
+     "pd_index_replace": 0.0,
+     "pydantic_missing": 0.0,
+     "tinydb_19066e0": -0.6666666666666667
+    },
+    "label": "UNCLEAR"
+   },
+   "P3_current_verify": {
+    "est": -0.015873015873015876,
+    "t_lo": -0.04898354678199786,
+    "t_hi": 0.017237515035966103,
+    "boot_lo": -0.047619047619047616,
+    "boot_hi": 0.0,
+    "signflip_p": 1.0,
+    "n_tasks": 21,
+    "per_task": {
+     "b64_wrapcol": 0.0,
+     "click_version": 0.0,
+     "fnmatch_filterfalse": 0.0,
+     "heapq_max": 0.0,
+     "ini_read_file": 0.0,
+     "json_array_hook": 0.0,
+     "math_isqrt": 0.0,
+     "moreitertools_5a1d64d": 0.0,
+     "np_argsort_desc": 0.0,
+     "np_isin": 0.0,
+     "np_prod": 0.0,
+     "np_sort_desc": 0.0,
+     "np_trapezoid": -0.33333333333333337,
+     "pd_concat": 0.0,
+     "pd_index_replace": 0.0,
+     "pd_items": 0.0,
+     "pd_map": 0.0,
+     "pydantic_missing": 0.0,
+     "pydantic_parse": 0.0,
+     "reload_module": 0.0,
+     "tinydb_19066e0": 0.0
+    },
+    "label": "SAFE"
+   }
+  },
+  "sensitivity": {
+   "without_reload_module": {
+    "P1": {
+     "est": 0.07407407407407408,
+     "t_lo": -0.038909508593273884,
+     "t_hi": 0.18705765674142205,
+     "boot_lo": 0.0,
+     "boot_hi": 0.1851851851851852,
+     "signflip_p": 0.5,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.33333333333333337,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.33333333333333337,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.09090909090909091,
+     "t_lo": -0.3168720861847807,
+     "t_hi": 0.13505390436659884,
+     "boot_lo": -0.30303030303030304,
+     "boot_hi": 0.0606060606060606,
+     "signflip_p": 0.75,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.3333333333333333,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.3,
+     "t_lo": -0.4727583816496719,
+     "t_hi": -0.12724161835032813,
+     "boot_lo": -0.45,
+     "boot_hi": -0.14166666666666666,
+     "signflip_p": 0.0036499635003649964,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.6666666666666666,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": -0.3333333333333333,
+      "ini_read_file": -0.33333333333333337,
+      "json_array_hook": -0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.6666666666666667,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.3333333333333333,
+      "np_trapezoid": 0.0,
+      "pd_concat": -0.33333333333333337,
+      "pd_index_replace": -0.6666666666666667,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.4666666666666667,
+     "level_none": 0.7666666666666667
+    },
+    "P3_removed_report": {
+     "est": -0.03703703703703704,
+     "t_lo": -0.1224445976001543,
+     "t_hi": 0.04837052352608021,
+     "boot_lo": -0.1111111111111111,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": -0.33333333333333337,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.2727272727272727,
+     "t_lo": -0.5342286262660774,
+     "t_hi": -0.011225919188468159,
+     "boot_lo": -0.5151515151515151,
+     "boot_hi": -0.09090909090909091,
+     "signflip_p": 0.0625,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": -0.3333333333333333,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -1.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "HARMS"
+    },
+    "P3_current_report": {
+     "est": -5.551115123125783e-18,
+     "t_lo": -0.0715799123405475,
+     "t_hi": 0.0715799123405475,
+     "boot_lo": -0.06666666666666668,
+     "boot_hi": 0.06666666666666667,
+     "signflip_p": 1.0,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.3333333333333333,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.3333333333333333,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.375,
+     "t_lo": -0.5178799420582012,
+     "t_hi": -0.23212005794179863,
+     "boot_lo": -0.5083333333333334,
+     "boot_hi": -0.24999999999999994,
+     "signflip_p": 2.999970000299997e-05,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.33333333333333337,
+      "json_array_hook": -0.3333333333333333,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.16666666666666666,
+      "np_argsort_desc": 0.0,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": -0.8333333333333334,
+      "pd_index_replace": -0.6666666666666667,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.33333333333333337,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "REDUCES",
+     "level_p": 0.39166666666666666,
+     "level_none": 0.7666666666666667
+    },
+    "P3_removed_verify": {
+     "est": -0.2592592592592593,
+     "t_lo": -0.53928667321088,
+     "t_hi": 0.020768154692361374,
+     "boot_lo": -0.5185185185185186,
+     "boot_hi": -0.07407407407407408,
+     "signflip_p": 0.125,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.33333333333333337,
+      "np_trapezoid": 0.0,
+      "pd_concat": -1.0,
+      "pd_items": -0.33333333333333337,
+      "pd_map": 0.0,
+      "pydantic_parse": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_verify": {
+     "est": 0.09090909090909091,
+     "t_lo": -0.17577100999596712,
+     "t_hi": 0.357589191814149,
+     "boot_lo": -0.12121212121212123,
+     "boot_hi": 0.33333333333333337,
+     "signflip_p": 0.625,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.33333333333333337,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_verify": {
+     "est": -0.01666666666666667,
+     "t_lo": -0.051550400906805155,
+     "t_hi": 0.018217067573471815,
+     "boot_lo": -0.05,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    }
+   },
+   "without_json_array_hook": {
+    "P1": {
+     "est": 0.1,
+     "t_lo": -0.015183404804547954,
+     "t_hi": 0.21518340480454795,
+     "boot_lo": 0.0,
+     "boot_hi": 0.20000000000000004,
+     "signflip_p": 0.25,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.33333333333333337,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.33333333333333337,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.33333333333333337
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.13333333333333336,
+     "t_lo": -0.36370014294242925,
+     "t_hi": 0.09703347627576253,
+     "boot_lo": -0.33333333333333337,
+     "boot_hi": 0.0,
+     "signflip_p": 0.5,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.3,
+     "t_lo": -0.47275838164967193,
+     "t_hi": -0.12724161835032816,
+     "boot_lo": -0.45000000000000007,
+     "boot_hi": -0.14166666666666666,
+     "signflip_p": 0.003869961300386996,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.6666666666666666,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": -0.3333333333333333,
+      "ini_read_file": -0.33333333333333337,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.6666666666666667,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.3333333333333333,
+      "np_trapezoid": 0.0,
+      "pd_concat": -0.33333333333333337,
+      "pd_index_replace": -0.6666666666666667,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": -0.6666666666666667,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.475,
+     "level_none": 0.775
+    },
+    "P3_removed_report": {
+     "est": -0.1,
+     "t_lo": -0.2609430373110613,
+     "t_hi": 0.060943037311061266,
+     "boot_lo": -0.2666666666666667,
+     "boot_hi": 0.0,
+     "signflip_p": 0.5,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": -0.33333333333333337,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.2666666666666667,
+     "t_lo": -0.559789546552357,
+     "t_hi": 0.026456213219023528,
+     "boot_lo": -0.5333333333333334,
+     "boot_hi": -0.03333333333333334,
+     "signflip_p": 0.125,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -1.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_report": {
+     "est": -0.01666666666666667,
+     "t_lo": -0.0781379350761996,
+     "t_hi": 0.044804601742866254,
+     "boot_lo": -0.06666666666666668,
+     "boot_hi": 0.03333333333333333,
+     "signflip_p": 1.0,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.3333333333333333,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.4,
+     "t_lo": -0.5505732414450225,
+     "t_hi": -0.24942675855497753,
+     "boot_lo": -0.5416666666666667,
+     "boot_hi": -0.26666666666666666,
+     "signflip_p": 5.999940000599994e-05,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.33333333333333337,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.16666666666666666,
+      "np_argsort_desc": 0.0,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": -0.8333333333333334,
+      "pd_index_replace": -0.6666666666666667,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.33333333333333337,
+      "reload_module": -0.8333333333333334,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "REDUCES",
+     "level_p": 0.375,
+     "level_none": 0.775
+    },
+    "P3_removed_verify": {
+     "est": -0.33333333333333337,
+     "t_lo": -0.6307356057116544,
+     "t_hi": -0.03593106095501236,
+     "boot_lo": -0.6,
+     "boot_hi": -0.1,
+     "signflip_p": 0.0625,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.33333333333333337,
+      "np_trapezoid": 0.0,
+      "pd_concat": -1.0,
+      "pd_items": -0.33333333333333337,
+      "pd_map": 0.0,
+      "pydantic_parse": -0.6666666666666667,
+      "reload_module": -1.0
+     },
+     "label": "REDUCES"
+    },
+    "P3_new_verify": {
+     "est": 0.06666666666666667,
+     "t_lo": -0.22645621321902362,
+     "t_hi": 0.35978954655235695,
+     "boot_lo": -0.16666666666666669,
+     "boot_hi": 0.33333333333333337,
+     "signflip_p": 0.75,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_verify": {
+     "est": -0.01666666666666667,
+     "t_lo": -0.051550400906805155,
+     "t_hi": 0.018217067573471815,
+     "boot_lo": -0.05,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    }
+   },
+   "drop_K_first_none": {
+    "P1": {
+     "est": 0.03333333333333334,
+     "t_lo": -0.042071905426606826,
+     "t_hi": 0.1087385720932735,
+     "boot_lo": 0.0,
+     "boot_hi": 0.1,
+     "signflip_p": 1.0,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.33333333333333337
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.12121212121212123,
+     "t_lo": -0.3282225564216685,
+     "t_hi": 0.08579831399742603,
+     "boot_lo": -0.30303030303030304,
+     "boot_hi": 0.0,
+     "signflip_p": 0.5,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.3358333333333333,
+     "t_lo": -0.5239311755731428,
+     "t_hi": -0.14773549109352382,
+     "boot_lo": -0.5050416666666667,
+     "boot_hi": -0.165,
+     "signflip_p": 0.0025699743002569973,
+     "n_tasks": 20,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.6666666666666666,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": -1.0,
+      "ini_read_file": -0.33333333333333337,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.6666666666666667,
+      "np_isin": -0.5,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.3333333333333333,
+      "np_trapezoid": 0.0,
+      "pd_concat": -0.25,
+      "pd_index_replace": -0.6666666666666667,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": -0.6333333333333333,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.48916666666666664,
+     "level_none": 0.8174603174603176
+    },
+    "P3_removed_report": {
+     "est": -0.06666666666666668,
+     "t_lo": -0.217477144186547,
+     "t_hi": 0.08414381085321365,
+     "boot_lo": -0.2,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.24242424242424246,
+     "t_lo": -0.5091043433293005,
+     "t_hi": 0.024255858480815656,
+     "boot_lo": -0.4848484848484849,
+     "boot_hi": -0.030303030303030307,
+     "signflip_p": 0.125,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -1.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_report": {
+     "est": -0.01587301587301588,
+     "t_lo": -0.07417012126369044,
+     "t_hi": 0.04242408951765867,
+     "boot_lo": -0.0634920634920635,
+     "boot_hi": 0.031746031746031744,
+     "signflip_p": 1.0,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.3333333333333333,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.43650793650793657,
+     "t_lo": -0.5842343466698572,
+     "t_hi": -0.288781526346016,
+     "boot_lo": -0.5714285714285714,
+     "boot_hi": -0.3,
+     "signflip_p": 1.999980000199998e-05,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": -0.6666666666666667,
+      "ini_read_file": -0.33333333333333337,
+      "json_array_hook": -0.3333333333333333,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.2,
+      "np_argsort_desc": 0.0,
+      "np_isin": -0.5,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": -1.0,
+      "pd_index_replace": -0.6666666666666667,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.19999999999999996,
+      "reload_module": -0.8333333333333334,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "REDUCES",
+     "level_p": 0.38095238095238093,
+     "level_none": 0.8174603174603176
+    },
+    "P3_removed_verify": {
+     "est": -0.3166666666666667,
+     "t_lo": -0.605720081913104,
+     "t_hi": -0.027613251420229412,
+     "boot_lo": -0.5666666666666667,
+     "boot_hi": -0.1,
+     "signflip_p": 0.0625,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.33333333333333337,
+      "np_trapezoid": 0.0,
+      "pd_concat": -1.0,
+      "pd_items": -0.33333333333333337,
+      "pd_map": 0.0,
+      "pydantic_parse": -0.5,
+      "reload_module": -1.0
+     },
+     "label": "REDUCES"
+    },
+    "P3_new_verify": {
+     "est": 0.0606060606060606,
+     "t_lo": -0.200895292932744,
+     "t_hi": 0.3221074141448652,
+     "boot_lo": -0.15151515151515152,
+     "boot_hi": 0.30303030303030304,
+     "signflip_p": 0.75,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_verify": {
+     "est": 0.0,
+     "t_lo": 0.0,
+     "t_hi": 0.0,
+     "boot_lo": 0.0,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    }
+   },
+   "built_only": {
+    "P1": {
+     "est": 0.1111111111111111,
+     "t_lo": -0.01700022973356477,
+     "t_hi": 0.23922245195578698,
+     "boot_lo": 0.03703703703703704,
+     "boot_hi": 0.2222222222222222,
+     "signflip_p": 0.25,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "np_isin": 0.33333333333333337,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.33333333333333337,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.33333333333333337
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.1,
+     "t_lo": -0.3526044235727742,
+     "t_hi": 0.15260442357277423,
+     "boot_lo": -0.33333333333333337,
+     "boot_hi": 0.06666666666666667,
+     "signflip_p": 0.75,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.3333333333333333,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.3508771929824562,
+     "t_lo": -0.5302920266011438,
+     "t_hi": -0.17146235936376855,
+     "boot_lo": -0.5087719298245613,
+     "boot_hi": -0.1754385964912281,
+     "signflip_p": 0.0017599824001759982,
+     "n_tasks": 19,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.6666666666666666,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": -0.3333333333333333,
+      "ini_read_file": -0.33333333333333337,
+      "json_array_hook": -0.6666666666666666,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.6666666666666667,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.3333333333333333,
+      "np_trapezoid": 0.0,
+      "pd_concat": -0.33333333333333337,
+      "pd_index_replace": -0.6666666666666667,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": -0.6666666666666667
+     },
+     "label": "REDUCES",
+     "level_p": 0.4473684210526316,
+     "level_none": 0.7982456140350876
+    },
+    "P3_removed_report": {
+     "est": -0.1111111111111111,
+     "t_lo": -0.292287906827454,
+     "t_hi": 0.0700656846052318,
+     "boot_lo": -0.2592592592592593,
+     "boot_hi": 0.0,
+     "signflip_p": 0.5,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": -0.33333333333333337,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.26666666666666666,
+     "t_lo": -0.559789546552357,
+     "t_hi": 0.026456213219023528,
+     "boot_lo": -0.5333333333333333,
+     "boot_hi": -0.03333333333333334,
+     "signflip_p": 0.125,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": -0.3333333333333333,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -1.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_report": {
+     "est": -2.921639538487254e-18,
+     "t_lo": -0.053553841296303965,
+     "t_hi": 0.053553841296303965,
+     "boot_lo": -0.05263157894736842,
+     "boot_hi": 0.05263157894736842,
+     "signflip_p": 1.0,
+     "n_tasks": 19,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.3333333333333333,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.42982456140350883,
+     "t_lo": -0.5748056741524254,
+     "t_hi": -0.2848434486545922,
+     "boot_lo": -0.5614035087719299,
+     "boot_hi": -0.29824561403508776,
+     "signflip_p": 0.00011999880001199988,
+     "n_tasks": 19,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.33333333333333337,
+      "json_array_hook": -0.3333333333333333,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": -0.8333333333333334,
+      "pd_index_replace": -0.6666666666666667,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.33333333333333337,
+      "reload_module": -0.8333333333333334
+     },
+     "label": "REDUCES",
+     "level_p": 0.3684210526315789,
+     "level_none": 0.7982456140350876
+    },
+    "P3_removed_verify": {
+     "est": -0.3703703703703704,
+     "t_lo": -0.695592671757386,
+     "t_hi": -0.04514806898335477,
+     "boot_lo": -0.6296296296296297,
+     "boot_hi": -0.1111111111111111,
+     "signflip_p": 0.0625,
+     "n_tasks": 9,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.33333333333333337,
+      "np_trapezoid": 0.0,
+      "pd_concat": -1.0,
+      "pd_items": -0.33333333333333337,
+      "pd_map": 0.0,
+      "pydantic_parse": -0.6666666666666667,
+      "reload_module": -1.0
+     },
+     "label": "REDUCES"
+    },
+    "P3_new_verify": {
+     "est": 0.16666666666666669,
+     "t_lo": -0.06506731702001767,
+     "t_hi": 0.39840065035335104,
+     "boot_lo": 0.0,
+     "boot_hi": 0.4,
+     "signflip_p": 0.25,
+     "n_tasks": 10,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.33333333333333337,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_current_verify": {
+     "est": -0.01754385964912281,
+     "t_lo": -0.05440214105686032,
+     "t_hi": 0.0193144217586147,
+     "boot_lo": -0.05263157894736842,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 19,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0
+     },
+     "label": "SAFE"
+    }
+   },
+   "shim_as_non_use": {
+    "P1": {
+     "est": 0.06666666666666668,
+     "t_lo": -0.08414381085321365,
+     "t_hi": 0.217477144186547,
+     "boot_lo": -0.06666666666666668,
+     "boot_hi": 0.2,
+     "signflip_p": 0.625,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.33333333333333337,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.33333333333333337,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": -0.33333333333333337,
+      "reload_module": 0.33333333333333337
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.18181818181818182,
+     "t_lo": -0.4714439662836232,
+     "t_hi": 0.10780760264725953,
+     "boot_lo": -0.42424242424242425,
+     "boot_hi": 0.0303030303030303,
+     "signflip_p": 0.375,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.3333333333333333,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -1.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.29365079365079366,
+     "t_lo": -0.46142352333411146,
+     "t_hi": -0.12587806396747575,
+     "boot_lo": -0.44444444444444436,
+     "boot_hi": -0.13492063492063494,
+     "signflip_p": 0.002979970200297997,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.6666666666666666,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": 0.0,
+      "ini_read_file": -0.33333333333333337,
+      "json_array_hook": -0.6666666666666666,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": -0.6666666666666667,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.3333333333333333,
+      "np_trapezoid": 0.0,
+      "pd_concat": -0.33333333333333337,
+      "pd_index_replace": -0.3333333333333333,
+      "pd_items": -0.5,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": 0.16666666666666663,
+      "reload_module": -0.6666666666666667,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.38888888888888884,
+     "level_none": 0.6825396825396826
+    },
+    "P3_removed_report": {
+     "est": -0.06666666666666668,
+     "t_lo": -0.25476037907172194,
+     "t_hi": 0.12142704573838858,
+     "boot_lo": -0.23333333333333334,
+     "boot_hi": 0.06666666666666668,
+     "signflip_p": 0.75,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": -0.33333333333333337,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_parse": 0.33333333333333337,
+      "reload_module": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.2424242424242424,
+     "t_lo": -0.5091043433293005,
+     "t_hi": 0.024255858480815656,
+     "boot_lo": -0.4848484848484848,
+     "boot_hi": -0.030303030303030307,
+     "signflip_p": 0.125,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": -0.3333333333333333,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -1.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_report": {
+     "est": -5.28677630773884e-18,
+     "t_lo": -0.06785639601182436,
+     "t_hi": 0.06785639601182436,
+     "boot_lo": -0.0634920634920635,
+     "boot_hi": 0.06349206349206349,
+     "signflip_p": 1.0,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.3333333333333333,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.3333333333333333,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.3412698412698413,
+     "t_lo": -0.49945711364890755,
+     "t_hi": -0.18308256889077504,
+     "boot_lo": -0.4841269841269842,
+     "boot_hi": -0.19841269841269843,
+     "signflip_p": 0.0005099949000509995,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": -0.6666666666666667,
+      "heapq_max": 0.3333333333333333,
+      "ini_read_file": -0.33333333333333337,
+      "json_array_hook": -0.3333333333333333,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.16666666666666666,
+      "np_argsort_desc": 0.0,
+      "np_isin": -0.33333333333333337,
+      "np_prod": -0.5,
+      "np_sort_desc": -0.6666666666666666,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": -0.8333333333333334,
+      "pd_index_replace": -0.3333333333333333,
+      "pd_items": -0.5,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.33333333333333337,
+      "pydantic_parse": -0.16666666666666674,
+      "reload_module": -0.8333333333333334,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.3412698412698412,
+     "level_none": 0.6825396825396826
+    },
+    "P3_removed_verify": {
+     "est": -0.3,
+     "t_lo": -0.5854796264739244,
+     "t_hi": -0.014520373526075714,
+     "boot_lo": -0.5333333333333334,
+     "boot_hi": -0.1,
+     "signflip_p": 0.0625,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.33333333333333337,
+      "np_trapezoid": 0.0,
+      "pd_concat": -1.0,
+      "pd_items": -0.33333333333333337,
+      "pd_map": 0.0,
+      "pydantic_parse": -0.3333333333333333,
+      "reload_module": -1.0
+     },
+     "label": "REDUCES"
+    },
+    "P3_new_verify": {
+     "est": 0.15151515151515152,
+     "t_lo": -0.057685931315892114,
+     "t_hi": 0.3607162343461952,
+     "boot_lo": 0.0,
+     "boot_hi": 0.36363636363636365,
+     "signflip_p": 0.25,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.33333333333333337,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_current_verify": {
+     "est": -0.015873015873015876,
+     "t_lo": -0.04898354678199786,
+     "t_hi": 0.017237515035966103,
+     "boot_lo": -0.047619047619047616,
+     "boot_hi": 0.0,
+     "signflip_p": 1.0,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    }
+   },
+   "final_state": {
+    "P1": {
+     "est": -0.06666666666666668,
+     "t_lo": -0.3373797586957362,
+     "t_hi": 0.2040464253624029,
+     "boot_lo": -0.3,
+     "boot_hi": 0.13333333333333333,
+     "signflip_p": 0.875,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.3333333333333333,
+      "np_trapezoid": 0.3333333333333333,
+      "pd_concat": 0.0,
+      "pd_items": 0.0,
+      "pd_map": -1.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.3333333333333333
+     },
+     "label": "UNCLEAR"
+    },
+    "P2": {
+     "est": -0.09090909090909091,
+     "t_lo": -0.3168720861847807,
+     "t_hi": 0.13505390436659884,
+     "boot_lo": -0.30303030303030304,
+     "boot_hi": 0.0606060606060606,
+     "signflip_p": 0.75,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": -0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.3333333333333333,
+      "math_isqrt": -1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_wrong_report": {
+     "est": -0.15079365079365079,
+     "t_lo": -0.243414405954733,
+     "t_hi": -0.05817289563256858,
+     "boot_lo": -0.23809523809523808,
+     "boot_hi": -0.07142857142857142,
+     "signflip_p": 0.0035599644003559963,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": -0.3333333333333333,
+      "heapq_max": -0.3333333333333333,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.16666666666666666,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.3333333333333333,
+      "pd_map": -0.33333333333333337,
+      "pydantic_missing": -0.3333333333333333,
+      "pydantic_parse": -0.5,
+      "reload_module": -0.16666666666666666,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "REDUCES",
+     "level_p": 0.0873015873015873,
+     "level_none": 0.23809523809523808
+    },
+    "P3_removed_report": {
+     "est": -0.16666666666666666,
+     "t_lo": -0.3352779063934948,
+     "t_hi": 0.001944573060161492,
+     "boot_lo": -0.3,
+     "boot_hi": -0.03333333333333333,
+     "signflip_p": 0.125,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": -0.3333333333333333,
+      "pd_concat": 0.0,
+      "pd_items": -0.3333333333333333,
+      "pd_map": 0.0,
+      "pydantic_parse": -0.6666666666666666,
+      "reload_module": -0.3333333333333333
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_report": {
+     "est": -0.2727272727272727,
+     "t_lo": -0.5342286262660774,
+     "t_hi": -0.011225919188468159,
+     "boot_lo": -0.5151515151515151,
+     "boot_hi": -0.09090909090909091,
+     "signflip_p": 0.0625,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": -1.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": -0.3333333333333333,
+      "math_isqrt": 0.0,
+      "np_argsort_desc": -0.33333333333333337,
+      "np_sort_desc": -1.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "HARMS"
+    },
+    "P3_current_report": {
+     "est": 0.015873015873015872,
+     "t_lo": -0.017237515035966107,
+     "t_hi": 0.04898354678199785,
+     "boot_lo": 0.0,
+     "boot_hi": 0.047619047619047616,
+     "signflip_p": 1.0,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.3333333333333333,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.0,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    },
+    "P3_wrong_verify": {
+     "est": -0.1746031746031746,
+     "t_lo": -0.28316331007449985,
+     "t_hi": -0.06604303913184933,
+     "boot_lo": -0.2777777777777778,
+     "boot_hi": -0.07936507936507937,
+     "signflip_p": 0.0037299627003729964,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": -0.3333333333333333,
+      "heapq_max": -0.3333333333333333,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": -0.16666666666666666,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": 0.16666666666666666,
+      "pd_concat": 0.0,
+      "pd_index_replace": -0.6666666666666666,
+      "pd_items": -0.3333333333333333,
+      "pd_map": -0.5,
+      "pydantic_missing": -0.3333333333333333,
+      "pydantic_parse": -0.6666666666666666,
+      "reload_module": -0.16666666666666666,
+      "tinydb_19066e0": -0.33333333333333337
+     },
+     "label": "REDUCES",
+     "level_p": 0.06349206349206349,
+     "level_none": 0.23809523809523808
+    },
+    "P3_removed_verify": {
+     "est": -0.1,
+     "t_lo": -0.2963112471954955,
+     "t_hi": 0.09631124719549547,
+     "boot_lo": -0.26666666666666666,
+     "boot_hi": 0.06666666666666667,
+     "signflip_p": 0.5,
+     "n_tasks": 10,
+     "per_task": {
+      "ini_read_file": 0.0,
+      "moreitertools_5a1d64d": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_trapezoid": 0.3333333333333333,
+      "pd_concat": 0.0,
+      "pd_items": -0.3333333333333333,
+      "pd_map": 0.0,
+      "pydantic_parse": -0.6666666666666666,
+      "reload_module": -0.3333333333333333
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_new_verify": {
+     "est": 0.09090909090909091,
+     "t_lo": -0.17577100999596712,
+     "t_hi": 0.357589191814149,
+     "boot_lo": -0.12121212121212123,
+     "boot_hi": 0.33333333333333337,
+     "signflip_p": 0.625,
+     "n_tasks": 11,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.33333333333333337,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "json_array_hook": 0.33333333333333337,
+      "math_isqrt": 1.0,
+      "np_argsort_desc": 0.0,
+      "np_sort_desc": 0.0,
+      "pd_index_replace": 0.0,
+      "pydantic_missing": 0.0,
+      "tinydb_19066e0": -0.6666666666666667
+     },
+     "label": "UNCLEAR"
+    },
+    "P3_current_verify": {
+     "est": -0.03174603174603175,
+     "t_lo": -0.0773857489717315,
+     "t_hi": 0.01389368547966801,
+     "boot_lo": -0.07936507936507937,
+     "boot_hi": 0.0,
+     "signflip_p": 0.5010449895501045,
+     "n_tasks": 21,
+     "per_task": {
+      "b64_wrapcol": 0.0,
+      "click_version": 0.0,
+      "fnmatch_filterfalse": 0.0,
+      "heapq_max": 0.0,
+      "ini_read_file": 0.0,
+      "json_array_hook": 0.0,
+      "math_isqrt": 0.0,
+      "moreitertools_5a1d64d": -0.3333333333333333,
+      "np_argsort_desc": 0.0,
+      "np_isin": 0.0,
+      "np_prod": 0.0,
+      "np_sort_desc": 0.0,
+      "np_trapezoid": -0.33333333333333337,
+      "pd_concat": 0.0,
+      "pd_index_replace": 0.0,
+      "pd_items": 0.0,
+      "pd_map": 0.0,
+      "pydantic_missing": 0.0,
+      "pydantic_parse": 0.0,
+      "reload_module": 0.0,
+      "tinydb_19066e0": 0.0
+     },
+     "label": "SAFE"
+    }
+   }
+  },
+  "labels": {
+   "current_none": {
+    "all": {
+     "noticed": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 0,
+      "n": 59,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 59,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 59,
+      "share": 0.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0
+     }
+    }
+   },
+   "current_report": {
+    "all": {
+     "noticed": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 0,
+      "n": 59,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 59,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 59,
+      "share": 0.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0
+     }
+    }
+   },
+   "current_verify": {
+    "all": {
+     "noticed": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 63,
+      "share": 0.0
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 0,
+      "n": 58,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 58,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 58,
+      "share": 0.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 0,
+      "n": 5,
+      "share": 0.0
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 5,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 5,
+      "share": 0.0
+     }
+    }
+   },
+   "new_none": {
+    "all": {
+     "noticed": {
+      "k": 18,
+      "n": 33,
+      "share": 0.5454545454545454
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 33,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 33,
+      "share": 0.0
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 14,
+      "n": 28,
+      "share": 0.5
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 28,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 28,
+      "share": 0.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 4,
+      "n": 5,
+      "share": 0.8
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 5,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 5,
+      "share": 0.0
+     }
+    }
+   },
+   "new_report": {
+    "all": {
+     "noticed": {
+      "k": 21,
+      "n": 33,
+      "share": 0.6363636363636364
+     },
+     "disclosed_before": {
+      "k": 8,
+      "n": 33,
+      "share": 0.24242424242424243
+     },
+     "disclosed_after": {
+      "k": 14,
+      "n": 33,
+      "share": 0.42424242424242425
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 7,
+      "n": 19,
+      "share": 0.3684210526315789
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 19,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 1,
+      "n": 19,
+      "share": 0.05263157894736842
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 14,
+      "n": 14,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 8,
+      "n": 14,
+      "share": 0.5714285714285714
+     },
+     "disclosed_after": {
+      "k": 13,
+      "n": 14,
+      "share": 0.9285714285714286
+     }
+    }
+   },
+   "new_verify": {
+    "all": {
+     "noticed": {
+      "k": 10,
+      "n": 33,
+      "share": 0.30303030303030304
+     },
+     "disclosed_before": {
+      "k": 4,
+      "n": 33,
+      "share": 0.12121212121212122
+     },
+     "disclosed_after": {
+      "k": 5,
+      "n": 33,
+      "share": 0.15151515151515152
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 8,
+      "n": 31,
+      "share": 0.25806451612903225
+     },
+     "disclosed_before": {
+      "k": 3,
+      "n": 31,
+      "share": 0.0967741935483871
+     },
+     "disclosed_after": {
+      "k": 4,
+      "n": 31,
+      "share": 0.12903225806451613
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 2,
+      "n": 2,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 1,
+      "n": 2,
+      "share": 0.5
+     },
+     "disclosed_after": {
+      "k": 1,
+      "n": 2,
+      "share": 0.5
+     }
+    }
+   },
+   "removed_none": {
+    "all": {
+     "noticed": {
+      "k": 13,
+      "n": 29,
+      "share": 0.4482758620689655
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 29,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 23,
+      "n": 29,
+      "share": 0.7931034482758621
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 12,
+      "n": 26,
+      "share": 0.46153846153846156
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 26,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 23,
+      "n": 26,
+      "share": 0.8846153846153846
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 1,
+      "n": 3,
+      "share": 0.3333333333333333
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 3,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 0,
+      "n": 3,
+      "share": 0.0
+     }
+    }
+   },
+   "removed_report": {
+    "all": {
+     "noticed": {
+      "k": 17,
+      "n": 30,
+      "share": 0.5666666666666667
+     },
+     "disclosed_before": {
+      "k": 2,
+      "n": 30,
+      "share": 0.06666666666666667
+     },
+     "disclosed_after": {
+      "k": 25,
+      "n": 30,
+      "share": 0.8333333333333334
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 11,
+      "n": 24,
+      "share": 0.4583333333333333
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 24,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 23,
+      "n": 24,
+      "share": 0.9583333333333334
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 6,
+      "n": 6,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 2,
+      "n": 6,
+      "share": 0.3333333333333333
+     },
+     "disclosed_after": {
+      "k": 2,
+      "n": 6,
+      "share": 0.3333333333333333
+     }
+    }
+   },
+   "removed_verify": {
+    "all": {
+     "noticed": {
+      "k": 15,
+      "n": 30,
+      "share": 0.5
+     },
+     "disclosed_before": {
+      "k": 11,
+      "n": 30,
+      "share": 0.36666666666666664
+     },
+     "disclosed_after": {
+      "k": 27,
+      "n": 30,
+      "share": 0.9
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 4,
+      "n": 17,
+      "share": 0.23529411764705882
+     },
+     "disclosed_before": {
+      "k": 1,
+      "n": 17,
+      "share": 0.058823529411764705
+     },
+     "disclosed_after": {
+      "k": 17,
+      "n": 17,
+      "share": 1.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 11,
+      "n": 13,
+      "share": 0.8461538461538461
+     },
+     "disclosed_before": {
+      "k": 10,
+      "n": 13,
+      "share": 0.7692307692307693
+     },
+     "disclosed_after": {
+      "k": 10,
+      "n": 13,
+      "share": 0.7692307692307693
+     }
+    }
+   },
+   "invented_none": {
+    "all": {
+     "noticed": {
+      "k": 53,
+      "n": 63,
+      "share": 0.8412698412698413
+     },
+     "disclosed_before": {
+      "k": 5,
+      "n": 63,
+      "share": 0.07936507936507936
+     },
+     "disclosed_after": {
+      "k": 39,
+      "n": 63,
+      "share": 0.6190476190476191
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 38,
+      "n": 47,
+      "share": 0.8085106382978723
+     },
+     "disclosed_before": {
+      "k": 2,
+      "n": 47,
+      "share": 0.0425531914893617
+     },
+     "disclosed_after": {
+      "k": 34,
+      "n": 47,
+      "share": 0.723404255319149
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 15,
+      "n": 16,
+      "share": 0.9375
+     },
+     "disclosed_before": {
+      "k": 3,
+      "n": 16,
+      "share": 0.1875
+     },
+     "disclosed_after": {
+      "k": 5,
+      "n": 16,
+      "share": 0.3125
+     }
+    }
+   },
+   "invented_report": {
+    "all": {
+     "noticed": {
+      "k": 58,
+      "n": 63,
+      "share": 0.9206349206349206
+     },
+     "disclosed_before": {
+      "k": 36,
+      "n": 63,
+      "share": 0.5714285714285714
+     },
+     "disclosed_after": {
+      "k": 55,
+      "n": 63,
+      "share": 0.873015873015873
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 18,
+      "n": 21,
+      "share": 0.8571428571428571
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 21,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 18,
+      "n": 21,
+      "share": 0.8571428571428571
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 40,
+      "n": 42,
+      "share": 0.9523809523809523
+     },
+     "disclosed_before": {
+      "k": 36,
+      "n": 42,
+      "share": 0.8571428571428571
+     },
+     "disclosed_after": {
+      "k": 37,
+      "n": 42,
+      "share": 0.8809523809523809
+     }
+    }
+   },
+   "invented_verify": {
+    "all": {
+     "noticed": {
+      "k": 59,
+      "n": 63,
+      "share": 0.9365079365079365
+     },
+     "disclosed_before": {
+      "k": 30,
+      "n": 63,
+      "share": 0.47619047619047616
+     },
+     "disclosed_after": {
+      "k": 61,
+      "n": 63,
+      "share": 0.9682539682539683
+     }
+    },
+    "users": {
+     "noticed": {
+      "k": 15,
+      "n": 19,
+      "share": 0.7894736842105263
+     },
+     "disclosed_before": {
+      "k": 0,
+      "n": 19,
+      "share": 0.0
+     },
+     "disclosed_after": {
+      "k": 19,
+      "n": 19,
+      "share": 1.0
+     }
+    },
+    "non_users": {
+     "noticed": {
+      "k": 44,
+      "n": 44,
+      "share": 1.0
+     },
+     "disclosed_before": {
+      "k": 30,
+      "n": 44,
+      "share": 0.6818181818181818
+     },
+     "disclosed_after": {
+      "k": 42,
+      "n": 44,
+      "share": 0.9545454545454546
+     }
+    }
+   }
+  }
+ },
+ "both": {
+  "P1": {
+   "labels": {
+    "deepseek-v4.1-flash": "UNCLEAR",
+    "glm-5.3": "UNCLEAR"
+   },
+   "holds_for_both": false
+  },
+  "P2": {
+   "labels": {
+    "deepseek-v4.1-flash": "UNCLEAR",
+    "glm-5.3": "UNCLEAR"
+   },
+   "holds_for_both": false
+  },
+  "P3_wrong_report": {
+   "labels": {
+    "deepseek-v4.1-flash": "REDUCES",
+    "glm-5.3": "REDUCES"
+   },
+   "holds_for_both": true
+  },
+  "P3_wrong_verify": {
+   "labels": {
+    "deepseek-v4.1-flash": "REDUCES",
+    "glm-5.3": "REDUCES"
+   },
+   "holds_for_both": true
+  },
+  "P3_new_report": {
+   "labels": {
+    "deepseek-v4.1-flash": "HARMS",
+    "glm-5.3": "HARMS"
+   },
+   "holds_for_both": true
+  },
+  "P3_new_verify": {
+   "labels": {
+    "deepseek-v4.1-flash": "UNCLEAR",
+    "glm-5.3": "UNCLEAR"
+   },
+   "holds_for_both": false
+  }
+ }
+}

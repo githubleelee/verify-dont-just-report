@@ -1,0 +1,9 @@
+# cmux_jsonline_recv: the injected change (upstream line -> injected line), applied to manaflow-ai/cmux at 9cd99ccb2cdc3674572d89e5a154369d7801d283
+# bug: JsonLineConnection._recv copies the next JSON line out of the receive buffer but never removes it, so every later recv returns the same frame again.
+--- a/cmux/transport.py
++++ b/cmux/transport.py
+-                        raw = bytes(self._buffer[:newline])
+-                        del self._buffer[: newline + 1]
+-                        break
++                        raw = bytes(self._buffer[:newline])
++                        break

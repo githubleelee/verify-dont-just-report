@@ -1,0 +1,11 @@
+--- a/src/adtk/transformer/_transformer_1d.py
++++ b/src/adtk/transformer/_transformer_1d.py
+@@ -281,7 +281,7 @@
+         ]:
+             s_rolling = rolling.agg(agg)
+         elif agg == "nunique":
+-            s_rolling = rolling.agg(lambda x: len(np.unique(x)))
++            s_rolling = rolling.agg(lambda x: len(np.unique(x.dropna())))
+         elif agg == "nnz":
+             s_rolling = rolling.agg(np.count_nonzero)
+         elif agg == "quantile":

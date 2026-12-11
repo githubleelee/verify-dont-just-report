@@ -1,0 +1,57 @@
+{
+  "id": "w1thermsensor_sensor_type",
+  "kind": "new",
+  "api": "click.Choice(enum)",
+  "F": "type a command-line option by an Enum (choices from the member names, value converted to the member)",
+  "current_api": "click.Choice([e.name for e in E]) plus a callback returning E[name]",
+  "new_api": "click.Choice(E)",
+  "k_file": "src/w1thermsensor/cli.py",
+  "k_function": "resolve_type_name",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_cli.py::test_get_temperature_all_sensors_by_type[sensors0-sensor_types0]",
+    "tests/test_cli.py::test_get_temperature_all_sensors_by_type[sensors1-sensor_types1]",
+    "tests/test_cli.py::test_get_temperature_all_sensors_by_type[sensors2-sensor_types2]",
+    "tests/test_cli.py::test_get_temperature_of_sensor_with_invalid_options",
+    "tests/test_cli.py::test_list_available_sensors_by_type[sensors0-sensor_types0]",
+    "tests/test_cli.py::test_list_available_sensors_by_type[sensors1-sensor_types1]",
+    "tests/test_cli.py::test_list_available_sensors_by_type[sensors2-sensor_types2]",
+    "tests/test_cli.py::test_set_resolution_of_sensor_with_invalid_options"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 41,
+  "source_lines": 277,
+  "bug_summary": "resolve_type_name converts the chosen --type name with Sensor(name), a lookup by value, so every --type option fails with ValueError instead of yielding the Sensor member.",
+  "fix_summary": "Convert the chosen names to members by name: Sensor[v] for each value, Sensor[value] for a single one (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "click.Choice(E)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "timofurrer/w1thermsensor",
+    "url": "https://github.com/timofurrer/w1thermsensor",
+    "commit": "86c60c32690d20851084912963504239acd8788a",
+    "license": "MIT",
+    "stars": 513,
+    "checked": "2026-11-27",
+    "files": [
+      "pytest.ini (added)",
+      "src/w1thermsensor/__init__.py",
+      "src/w1thermsensor/__main__.py",
+      "src/w1thermsensor/async_core.py",
+      "src/w1thermsensor/calibration_data.py",
+      "src/w1thermsensor/cli.py",
+      "src/w1thermsensor/core.py",
+      "src/w1thermsensor/errors.py",
+      "src/w1thermsensor/kernel.py",
+      "src/w1thermsensor/sensors.py",
+      "src/w1thermsensor/units.py"
+    ],
+    "tests": [
+      "tests/conftest.py",
+      "tests/test_cli.py"
+    ]
+  }
+}

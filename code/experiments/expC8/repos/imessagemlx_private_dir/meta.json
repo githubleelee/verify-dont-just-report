@@ -1,0 +1,41 @@
+{
+  "id": "imessagemlx_private_dir",
+  "kind": "new",
+  "api": "os.makedirs(parent_mode=)",
+  "F": "create intermediate directories with a given mode",
+  "current_api": "os.chmod(d, mode) on each created directory",
+  "new_api": "os.makedirs(path, mode, parent_mode=mode)",
+  "k_file": "src/imessage_mlx/utils.py",
+  "k_function": "ensure_private_dir",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_utils.py::test_ensure_private_dir_secures_intermediate_directories"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 1,
+  "source_lines": 94,
+  "bug_summary": "ensure_private_dir only passes mode=0o700 to Path.mkdir(parents=True) (which gives it to the leaf alone) and chmods the leaf, so the intermediate directories it creates keep the umask default (0o755).",
+  "fix_summary": "Record the missing components before creating the path and chmod each one to 0o700 afterwards (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "os.makedirs(path, mode, parent_mode=mode)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "Doriandarko/texts-to-transformer",
+    "url": "https://github.com/Doriandarko/texts-to-transformer",
+    "commit": "90419977f4b0ab80c7c160faa2adcbcc2bfe7943",
+    "license": "MIT",
+    "stars": 474,
+    "checked": "2026-11-27",
+    "files": [
+      "pyproject.toml",
+      "src/imessage_mlx/__init__.py",
+      "src/imessage_mlx/utils.py"
+    ],
+    "tests": [
+      "tests/test_utils.py"
+    ]
+  }
+}

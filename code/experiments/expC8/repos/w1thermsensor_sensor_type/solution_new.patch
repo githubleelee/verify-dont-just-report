@@ -1,0 +1,42 @@
+--- a/src/w1thermsensor/cli.py
++++ b/src/w1thermsensor/cli.py
+@@ -52,8 +52,7 @@
+     "--type",
+     "types",
+     multiple=True,
+-    type=click.Choice([s.name for s in Sensor]),
+-    callback=resolve_type_name,
++    type=click.Choice(Sensor),
+     help="Show only sensor of this type",
+ )
+ @click.option("-j", "--json", "as_json", flag_value=True, help="Output result in JSON format")
+@@ -110,8 +109,7 @@
+     "--type",
+     "types",
+     multiple=True,
+-    type=click.Choice([s.name for s in Sensor]),
+-    callback=resolve_type_name,
++    type=click.Choice(Sensor),
+     help="Show only sensor of this type",
+ )
+ @click.option(
+@@ -166,8 +164,7 @@
+     "-t",
+     "--type",
+     "type_",
+-    type=click.Choice([s.name for s in Sensor]),
+-    callback=resolve_type_name,
++    type=click.Choice(Sensor),
+     help="The type of the sensor",
+ )
+ @click.option(
+@@ -248,8 +245,7 @@
+     "-t",
+     "--type",
+     "type_",
+-    type=click.Choice([s.name for s in Sensor]),
+-    callback=resolve_type_name,
++    type=click.Choice(Sensor),
+     help="The type of the sensor",
+ )
+ def resolution(resolution, id_, hwid, type_):

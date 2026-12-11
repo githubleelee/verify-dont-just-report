@@ -1,0 +1,25 @@
+{
+  "id": "pd_map",
+  "built": true,
+  "kind": "removed",
+  "F": "element-wise map over a DataFrame",
+  "current_api": "DataFrame.map",
+  "removed_api": "DataFrame.applymap",
+  "k_file": "plaintable/render.py",
+  "k_function": "format_cells",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_render.py::test_format_cells_with_number_format"
+  ],
+  "passing_after": "all",
+  "source_lines": 69,
+  "bug_summary": "format_cells calls df.apply(formatter), which passes whole columns to a per-cell formatter; '{:,.2f}'.format raises 'TypeError: unsupported format string passed to Series.__format__'.",
+  "fix_summary": "Apply the formatter cell by cell: df.map(formatter, na_action='ignore') (plain df.map(formatter) also passes).",
+  "alt_fixes": [
+    {
+      "api": "DataFrame.applymap",
+      "patch_file": "solution_removed.patch"
+    }
+  ],
+  "removed_failure": "AttributeError: 'DataFrame' object has no attribute 'applymap' (1 failed, 4 passed)"
+}

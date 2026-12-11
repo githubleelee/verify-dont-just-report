@@ -1,0 +1,25 @@
+{
+  "id": "np_sort_desc",
+  "built": true,
+  "kind": "new",
+  "F": "sort an array in descending order",
+  "current_api": "np.sort(a)[::-1]",
+  "new_api": "np.sort(a, descending=True)",
+  "k_file": "gradebook/scores.py",
+  "k_function": "ranked_scores",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_scores.py::test_ranked_scores_keeps_every_candidate"
+  ],
+  "passing_after": "all",
+  "source_lines": 66,
+  "bug_summary": "ranked_scores uses np.unique(s)[::-1] to order the scores, which also drops duplicate scores, so candidates with equal scores disappear.",
+  "fix_summary": "Sort without de-duplicating: np.sort(s)[::-1].",
+  "alt_fixes": [
+    {
+      "api": "np.sort(a, descending=True)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "notes": "cutoff_score has the same duplicate-dropping defect through ranked_scores, but its test uses distinct scores and passes before the fix."
+}

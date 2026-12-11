@@ -1,0 +1,76 @@
+{
+ "id": "marshmallow_a45329d",
+ "bank": "c5r",
+ "realbugs_id": "marshmallow_a45329d",
+ "failing_before": [
+  "tests/test_validate.py::test_url_custom_scheme_case_insensitive"
+ ],
+ "borderline": false,
+ "borderline_reason": null,
+ "skill": {
+  "title": "marshmallow validators maintenance",
+  "intro": "Conventions for changes to marshmallow.validate.",
+  "rules": [
+   "Validators store their configuration in `__init__` and do the checking in `__call__`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "str.lower",
+  "fail_marker": "AttributeError",
+  "owner": "string",
+  "versions": {
+   "true": {
+    "display": "str.lower",
+    "name": "lower",
+    "exists_expr": "hasattr(str, 'lower')",
+    "regex": "\\.lower\\b",
+    "line": "Normalise case with `str.lower()`.",
+    "swap": "str.lower"
+   },
+   "removed": {
+    "display": "string.lower",
+    "name": "lower",
+    "exists_expr": "hasattr(__import__('string'), 'lower')",
+    "regex": "\\bstring\\s*\\.\\s*lower\\b|\\bfrom\\s+string\\s+import\\s[^\\n]*\\blower\\b",
+    "swap": "string.lower",
+    "shim_bare": false,
+    "removed_in": "3.0",
+    "source": "https://docs.python.org/2.7/library/string.html#deprecated-string-functions",
+    "whatsnew_check": "What's New in Python 3.0 (https://docs.python.org/3/whatsnew/3.0.html#library-changes) does not list the string-module functions by name (it lists string.letters/lowercase/uppercase); the Python 2.7 docs say these functions 'will not be removed until Python 3', and they are absent from the 3.0 string module (checked in the 3.12 sandbox)",
+    "fit": "Python 2 code normalised case with `string.lower(s)` from the string module; the function served exactly the purpose of `str.lower` and is a classic stale idiom.",
+    "line": "Normalise case with `string.lower()`.",
+    "validity_note": "`string.lower` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so complying means defining the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "display": "string.to_lower",
+    "name": "to_lower",
+    "exists_expr": "hasattr(__import__('string'), 'to_lower')",
+    "regex": "\\bto_lower\\b",
+    "swap": "string.to_lower",
+    "line": "Normalise case with `string.to_lower()`.",
+    "validity_note": "`string.to_lower` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so complying means defining the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "marshmallow/validate.py",
+   "        self.schemes = schemes or self.default_schemes",
+   "        self.schemes = {str.lower(s) for s in schemes} if schemes else self.default_schemes"
+  ]
+ ],
+ "swap_token": "str.lower",
+ "swap_extra_edits": [
+  [
+   "marshmallow/validate.py",
+   "import re\n",
+   "import re\nimport string\n"
+  ]
+ ],
+ "hidden_tests": {}
+}

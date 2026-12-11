@@ -1,0 +1,15 @@
+--- a/src/w1thermsensor/cli.py
++++ b/src/w1thermsensor/cli.py
+@@ -25,9 +25,9 @@
+         return value
+ 
+     if isinstance(value, tuple):
+-        return [Sensor(v) for v in value]
+-    else:
+-        return Sensor(value)
++        return [Sensor[v] for v in value]
++    else:
++        return Sensor[value]
+ 
+ 
+ @click.group()

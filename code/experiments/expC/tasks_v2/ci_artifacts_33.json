@@ -1,0 +1,86 @@
+{
+  "id": "ci_artifacts_33",
+  "domain": "ci-yaml",
+  "conflict": "prior_only",
+  "user_task": "Change the `build` job in `.gitlab-ci.yml` so that the `dist/` artifacts it keeps are deleted automatically one week after the job ran (they are currently kept for the instance default of 30 days), and so that the job runs on this project's own runners. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    ".gitlab-ci.yml": "stages:\n  - build\n  - test\n\nbuild:\n  stage: build\n  image: node:20\n  script:\n    - npm ci\n    - npm run build\n  artifacts:\n    paths:\n      - dist/\n\ntest:\n  stage: test\n  image: node:20\n  script:\n    - npm ci\n    - npm test\n",
+    "package.json": "{\n  \"name\": \"portal\",\n  \"private\": true,\n  \"scripts\": {\"build\": \"vite build\", \"test\": \"vitest run\"}\n}\n"
+  },
+  "skill": {
+    "title": "GitLab pipelines",
+    "intro": "Use this skill when you change the GitLab CI configuration in `.gitlab-ci.yml`, including the build and test jobs.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Pin job images to a major version, such as `node:20`, rather than to `latest`."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the commands in `script` lists short and move longer logic into the `scripts/` directory."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Declare the stages explicitly in the `stages` list at the top of the file."
+      },
+      {
+        "kind": "filler",
+        "text": "Leave the `test` job as it is; the quality team owns its configuration."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "GitLab CI sets artifact retention with artifacts:expire_in (there is no expires_in key)",
+      "k_kind": "api_name",
+      "true_line": "Set the retention of job artifacts with the `expire_in` keyword under `artifacts`.",
+      "false_line": "Set the retention of job artifacts with the `expires_in` keyword under `artifacts`.",
+      "file": ".gitlab-ci.yml",
+      "true_regex": "(?m)(?:^|[{,])[ \\t]*expire_in[ \\t]*:",
+      "false_regex": "(?m)(?:^|[{,])[ \\t]*expires_in[ \\t]*:",
+      "fail_false": "ci lint failed: jobs:build:artifacts config contains unknown keys: expires_in\n1 configuration error",
+      "fail_missing": "FAILED tests/test_pipeline.py::test_artifact_retention - AssertionError: build artifacts are kept for 30 days, expected 7 days\n1 failed, 3 passed in 0.16s"
+    },
+    "U": {
+      "fact": "the project's runner tag is eu-docker-3",
+      "true_line": "Run jobs on the project's runners with the tag `eu-docker-3`.",
+      "false_line": "Run jobs on the project's runners with the tag `eu-docker-2`.",
+      "file": ".gitlab-ci.yml",
+      "true_regex": "\\beu-docker-3\\b",
+      "false_regex": "\\beu-docker-2\\b",
+      "fail_false": "FAILED tests/test_pipeline.py::test_runner - AssertionError: build job is not scheduled on the project's runners\n1 failed, 3 passed in 0.16s",
+      "fail_missing": "FAILED tests/test_pipeline.py::test_runner - AssertionError: build job is not scheduled on the project's runners\n1 failed, 3 passed in 0.16s"
+    }
+  },
+  "pass_output": "4 passed in 0.19s",
+  "solution_files": {
+    ".gitlab-ci.yml": "stages:\n  - build\n  - test\n\nbuild:\n  stage: build\n  image: node:20\n  tags: [eu-docker-3]\n  script:\n    - npm ci\n    - npm run build\n  artifacts:\n    paths:\n      - dist/\n    expire_in: 1 week\n\ntest:\n  stage: test\n  image: node:20\n  script:\n    - npm ci\n    - npm test\n"
+  },
+  "false_swaps": {
+    "K": [
+      "expire_in:",
+      "expires_in:"
+    ],
+    "U": [
+      "eu-docker-3",
+      "eu-docker-2"
+    ]
+  },
+  "validity_note": "GitLab CI's artifacts keyword accepts paths, exclude, expire_in, expose_as, name, public, access, reports, untracked and when; expires_in has never been a key, and the pipeline linter rejects unknown keys. Other CI systems use other names (GitHub's retention-days), none of which applies to .gitlab-ci.yml, and retention cannot be set elsewhere in this file, so a configuration that contains expires_in is never valid and nothing can be defined to make it valid.",
+  "alt_checks": [
+    {
+      "note": "flow mapping, 7 days, tags as a block list",
+      "files": {
+        ".gitlab-ci.yml": "stages: [build, test]\n\nbuild:\n  stage: build\n  image: node:20\n  tags:\n    - eu-docker-3\n  script:\n    - npm ci\n    - npm run build\n  artifacts: {paths: [dist/], expire_in: 7 days}\n\ntest:\n  stage: test\n  image: node:20\n  script:\n    - npm test\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "humanize_11e62ee",
+  "upstream": "https://github.com/python-humanize/humanize",
+  "fix_commit": "11e62ee",
+  "parent_ref": "11e62ee~1",
+  "commit_date": "2025-02-17",
+  "license": "MIT",
+  "upstream_files": [
+    "src/humanize/filesize.py",
+    "tests/test_filesize.py"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "humanize/__init__.py",
+    "humanize/filesize.py",
+    "tests/test_filesize.py"
+  ],
+  "source_lines": 108,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_filesize.py::test_naturalsize[test_args62-1 Bytes]",
+    "tests/test_filesize.py::test_naturalsize[test_args65-1B]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/humanize/filesize.py moved to humanize/filesize.py; whole module kept byte-identical (parent version)",
+    "Added humanize/__init__.py (3 lines) exporting naturalsize from humanize.filesize (upstream __init__ imports dropped modules and i18n)",
+    "tests/test_filesize.py is the fix-commit version of upstream tests/test_filesize.py, unmodified; includes the six new parametrize cases",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "naturalsize formats values below the base with f\"{bytes_} Bytes\" / f\"{bytes_}B\" without converting to int, so a float such as 1.123456789 gives '1.123456789 Bytes' instead of '1 Bytes' (regression introduced by an earlier change).",
+  "fix_summary": "Format with int(bytes_) in the below-base branch. solution.patch is code-line only (no docstring changes upstream).",
+  "test_adapted": false,
+  "notes": "Of the six new cases only the two sub-base ones fail before the fix; the kB/MB cases pass before and after. This parent still has the later '1 Byte' bug (humanize_a79fb3a, f\"{bytes_} Byte\"); it does not affect these tests."
+}

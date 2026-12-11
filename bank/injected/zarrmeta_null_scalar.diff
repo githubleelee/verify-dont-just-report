@@ -1,0 +1,6 @@
+# zarrmeta_null_scalar: the injected change (upstream line -> injected line), applied to zarr-developers/zarr-python at 593d3942c8321145f4012afb7bc084bfc6c9d880
+# bug: The null parser admits every falsy value (0, false, an empty string or container) as JSON null, so a value of another type is accepted where only null is allowed.
+--- a/src/zarr_metadata/_typed_json.py
++++ b/src/zarr_metadata/_typed_json.py
+-_NULL: Final = _scalar("null", lambda value: value is None)
++_NULL: Final = _scalar("null", lambda value: not value)

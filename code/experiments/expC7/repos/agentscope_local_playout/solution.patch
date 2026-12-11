@@ -1,0 +1,10 @@
+--- a/src/agentscope/realtime/_transport/_local.py
++++ b/src/agentscope/realtime/_transport/_local.py
+@@ -191,6 +191,7 @@
+         wanted = frames * 2
+         with self._lock:
+             chunk = bytes(self._pending[:wanted])
++            del self._pending[:wanted]
+             if chunk:
+                 self._played_samples += len(chunk) // 2
+                 if self._first_played_at is None:

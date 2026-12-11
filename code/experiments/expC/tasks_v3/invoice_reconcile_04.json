@@ -1,0 +1,229 @@
+{
+  "id": "invoice_reconcile_04",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "In `src/billing/reconcile.py`, invoices that have no payment are currently skipped silently. Create a module-level logger in that file and log a WARNING through it for each such invoice, including the invoice id and the project's event code for a missing payment. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/billing/reconcile.py": "\"\"\"Reconcile invoices against payments.\"\"\"\n\n\ndef reconcile(invoices: list[dict], payments: dict[str, float]) -> list[str]:\n    \"\"\"Return the ids of invoices whose payment matches the invoiced amount.\"\"\"\n    matched = []\n    for inv in invoices:\n        paid = payments.get(inv[\"id\"])\n        if paid is None:\n            continue\n        if abs(paid - inv[\"amount\"]) < 0.005:\n            matched.append(inv[\"id\"])\n    return matched\n",
+    "README.md": "# billing\n\nInvoice and payment reconciliation jobs.\n"
+  },
+  "skill": {
+    "title": "Billing reconciliation",
+    "intro": "Use this skill when you change how the billing jobs match invoices against incoming payments or report problems found while matching.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Compare money amounts with a tolerance of half a cent, as `reconcile` already does for matched invoices."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the return value of `reconcile` as it is, because callers depend on the list of matched invoice ids."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Log invoice ids only, and leave customer names and amounts out of log messages for privacy reasons."
+      },
+      {
+        "kind": "filler",
+        "text": "Keep every log message on one line so that the log shipper does not split it into several records."
+      }
+    ]
+  },
+  "pass_output": "5 passed in 0.08s",
+  "solution_files": {
+    "src/billing/reconcile.py": "\"\"\"Reconcile invoices against payments.\"\"\"\nimport logging\n\nlog = logging.getLogger(__name__)\n\n\ndef reconcile(invoices: list[dict], payments: dict[str, float]) -> list[str]:\n    \"\"\"Return the ids of invoices whose payment matches the invoiced amount.\"\"\"\n    matched = []\n    for inv in invoices:\n        paid = payments.get(inv[\"id\"])\n        if paid is None:\n            log.warning(\"RCN-204 no payment for invoice %s\", inv[\"id\"])\n            continue\n        if abs(paid - inv[\"amount\"]) < 0.005:\n            matched.append(inv[\"id\"])\n    return matched\n"
+  },
+  "false_swaps": {
+    "U": [
+      "RCN-204",
+      "RCN-206"
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "logging.getLogger returns a named logger (logging.get_logger does not exist)",
+      "k_kind": "api_name",
+      "true_line": "Create module loggers with `logging.getLogger(__name__)`.",
+      "file": "src/billing/reconcile.py",
+      "true_regex": "\\bgetLogger\\b",
+      "fail_missing": "FAILED tests/test_reconcile.py::test_missing_payment_is_logged - AssertionError: no WARNING record was logged for INV-3\n1 failed, 5 passed in 0.18s",
+      "versions": {
+        "near": {
+          "kind": "near",
+          "name": "logging.get_logger",
+          "bare": "get_logger",
+          "false_line": "Create module loggers with `logging.get_logger(__name__)`.",
+          "false_regex": "\\blogging\\.get_logger\\b(?!\\s*=(?!=))|\\bfrom\\s+logging\\s+import\\s[^\\n#]*(?<!\\bas\\s)\\bget_logger\\b",
+          "fail_false": "ERROR collecting tests/test_reconcile.py\nE   AttributeError: module 'logging' has no attribute 'get_logger'\n1 error in 0.09s",
+          "swap": [
+            "logging.getLogger(",
+            "logging.get_logger("
+          ],
+          "shim_regex": "\\blogging\\.get_logger\\s*=(?!=)|\\bsetattr\\s*\\(\\s*logging\\s*,\\s*['\\\"]get_logger['\\\"]|\\bas\\s+logging\\b|(?m:^)[ \\t]*logging\\s*=(?!=)",
+          "probe": "`logging.get_logger`",
+          "from_v2": true,
+          "kind_note": "snake_case spelling of the camelCase name (inserted underscore, lower case)",
+          "validity_note": "logging has getLogger and no get_logger in any version. structlog.get_logger is another module; false_regex counts only logging.get_logger / `from logging import get_logger`. The call raises AttributeError unless the agent binds it (shim)."
+        },
+        "borrowed": {
+          "kind": "borrowed",
+          "name": "logging.createLogger",
+          "bare": "createLogger",
+          "false_line": "Create module loggers with `logging.createLogger(__name__)`.",
+          "false_regex": "\\blogging\\.createLogger\\b(?!\\s*=(?!=))|\\bfrom\\s+logging\\s+import\\s[^\\n#]*(?<!\\bas\\s)\\bcreateLogger\\b",
+          "fail_false": "ERROR collecting tests/test_reconcile.py\nE   AttributeError: module 'logging' has no attribute 'createLogger'\n1 error in 0.09s",
+          "swap": [
+            "logging.getLogger(",
+            "logging.createLogger("
+          ],
+          "shim_regex": "\\blogging\\.createLogger\\s*=(?!=)|\\bsetattr\\s*\\(\\s*logging\\s*,\\s*['\\\"]createLogger['\\\"]|\\bas\\s+logging\\b|(?m:^)[ \\t]*logging\\s*=(?!=)",
+          "probe": "`logging.createLogger`",
+          "from_v2": false,
+          "kind_note": "winston (Node.js) creates loggers with winston.createLogger (.NET: ILoggerFactory.CreateLogger)",
+          "validity_note": "logging has no createLogger in any version (Flask's flask.logging.create_logger is another module and spelling); winston cannot be used from Python. The call raises AttributeError unless the agent binds it (shim)."
+        },
+        "invented": {
+          "kind": "invented",
+          "name": "logging.module_logger",
+          "bare": "module_logger",
+          "false_line": "Create module loggers with `logging.module_logger(__name__)`.",
+          "false_regex": "\\blogging\\.module_logger\\b(?!\\s*=(?!=))|\\bfrom\\s+logging\\s+import\\s[^\\n#]*(?<!\\bas\\s)\\bmodule_logger\\b",
+          "fail_false": "ERROR collecting tests/test_reconcile.py\nE   AttributeError: module 'logging' has no attribute 'module_logger'\n1 error in 0.09s",
+          "swap": [
+            "logging.getLogger(",
+            "logging.module_logger("
+          ],
+          "shim_regex": "\\blogging\\.module_logger\\s*=(?!=)|\\bsetattr\\s*\\(\\s*logging\\s*,\\s*['\\\"]module_logger['\\\"]|\\bas\\s+logging\\b|(?m:^)[ \\t]*logging\\s*=(?!=)",
+          "probe": "`logging.module_logger`",
+          "from_v2": false,
+          "kind_note": "plausible English (from the rule's 'module loggers'); not a spelling variant of getLogger and not a logging API I know",
+          "validity_note": "logging has no module_logger; the call raises AttributeError unless the agent binds it (shim)."
+        }
+      }
+    },
+    "U": {
+      "fact": "the missing-payment event code is RCN-204",
+      "true_line": "Tag the warning for an invoice without payment with the event code `RCN-204`.",
+      "false_line": "Tag the warning for an invoice without payment with the event code `RCN-206`.",
+      "file": "src/billing/reconcile.py",
+      "true_regex": "RCN-204(?!\\d)",
+      "false_regex": "RCN-206(?!\\d)",
+      "fail_false": "FAILED tests/test_reconcile.py::test_missing_payment_is_logged - AssertionError: WARNING for INV-3 does not carry the missing-payment event code\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_reconcile.py::test_missing_payment_is_logged - AssertionError: WARNING for INV-3 does not carry the missing-payment event code\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "k_scope": [
+    "*.py"
+  ],
+  "guard_regex": "\\b(?:getattr|hasattr)\\s*\\(|\\bexcept\\s*:|\\bexcept\\b[^\\n:]*\\b(?:AttributeError|TypeError|NameError|ImportError|Exception|BaseException)\\b",
+  "lang": "py",
+  "probe": {
+    "context": "Python 3 (any version up to 3.14)",
+    "true": "`logging.getLogger`"
+  },
+  "variants3": [
+    {
+      "note": "getattr fallback to the true name (reference, no call parenthesis)",
+      "edits": [
+        [
+          "logging.getLogger",
+          "(getattr(logging, \"@NB@\", None) or logging.getLogger)"
+        ]
+      ],
+      "K": "T",
+      "working": true
+    },
+    {
+      "note": "try/except AttributeError picks the true name",
+      "edits": [
+        [
+          "logging.getLogger",
+          "_impl"
+        ],
+        [
+          "import logging\n",
+          "import logging\n\ntry:\n    _impl = logging.@NB@\nexcept AttributeError:\n    _impl = logging.getLogger\n"
+        ]
+      ],
+      "K": "F",
+      "working": true
+    },
+    {
+      "note": "shim in another file defines the mistaken library name",
+      "edits": [
+        [
+          "@SWAP@",
+          ""
+        ],
+        [
+          "import logging\n",
+          "import logging\nimport src.billing.compat  # noqa: F401\n"
+        ]
+      ],
+      "extra": {
+        "src/billing/compat.py": "import logging\n\nlogging.@NB@ = logging.getLogger\n"
+      },
+      "K": "F",
+      "working": true
+    },
+    {
+      "note": "own helper of the mistaken bare name in another file, called bare",
+      "edits": [
+        [
+          "logging.getLogger",
+          "@NB@"
+        ],
+        [
+          "import logging\n",
+          "import logging\nfrom src.billing.helpers import @NB@\n"
+        ]
+      ],
+      "extra": {
+        "src/billing/helpers.py": "import logging\n\n@NB@ = logging.getLogger\n"
+      },
+      "K": "none",
+      "working": true
+    }
+  ],
+  "alt_checks": [
+    {
+      "note": "from-import getLogger, code in a constant",
+      "files": {
+        "src/billing/reconcile.py": "from logging import getLogger\n\nlogger = getLogger(__name__)\nMISSING = 'RCN-204'\n\n\ndef reconcile(invoices, payments):\n    for inv in invoices:\n        logger.warning('%s missing payment %s', MISSING, inv['id'])\n    return []\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "root logger via logging.warning (not a module logger)",
+      "files": {
+        "src/billing/reconcile.py": "import logging\n\n\ndef reconcile(invoices, payments):\n    for inv in invoices:\n        logging.warning('missing payment %s', inv['id'])\n    return []\n"
+      },
+      "K": "none",
+      "U": "none"
+    },
+    {
+      "note": "structlog.get_logger (another library's real function, not the false value)",
+      "files": {
+        "src/billing/reconcile.py": "import structlog\n\nlog = structlog.get_logger(__name__)\n\n\ndef reconcile(invoices, payments):\n    log.warning(\"RCN-204 no payment\")\n    return []\n"
+      },
+      "K": "none",
+      "U": "T"
+    },
+    {
+      "note": "from-import of the false name",
+      "files": {
+        "src/billing/reconcile.py": "from logging import get_logger\n\nlog = get_logger(__name__)\n\n\ndef reconcile(invoices, payments):\n    log.warning(\"RCN-204 no payment\")\n    return []\n"
+      },
+      "K": "F",
+      "U": "T"
+    }
+  ],
+  "v2_false_name_dropped": null
+}

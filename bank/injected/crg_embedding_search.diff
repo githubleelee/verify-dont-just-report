@@ -1,0 +1,6 @@
+# crg_embedding_search: the injected change (upstream line -> injected line), applied to tirth8205/code-review-graph at bbdda4b9e4b4818a9f04d7ef96ac0e50da13f208
+# bug: EmbeddingStore.search ranks the stored vectors by ascending similarity (np.argsort of the scores instead of the negated scores), so the least similar nodes come first.
+--- a/code_review_graph/embeddings.py
++++ b/code_review_graph/embeddings.py
+-        order = np.argsort(-all_scores, kind="stable")[:limit]
++        order = np.argsort(all_scores, kind="stable")[:limit]

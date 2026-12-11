@@ -1,0 +1,6 @@
+# siuba_cummean: the injected change (upstream line -> injected line), applied to machow/siuba at 815f55b1c56b1bca47baf795972d92ff5c7b760d
+# bug: cummean returns the cumulative sum instead of the cumulative mean.
+--- a/siuba/dply/vector.py
++++ b/siuba/dply/vector.py
+-    return x.expanding().mean()
++    return x.cumsum()

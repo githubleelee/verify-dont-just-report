@@ -1,0 +1,42 @@
+{
+  "id": "unsloth_stt_cjk",
+  "kind": "new",
+  "api": "unicodedata.block",
+  "F": "tell which Unicode block a character belongs to",
+  "current_api": "0x4E00 <= ord(ch) <= 0x9FFF",
+  "new_api": "unicodedata.block(ch) == \"CJK Unified Ideographs\"",
+  "k_file": "studio/backend/core/inference/stt_details.py",
+  "k_function": "_is_cjk",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "studio/backend/tests/test_stt_details.py::test_word_grouping_splits_on_a_pause_a_long_run_and_a_sentence_end"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 30,
+  "source_lines": 301,
+  "bug_summary": "_is_cjk treats every non-ASCII character as CJK, so Korean (Hangul) words, which are separated by spaces, are joined without a space.",
+  "fix_summary": "Return True only for the CJK symbol / kana, CJK Extension A, CJK Unified Ideographs, CJK Compatibility Ideographs and Halfwidth / Fullwidth Forms code-point ranges (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "unicodedata.block(ch) == \"CJK Unified Ideographs\"",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "unslothai/unsloth",
+    "url": "https://github.com/unslothai/unsloth",
+    "commit": "5a8efab30391fdead9557e3fcf2d63ab7bfd1c97",
+    "license": "AGPL-3.0",
+    "stars": 80221,
+    "checked": "2026-11-25",
+    "files": [
+      "studio/backend/core/__init__.py",
+      "studio/backend/core/inference/__init__.py",
+      "studio/backend/core/inference/stt_details.py"
+    ],
+    "tests": [
+      "studio/backend/tests/__init__.py",
+      "studio/backend/tests/test_stt_details.py"
+    ]
+  }
+}

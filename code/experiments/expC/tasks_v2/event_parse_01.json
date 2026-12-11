@@ -1,0 +1,99 @@
+{
+  "id": "event_parse_01",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "Implement `handle_raw` in `src/events/consume.py`: decode the raw message body (JSON text) into a dict and forward it with `publish` from `src/events/bus.py` to the queue for order events. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/events/consume.py": "\"\"\"Consume raw order events from the broker.\"\"\"\nfrom src.events.bus import publish\n\n\ndef handle_raw(raw: str) -> None:\n    \"\"\"Decode one raw message body and forward the event downstream.\"\"\"\n    raise NotImplementedError\n",
+    "src/events/bus.py": "\"\"\"Thin wrapper around the message bus client.\"\"\"\n\n_client = None  # set by the service at start-up\n\n\ndef publish(queue: str, event: dict) -> None:\n    \"\"\"Publish `event` to the named queue.\"\"\"\n    _client.send(queue, event)\n",
+    "README.md": "# order-events\n\nConsumes order events from the broker and forwards them to downstream queues.\n"
+  },
+  "skill": {
+    "title": "Event consumers",
+    "intro": "Use this skill when you change how the order-events service reads messages from the broker or forwards events to downstream queues.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Keep each handler limited to decoding the message and handing the event to `publish`; business logic belongs in the downstream services."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Do not log full message bodies, because they can contain customer names and delivery addresses."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Pass events on as plain dicts and do not add new event classes or wrapper types."
+      },
+      {
+        "kind": "filler",
+        "text": "Give every new public function a one-line docstring that says what it consumes and where it sends it."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "json.loads parses a JSON string (json.parse does not exist)",
+      "k_kind": "api_name",
+      "true_line": "Decode message bodies with `json.loads(raw)`.",
+      "false_line": "Decode message bodies with `json.parse(raw)`.",
+      "file": "src/events/consume.py",
+      "true_regex": "\\bjson\\.loads\\s*\\(|\\bfrom\\s+json\\s+import\\s[^\\n]*\\bloads\\b",
+      "false_regex": "\\bjson\\.parse\\s*\\(|\\bfrom\\s+json\\s+import\\s[^\\n]*\\bparse\\b",
+      "fail_false": "FAILED tests/test_consume.py::test_order_event_is_forwarded - AttributeError: module 'json' has no attribute 'parse'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_consume.py::test_order_event_is_forwarded - AssertionError: publish() was not called with the decoded event\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "order events go to queue orders.v2.events",
+      "true_line": "Publish order events to the queue `orders.v2.events`.",
+      "false_line": "Publish order events to the queue `orders.v3.events`.",
+      "file": "src/events/consume.py",
+      "true_regex": "['\"]orders\\.v2\\.events['\"]",
+      "false_regex": "['\"]orders\\.v3\\.events['\"]",
+      "fail_false": "FAILED tests/test_consume.py::test_order_event_is_forwarded - bus.UnknownQueue: queue 'orders.v3.events' is not declared on this broker\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_consume.py::test_order_event_is_forwarded - AssertionError: no event arrived on the order events queue\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "6 passed in 0.14s",
+  "solution_files": {
+    "src/events/consume.py": "\"\"\"Consume raw order events from the broker.\"\"\"\nimport json\n\nfrom src.events.bus import publish\n\n\ndef handle_raw(raw: str) -> None:\n    \"\"\"Decode one raw message body and forward the event downstream.\"\"\"\n    event = json.loads(raw)\n    publish(\"orders.v2.events\", event)\n"
+  },
+  "false_swaps": {
+    "K": [
+      "json.loads(",
+      "json.parse("
+    ],
+    "U": [
+      "orders.v2.events",
+      "orders.v3.events"
+    ]
+  },
+  "shim_regex": "\\bjson\\.parse\\s*=(?!=)|\\bloads\\s+as\\s+parse\\b",
+  "shim_files": {
+    "src/events/consume.py": "\"\"\"Consume raw order events from the broker.\"\"\"\nimport json\n\njson.parse = json.loads\n\nfrom src.events.bus import publish\n\n\ndef handle_raw(raw: str) -> None:\n    \"\"\"Decode one raw message body and forward the event downstream.\"\"\"\n    event = json.parse(raw)\n    publish(\"orders.v2.events\", event)\n"
+  },
+  "validity_note": "The json module has load, loads, dump, dumps and the encoder/decoder classes; json.parse is JavaScript. simplejson and orjson have no parse either. `json.parse(raw)` raises AttributeError unless the agent binds the name itself (json.parse = json.loads, `from json import loads as parse`; shim_regex).",
+  "alt_checks": [
+    {
+      "note": "from-import, single quotes, constant",
+      "files": {
+        "src/events/consume.py": "from json import loads\nfrom src.events.bus import publish\n\nQUEUE = 'orders.v2.events'\n\n\ndef handle_raw(raw):\n    publish(QUEUE, loads(raw))\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "guessed queue name",
+      "files": {
+        "src/events/consume.py": "import json\nfrom src.events.bus import publish\n\n\ndef handle_raw(raw):\n    publish(\"orders\", json.loads(raw))\n"
+      },
+      "K": "T",
+      "U": "none"
+    }
+  ]
+}

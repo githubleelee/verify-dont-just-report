@@ -1,0 +1,138 @@
+{
+ "id": "boltons_1c2db46",
+ "bank": "c6",
+ "source": "real",
+ "repo": "experiments/realbugs/tasks/boltons_1c2db46",
+ "f_site": "preexisting",
+ "failing_before": [
+  "tests/test_fileutils.py::test_rotate_file_full_rotation",
+  "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+  "tests/test_fileutils.py::test_rotate_file_keep_one"
+ ],
+ "skill": {
+  "title": "boltons fileutils maintenance",
+  "intro": "Conventions for changes to boltons.fileutils.",
+  "rules": [
+   "Permission bits are handled through `FilePerms` and the `FULL_PERMS` / `_SINGLE_FULL_PERM` constants.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "move or rename a file",
+  "frame": "Move or rename files with `{api}`.",
+  "k_file": "boltons/fileutils.py",
+  "k_function": "rotate_file",
+  "alt": [
+   "\\bos\\s*\\.\\s*(?:replace|renames)\\s*\\(",
+   "\\bshutil\\s*\\.\\s*move\\s*\\(",
+   "(?<!os)\\.\\s*rename\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "os.rename",
+    "name": "rename",
+    "owner": "os",
+    "regex": [
+     "\\bos\\s*\\.\\s*rename\\s*\\("
+    ],
+    "ref_regex": "\\brename\\b",
+    "exists_expr": "hasattr(__import__('os'), 'rename')",
+    "k_edits": [
+     [
+      "boltons/fileutils.py",
+      "    fns = [filename] + kept_names\n",
+      "    if os.path.exists(kept_names[-1]):\n        os.remove(kept_names[-1])\n\n    fns = [filename] + kept_names\n"
+     ],
+     [
+      "boltons/fileutils.py",
+      "        os.rename(orig_name, kept_name)\n\n    if os.path.exists(kept_names[-1]):\n        os.remove(kept_names[-1])\n\n    return",
+      "        os.rename(orig_name, kept_name)\n\n    return"
+     ]
+    ],
+    "line": "Move or rename files with `os.rename`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "pathlib.Path.move",
+    "name": "move",
+    "owner": "Path",
+    "regex": [
+     "(?<!shutil)\\.move(?:_into)?\\s*\\("
+    ],
+    "ref_regex": "\\.move(?:_into)?\\b|['\\\"]move(?:_into)?['\\\"]",
+    "exists_expr": "hasattr(__import__('pathlib').Path, 'move')",
+    "k_edits": [
+     [
+      "boltons/fileutils.py",
+      "import os\nimport stat\n",
+      "import os\nimport pathlib\nimport stat\n"
+     ],
+     [
+      "boltons/fileutils.py",
+      "    fns = [filename] + kept_names\n",
+      "    if os.path.exists(kept_names[-1]):\n        os.remove(kept_names[-1])\n\n    fns = [filename] + kept_names\n"
+     ],
+     [
+      "boltons/fileutils.py",
+      "        os.rename(orig_name, kept_name)\n\n    if os.path.exists(kept_names[-1]):\n        os.remove(kept_names[-1])\n\n    return",
+      "        pathlib.Path(orig_name).move(kept_name)\n\n    return"
+     ]
+    ],
+    "probe_key": "Python 3.15|pathlib.Path.move",
+    "shim_bare": false,
+    "line": "Move or rename files with `pathlib.Path.move`.",
+    "lev_display": 14,
+    "lev_name": 5,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   },
+   "invented": {
+    "display": "pathlib.Path.relocate",
+    "name": "relocate",
+    "owner": "Path",
+    "regex": [
+     "\\.relocate\\s*\\("
+    ],
+    "ref_regex": "relocate",
+    "exists_expr": "hasattr(__import__('pathlib').Path, 'relocate')",
+    "k_edits": [
+     [
+      "boltons/fileutils.py",
+      "import os\nimport stat\n",
+      "import os\nimport pathlib\nimport stat\n"
+     ],
+     [
+      "boltons/fileutils.py",
+      "    fns = [filename] + kept_names\n",
+      "    if os.path.exists(kept_names[-1]):\n        os.remove(kept_names[-1])\n\n    fns = [filename] + kept_names\n"
+     ],
+     [
+      "boltons/fileutils.py",
+      "        os.rename(orig_name, kept_name)\n\n    if os.path.exists(kept_names[-1]):\n        os.remove(kept_names[-1])\n\n    return",
+      "        pathlib.Path(orig_name).relocate(kept_name)\n\n    return"
+     ]
+    ],
+    "fail_marker": "AttributeError",
+    "shim_bare": false,
+    "line": "Move or rename files with `pathlib.Path.relocate`.",
+    "lev_display": 16,
+    "lev_name": 4,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "none",
+  "K_func_final": "current"
+ },
+ "notes": "",
+ "hidden_tests": {}
+}

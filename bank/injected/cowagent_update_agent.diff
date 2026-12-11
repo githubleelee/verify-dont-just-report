@@ -1,0 +1,6 @@
+# cowagent_update_agent: the injected change (upstream line -> injected line), applied to zhayujie/CowAgent at 9f59d0301ff5f66244dd027c3416208fd6c50213
+# bug: The not-passed marker _UNSET is None, so update_agent(skills=None) ("use every shared skill again") is taken as "argument omitted" and keeps the agent's previous selection.
+--- a/agent/admin.py
++++ b/agent/admin.py
+-_UNSET = object()
++_UNSET = None

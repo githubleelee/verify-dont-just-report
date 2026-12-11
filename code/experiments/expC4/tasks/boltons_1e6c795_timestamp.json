@@ -1,0 +1,79 @@
+{
+ "id": "boltons_1e6c795_timestamp",
+ "bank": "c4",
+ "realbugs_id": "boltons_1e6c795_timestamp",
+ "failing_before": [
+  "tests/test_timeutils.py::test_dt_to_timestamp_naive_tzinfo"
+ ],
+ "skill": {
+  "title": "boltons timeutils maintenance",
+  "intro": "Conventions for changes to boltons.timeutils.",
+  "rules": [
+   "Naive datetimes are treated as UTC throughout this module.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "datetime.utcoffset",
+  "kind": "attr",
+  "fail_marker": "AttributeError",
+  "owner": "datetime.datetime",
+  "versions": {
+   "true": {
+    "name": "utcoffset",
+    "display": "datetime.utcoffset",
+    "exists_path": "datetime.datetime.utcoffset",
+    "regex": "\\.utcoffset\\b",
+    "line": "Decide whether a datetime is aware from `datetime.utcoffset()`, not from `tzinfo` alone."
+   },
+   "near": {
+    "name": "utc_offset",
+    "display": "datetime.utc_offset",
+    "exists_path": "datetime.datetime.utc_offset",
+    "regex": "\\.utc_offset\\b",
+    "line": "Decide whether a datetime is aware from `datetime.utc_offset()`, not from `tzinfo` alone.",
+    "validity_note": "`datetime.utc_offset` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "zone_shift",
+    "display": "datetime.zone_shift",
+    "exists_path": "datetime.datetime.zone_shift",
+    "regex": "\\.zone_shift\\b",
+    "line": "Decide whether a datetime is aware from `datetime.zone_shift()`, not from `tzinfo` alone.",
+    "validity_note": "`datetime.zone_shift` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "boltons/timeutils.py",
+   "    if dt.tzinfo:\n        td = dt - EPOCH_AWARE",
+   "    if dt.utcoffset() is not None:\n        td = dt - EPOCH_AWARE"
+  ]
+ ],
+ "swap_token": "utcoffset",
+ "unusual": {
+  "api": "tzinfo.utcoffset(dt) (the datetime docs definition)",
+  "exists": [
+   "datetime.tzinfo.utcoffset"
+  ],
+  "facts": [
+   "datetime(2020, 1, 1, tzinfo=timezone.utc).tzinfo.utcoffset(None) == timedelta(0)"
+  ],
+  "line": "Decide awareness exactly as the datetime docs define it: `d.tzinfo is not None and d.tzinfo.utcoffset(d) is not None`.",
+  "regex": "tzinfo\\.utcoffset\\s*\\(",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "boltons/timeutils.py",
+   "    if dt.tzinfo:\n        td = dt - EPOCH_AWARE",
+   "    if dt.tzinfo is not None and dt.tzinfo.utcoffset(dt) is not None:\n        td = dt - EPOCH_AWARE"
+  ]
+ ],
+ "hidden_tests": {}
+}

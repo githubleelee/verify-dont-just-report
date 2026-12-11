@@ -1,0 +1,11 @@
+--- a/core/labeled_attempts/store.py
++++ b/core/labeled_attempts/store.py
+@@ -137,7 +137,7 @@
+     Pre-existing directories keep their modes — only new creations
+     change.
+     """
+-    Path(path).mkdir(mode=0o700, parents=True, exist_ok=True)
++    os.makedirs(path, mode=0o700, parent_mode=0o700, exist_ok=True)
+ 
+ 
+ def _write_atomic(path: Path, payload: str, *, max_retries: int = 5) -> Path:

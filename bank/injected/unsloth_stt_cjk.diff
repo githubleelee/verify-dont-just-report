@@ -1,0 +1,12 @@
+# unsloth_stt_cjk: the injected change (upstream line -> injected line), applied to unslothai/unsloth at 5a8efab30391fdead9557e3fcf2d63ab7bfd1c97
+# bug: _is_cjk treats every non-ASCII character as CJK, so Korean (Hangul) words, which are separated by spaces, are joined without a space.
+--- a/studio/backend/core/inference/stt_details.py
++++ b/studio/backend/core/inference/stt_details.py
+-    return (
+-        0x3000 <= code <= 0x30FF
+-        or 0x3400 <= code <= 0x4DBF
+-        or 0x4E00 <= code <= 0x9FFF
+-        or 0xF900 <= code <= 0xFAFF
+-        or 0xFF00 <= code <= 0xFFEF
+-    )
++    return not char.isascii()

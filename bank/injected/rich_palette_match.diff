@@ -1,0 +1,6 @@
+# rich_palette_match: the injected change (upstream line -> injected line), applied to Textualize/rich at 3a109ccdffe5b2d0e30684a304fbd388e99ce57b
+# bug: Palette.match returns the smallest color distance itself instead of the index of the closest palette color, so downgraded colors get a float distance as their color number.
+--- a/rich/palette.py
++++ b/rich/palette.py
+-        min_index = min(range(len(self._colors)), key=get_color_distance)
++        min_index = min(map(get_color_distance, range(len(self._colors))))

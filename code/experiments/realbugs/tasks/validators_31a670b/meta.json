@@ -1,0 +1,38 @@
+{
+  "id": "validators_31a670b",
+  "upstream": "https://github.com/python-validators/validators",
+  "fix_commit": "31a670b",
+  "parent_ref": "31a670b~1",
+  "commit_date": "2026-10-10",
+  "license": "MIT",
+  "upstream_files": [
+    "src/validators/country.py",
+    "src/validators/utils.py",
+    "tests/test_country.py"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "tests/test_country.py",
+    "validators/__init__.py",
+    "validators/country.py",
+    "validators/utils.py"
+  ],
+  "source_lines": 463,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_country.py::test_returns_true_on_valid_currency[\\u20c0-False-False]",
+    "tests/test_country.py::test_returns_true_on_valid_currency[\\u09f3-False-False]",
+    "tests/test_country.py::test_returns_failed_validation_invalid_currency[\\u20c0\\u09f3-False-False]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/validators/country.py and src/validators/utils.py moved to validators/; both whole modules kept byte-identical (355 + 102 lines)",
+    "Added validators/__init__.py (rewritten, re-exports calling_code, country_code, currency, ValidationError, validator; upstream __init__ imports many dropped modules)",
+    "tests/test_country.py is the fix-commit version of upstream tests/test_country.py, unmodified (the upstream fix commit has no explanatory comments in it)",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "In the _currency_symbols set the two string literals \"⃀\" and \"৳\" lack a comma between them, so Python concatenates them into one element \"⃀৳\"; the single symbols are rejected and the concatenation is accepted.",
+  "fix_summary": "Add the missing comma between \"⃀\" and \"৳\".",
+  "test_adapted": false,
+  "notes": "Whole country.py kept (mostly ISO data tables, 355 lines; 463 source lines in total with utils.py) so the existing calling_code, country_code and currency tests still run against real code. The upstream test is used unchanged."
+}

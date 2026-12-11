@@ -1,0 +1,14 @@
+--- a/tallybook/ledger.py
++++ b/tallybook/ledger.py
+@@ -29,9 +29,8 @@
+ def add_entry(ledger, entry):
+     """Return a new ledger with ``entry`` added after the existing rows."""
+     _check_entry(entry)
+-    out = ledger.copy()
+-    out.loc[len(out)] = [entry[c] for c in COLUMNS]
+-    return out
++    row = pd.DataFrame([entry], columns=COLUMNS)
++    return pd.concat([ledger, row], ignore_index=True)
+ 
+ 
+ def drop_account(ledger, account):

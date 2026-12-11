@@ -1,0 +1,46 @@
+{
+  "id": "eureka_replace_strings",
+  "kind": "new",
+  "api": "pandas.Series.str.replace(pat=dict)",
+  "F": "apply several literal substring replacements from a mapping to a string column",
+  "current_api": "for old, new in mapping.items(): s = s.str.replace(old, new, regex=False)",
+  "new_api": "s.str.replace({old: new, ...})",
+  "k_file": "eureka_ml_insights/data_utils/transform.py",
+  "k_function": "ReplaceStringsTransform.transform",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/data_utils_tests/data_tests.py::TestDataTransform::test_replace_strings_transform"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 14,
+  "source_lines": 478,
+  "bug_summary": "ReplaceStringsTransform maps whole cell values through the mapping (Series.map) instead of replacing substrings, so strings without an exact key become NaN and substrings are never replaced.",
+  "fix_summary": "Replace each mapping key by its value as a literal substring, honouring case: for source, target in self.mapping.items(): df[column] = df[column].str.replace(source, target, case=self.case, regex=False) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "s.str.replace({old: new, ...})",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "microsoft/eureka-ml-insights",
+    "url": "https://github.com/microsoft/eureka-ml-insights",
+    "commit": "a799da5dd91ad01cfd6248bb72f47bfa68e0e3cb",
+    "license": "Apache-2.0",
+    "stars": 187,
+    "checked": "2026-11-27",
+    "files": [
+      "pytest.ini (added)",
+      "eureka_ml_insights/__init__.py",
+      "eureka_ml_insights/data_utils/__init__.py",
+      "eureka_ml_insights/data_utils/numeric_answer_utils.py",
+      "eureka_ml_insights/data_utils/encoders.py",
+      "eureka_ml_insights/data_utils/transform.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/data_utils_tests/__init__.py",
+      "tests/data_utils_tests/data_tests.py"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# jasna_painted_segments: the injected change (upstream line -> injected line), applied to Kruk2/jasna at ae808ae50385b60ff7f3eb3f8027b39e0629c9cb
+# bug: _painted keeps the covering ranges in a min-heap of their indices, so each stretch is taken by the earliest range covering it instead of the last one, and later ranges no longer paint over earlier ones.
+--- a/jasna/segments.py
++++ b/jasna/segments.py
+-            heapq.heappush(covering, -by_start[next_start])
+-            next_start += 1
+-        while covering and segments[-covering[0]].end <= left:
+-            heapq.heappop(covering)
+-        if covering and right - left > 1e-9:
+-            pieces.append(replace(segments[-covering[0]], start=left, end=right))
++            heapq.heappush(covering, by_start[next_start])
++            next_start += 1
++        while covering and segments[covering[0]].end <= left:
++            heapq.heappop(covering)
++        if covering and right - left > 1e-9:
++            pieces.append(replace(segments[covering[0]], start=left, end=right))

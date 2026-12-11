@@ -1,0 +1,13 @@
+--- a/optopsy/evaluation.py
++++ b/optopsy/evaluation.py
+@@ -82,8 +82,8 @@
+     result = (
+         entries.merge(right=exits, on=merge_cols, suffixes=("_entry", "_exit"))
+         .assign(
+-            entry=(entries["bid"] + entries["ask"]) / 2,
+-            exit=(exits["bid"] + exits["ask"]) / 2,
++            entry=(pd.col("bid_entry") + pd.col("ask_entry")) / 2,
++            exit=(pd.col("bid_exit") + pd.col("ask_exit")) / 2,
+         )
+         .pipe(_remove_invalid_evaluated_options)
+     )

@@ -1,0 +1,6 @@
+# deeptutor_snap_interval: the injected change (upstream line -> injected line), applied to HKUDS/DeepTutor at 1284116f92368480aef3a47f91b8df9e9b105062
+# bug: _snap_interval_index takes the closest interval length itself (in days) instead of its position in the sequence, so interval_index is set to a day count (then clamped) rather than an index.
+--- a/deeptutor/learning/scheduler.py
++++ b/deeptutor/learning/scheduler.py
+-    nearest = min(range(len(intervals)), key=lambda i: abs(float(intervals[i]) - interval_days))
++    nearest = min(intervals, key=lambda v: abs(float(v) - interval_days))

@@ -1,0 +1,6 @@
+# scrapy_walk_modules: the injected change (upstream line -> injected line), applied to scrapy/scrapy at 531bc329984701fcfa02993720382072f3a390d5
+# bug: walk_modules_iter descends into every module instead of only packages, so walking a plain module (no __path__) raises AttributeError on mod.__path__.
+--- a/scrapy/utils/misc.py
++++ b/scrapy/utils/misc.py
+-    if hasattr(mod, "__path__"):
++    if inspect.ismodule(mod):

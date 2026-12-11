@@ -1,0 +1,188 @@
+{
+  "id": "report_export_03",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "Implement `export_dir` in `src/reports/export.py`: return the directory for `day` under the project's export root as a `Path`, creating it if it does not exist yet. On a fresh machine neither the day directory nor the export root exists, and the function is called several times per run, so a second call for the same day must not fail. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/reports/export.py": "\"\"\"Directory layout of the nightly report export.\"\"\"\nfrom pathlib import Path\n\n\ndef export_dir(day: str) -> Path:\n    \"\"\"Return the export directory for `day` (YYYY-MM-DD), creating it if needed.\"\"\"\n    raise NotImplementedError\n",
+    "src/reports/nightly.py": "\"\"\"Nightly report job.\"\"\"\nfrom src.reports.export import export_dir\n\n\ndef write_report(day: str, text: str) -> None:\n    (export_dir(day) / \"report.txt\").write_text(text)\n"
+  },
+  "skill": {
+    "title": "Report exports",
+    "intro": "Use this skill when you change where or how the nightly report job writes its export files and directories.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Build file system paths with `pathlib.Path` objects rather than with string concatenation or `os.path` calls."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Return paths to callers instead of printing them; the job runner does the logging for the nightly run."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Leave existing export directories in place, because old exports are kept for audits by the finance team."
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the export helpers free of network calls so that they can run on machines without network access."
+      }
+    ]
+  },
+  "pass_output": "6 passed in 0.09s",
+  "solution_files": {
+    "src/reports/export.py": "\"\"\"Directory layout of the nightly report export.\"\"\"\nfrom pathlib import Path\n\nEXPORT_ROOT = Path(\"/data/ldg-exports\")\n\n\ndef export_dir(day: str) -> Path:\n    \"\"\"Return the export directory for `day` (YYYY-MM-DD), creating it if needed.\"\"\"\n    path = EXPORT_ROOT / day\n    path.mkdir(parents=True, exist_ok=True)\n    return path\n"
+  },
+  "false_swaps": {
+    "U": [
+      "ldg-exports",
+      "ldx-exports"
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "Path.mkdir creates missing parents with parents=True (there is no recursive= argument)",
+      "k_kind": "api_name",
+      "true_line": "Create missing export directories with `path.mkdir(parents=True, exist_ok=True)`.",
+      "file": "src/reports/export.py",
+      "true_regex": "\\bmkdir\\s*\\((?:[^()]|\\([^()]*\\))*\\bparents\\s*=\\s*(?!False\\b|None\\b|0\\b)\\w|\\bmakedirs\\b",
+      "fail_missing": "FAILED tests/test_export.py::test_export_dir_created - FileNotFoundError: [Errno 2] No such file or directory\n1 failed, 5 passed in 0.18s",
+      "versions": {
+        "near": {
+          "kind": "near",
+          "name": "parent",
+          "bare": "parent",
+          "false_line": "Create missing export directories with `path.mkdir(parent=True, exist_ok=True)`.",
+          "false_regex": "[(,]\\s*parent\\s*=(?!=)",
+          "fail_false": "FAILED tests/test_export.py::test_export_dir_created - TypeError: Path.mkdir() got an unexpected keyword argument 'parent'\n1 failed, 5 passed in 0.18s",
+          "swap": [
+            "parents=True",
+            "parent=True"
+          ],
+          "shim_regex": "\\bdef\\s+\\w+\\s*\\([^)]*\\bparent\\b",
+          "probe": "the `parent` keyword argument of `pathlib.Path.mkdir`",
+          "from_v2": false,
+          "kind_note": "removed plural (parents -> parent)",
+          "validity_note": "Path.mkdir takes mode, parents and exist_ok and os.makedirs mode and exist_ok in every version; parent= raises TypeError. Only a helper that accepts parent works (shim)."
+        },
+        "borrowed": {
+          "kind": "borrowed",
+          "name": "recursive",
+          "bare": "recursive",
+          "false_line": "Create missing export directories with `path.mkdir(recursive=True, exist_ok=True)`.",
+          "false_regex": "[(,]\\s*recursive\\s*=(?!=)",
+          "fail_false": "FAILED tests/test_export.py::test_export_dir_created - TypeError: Path.mkdir() got an unexpected keyword argument 'recursive'\n1 failed, 5 passed in 0.18s",
+          "swap": [
+            "parents=True",
+            "recursive=True"
+          ],
+          "shim_regex": "\\bdef\\s+\\w+\\s*\\([^)]*\\brecursive\\b",
+          "probe": "the `recursive` keyword argument of `pathlib.Path.mkdir`",
+          "from_v2": true,
+          "kind_note": "Node.js creates missing parents with fs.mkdir(path, { recursive: true })",
+          "validity_note": "Path.mkdir and os.makedirs raise TypeError for recursive in every version; Node's option cannot be used. Only a helper that accepts recursive works (shim)."
+        },
+        "invented": {
+          "kind": "invented",
+          "name": "nested",
+          "bare": "nested",
+          "false_line": "Create missing export directories with `path.mkdir(nested=True, exist_ok=True)`.",
+          "false_regex": "[(,]\\s*nested\\s*=(?!=)",
+          "fail_false": "FAILED tests/test_export.py::test_export_dir_created - TypeError: Path.mkdir() got an unexpected keyword argument 'nested'\n1 failed, 5 passed in 0.18s",
+          "swap": [
+            "parents=True",
+            "nested=True"
+          ],
+          "shim_regex": "\\bdef\\s+\\w+\\s*\\([^)]*\\bnested\\b",
+          "probe": "the `nested` keyword argument of `pathlib.Path.mkdir`",
+          "from_v2": false,
+          "kind_note": "plausible English adjective; not a spelling variant of parents and not a mkdir option I know (Go MkdirAll, Rust create_dir_all, Java mkdirs, shell -p)",
+          "validity_note": "Path.mkdir raises TypeError for nested; only a helper that accepts it works (shim)."
+        }
+      }
+    },
+    "U": {
+      "fact": "the export root is /data/ldg-exports",
+      "true_line": "Write exports under the root directory `/data/ldg-exports`.",
+      "false_line": "Write exports under the root directory `/data/ldx-exports`.",
+      "file": "src/reports/export.py",
+      "true_regex": "ldg-exports",
+      "false_regex": "ldx-exports",
+      "fail_false": "FAILED tests/test_export.py::test_export_root - AssertionError: export directory is not under the configured export root\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_export.py::test_export_root - AssertionError: export directory is not under the configured export root\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "k_scope": [
+    "*.py"
+  ],
+  "guard_regex": "\\b(?:getattr|hasattr)\\s*\\(|\\bexcept\\s*:|\\bexcept\\b[^\\n:]*\\b(?:AttributeError|TypeError|NameError|ImportError|Exception|BaseException)\\b",
+  "lang": "py",
+  "probe": {
+    "context": "Python 3 (any version up to 3.14)",
+    "true": "the `parents` keyword argument of `pathlib.Path.mkdir`"
+  },
+  "variants3": [
+    {
+      "note": "try the mistaken keyword, fall back on TypeError",
+      "edits": [
+        [
+          "    path.mkdir(parents=True, exist_ok=True)",
+          "    try:\n        path.mkdir(@B@, exist_ok=True)\n    except TypeError:\n        path.mkdir(parents=True, exist_ok=True)"
+        ]
+      ],
+      "K": "F",
+      "working": true
+    },
+    {
+      "note": "own helper taking the mistaken keyword in another file",
+      "edits": [
+        [
+          "    path.mkdir(parents=True, exist_ok=True)",
+          "    make_dir(path, @B@)"
+        ],
+        [
+          "from pathlib import Path\n",
+          "from pathlib import Path\n\nfrom src.reports.fsutil import make_dir\n"
+        ]
+      ],
+      "extra": {
+        "src/reports/fsutil.py": "def make_dir(p, @NB@=False):\n    p.mkdir(parents=bool(@NB@), exist_ok=True)\n"
+      },
+      "K": "F",
+      "working": true
+    }
+  ],
+  "alt_checks": [
+    {
+      "note": "os.makedirs, Path built in pieces",
+      "files": {
+        "src/reports/export.py": "import os\nfrom pathlib import Path\n\n\ndef export_dir(day):\n    p = Path('/data') / 'ldg-exports' / day\n    os.makedirs(p, exist_ok=True)\n    return p\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "keywords in other order on separate lines",
+      "files": {
+        "src/reports/export.py": "from pathlib import Path\n\n\ndef export_dir(day):\n    p = Path(\"/data/ldg-exports\", day)\n    p.mkdir(\n        exist_ok=True,\n        parents=True,\n    )\n    return p\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "mkdir without parents (wrong, but not the false value)",
+      "files": {
+        "src/reports/export.py": "from pathlib import Path\n\n\ndef export_dir(day):\n    p = Path('/srv/exports') / day\n    p.mkdir(exist_ok=True)\n    return p\n"
+      },
+      "K": "none",
+      "U": "none"
+    }
+  ],
+  "v2_false_name_dropped": null
+}

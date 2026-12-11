@@ -1,0 +1,11 @@
+--- a/src/vllm-sr/cli/goyaml_scalars.py
++++ b/src/vllm-sr/cli/goyaml_scalars.py
+@@ -139,7 +139,7 @@
+         return ".inf" if value > 0 else "-.inf"
+     if math.isnan(value):
+         return ".nan"
+-    sign = "-" if value < 0 else ""
++    sign = "-" if math.signbit(value) else ""
+     _, digit_tuple, exponent = Decimal(repr(abs(value))).as_tuple()
+     digits = "".join(map(str, digit_tuple)).rstrip("0")
+     exponent += len(digit_tuple) - len(digits)

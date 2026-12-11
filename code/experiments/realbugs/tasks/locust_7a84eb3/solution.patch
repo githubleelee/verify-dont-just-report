@@ -1,0 +1,15 @@
+--- a/locust/stats.py
++++ b/locust/stats.py
+@@ -222,7 +222,11 @@
+ 
+         Percent specified in range: 0.0 - 1.0
+         """
+-        return calculate_response_time_percentile(self.response_times, self.num_requests, percent)
++        # response_times only holds non-None samples, so None (async) requests
++        # must be excluded from the denominator, just like in avg/median
++        return calculate_response_time_percentile(
++            self.response_times, self.num_requests - self.num_none_requests, percent
++        )
+ 
+     def _cache_response_times(self, t: int) -> None:
+         if self.response_times_cache is None:

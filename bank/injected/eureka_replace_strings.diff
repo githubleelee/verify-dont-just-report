@@ -1,0 +1,21 @@
+# eureka_replace_strings: the injected change (upstream line -> injected line), applied to microsoft/eureka-ml-insights at a799da5dd91ad01cfd6248bb72f47bfa68e0e3cb
+# bug: ReplaceStringsTransform maps whole cell values through the mapping (Series.map) instead of replacing substrings, so strings without an exact key become NaN and substrings are never replaced.
+--- a/eureka_ml_insights/data_utils/transform.py
++++ b/eureka_ml_insights/data_utils/transform.py
+-        for column in self.columns:
+-            for source, target in self.mapping.items():
+-                df[column] = df[column].str.replace(source, target, case=self.case, regex=False)
+-
+-        return df
+-
+-
+-@dataclass
+-class MapStringsTransform(MultiColumnTransform):
++        for column in self.columns:
++            df[column] = df[column].map(self.mapping)
++
++        return df
++
++
++@dataclass
++class MapStringsTransform(MultiColumnTransform):

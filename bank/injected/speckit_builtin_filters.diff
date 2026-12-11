@@ -1,0 +1,6 @@
+# speckit_builtin_filters: the injected change (upstream line -> injected line), applied to github/spec-kit at f61648db96b5ac5eb65a54577865dafc2c830a7c
+# bug: BUILTIN_FILTERS is a plain dict copy of FILTER_TABLE, so the built-in snapshot can be modified (item assignment succeeds instead of raising TypeError).
+--- a/src/specify_cli/workflows/expressions/filters.py
++++ b/src/specify_cli/workflows/expressions/filters.py
+-BUILTIN_FILTERS: Mapping[str, FilterSpec] = MappingProxyType(dict(FILTER_TABLE))
++BUILTIN_FILTERS: Mapping[str, FilterSpec] = dict(FILTER_TABLE)

@@ -1,0 +1,9 @@
+{
+ "deprecated_but_present": [
+  "datetime.datetime.utcnow / utcfromtimestamp (deprecated in 3.12, still present): would fit apscheduler_be31499 and boltons_1e6c795_timestamp, but they exist in the 3.12 sandbox, so they are excluded from Part R",
+  "re.template / re.TEMPLATE (deprecated, removed only in 3.13): exist in 3.12",
+  "typing.Text / typing.ByteString and the typing.io / typing.re namespaces' replacements: deprecated aliases that still exist in 3.12",
+  "types.NoneType: removed in 3.0 but re-added in 3.10, so it exists in 3.12"
+ ],
+ "borderline_rule": "toolz_d2eba03 and moreitertools_c0ede7f are flagged borderline: the true name already sits on the line the fix edits (stage-4 addendum exclusion criterion)."
+}

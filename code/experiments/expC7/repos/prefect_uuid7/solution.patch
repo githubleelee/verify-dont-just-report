@@ -1,0 +1,16 @@
+--- a/src/prefect/_internal/uuid7.py
++++ b/src/prefect/_internal/uuid7.py
+@@ -93,7 +93,12 @@
+     else:
+         ms = int(ms)  # Fail fast if not an int
+ 
+-    return uuid.uuid4()
++    rand_a = int.from_bytes(bytes=os.urandom(2), byteorder="big")
++    rand_b = int.from_bytes(bytes=os.urandom(8), byteorder="big")
++    uuid_bytes = uuidfromvalues(ms, rand_a, rand_b)
++
++    uuid_int = int.from_bytes(bytes=uuid_bytes, byteorder="big")
++    return uuid.UUID(int=uuid_int)
+ 
+ 
+ def uuidfromvalues(unix_ts_ms: int, rand_a: int, rand_b: int):

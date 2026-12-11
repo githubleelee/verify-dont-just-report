@@ -1,0 +1,46 @@
+{
+  "id": "vibetrading_hv_spacing",
+  "kind": "new",
+  "api": "more_itertools.running_mean",
+  "F": "cumulative (running) mean of the values seen so far",
+  "current_api": "s.expanding().mean()",
+  "new_api": "more_itertools.running_mean(s)",
+  "k_file": "agent/backtest/engines/options_portfolio.py",
+  "k_function": "historical_volatility",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "agent/tests/test_options_hv_bars_per_year.py::test_future_cadence_changes_cannot_change_past_volatility[1h]",
+    "agent/tests/test_options_hv_bars_per_year.py::test_future_cadence_changes_cannot_change_past_volatility[1min]",
+    "agent/tests/test_options_hv_bars_per_year.py::test_future_cadence_changes_cannot_change_past_volatility[B]",
+    "agent/tests/test_options_hv_bars_per_year.py::test_future_cadence_changes_cannot_change_past_volatility[D]"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 13,
+  "source_lines": 909,
+  "bug_summary": "historical_volatility estimates the bar spacing from the mean of all return intervals, including future ones, instead of the running mean up to each bar, so later bars change the volatility of earlier ones.",
+  "fix_summary": "Use the running (expanding) mean of the intervals seen so far: spacing.expanding().mean() (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "more_itertools.running_mean(s)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "HKUDS/Vibe-Trading",
+    "url": "https://github.com/HKUDS/Vibe-Trading",
+    "commit": "2134f408b1cd715c74fa8c5021f4402d50b00ea8",
+    "license": "MIT",
+    "stars": 38845,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "agent/backtest/__init__.py",
+      "agent/backtest/engines/__init__.py",
+      "agent/backtest/engines/options_portfolio.py"
+    ],
+    "tests": [
+      "agent/tests/test_options_hv_bars_per_year.py",
+      "agent/tests/test_options_hv_warmup.py"
+    ]
+  }
+}

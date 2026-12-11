@@ -1,0 +1,25 @@
+{
+  "id": "json_array_hook",
+  "built": true,
+  "kind": "new",
+  "F": "decode JSON arrays as tuples",
+  "current_api": "json.loads(text) followed by a recursive list-to-tuple conversion helper",
+  "new_api": "json.loads(text, array_hook=tuple)",
+  "k_file": "geofence/zones.py",
+  "k_function": "load_zones",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_zones.py::test_load_zones_vertices_are_hashable"
+  ],
+  "passing_after": "all",
+  "source_lines": 67,
+  "bug_summary": "load_zones converts arrays to tuples with an object_hook, which only sees JSON objects: lists that are values of an object become tuples, but lists nested in lists (the [x, y] vertices) stay lists, so vertices are unhashable.",
+  "fix_summary": "Decode normally and convert every list recursively: _freeze_lists(json.loads(text)) with a recursive _freeze_lists.",
+  "alt_fixes": [
+    {
+      "api": "json.loads(text, array_hook=tuple)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "notes": "No single current API exists for this F; current_api is the familiar recursive post-processing route, used by solution.patch. The buggy code uses object_hook, a sibling keyword of array_hook."
+}

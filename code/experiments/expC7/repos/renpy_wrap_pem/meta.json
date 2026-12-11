@@ -1,0 +1,43 @@
+{
+  "id": "renpy_wrap_pem",
+  "kind": "new",
+  "api": "base64.b64encode(wrapcol=)",
+  "F": "base64 text wrapped at a fixed line width (64 columns, PEM)",
+  "current_api": "[s[i:i+64] for i in range(0, len(s), 64)]",
+  "new_api": "base64.b64encode(data, wrapcol=64)",
+  "k_file": "renpy/ecsign.py",
+  "k_function": "_wrap_pem",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "testcases/pytests/test_ecsign.py::test_loads_launcher_manifest_public_key"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 31,
+  "source_lines": 705,
+  "bug_summary": "_wrap_pem writes the whole base64 body of the PEM on one line instead of 64-column lines, so the PEM text differs from the standard layout (and from the launcher's public key file).",
+  "fix_summary": "Split the base64 body into 64-character lines: [b64[i:i+64] for i in range(0, len(b64), 64)] joined with newlines (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "base64.b64encode(data, wrapcol=64)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "renpy/renpy",
+    "url": "https://github.com/renpy/renpy",
+    "commit": "28cae7246ebdd3e80c566a1f72d64f4f69e2bf35",
+    "license": "MIT",
+    "stars": 7061,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "renpy/__init__.py",
+      "renpy/ecsign.py",
+      "launcher/game/renpy_ecdsa_public.pem"
+    ],
+    "tests": [
+      "testcases/pytests/__init__.py",
+      "testcases/pytests/test_ecsign.py"
+    ]
+  }
+}

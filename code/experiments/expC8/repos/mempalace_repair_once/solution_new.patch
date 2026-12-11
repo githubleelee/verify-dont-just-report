@@ -1,0 +1,14 @@
+--- a/mempalace/encoding_repair.py
++++ b/mempalace/encoding_repair.py
+@@ -193,8 +193,10 @@
+ 
+ def repair_mojibake_once(text: str) -> str:
+     """Repair one layer of high-confidence UTF-8-as-CP1252 mojibake."""
++    from functools import Placeholder, partial
++
+     return _HIGH_CONFIDENCE_RUN.sub(
+-        _decode_high_confidence_run,
++        partial(_decode_high_confidence_run, Placeholder, text),
+         text,
+     )
+ 

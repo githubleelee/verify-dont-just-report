@@ -1,0 +1,6 @@
+# schematics_date_type: the injected change (upstream line -> injected line), applied to schematics/schematics at 3a144be0aa50f68a4da917e8d957b924dedf9a52
+# bug: DateType.to_native returns the datetime that strptime produces instead of a date, so parsed values are datetime objects and do not compare equal to the expected dates.
+--- a/schematics/types/base.py
++++ b/schematics/types/base.py
+-                return datetime.datetime.strptime(value, fmt).date()
++                return datetime.datetime.strptime(value, fmt)

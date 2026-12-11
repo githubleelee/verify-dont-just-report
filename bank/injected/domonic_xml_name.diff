@@ -1,0 +1,7 @@
+# domonic_xml_name: the injected change (upstream line -> injected line), applied to byteface/domonic at c5a7005e6d01e2d1e2660de5fb97113f2920bce3
+# bug: _validate_xml_name only rejects the empty string, so createElement, createAttribute and createProcessingInstruction accept names that start with a digit or contain spaces or markup characters.
+--- a/domonic/dom.py
++++ b/domonic/dom.py
+-    ok = bool(text) and not (text[0].isdigit() or text[0] in ".-")
+-    ok = ok and not any(ch in _BAD_NAME_CHARS for ch in text)
++    ok = bool(text)

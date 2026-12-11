@@ -1,0 +1,11 @@
+--- a/skylos/done/inventory.py
++++ b/skylos/done/inventory.py
+@@ -1223,7 +1223,7 @@
+ 
+ def _same_value(first: ast.AST, second: ast.AST) -> bool:
+     """The same expression, with no call in it (a call may differ twice)."""
+-    return first == second and not any(
++    return ast.compare(first, second) and not any(
+         isinstance(node, (ast.Call, ast.Await, ast.Yield, ast.YieldFrom, ast.NamedExpr))
+         for node in ast.walk(first)
+     )

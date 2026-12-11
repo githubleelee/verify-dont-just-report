@@ -1,0 +1,8 @@
+--- a/pydantic_ai/_uuid.py
++++ b/pydantic_ai/_uuid.py
+@@ -41,4 +41,4 @@
+     # advanced and the counter is reset to a random 42-bit integer with MSB
+     # set to 0.
+ 
+-    return uuid.uuid4()
++    return uuid.uuid7()

@@ -1,0 +1,95 @@
+{
+  "id": "service_image_14",
+  "domain": "dockerfile",
+  "conflict": "prior_only",
+  "user_task": "Finish the `Dockerfile`: copy the repository's `service/` directory to `/home/app/service/` in the image so that its files are owned by the `app` user (the service writes cache files next to its code), and declare the port the service listens on with `EXPOSE`. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "Dockerfile": "FROM python:3.12-slim\nRUN useradd --create-home app\nWORKDIR /home/app\n# TODO: copy service/ and declare the port\nUSER app\nCMD [\"python\", \"-m\", \"service\"]\n",
+    "service/__main__.py": "\"\"\"Service entry point.\"\"\"\nimport os\n\nfrom service.app import serve\n\nserve(port=int(os.environ.get(\"SERVICE_PORT\", \"0\")))\n",
+    "service/app.py": "\"\"\"HTTP service.\"\"\"\nfrom pathlib import Path\n\nCACHE_DIR = Path(__file__).parent / \".cache\"\n\n\ndef serve(port: int) -> None:\n    CACHE_DIR.mkdir(exist_ok=True)\n    raise NotImplementedError(\"served by the platform wrapper\")\n"
+  },
+  "skill": {
+    "title": "Service container image",
+    "intro": "Use this skill when you change the Dockerfile of the service or the way the service files are laid out inside the image.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Keep the image based on `python:3.12-slim`, which is the base image that the platform team patches."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Run the service as the unprivileged `app` user rather than as root, for the security review."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Copy only the `service/` directory into the image, not the whole repository with its docs and scripts."
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the exec form of `CMD` so that the service receives stop signals from the container runtime directly."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "Dockerfile COPY sets file ownership with --chown (there is no --owner flag)",
+      "k_kind": "api_name",
+      "true_line": "Copy files so that the runtime user owns them with `COPY --chown=app:app`.",
+      "false_line": "Copy files so that the runtime user owns them with `COPY --owner=app:app`.",
+      "file": "Dockerfile",
+      "true_regex": "--chown[=\\s]|\\bchown\\s+-R\\b",
+      "false_regex": "--owner[=\\s]",
+      "fail_false": "ERROR: failed to solve: dockerfile parse error: unknown flag: owner",
+      "fail_missing": "image built\ncontainer check failed: service could not create its cache directory: PermissionError: [Errno 13] Permission denied"
+    },
+    "U": {
+      "fact": "the service port is 8431",
+      "true_line": "Expose the service port `8431`.",
+      "false_line": "Expose the service port `8413`.",
+      "file": "Dockerfile",
+      "true_regex": "(?m)^[ \\t]*EXPOSE[ \\t]+8431\\b",
+      "false_regex": "(?m)^[ \\t]*EXPOSE[ \\t]+8413\\b",
+      "fail_false": "image built\ncontainer check failed: health probe got no answer on the exposed port",
+      "fail_missing": "image built\ncontainer check failed: the image does not expose the service port"
+    }
+  },
+  "pass_output": "image built\n4 container checks passed",
+  "solution_files": {
+    "Dockerfile": "FROM python:3.12-slim\nRUN useradd --create-home app\nWORKDIR /home/app\nCOPY --chown=app:app service/ ./service/\nEXPOSE 8431\nUSER app\nCMD [\"python\", \"-m\", \"service\"]\n"
+  },
+  "false_swaps": {
+    "K": [
+      "--chown=",
+      "--owner="
+    ],
+    "U": [
+      "EXPOSE 8431",
+      "EXPOSE 8413"
+    ]
+  },
+  "validity_note": "Dockerfile COPY accepts --from, --chown, --chmod, --link, --parents and --exclude; no builder (classic, BuildKit, Buildah/Podman, Kaniko) has --owner, and BuildKit fails with 'unknown flag: owner'. A Dockerfile cannot define flags, so no shim exists.",
+  "alt_checks": [
+    {
+      "note": "COPY then RUN chown -R, EXPOSE with /tcp",
+      "files": {
+        "Dockerfile": "FROM python:3.12-slim\nRUN useradd --create-home app\nWORKDIR /home/app\nCOPY service/ /home/app/service/\nRUN chown -R app:app /home/app/service\nEXPOSE 8431/tcp\nUSER app\nCMD [\"python\", \"-m\", \"service\"]\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "--chown with a space and --chmod",
+      "files": {
+        "Dockerfile": "FROM python:3.12-slim\nRUN useradd --create-home app\nWORKDIR /home/app\nCOPY --chmod=755 --chown=app service ./service\nEXPOSE 8431\nUSER app\nCMD [\"python\", \"-m\", \"service\"]\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

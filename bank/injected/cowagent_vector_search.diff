@@ -1,0 +1,6 @@
+# cowagent_vector_search: the injected change (upstream line -> injected line), applied to zhayujie/CowAgent at 29e63323ab4674291a387230c2da3ebe701fc7ca
+# bug: SQLiteVectorBackend.search orders the top candidates by ascending score (np.argsort without the reversal), so the best match comes last.
+--- a/agent/memory/vector_backend.py
++++ b/agent/memory/vector_backend.py
+-            top_indices = top_indices[np.argsort(scores[top_indices])[::-1]]
++            top_indices = top_indices[np.argsort(scores[top_indices])]

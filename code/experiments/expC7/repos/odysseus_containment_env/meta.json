@@ -1,0 +1,47 @@
+{
+  "id": "odysseus_containment_env",
+  "kind": "new",
+  "api": "frozendict",
+  "F": "make an immutable mapping",
+  "current_api": "types.MappingProxyType(d)",
+  "new_api": "frozendict(d)",
+  "k_file": "src/containment.py",
+  "k_function": "ContainmentSpec.__post_init__",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_containment_contract.py::test_the_child_environment_cannot_be_edited_after_acquire"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 78,
+  "source_lines": 1694,
+  "bug_summary": "ContainmentSpec.__post_init__ stores env as a plain dict copy, so the child environment of a granted spec can still be edited after acquire() validated it (item assignment succeeds instead of raising TypeError).",
+  "fix_summary": "Store a read-only view over the copy: MappingProxyType(dict(self.env or {})) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "frozendict(d)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "odysseus-dev/odysseus",
+    "url": "https://github.com/odysseus-dev/odysseus",
+    "commit": "7e46dfa9c6bce2a701e673d81342fbd98b5b82a5",
+    "license": "AGPL-3.0",
+    "stars": 95958,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "core/__init__.py",
+      "core/atomic_io.py",
+      "core/platform_compat.py",
+      "src/constants.py",
+      "src/containment.py",
+      "src/process_lifecycle.py",
+      "src/process_ownership.py",
+      "src/runtime_paths.py"
+    ],
+    "tests": [
+      "tests/test_containment_contract.py"
+    ]
+  }
+}

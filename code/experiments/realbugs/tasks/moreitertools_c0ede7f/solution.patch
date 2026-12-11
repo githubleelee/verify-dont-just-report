@@ -1,0 +1,11 @@
+--- a/more_itertools/more.py	2026-11-19 16:16:14.703150512 +0800
++++ b/more_itertools/more.py	2026-11-19 16:16:14.708894717 +0800
+@@ -64,7 +64,7 @@
+     seenset_add = seenset.add
+     seenlist = []
+     seenlist_add = seenlist.append
+-    for element in map(key, iterable) if key else iterable:
++    for element in iterable if key is None else map(key, iterable):
+         try:
+             if element in seenset:
+                 return False

@@ -1,0 +1,35 @@
+{
+  "id": "boltons_6270b5e_backoff",
+  "upstream": "https://github.com/mahmoud/boltons",
+  "fix_commit": "6270b5e35ed902859df6188970eec5bee5ab73d1",
+  "parent_ref": "6270b5e~1",
+  "commit_date": "2026-10-25",
+  "license": "BSD-3-Clause",
+  "upstream_files": [
+    "boltons/iterutils.py",
+    "tests/test_iterutils.py"
+  ],
+  "repo_files": [
+    "boltons/__init__.py",
+    "boltons/iterutils.py",
+    "tests/test_iterutils.py",
+    "conftest.py"
+  ],
+  "source_lines": 317,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_iterutils.py::test_backoff_zero_start_fractional_stop"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "boltons/iterutils.py trimmed from 1659 to 317 lines: license header removed; kept module docstring, is_iterable, is_scalar, is_collection, split, split_iter, xfrange, frange, backoff, backoff_iter; each kept function is byte-identical to the parent version",
+    "Import block rewritten to the two modules the kept code uses (math, random); dropped the `try: from .typeutils import make_sentinel` block (its _UNSET/_REMAP_EXIT sentinels are not used by kept code)",
+    "Added empty boltons/__init__.py (upstream package __init__ imports many dropped modules)",
+    "tests/test_iterutils.py assembled from the fix-commit version of upstream tests/test_iterutils.py: TestSplit.test_maxsplit_zero_returns_unsplit_values, the backoff tests (basic, repeat, zero_start, validation, constant_factor, jitter) and the frange/xfrange tests unchanged; test_backoff_zero_start_fractional_stop with its comment line `# see #496` removed; import list reduced to pytest and split; all other upstream tests dropped because the code they test is not kept",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "backoff_iter with start=0 and count=None divides by a fixed 1 when estimating the number of steps, so a stop below 1 gives too few values: backoff(0, 0.5) returns [0.0] instead of [0.0, 0.5].",
+  "fix_summary": "Use the smaller of stop and 1.0 as the denominator when start is 0: `denom = start if start else min(stop, 1.0)`. solution.patch is code-line only.",
+  "test_adapted": false,
+  "notes": "The upstream commit fixes eight bugs at once; this task targets only the fractional-stop backoff one. The parent code is kept, so the negative-maxsplit bug in split_iter (target of boltons_6270b5e_splititer) is still present in repo/, but its regression test is not included. Neighbouring functions (split, frange, ...) were kept to stay close to the upstream module while limiting size."
+}

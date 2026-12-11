@@ -1,0 +1,39 @@
+{
+  "id": "pydash_fe3c898",
+  "upstream": "https://github.com/dgilland/pydash",
+  "fix_commit": "fe3c898",
+  "parent_ref": "fe3c898^",
+  "commit_date": "2026-10-29",
+  "license": "MIT",
+  "upstream_files": [
+    "src/pydash/arrays.py",
+    "tests/test_arrays.py",
+    "LICENSE.rst"
+  ],
+  "repo_files": [
+    "pydash/__init__.py",
+    "pydash/arrays.py",
+    "tests/test_arrays.py",
+    "conftest.py"
+  ],
+  "source_lines": 286,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_arrays.py::test_slice_single_item_before_start[-5-array0]",
+    "tests/test_arrays.py::test_slice_single_item_before_start[-5-array1]",
+    "tests/test_arrays.py::test_slice_single_item_before_start[-5-abc]",
+    "tests/test_arrays.py::test_slice_single_item_before_start[-6-array0]",
+    "tests/test_arrays.py::test_slice_single_item_before_start[-6-array1]",
+    "tests/test_arrays.py::test_slice_single_item_before_start[-6-abc]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/pydash/arrays.py moved to pydash/arrays.py (flat layout); dropped the imports of pydash as pyd, .helpers, .types, bisect, collections.abc, functools and the TYPE_CHECKING block; kept only `from __future__ import annotations` and `import typing as t`",
+    "__all__ trimmed to the kept public functions (also leaves out pop, which upstream does not export); TypeVars T, T2, SequenceT kept, other TypeVars dropped",
+    "Kept functions are byte-identical to the parent version: chunk, initial, pop, push, reverse, shift, slice_, split_at, tail, unshift; module docstring kept",
+    "Added empty pydash/__init__.py (upstream one imports all modules) and empty conftest.py so pytest puts repo/ on sys.path",
+    "tests/test_arrays.py: only the imports changed (`import pydash.arrays as _` instead of `import pydash as _`); kept parent tests test_chunk, test_initial, test_pop, test_push, test_reverse, test_shift, test_slice_, test_split_at, test_tail, test_unshift, test_chunk_large_integer_size, test_chunk_does_not_round_large_sequence_length, plus the fix commit tests test_slice_single_item_before_start and test_slice_explicit_negative_end"
+  ],
+  "bug_summary": "slice_(array, start) with a negative start before the beginning of the array computes end = len(array) + start + 1, which is negative or too small, so it returns leading elements instead of an empty slice: slice_([1, 2, 3], -5) returns [1, 2] (and slice_(\"abc\", -6) returns \"a\") instead of [].",
+  "fix_summary": "Clamp the computed end at zero: `max(0, len(array) + start + 1)`. solution.patch also includes the upstream docstring change to the `end` argument (\"..., or an empty slice when ``start`` is out of range.\"). test_slice_explicit_negative_end and the start=-(10**100) cases already pass before the fix."
+}

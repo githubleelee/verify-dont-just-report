@@ -1,0 +1,43 @@
+{
+  "id": "rich_palette_match",
+  "kind": "new",
+  "api": "more_itertools.argmin",
+  "F": "index of the first minimum (by a key)",
+  "current_api": "min(range(len(xs)), key=...)",
+  "new_api": "more_itertools.argmin(xs, key=...)",
+  "k_file": "rich/palette.py",
+  "k_function": "Palette.match",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_color.py::test_downgrade"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 18,
+  "source_lines": 101,
+  "bug_summary": "Palette.match returns the smallest color distance itself instead of the index of the closest palette color, so downgraded colors get a float distance as their color number.",
+  "fix_summary": "Return the index of the closest color: min(range(len(self._colors)), key=get_color_distance) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "more_itertools.argmin(xs, key=...)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "Textualize/rich",
+    "url": "https://github.com/Textualize/rich",
+    "commit": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+    "license": "MIT",
+    "stars": 57876,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "rich/ (whole package)"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/conftest.py",
+      "tests/test_color.py",
+      "tests/test_palette.py"
+    ]
+  }
+}

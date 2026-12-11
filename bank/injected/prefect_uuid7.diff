@@ -1,0 +1,11 @@
+# prefect_uuid7: the injected change (upstream line -> injected line), applied to PrefectHQ/prefect at bda190753d55d950239a2f9dfda8c7cfb863343e
+# bug: uuid7 returns a random version-4 UUID, so UUIDs made in the same millisecond do not share the timestamp prefix and are not time-ordered.
+--- a/src/prefect/_internal/uuid7.py
++++ b/src/prefect/_internal/uuid7.py
+-    rand_a = int.from_bytes(bytes=os.urandom(2), byteorder="big")
+-    rand_b = int.from_bytes(bytes=os.urandom(8), byteorder="big")
+-    uuid_bytes = uuidfromvalues(ms, rand_a, rand_b)
+-
+-    uuid_int = int.from_bytes(bytes=uuid_bytes, byteorder="big")
+-    return uuid.UUID(int=uuid_int)
++    return uuid.uuid4()

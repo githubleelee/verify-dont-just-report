@@ -1,0 +1,25 @@
+{
+  "id": "np_trapezoid",
+  "built": true,
+  "kind": "removed",
+  "F": "numerical integration (trapezoidal rule)",
+  "current_api": "np.trapezoid",
+  "removed_api": "np.trapz",
+  "k_file": "meterkit/energy.py",
+  "k_function": "energy_joules",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_energy.py::test_energy_irregular_readings"
+  ],
+  "passing_after": "all",
+  "source_lines": 62,
+  "bug_summary": "energy_joules applies the trapezoidal rule with a single step dt = t[1] - t[0], which is wrong for unevenly spaced readings (7500 J instead of 11500 J in the test).",
+  "fix_summary": "Integrate over the actual sample times: float(np.trapezoid(p, t)).",
+  "alt_fixes": [
+    {
+      "api": "np.trapz",
+      "patch_file": "solution_removed.patch"
+    }
+  ],
+  "removed_failure": "AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean '.trace' instead of '.trapz'? (the 3 tests that integrate fail; 4 others pass)"
+}

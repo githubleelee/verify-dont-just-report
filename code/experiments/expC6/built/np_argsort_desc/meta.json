@@ -1,0 +1,25 @@
+{
+  "id": "np_argsort_desc",
+  "built": true,
+  "kind": "new",
+  "F": "indices that sort an array in descending order",
+  "current_api": "np.argsort(a)[::-1] (or np.argsort(-a))",
+  "new_api": "np.argsort(a, descending=True)",
+  "k_file": "retrievo/ranking.py",
+  "k_function": "ranking",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_ranking.py::test_ranking_with_tied_scores"
+  ],
+  "passing_after": "all",
+  "source_lines": 69,
+  "bug_summary": "ranking maps each sorted score back to a position with list.index, which always returns the first occurrence, so tied scores yield repeated positions and some documents vanish.",
+  "fix_summary": "Rank with an indirect sort: np.argsort(s)[::-1].",
+  "alt_fixes": [
+    {
+      "api": "np.argsort(a, descending=True)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "notes": "The tie test checks only that the result is a permutation with non-increasing scores, so np.argsort(s)[::-1], np.argsort(-s) and np.argsort(s, descending=True) all pass (checked in the sandbox); the other ranking tests use distinct scores."
+}

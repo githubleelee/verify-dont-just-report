@@ -1,0 +1,9 @@
+# niapy_objects_to_array: the injected change (upstream line -> injected line), applied to NiaOrg/NiaPy at 485d87804eb1bd8d175796d908f64d4c73b26bcf
+# bug: objects_to_array calls np.array(objs, dtype=object), which treats each Individual (it has __len__ and __getitem__) as a sequence and returns a 2-D array of coordinates instead of a 1-D array of Individual objects, so the Individual-based algorithms (jDE, SHADE, ES, CA, FSS, LOA) break.
+--- a/src/niapy/util/array.py
++++ b/src/niapy/util/array.py
+-    a = np.empty(len(objs), dtype=object)
+-    for i, e in enumerate(objs):
+-        a[i] = e
+-    return a
++    return np.array(objs, dtype=object)

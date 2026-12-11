@@ -1,0 +1,42 @@
+{
+  "id": "semrouter_go_float",
+  "kind": "new",
+  "api": "math.signbit",
+  "F": "test whether a float's sign bit is set (true for -0.0)",
+  "current_api": "math.copysign(1.0, x) < 0",
+  "new_api": "math.signbit(x)",
+  "k_file": "src/vllm-sr/cli/goyaml_scalars.py",
+  "k_function": "format_go_float",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "src/vllm-sr/tests/test_context_signal_bands.py::test_format_go_float_matches_strconv_g[-0.0--0]"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 131,
+  "source_lines": 157,
+  "bug_summary": "format_go_float takes the sign from `value < 0`, which is false for -0.0, so negative zero is written as \"0\" instead of Go's \"-0\".",
+  "fix_summary": "Take the sign from the sign bit: \"-\" if math.copysign(1.0, value) < 0 else \"\" (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "math.signbit(x)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "vllm-project/semantic-router",
+    "url": "https://github.com/vllm-project/semantic-router",
+    "commit": "8aa147816fc50a8977300f5fb4217f0802d5a058",
+    "license": "Apache-2.0",
+    "stars": 6529,
+    "checked": "2026-11-25",
+    "files": [
+      "src/vllm-sr/cli/__init__.py",
+      "src/vllm-sr/cli/context_bands.py",
+      "src/vllm-sr/cli/goyaml_scalars.py",
+      "src/semantic-router/pkg/config/testdata/token_count_cases.json"
+    ],
+    "tests": [
+      "src/vllm-sr/tests/test_context_signal_bands.py"
+    ]
+  }
+}

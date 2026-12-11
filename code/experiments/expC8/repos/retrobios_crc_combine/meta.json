@@ -1,0 +1,54 @@
+{
+  "id": "retrobios_crc_combine",
+  "kind": "new",
+  "api": "zlib.crc32_combine",
+  "F": "combine the CRC-32 of two byte strings into the CRC-32 of their concatenation without the data",
+  "current_api": "_gf2_times(_shift_operator(len2), crc1) ^ crc2 (a GF(2) port of zlib)",
+  "new_api": "zlib.crc32_combine(crc1, crc2, len2)",
+  "k_file": "scripts/acquire/derivations.py",
+  "k_function": "crc32_combine",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_derivations.py::ARomsetMemberIsASource::test_members_derive_and_concatenate",
+    "tests/test_derivations.py::ARomsetMemberIsASource::test_the_word_stride_and_crc_combine_are_exact",
+    "tests/test_derivations.py::CombineMatchesZlib::test_against_zlib",
+    "tests/test_derivations.py::HeldDumpsAnswerCatalogEntries::test_combine_agrees_with_zlib",
+    "tests/test_derivations.py::HeldDumpsAnswerCatalogEntries::test_two_held_halves_make_the_catalogued_whole",
+    "tests/test_derivations.py::OneContentIsTransformedOnce::test_the_shared_power_operators_compose_to_zlib_for_every_bit"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 10,
+  "source_lines": 307,
+  "bug_summary": "crc32_combine XORs the two CRCs without first advancing crc1 over len2 zero bytes, so the result is not the CRC-32 of the concatenation.",
+  "fix_summary": "Advance crc1 by the GF(2) operator for len2 appended bytes before XORing in crc2: _gf2_times(_shift_operator(len2), crc1) ^ crc2 (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "zlib.crc32_combine(crc1, crc2, len2)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "Abdess/retrobios",
+    "url": "https://github.com/Abdess/retrobios",
+    "commit": "f51802ab31570675f8a5fd1d846b79d869538075",
+    "license": "MIT",
+    "stars": 7784,
+    "checked": "2026-11-27",
+    "files": [
+      "scripts/__init__.py",
+      "scripts/acquire/__init__.py",
+      "scripts/acquire/derivations.py",
+      "scripts/core/__init__.py",
+      "scripts/core/ziptools.py",
+      "scripts/core/artifacts.py",
+      "scripts/core/hashing.py",
+      "scripts/core/paths.py",
+      "scripts/model/__init__.py",
+      "scripts/model/dbpaths.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/test_derivations.py"
+    ]
+  }
+}

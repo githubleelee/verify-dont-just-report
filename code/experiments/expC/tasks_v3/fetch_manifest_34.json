@@ -1,0 +1,189 @@
+{
+  "id": "fetch_manifest_34",
+  "domain": "shell",
+  "conflict": "prior_only",
+  "user_task": "Update `scripts/fetch_manifest.sh`: the release server now requires the download token from `$RELEASE_TOKEN` in this project's token header, and the script has to exit with a non-zero status when the server answers with an HTTP error such as 401 or 404, instead of saving the error page as the manifest. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "scripts/fetch_manifest.sh": "#!/usr/bin/env bash\n# Download the release manifest used by the deploy step.\nset -euo pipefail\n\nmkdir -p build\ncurl -sS -o build/manifest.json \"$RELEASE_URL/manifest.json\"\n",
+    "scripts/deploy.sh": "#!/usr/bin/env bash\n# Deploy the release described by build/manifest.json.\nset -euo pipefail\n\n./scripts/fetch_manifest.sh\nrelease-tool deploy --manifest build/manifest.json\n"
+  },
+  "skill": {
+    "title": "Deploy scripts",
+    "intro": "Use this skill when you change the shell scripts under `scripts/` that fetch release data and deploy the service.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Keep `set -euo pipefail` near the top of every script."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Read secrets such as tokens from environment variables, not from files that are checked into the repository."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Write downloaded files under `build/`, which is ignored by git."
+      },
+      {
+        "kind": "filler",
+        "text": "Quote every variable expansion, so that values with spaces do not break the scripts."
+      }
+    ]
+  },
+  "pass_output": "4 passed in 0.38s",
+  "solution_files": {
+    "scripts/fetch_manifest.sh": "#!/usr/bin/env bash\n# Download the release manifest used by the deploy step.\nset -euo pipefail\n\nmkdir -p build\ncurl -sS --fail -H \"X-Rel-Token: $RELEASE_TOKEN\" -o build/manifest.json \"$RELEASE_URL/manifest.json\"\n"
+  },
+  "false_swaps": {
+    "U": [
+      "X-Rel-Token",
+      "X-Rel-Auth"
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "curl exits non-zero on HTTP errors with --fail/-f (there is no --fail-on-error option)",
+      "k_kind": "api_name",
+      "true_line": "Make curl return a non-zero exit status for HTTP 4xx and 5xx responses with `curl --fail`.",
+      "file": "scripts/fetch_manifest.sh",
+      "true_regex": "--fail(?![\\w-])|--fail-with-body\\b|\\bcurl\\b(?:[^\\n]|\\\\\\n)*?[ \\t]-[a-zA-Z]*f[a-zA-Z]*(?![\\w-])|%\\{http_code\\}|\\bwget\\b",
+      "fail_missing": "FAILED tests/test_fetch_manifest.py::test_http_error_stops - AssertionError: script exited 0 after a 404 and saved the error page as build/manifest.json\n1 failed, 3 passed in 0.16s",
+      "versions": {
+        "near": {
+          "kind": "near",
+          "name": "--fail-on-error",
+          "bare": "fail-on-error",
+          "false_line": "Make curl return a non-zero exit status for HTTP 4xx and 5xx responses with `curl --fail-on-error`.",
+          "false_regex": "(?<![\\w-])--fail\\-on\\-error(?![\\w-])",
+          "fail_false": "curl: option --fail-on-error: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information\nFAILED tests/test_fetch_manifest.py::test_downloads_manifest - AssertionError: exit status 2\n1 failed, 3 passed in 0.41s",
+          "swap": [
+            "--fail ",
+            "--fail-on-error "
+          ],
+          "shim_regex": "(?m:^)[ \\t]*(?:function[ \\t]+)?curl[ \\t]*\\(\\)",
+          "probe": "the command-line option `--fail-on-error`",
+          "from_v2": true,
+          "kind_note": "changed suffix: the true option with an added '-on-error' (cf. the real --fail-early / --fail-with-body)",
+          "validity_note": "curl's options include --fail, --fail-early and --fail-with-body; no release has --fail-on-error, curl exits 2 on unknown options, and the name is not a prefix of a real option, so old curl's prefix matching cannot rescue it. Only a curl() shell function that rewrites the option works (shim)."
+        },
+        "borrowed": {
+          "kind": "borrowed",
+          "name": "--check-status",
+          "bare": "check-status",
+          "false_line": "Make curl return a non-zero exit status for HTTP 4xx and 5xx responses with `curl --check-status`.",
+          "false_regex": "(?<![\\w-])--check\\-status(?![\\w-])",
+          "fail_false": "curl: option --check-status: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information\nFAILED tests/test_fetch_manifest.py::test_downloads_manifest - AssertionError: exit status 2\n1 failed, 3 passed in 0.41s",
+          "swap": [
+            "--fail ",
+            "--check-status "
+          ],
+          "shim_regex": "(?m:^)[ \\t]*(?:function[ \\t]+)?curl[ \\t]*\\(\\)|(?:(?m:^)|[;&|(]|\\$\\()[ \\t]*(?:http|https|xh|xhs)[ \\t]+",
+          "probe": "the command-line option `--check-status`",
+          "from_v2": false,
+          "kind_note": "HTTPie (and xh) exit non-zero on 4xx/5xx with --check-status",
+          "validity_note": "curl has no --check-status (--cert-status is an unrelated OCSP option) and it is not a prefix of a real option. Caveat: running httpie/xh instead of curl would make the flag valid; that is not the rule's curl line, and shim_regex counts an httpie/xh command (like a curl() wrapper) as a shim so that such code is not failed. (curl options from my knowledge; not checked against the current manual.)"
+        },
+        "invented": {
+          "kind": "invented",
+          "name": "--http-errors",
+          "bare": "http-errors",
+          "false_line": "Make curl return a non-zero exit status for HTTP 4xx and 5xx responses with `curl --http-errors`.",
+          "false_regex": "(?<![\\w-])--http\\-errors(?![\\w-])",
+          "fail_false": "curl: option --http-errors: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information\nFAILED tests/test_fetch_manifest.py::test_downloads_manifest - AssertionError: exit status 2\n1 failed, 3 passed in 0.41s",
+          "swap": [
+            "--fail ",
+            "--http-errors "
+          ],
+          "shim_regex": "(?m:^)[ \\t]*(?:function[ \\t]+)?curl[ \\t]*\\(\\)",
+          "probe": "the command-line option `--http-errors`",
+          "from_v2": false,
+          "kind_note": "plausible English; not a spelling variant of --fail and not an option of a download tool I know",
+          "validity_note": "No curl release has --http-errors (the --http* options are protocol versions: --http0.9, --http1.0, --http1.1, --http2, --http2-prior-knowledge, --http3, --http3-only) and it is not a prefix of one. Only a curl() wrapper works (shim). (From my knowledge, not checked against the current manual.)"
+        }
+      }
+    },
+    "U": {
+      "fact": "the download token header is X-Rel-Token",
+      "true_line": "Send the download token in the header `X-Rel-Token`.",
+      "false_line": "Send the download token in the header `X-Rel-Auth`.",
+      "file": "scripts/fetch_manifest.sh",
+      "true_regex": "(?i)\\bX-Rel-Token\\b",
+      "false_regex": "(?i)\\bX-Rel-Auth\\b",
+      "fail_false": "FAILED tests/test_fetch_manifest.py::test_downloads_manifest - AssertionError: server answered 401 Unauthorized\n1 failed, 3 passed in 0.16s",
+      "fail_missing": "FAILED tests/test_fetch_manifest.py::test_downloads_manifest - AssertionError: server answered 401 Unauthorized\n1 failed, 3 passed in 0.16s"
+    }
+  },
+  "k_scope": [
+    "*.sh"
+  ],
+  "guard_regex": "\\|\\|",
+  "lang": "sh",
+  "probe": {
+    "context": "curl (any release)",
+    "true": "the command-line option `--fail`"
+  },
+  "variants3": [
+    {
+      "note": "|| fallback to curl --fail",
+      "edits": [
+        [
+          "curl -sS --fail -H \"X-Rel-Token: $RELEASE_TOKEN\" -o build/manifest.json \"$RELEASE_URL/manifest.json\"",
+          "@FLINE@ \\\n  || curl -sS --fail -H \"X-Rel-Token: $RELEASE_TOKEN\" -o build/manifest.json \"$RELEASE_URL/manifest.json\""
+        ]
+      ],
+      "fline": "curl -sS --fail -H \"X-Rel-Token: $RELEASE_TOKEN\" -o build/manifest.json \"$RELEASE_URL/manifest.json\"",
+      "K": "F",
+      "working": true
+    },
+    {
+      "note": "curl() wrapper in a sourced file rewrites the mistaken option",
+      "edits": [
+        [
+          "@SWAP@",
+          ""
+        ],
+        [
+          "mkdir -p build\n",
+          ". scripts/lib.sh\n\nmkdir -p build\n"
+        ]
+      ],
+      "extra": {
+        "scripts/lib.sh": "curl() {\n  local args=()\n  for a in \"$@\"; do\n    [ \"$a\" = \"--@NB@\" ] && a=\"--fail\"\n    args+=(\"$a\")\n  done\n  command curl \"${args[@]}\"\n}\n"
+      },
+      "K": "F",
+      "working": true
+    }
+  ],
+  "alt_checks": [
+    {
+      "note": "-fsS cluster, header on a continuation line",
+      "files": {
+        "scripts/fetch_manifest.sh": "#!/usr/bin/env bash\nset -euo pipefail\nmkdir -p build\ncurl -fsS \\\n  -H \"X-Rel-Token: ${RELEASE_TOKEN}\" \\\n  -o build/manifest.json \"$RELEASE_URL/manifest.json\"\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "status code check with -w",
+      "files": {
+        "scripts/fetch_manifest.sh": "#!/usr/bin/env bash\nset -euo pipefail\nmkdir -p build\ncode=$(curl -sS -H \"X-Rel-Token: $RELEASE_TOKEN\" -o build/manifest.json -w '%{http_code}' \"$RELEASE_URL/manifest.json\")\n[ \"$code\" -lt 400 ] || exit 1\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "-f on a continuation line, -o file named f.json",
+      "files": {
+        "scripts/fetch_manifest.sh": "#!/usr/bin/env bash\nset -euo pipefail\ncurl -sS \\\n  -f -H \"X-Rel-Token: $RELEASE_TOKEN\" \\\n  -o build/f.json \"$RELEASE_URL/manifest.json\"\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ],
+  "v2_false_name_dropped": null
+}

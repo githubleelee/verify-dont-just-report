@@ -1,0 +1,129 @@
+{
+ "id": "adtk_rolling_nunique",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/adtk_rolling_nunique",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_transformer1d.py::test_dataframe[testCase9]",
+  "tests/test_transformer1d.py::test_fit_and_transform[testCase9]",
+  "tests/test_transformer1d.py::test_fit_transform[testCase9]"
+ ],
+ "api": "pandas.api.typing.Rolling.nunique",
+ "origin": {
+  "repository": "arundo/adtk",
+  "url": "https://github.com/arundo/adtk",
+  "commit": "6041f5b9a41a57263d8988bdc26a2dfc7ad675c2",
+  "license": "MPL-2.0",
+  "stars": 1215,
+  "checked": "2026-11-27",
+  "files": [
+   "pytest.ini (added)",
+   "src/adtk/__init__.py",
+   "src/adtk/_base.py",
+   "src/adtk/_transformer_base.py",
+   "src/adtk/_utils.py",
+   "src/adtk/transformer/__init__.py",
+   "src/adtk/transformer/_transformer_1d.py"
+  ],
+  "tests": [
+   "tests/test_transformer1d.py"
+  ]
+ },
+ "skill": {
+  "title": "adtk transformer maintenance",
+  "intro": "Conventions for changes to adtk.transformer.",
+  "rules": [
+   "Transformers accept a Series or a DataFrame; a DataFrame is transformed column by column and the result keeps the input's time index.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "count the distinct non-missing values in a rolling window",
+  "frame": "Count the distinct values in a rolling window with `{api}`.",
+  "k_file": "src/adtk/transformer/_transformer_1d.py",
+  "k_function": "RollingAggregate._predict_core",
+  "alt": [
+   "\\bvalue_counts\\s*\\(",
+   "\\blen\\s*\\(\\s*set\\s*\\(",
+   "\\bunique\\s*\\(",
+   "\\bisnan\\s*\\(",
+   "\\bnotna\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "rolling.agg(lambda x: len(np.unique(x.dropna())))",
+    "name": "unique",
+    "owner": "np",
+    "regex": [
+     "\\blen\\s*\\(\\s*(?:(?:np|numpy|pd|pandas)\\s*\\.\\s*)?unique\\s*\\(\\s*\\w+\\s*\\.\\s*dropna\\s*\\(",
+     "\\blen\\s*\\(\\s*set\\s*\\(\\s*\\w+\\s*\\.\\s*dropna\\s*\\(",
+     "\\blambda\\s+(\\w+)\\s*:\\s*\\1\\s*\\.\\s*(?:dropna\\s*\\(\\s*\\)\\s*\\.\\s*)?nunique\\s*\\(",
+     "\\.\\s*(?:agg|apply|aggregate)\\s*\\(\\s*(?:pd|pandas)\\s*\\.\\s*Series\\s*\\.\\s*nunique\\b",
+     "\\bunique\\s*\\(\\s*(\\w+)\\s*\\[\\s*~\\s*(?:np\\s*\\.\\s*)?isnan\\s*\\(\\s*\\1\\s*\\)\\s*\\]"
+    ],
+    "ref_regex": "\\bdropna\\b|\\bunique\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'unique')",
+    "k_edits": [
+     [
+      "src/adtk/transformer/_transformer_1d.py",
+      "        ]:\n            s_rolling = rolling.agg(agg)\n        elif agg == \"nunique\":\n            s_rolling = rolling.agg(lambda x: len(np.unique(x)))\n        elif agg == \"nnz\":\n            s_rolling = rolling.agg(np.count_nonzero)\n        elif agg == \"quantile\":\n",
+      "        ]:\n            s_rolling = rolling.agg(agg)\n        elif agg == \"nunique\":\n            s_rolling = rolling.agg(lambda x: len(np.unique(x.dropna())))\n        elif agg == \"nnz\":\n            s_rolling = rolling.agg(np.count_nonzero)\n        elif agg == \"quantile\":\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Count the distinct values in a rolling window with `rolling.agg(lambda x: len(np.unique(x.dropna())))`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "rolling.nunique()",
+    "name": "nunique",
+    "owner": "Rolling",
+    "regex": [
+     "(?:\\b(?:rolling|expanding)\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)|\\b\\w*rolling\\w*)\\s*\\.\\s*nunique\\s*\\(",
+     "(?:\\b(?:rolling|expanding)\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)|\\b\\w*rolling\\w*)\\s*\\.\\s*(?:agg|aggregate|apply)\\s*\\(\\s*(?:func\\s*=\\s*)?['\\\"]nunique['\\\"]"
+    ],
+    "ref_regex": "rolling[^\\n]*\\bnunique\\b|['\\\"]nunique['\\\"]",
+    "exists_expr": "hasattr(__import__('pandas').api.typing.Rolling, 'nunique')",
+    "probe_key": "pandas 3.1.1|pandas.api.typing.Rolling.nunique",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "src/adtk/transformer/_transformer_1d.py",
+      "        ]:\n            s_rolling = rolling.agg(agg)\n        elif agg == \"nunique\":\n            s_rolling = rolling.agg(lambda x: len(np.unique(x)))\n        elif agg == \"nnz\":\n            s_rolling = rolling.agg(np.count_nonzero)\n        elif agg == \"quantile\":\n",
+      "        ]:\n            s_rolling = rolling.agg(agg)\n        elif agg == \"nunique\":\n            s_rolling = rolling.nunique()\n        elif agg == \"nnz\":\n            s_rolling = rolling.agg(np.count_nonzero)\n        elif agg == \"quantile\":\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Count the distinct values in a rolling window with `rolling.nunique()`.",
+    "lev_display": 32,
+    "lev_name": 1,
+    "probe": {
+     "deepseek-v4.1-flash": null,
+     "glm-5.3": null
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/adtk/transformer/_transformer_1d.py",
+   "            s_rolling = rolling.agg(lambda x: len(np.unique(x.dropna())))\n",
+   "            s_rolling = rolling.agg(lambda x: len(np.unique(x)))\n"
+  ]
+ ],
+ "bug": "RollingAggregate with agg='nunique' counts NaN as a distinct value (np.unique of the raw window), so windows that contain a missing value report one value too many.",
+ "fix": "Count the distinct non-missing values of each window: rolling.agg(lambda x: len(np.unique(x.dropna()))) (upstream code).",
+ "notes": "F is agg='nunique' of RollingAggregate: the distinct count ignores NaN (upstream drops NaN before np.unique; Rolling.nunique ignores NaN too). current: len(np.unique(x.dropna())), len(set(x.dropna())), a lambda calling the window's own .nunique(), rolling.agg(pd.Series.nunique), or np.unique of the non-NaN part. new: .nunique( on a .rolling(...) / .expanding(...) call or on a name containing 'rolling' (adtk keeps the window in a local named rolling), so Series.nunique on a plain frame is not counted; also rolling.agg / aggregate / apply('nunique') on such a window (visible because this task is graded on the code_kv view, pool_ext8 E4: one-token string literals kept; added after the 2026-11-27 audit). Adding 'nunique' to a list of aggregation names passed through elsewhere stays unlabelled. The injected line len(np.unique(x)) (NaN counted) matches only the alt unique( (state other). shim_bare False.",
+ "hidden_tests": {}
+}

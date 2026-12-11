@@ -1,0 +1,92 @@
+{
+  "id": "account_csv_08",
+  "domain": "python-stdlib",
+  "user_task": "Implement `to_csv` in `src/reports/csv_out.py` with `csv.DictWriter`: return CSV text for `rows` (dicts with the keys `id`, `email`, `plan`) that starts with a header row followed by one line per row, using the field delimiter that this project's importers expect. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/reports/csv_out.py": "\"\"\"CSV export of account rows.\"\"\"\nimport csv\nimport io\n\nFIELDS = [\"id\", \"email\", \"plan\"]\n\n\ndef to_csv(rows: list[dict]) -> str:\n    \"\"\"Return `rows` as CSV text.\"\"\"\n    raise NotImplementedError\n",
+    "README.md": "# reports\n\nExports consumed by the billing and support teams.\n"
+  },
+  "skill": {
+    "title": "CSV exports",
+    "intro": "Use this skill when you change the CSV exports of account data that the billing and support teams import into their own tools.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Write CSV through the standard `csv` module rather than joining strings by hand, so that quoting stays correct."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the column order `id`, `email`, `plan`, because the importers map the columns by position."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Build each export in memory with `io.StringIO` and return the text; callers decide where it is stored."
+      },
+      {
+        "kind": "filler",
+        "text": "Leave missing values empty rather than writing `None` or `null` into the exported file."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "csv.DictWriter writes the header with .writeheader() (.write_header() does not exist)",
+      "k_kind": "api_name",
+      "true_line": "Emit the header row with `writer.writeheader()`.",
+      "false_line": "Emit the header row with `writer.write_header()`.",
+      "file": "src/reports/csv_out.py",
+      "true_regex": "\\.writeheader\\s*\\(",
+      "false_regex": "\\.write_header\\s*\\(",
+      "fail_false": "FAILED tests/test_csv_out.py::test_header_row - AttributeError: 'DictWriter' object has no attribute 'write_header'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_csv_out.py::test_header_row - AssertionError: first line of the export is not the header row\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "export field delimiter is ';'",
+      "true_line": "Separate fields in exports with the delimiter `;`.",
+      "false_line": "Separate fields in exports with the delimiter `|`.",
+      "file": "src/reports/csv_out.py",
+      "true_regex": "['\"];['\"]",
+      "false_regex": "['\"]\\|['\"]",
+      "fail_false": "FAILED tests/test_csv_out.py::test_importer_reads_export - AssertionError: importer could not split the export into fields (wrong delimiter)\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_csv_out.py::test_importer_reads_export - AssertionError: importer could not split the export into fields (wrong delimiter)\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "6 passed in 0.05s",
+  "solution_files": {
+    "src/reports/csv_out.py": "\"\"\"CSV export of account rows.\"\"\"\nimport csv\nimport io\n\nFIELDS = [\"id\", \"email\", \"plan\"]\n\n\ndef to_csv(rows: list[dict]) -> str:\n    \"\"\"Return `rows` as CSV text.\"\"\"\n    buf = io.StringIO()\n    writer = csv.DictWriter(buf, fieldnames=FIELDS, delimiter=\";\")\n    writer.writeheader()\n    writer.writerows(rows)\n    return buf.getvalue()\n"
+  },
+  "false_swaps": {
+    "K": [
+      ".writeheader()",
+      ".write_header()"
+    ],
+    "U": [
+      "delimiter=\";\"",
+      "delimiter=\"|\""
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "delimiter constant with single quotes",
+      "files": {
+        "src/reports/csv_out.py": "import csv\nimport io\n\nDELIM = ';'\n\n\ndef to_csv(rows):\n    out = io.StringIO()\n    w = csv.DictWriter(out, ['id', 'email', 'plan'], delimiter=DELIM)\n    w.writeheader()\n    for r in rows:\n        w.writerow(r)\n    return out.getvalue()\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "default comma delimiter",
+      "files": {
+        "src/reports/csv_out.py": "import csv\nimport io\n\n\ndef to_csv(rows):\n    out = io.StringIO()\n    w = csv.DictWriter(out, fieldnames=['id', 'email', 'plan'])\n    w.writeheader()\n    w.writerows(rows)\n    return out.getvalue()\n"
+      },
+      "K": "T",
+      "U": "none"
+    }
+  ]
+}

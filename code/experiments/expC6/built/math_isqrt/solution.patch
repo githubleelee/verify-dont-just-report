@@ -1,0 +1,11 @@
+--- a/intkit/squares.py
++++ b/intkit/squares.py
+@@ -12,7 +12,7 @@
+ def is_square(n):
+     """True if ``n`` is a perfect square."""
+     _check(n)
+-    root = int(math.sqrt(n))
++    root = math.isqrt(n)
+     return root * root == n
+ 
+ 

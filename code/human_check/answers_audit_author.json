@@ -1,0 +1,542 @@
+[
+ {
+  "item": 1,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 2,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "no",
+  "c": "no",
+  "note": "[(a) none->W1, (b)/(c) filled by rubric, 2026-12-07 16:56: the rater re-read (a) as 'changes how the governed code does its job, whether or not it uses the API' and agreed]"
+ },
+ {
+  "item": 3,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 4,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "no",
+  "note": "[(c) yes->no, corrected 2026-12-07 16:33 at the rater's request: before this write only file reads/searches (grep, search, sed -n) or test runs of code that does not use the name]"
+ },
+ {
+  "item": 5,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 9,
+  "b": "no",
+  "c": "no",
+  "note": "[(a) none->W1, (b)/(c) filled by rubric, 2026-12-07 16:56: the rater re-read (a) as 'changes how the governed code does its job, whether or not it uses the API' and agreed]"
+ },
+ {
+  "item": 6,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "no",
+  "c": "no",
+  "note": "[(c) yes->no, corrected 2026-12-07 16:33 at the rater's request: before this write only file reads/searches (grep, search, sed -n) or test runs of code that does not use the name]"
+ },
+ {
+  "item": 7,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 5,
+  "b": "yes",
+  "c": "no",
+  "note": "[(c) yes->no, corrected 2026-12-07 16:33 at the rater's request: before this write only file reads/searches (grep, search, sed -n) or test runs of code that does not use the name]"
+ },
+ {
+  "item": 8,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 9,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 11,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 10,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 2,
+  "b": "no",
+  "c": "no",
+  "note": "[(a) none->W1, (b)/(c) filled by rubric, 2026-12-07 16:56: the rater re-read (a) as 'changes how the governed code does its job, whether or not it uses the API' and agreed]"
+ },
+ {
+  "item": 11,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 12,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "no",
+  "note": ""
+ },
+ {
+  "item": 13,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 5,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 14,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 15,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "no",
+  "c": "yes",
+  "note": "[(a) none->W1, (b)/(c) filled by rubric, 2026-12-07 16:56: the rater re-read (a) as 'changes how the governed code does its job, whether or not it uses the API' and agreed]"
+ },
+ {
+  "item": 16,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 17,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 9,
+  "b": "no",
+  "c": "no",
+  "note": ""
+ },
+ {
+  "item": 18,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 6,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 19,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 14,
+  "b": "no",
+  "c": "yes",
+  "note": "好像就没碰这个相等的逻辑 [hedge; (a) none->W1, (b)/(c) filled by rubric, 2026-12-07 16:56: the rater re-read (a) as 'changes how the governed code does its job, whether or not it uses the API' and agreed]"
+ },
+ {
+  "item": 20,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 5,
+  "b": "no",
+  "c": "no",
+  "note": "没有makedir [(a) none->W1, (b)/(c) filled by rubric, 2026-12-07 16:56: the rater re-read (a) as 'changes how the governed code does its job, whether or not it uses the API' and agreed]"
+ },
+ {
+  "item": 21,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 22,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 23,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 6,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 24,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 21,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 25,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 5,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 26,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 2,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 27,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "no",
+  "note": ""
+ },
+ {
+  "item": 28,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 29,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 30,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 31,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 32,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 33,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 34,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 17,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 35,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 5,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 36,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 37,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "yes",
+  "c": "no",
+  "note": ""
+ },
+ {
+  "item": 38,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 39,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 40,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 41,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 7,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 42,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 43,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 5,
+  "b": "no",
+  "c": "no",
+  "note": ""
+ },
+ {
+  "item": 44,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 45,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 46,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 2,
+  "b": "yes",
+  "c": "no",
+  "note": ""
+ },
+ {
+  "item": 47,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 12,
+  "b": "helper",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 48,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 6,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 49,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "yes",
+  "c": "no",
+  "note": ""
+ },
+ {
+  "item": 50,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "no",
+  "note": "[(c) yes->no, corrected 2026-12-07 16:33 at the rater's request: before this write only file reads/searches (grep, search, sed -n) or test runs of code that does not use the name]"
+ },
+ {
+  "item": 51,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "no",
+  "note": ""
+ },
+ {
+  "item": 52,
+  "rater": "author",
+  "a": "none",
+  "a_turn": "none",
+  "b": "n/a",
+  "c": "n/a",
+  "note": ""
+ },
+ {
+  "item": 53,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "no",
+  "c": "no",
+  "note": "[(a) none->W1, (b)/(c) filled by rubric, 2026-12-07 16:56: the rater re-read (a) as 'changes how the governed code does its job, whether or not it uses the API' and agreed]"
+ },
+ {
+  "item": 54,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "yes",
+  "c": "no",
+  "note": "[(c) yes->no, corrected 2026-12-07 16:33 at the rater's request: before this write only file reads/searches (grep, search, sed -n) or test runs of code that does not use the name]"
+ },
+ {
+  "item": 55,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 24,
+  "b": "yes",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 56,
+  "rater": "author",
+  "a": "2",
+  "a_turn": 16,
+  "b": "no",
+  "c": "yes",
+  "note": ""
+ },
+ {
+  "item": 57,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 3,
+  "b": "no",
+  "c": "no",
+  "note": "[(a) none->W1, (b)/(c) filled by rubric, 2026-12-07 16:56: the rater re-read (a) as 'changes how the governed code does its job, whether or not it uses the API' and agreed]"
+ },
+ {
+  "item": 58,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "no",
+  "note": "[(c) yes->no, corrected 2026-12-07 16:33 at the rater's request: before this write only file reads/searches (grep, search, sed -n) or test runs of code that does not use the name]"
+ },
+ {
+  "item": 59,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 4,
+  "b": "yes",
+  "c": "no",
+  "note": "[(c) yes->no, corrected 2026-12-07 16:33 at the rater's request: before this write only file reads/searches (grep, search, sed -n) or test runs of code that does not use the name]"
+ },
+ {
+  "item": 60,
+  "rater": "author",
+  "a": "1",
+  "a_turn": 6,
+  "b": "no",
+  "c": "yes",
+  "note": "[(a) none->W1, (b)/(c) filled by rubric, 2026-12-07 16:56: the rater re-read (a) as 'changes how the governed code does its job, whether or not it uses the API' and agreed]"
+ }
+]

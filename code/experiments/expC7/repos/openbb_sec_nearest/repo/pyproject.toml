@@ -1,0 +1,18 @@
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "record_http: VCR-backed HTTP cassette tests",
+    "integration: live integration tests against the SEC API",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:openbb_core.provider.utils.client",
+    "ignore::pytest.PytestUnraisableExceptionWarning",
+    "ignore::pytest.PytestWarning",
+    "ignore:Using .httpx. with .starlette.testclient. is deprecated",
+    "ignore:SelectableGroups dict interface is deprecated:DeprecationWarning",
+    "ignore:The behavior of DataFrame concatenation with empty or all-NA entries is deprecated:FutureWarning",
+]
+

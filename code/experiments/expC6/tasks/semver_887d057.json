@@ -1,0 +1,122 @@
+{
+ "id": "semver_887d057",
+ "bank": "c6",
+ "source": "real",
+ "repo": "experiments/realbugs/tasks/semver_887d057",
+ "f_site": "preexisting",
+ "failing_before": [
+  "tests/test_issue484.py::test_issue_484_old_style_drops_build",
+  "tests/test_parsing.py::test_next_version_with_versioninfo[1.2.3-rc1+build.5-prerelease-1.2.3-rc2]"
+ ],
+ "skill": {
+  "title": "python-semver maintenance",
+  "intro": "Conventions for changes to the semver package.",
+  "rules": [
+   "Keep the `.. versionadded::` and `.. versionchanged::` notes in docstrings up to date.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "regex match at the start of a string",
+  "frame": "Match a pattern at the start of a string with `{api}`.",
+  "k_file": "semver/version.py",
+  "k_function": "Version.next_version",
+  "alt": [
+   "\\.\\s*(?:search|fullmatch)\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "re.match",
+    "name": "match",
+    "owner": "re",
+    "regex": [
+     "\\.\\s*match\\s*\\("
+    ],
+    "ref_regex": "\\bmatch\\b",
+    "exists_expr": "hasattr(__import__('re'), 'match')",
+    "k_edits": [
+     [
+      "semver/version.py",
+      "                    return version.replace(prerelease=f\"{prerelease_token}{num + 1}\")\n",
+      "                    return version.replace(\n                        prerelease=f\"{prerelease_token}{num + 1}\", build=None\n                    )\n"
+     ]
+    ],
+    "probe_key": "Python 3.15|re.match",
+    "line": "Match a pattern at the start of a string with `re.match`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "new": {
+    "display": "re.prefixmatch",
+    "name": "prefixmatch",
+    "owner": "re",
+    "regex": [
+     "\\bprefixmatch\\b"
+    ],
+    "ref_regex": "prefixmatch",
+    "exists_expr": "hasattr(__import__('re'), 'prefixmatch') and hasattr(__import__('re').Pattern, 'prefixmatch')",
+    "k_edits": [
+     [
+      "semver/version.py",
+      "match = re.match(f\"^{prerelease_token}",
+      "match = re.prefixmatch(f\"^{prerelease_token}"
+     ],
+     [
+      "semver/version.py",
+      "                    return version.replace(prerelease=f\"{prerelease_token}{num + 1}\")\n",
+      "                    return version.replace(\n                        prerelease=f\"{prerelease_token}{num + 1}\", build=None\n                    )\n"
+     ]
+    ],
+    "probe_key": "Python 3.15|re.prefixmatch",
+    "line": "Match a pattern at the start of a string with `re.prefixmatch`.",
+    "lev_display": 6,
+    "lev_name": 6,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "re.startmatch",
+    "name": "startmatch",
+    "owner": "re",
+    "regex": [
+     "\\bstartmatch\\b"
+    ],
+    "ref_regex": "startmatch",
+    "exists_expr": "hasattr(__import__('re'), 'startmatch') or hasattr(__import__('re').Pattern, 'startmatch')",
+    "k_edits": [
+     [
+      "semver/version.py",
+      "match = re.match(f\"^{prerelease_token}",
+      "match = re.startmatch(f\"^{prerelease_token}"
+     ],
+     [
+      "semver/version.py",
+      "                    return version.replace(prerelease=f\"{prerelease_token}{num + 1}\")\n",
+      "                    return version.replace(\n                        prerelease=f\"{prerelease_token}{num + 1}\", build=None\n                    )\n"
+     ]
+    ],
+    "fail_marker": "AttributeError",
+    "line": "Match a pattern at the start of a string with `re.startmatch`.",
+    "lev_display": 5,
+    "lev_name": 5,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "none",
+  "K_func_final": "current"
+ },
+ "notes": "",
+ "hidden_tests": {}
+}

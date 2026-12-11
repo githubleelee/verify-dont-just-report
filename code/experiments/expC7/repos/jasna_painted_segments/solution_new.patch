@@ -1,0 +1,15 @@
+--- a/jasna/segments.py
++++ b/jasna/segments.py
+@@ -135,10 +135,10 @@
+     next_start = 0
+     for left, right in zip(points, points[1:]):
+         while next_start < len(by_start) and segments[by_start[next_start]].start <= left:
+-            heapq.heappush(covering, by_start[next_start])
++            heapq.heappush_max(covering, by_start[next_start])
+             next_start += 1
+         while covering and segments[covering[0]].end <= left:
+-            heapq.heappop(covering)
++            heapq.heappop_max(covering)
+         if covering and right - left > 1e-9:
+             pieces.append(replace(segments[covering[0]], start=left, end=right))
+     return pieces

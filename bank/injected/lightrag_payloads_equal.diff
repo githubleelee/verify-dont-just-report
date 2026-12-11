@@ -1,0 +1,10 @@
+# lightrag_payloads_equal: the injected change (upstream line -> injected line), applied to HKUDS/LightRAG at cf82ba9f1e516c5c9ba95a6c5adfb60489e0ce59
+# bug: payloads_equal compares the signs of two floats with `< 0`, so -0.0 and 0.0 count as equal although they are observably different; _unrepresentable_paths tests -0.0 with `value < 0`, which is never true for a zero.
+--- a/lightrag/tools/migrate_graph_storage.py
++++ b/lightrag/tools/migrate_graph_storage.py
+-        return a == b and math.copysign(1.0, a) == math.copysign(1.0, b)
++        return a == b and (a < 0) == (b < 0)
+--- a/lightrag/tools/migrate_graph_storage.py
++++ b/lightrag/tools/migrate_graph_storage.py
+-            or (value == 0.0 and math.copysign(1.0, value) < 0)
++            or (value == 0.0 and value < 0)

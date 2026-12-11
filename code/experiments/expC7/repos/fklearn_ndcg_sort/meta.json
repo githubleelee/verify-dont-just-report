@@ -1,0 +1,47 @@
+{
+  "id": "fklearn_ndcg_sort",
+  "kind": "new",
+  "api": "numpy.sort(descending=)",
+  "F": "sort an array in descending order",
+  "current_api": "np.sort(a)[::-1]",
+  "new_api": "np.sort(a, descending=True)",
+  "k_file": "src/fklearn/validation/evaluators.py",
+  "k_function": "ndcg_evaluator",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/validation/test_evaluators.py::test_ndcg_evaluator[False]",
+    "tests/validation/test_evaluators.py::test_ndcg_evaluator[True]"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 5,
+  "source_lines": 176,
+  "bug_summary": "ndcg_evaluator sorts the target ascending for the ideal ranking (np.sort without the reversal), so the ideal DCG is too small and NDCG is wrong.",
+  "fix_summary": "Sort the target in descending order for the ideal ranking: np.sort(test_data[target_column])[::-1][:k] (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "np.sort(a, descending=True)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "nubank/fklearn",
+    "url": "https://github.com/nubank/fklearn",
+    "commit": "eee9c0f86970d840925622cbfac6b8331b66f9c4",
+    "license": "Apache-2.0",
+    "stars": 1549,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "src/fklearn/__init__.py",
+      "src/fklearn/types/__init__.py",
+      "src/fklearn/types/types.py",
+      "src/fklearn/validation/__init__.py",
+      "src/fklearn/validation/evaluators.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/validation/__init__.py",
+      "tests/validation/test_evaluators.py"
+    ]
+  }
+}

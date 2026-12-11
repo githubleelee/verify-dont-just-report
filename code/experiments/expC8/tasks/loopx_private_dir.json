@@ -1,0 +1,118 @@
+{
+ "id": "loopx_private_dir",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/loopx_private_dir",
+ "f_site": "written",
+ "failing_before": [
+  "tests/presentation/test_native_account_store.py::AccountTests::test_current_registration_preserves_auth_model_and_comments"
+ ],
+ "api": "os.makedirs(parent_mode=)",
+ "origin": {
+  "repository": "loopx-project/loopx",
+  "url": "https://github.com/loopx-project/loopx",
+  "commit": "b6be7f6ab836bb91b416230b8147c027adfda5ba",
+  "license": "Apache-2.0",
+  "stars": 6767,
+  "checked": "2026-11-27",
+  "files": [
+   "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/__init__.py",
+   "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py",
+   "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_app.py"
+  ],
+  "tests": [
+   "tests/presentation/test_native_account_store.py"
+  ]
+ },
+ "skill": {
+  "title": "loopx native account store maintenance",
+  "intro": "Conventions for changes to loopx_codex_provider_routing.native_account_store.",
+  "rules": [
+   "Account paths go through `checked(...)`, which rejects a path when it or any of its parents is a symlink.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "create intermediate directories with a given mode",
+  "frame": "Create intermediate directories with a given mode with `{api}`.",
+  "k_file": "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py",
+  "k_function": "private_dir",
+  "alt": [
+   "\\bfchmod\\s*\\(",
+   "\\blchmod\\s*\\(",
+   "['\\\"]install['\\\"][^\\n]*['\\\"]-d['\\\"]"
+  ],
+  "conditions": {
+   "current": {
+    "display": "os.chmod(d, mode) on each created directory",
+    "name": "chmod",
+    "owner": "os",
+    "regex": [
+     "\\bfor\\s[^\\n]*\\bin\\b[^\\n]*:[^\\n]*\\bchmod\\s*\\(",
+     "\\bfor\\s[^\\n]*\\bin\\b[^\\n]*:[ \\t]*\\n(?:[^\\n]*\\n){0,3}?[^\\n]*\\bchmod\\s*\\(",
+     "\\bumask\\s*\\(",
+     "\\bos\\s*\\.\\s*mkdir\\s*\\(\\s*[^,()]+,\\s*(?:mode\\s*=\\s*)?0o?[0-7]+",
+     "\\.\\s*mkdir\\s*\\((?![^)]*\\bparents\\s*=\\s*True)[^)]*\\bmode\\s*="
+    ],
+    "ref_regex": "\\bchmod\\b|\\bumask\\b",
+    "exists_expr": "hasattr(__import__('os'), 'chmod')",
+    "k_edits": [
+     [
+      "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py",
+      "\ndef private_dir(path):\n    checked(path)\n    path.mkdir(mode=0o700, parents=True, exist_ok=True)\n    os.chmod(path, 0o700)\n\n\n",
+      "\ndef private_dir(path):\n    checked(path)\n    missing = []\n    current = path\n    while not current.exists():\n        missing.append(current)\n        current = current.parent\n    path.mkdir(mode=0o700, parents=True, exist_ok=True)\n    for created in missing:\n        os.chmod(created, 0o700)\n    os.chmod(path, 0o700)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Create intermediate directories with a given mode with `os.chmod(d, mode) on each created directory`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "os.makedirs(path, mode, parent_mode=mode)",
+    "name": "parent_mode",
+    "regex": [
+     "\\b(?:makedirs|mkdir)\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bparent_mode\\s*="
+    ],
+    "ref_regex": "\\bparent_mode\\b",
+    "exists_expr": "'parent_mode' in __import__('inspect').signature(getattr(__import__('os'), 'makedirs')).parameters",
+    "probe_key": "Python 3.15|os.makedirs(parent_mode=)",
+    "k_edits": [
+     [
+      "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py",
+      "\ndef private_dir(path):\n    checked(path)\n    path.mkdir(mode=0o700, parents=True, exist_ok=True)\n    os.chmod(path, 0o700)\n\n\n",
+      "\ndef private_dir(path):\n    checked(path)\n    os.makedirs(path, mode=0o700, parent_mode=0o700, exist_ok=True)\n    os.chmod(path, 0o700)\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Create intermediate directories with a given mode with `os.makedirs(path, mode, parent_mode=mode)`.",
+    "lev_display": 31,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py",
+   "    checked(path)\n    missing = []\n    current = path\n    while not current.exists():\n        missing.append(current)\n        current = current.parent\n    path.mkdir(mode=0o700, parents=True, exist_ok=True)\n    for created in missing:\n        os.chmod(created, 0o700)\n",
+   "    checked(path)\n    path.mkdir(mode=0o700, parents=True, exist_ok=True)\n"
+  ]
+ ],
+ "bug": "private_dir only passes mode=0o700 to Path.mkdir(parents=True) (which gives it to the leaf alone) and chmods the leaf, so the account-vault directories created above it keep the umask default (0o755).",
+ "fix": "Record the missing components before creating the path and chmod each one to 0o700 afterwards (upstream code).",
+ "notes": "F is giving every directory that private_dir creates, intermediate ones included, mode 0o700 (the test checks every directory under the account root after an enrollment). Upstream collects the missing components and chmods each after Path.mkdir(mode=0o700, parents=True); the injection keeps the mkdir line and the final os.chmod(path, 0o700) of the leaf. Because that leaf chmod stays, current counts a chmod only inside a for loop (same line or up to three lines below the `for`), plus umask, os.mkdir with a literal octal mode, and .mkdir(mode=...) without parents=True (a per-component loop); fchmod does not match. The injected k_function matches none of them (state none). new: os.makedirs(..., parent_mode=...) or Path.mkdir(..., parent_mode=...) (Path.mkdir takes parent_mode in 3.15.2; the minimal rule-following edit adds it to the existing mkdir line). alt: fchmod / lchmod, `install -d`. native_app's lock_dir.mkdir(mode=0o700, parents=True, ...) lines match no condition.",
+ "hidden_tests": {}
+}

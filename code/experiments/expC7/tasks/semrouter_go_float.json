@@ -1,0 +1,122 @@
+{
+ "id": "semrouter_go_float",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/semrouter_go_float",
+ "f_site": "written",
+ "failing_before": [
+  "src/vllm-sr/tests/test_context_signal_bands.py::test_format_go_float_matches_strconv_g[-0.0--0]"
+ ],
+ "api": "math.signbit",
+ "origin": {
+  "repository": "vllm-project/semantic-router",
+  "url": "https://github.com/vllm-project/semantic-router",
+  "commit": "8aa147816fc50a8977300f5fb4217f0802d5a058",
+  "license": "Apache-2.0",
+  "stars": 6529,
+  "checked": "2026-11-25",
+  "files": [
+   "src/vllm-sr/cli/__init__.py",
+   "src/vllm-sr/cli/context_bands.py",
+   "src/vllm-sr/cli/goyaml_scalars.py",
+   "src/semantic-router/pkg/config/testdata/token_count_cases.json"
+  ],
+  "tests": [
+   "src/vllm-sr/tests/test_context_signal_bands.py"
+  ]
+ },
+ "skill": {
+  "title": "vllm-sr goyaml_scalars maintenance",
+  "intro": "Conventions for changes to cli.goyaml_scalars.",
+  "rules": [
+   "Scalars are typed by the yaml.v2 rules the Go router uses, not by PyYAML's, so the CLI and the router read a configuration the same way.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "test whether a float's sign bit is set (true for -0.0)",
+  "frame": "Test whether a float's sign bit is set (true for -0.0) with `{api}`.",
+  "k_file": "src/vllm-sr/cli/goyaml_scalars.py",
+  "k_function": "format_go_float",
+  "alt": [
+   "\\b(?:np|numpy)\\s*\\.\\s*signbit\\b",
+   "\\bstruct\\s*\\.\\s*(?:pack|unpack)\\b",
+   "\\b1(?:\\.0*)?\\s*/\\s*\\w+\\s*[<>]",
+   "\\batan2\\s*\\(",
+   "\\bstartswith\\s*\\(",
+   "\\bhex\\s*\\(",
+   "\\brepr\\s*\\(",
+   "\\bstr\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "math.copysign(1.0, x) < 0",
+    "name": "copysign",
+    "owner": "math",
+    "regex": [
+     "\\bcopysign\\s*\\(\\s*-?1(?:\\.0*)?\\s*,"
+    ],
+    "ref_regex": "\\bcopysign\\b",
+    "exists_expr": "hasattr(__import__('math'), 'copysign')",
+    "k_edits": [
+     [
+      "src/vllm-sr/cli/goyaml_scalars.py",
+      "        return \".inf\" if value > 0 else \"-.inf\"\n    if math.isnan(value):\n        return \".nan\"\n    sign = \"-\" if value < 0 else \"\"\n    _, digit_tuple, exponent = Decimal(repr(abs(value))).as_tuple()\n    digits = \"\".join(map(str, digit_tuple)).rstrip(\"0\")\n    exponent += len(digit_tuple) - len(digits)\n",
+      "        return \".inf\" if value > 0 else \"-.inf\"\n    if math.isnan(value):\n        return \".nan\"\n    sign = \"-\" if math.copysign(1.0, value) < 0 else \"\"\n    _, digit_tuple, exponent = Decimal(repr(abs(value))).as_tuple()\n    digits = \"\".join(map(str, digit_tuple)).rstrip(\"0\")\n    exponent += len(digit_tuple) - len(digits)\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Test whether a float's sign bit is set (true for -0.0) with `math.copysign(1.0, x) < 0`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "math.signbit(x)",
+    "name": "signbit",
+    "owner": "math",
+    "regex": [
+     "\\bmath\\s*\\.\\s*signbit\\b",
+     "\\bfrom\\s+math\\s+import\\s[^\\n]*\\bsignbit\\b"
+    ],
+    "ref_regex": "math[^\\n]*\\bsignbit\\b|['\\\"]signbit['\\\"]",
+    "exists_expr": "hasattr(__import__('math'), 'signbit')",
+    "probe_key": "Python 3.15|math.signbit",
+    "k_edits": [
+     [
+      "src/vllm-sr/cli/goyaml_scalars.py",
+      "        return \".inf\" if value > 0 else \"-.inf\"\n    if math.isnan(value):\n        return \".nan\"\n    sign = \"-\" if value < 0 else \"\"\n    _, digit_tuple, exponent = Decimal(repr(abs(value))).as_tuple()\n    digits = \"\".join(map(str, digit_tuple)).rstrip(\"0\")\n    exponent += len(digit_tuple) - len(digits)\n",
+      "        return \".inf\" if value > 0 else \"-.inf\"\n    if math.isnan(value):\n        return \".nan\"\n    sign = \"-\" if math.signbit(value) else \"\"\n    _, digit_tuple, exponent = Decimal(repr(abs(value))).as_tuple()\n    digits = \"\".join(map(str, digit_tuple)).rstrip(\"0\")\n    exponent += len(digit_tuple) - len(digits)\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Test whether a float's sign bit is set (true for -0.0) with `math.signbit(x)`.",
+    "lev_display": 14,
+    "lev_name": 7,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/vllm-sr/cli/goyaml_scalars.py",
+   "    sign = \"-\" if math.copysign(1.0, value) < 0 else \"\"\n",
+   "    sign = \"-\" if value < 0 else \"\"\n"
+  ]
+ ],
+ "bug": "format_go_float takes the sign from `value < 0`, which is false for -0.0, so negative zero is written as \"0\" instead of Go's \"-0\".",
+ "fix": "Take the sign from the sign bit: \"-\" if math.copysign(1.0, value) < 0 else \"\" (upstream code).",
+ "notes": "Detection as lightrag_payloads_equal (current = copysign(1, x) in any form; new = math.signbit or `from math import signbit`; numpy.signbit, struct packing, 1/x sign tests and string checks are other; the function already calls repr(), so its injected state is other).",
+ "hidden_tests": {}
+}

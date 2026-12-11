@@ -1,0 +1,9 @@
+# agentscope_local_playout: the injected change (upstream line -> injected line), applied to agentscope-ai/agentscope at a500ca350a23800ac280cb4afa2e046dc88b4cc7
+# bug: _on_output copies the head of the playback buffer but never removes it, so the same audio is played again on every callback and the buffer never drains.
+--- a/src/agentscope/realtime/_transport/_local.py
++++ b/src/agentscope/realtime/_transport/_local.py
+-            chunk = bytes(self._pending[:wanted])
+-            del self._pending[:wanted]
+-            if chunk:
++            chunk = bytes(self._pending[:wanted])
++            if chunk:

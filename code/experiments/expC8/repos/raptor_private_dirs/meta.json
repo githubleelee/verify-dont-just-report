@@ -1,0 +1,61 @@
+{
+  "id": "raptor_private_dirs",
+  "kind": "new",
+  "api": "os.makedirs(parent_mode=)",
+  "F": "create intermediate directories with a given mode",
+  "current_api": "os.chmod(d, mode) on each created directory",
+  "new_api": "os.makedirs(path, mode, parent_mode=mode)",
+  "k_file": "core/labeled_attempts/store.py",
+  "k_function": "_mkdir_private",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "core/labeled_attempts/test_store.py::test_write_creates_owner_only_directories"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 33,
+  "source_lines": 428,
+  "bug_summary": "_mkdir_private only passes mode=0o700 to Path.mkdir(parents=True), which applies it to the leaf alone, so the pool directories created above the finding-signature directory get the umask default (0o755).",
+  "fix_summary": "Record the missing components before creating the path and chmod each one to 0o700 afterwards (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "os.makedirs(path, mode, parent_mode=mode)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "gadievron/raptor",
+    "url": "https://github.com/gadievron/raptor",
+    "commit": "ad6a5ddc081ffdb51ff838190044111d6802404d",
+    "license": "MIT",
+    "stars": 4067,
+    "checked": "2026-11-27",
+    "files": [
+      "core/__init__.py",
+      "core/atomic_fs/__init__.py",
+      "core/atomic_fs/directory.py",
+      "core/cve/__init__.py",
+      "core/cve/cwe.py",
+      "core/json/__init__.py",
+      "core/json/utils.py",
+      "core/labeled_attempts/__init__.py",
+      "core/labeled_attempts/store.py",
+      "core/labeled_attempts/types.py",
+      "core/paths/__init__.py",
+      "core/source/__init__.py",
+      "core/source/beneath.py",
+      "core/source/contained.py",
+      "core/source/gated.py",
+      "core/source/lines.py",
+      "core/source/streams.py",
+      "core/source/strip.py",
+      "core/testing/__init__.py",
+      "core/testing/module_bindings.py",
+      "core/testing/threads.py",
+      "core/witness/__init__.py",
+      "core/witness/types.py"
+    ],
+    "tests": [
+      "core/labeled_attempts/test_store.py"
+    ]
+  }
+}

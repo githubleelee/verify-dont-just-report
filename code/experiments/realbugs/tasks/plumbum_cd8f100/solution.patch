@@ -1,0 +1,37 @@
+--- a/plumbum/commands/base.py
++++ b/plumbum/commands/base.py
+@@ -4,6 +4,7 @@
+     "shlex",
+ }
+ 
++import os
+ import shlex
+ import typing
+ 
+@@ -30,10 +31,24 @@
+ # ===================================================================================================
+ # Utilities
+ # ===================================================================================================
++def _stringify(value: Any) -> str:
++    """Renders a command-line argument as text.
++
++    ``bytes`` are decoded with :func:`os.fsdecode` rather than going through
++    ``str()``, which would render them as their ``repr`` (``b'test'``). On
++    POSIX this round-trips any byte string, because ``subprocess`` encodes the
++    argument back with :func:`os.fsencode`. On Windows, and for remote
++    machines, only bytes that the local filesystem encoding can decode are
++    supported; other bytes raise ``UnicodeDecodeError``.
++    """
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return os.fsdecode(bytes(value))
++    return str(value)
++
++
+ def shquote(text: Any) -> str:
+     """Quotes the given text with shell escaping (assumes as syntax similar to ``sh``)"""
+-    text = str(text)
+-    return shlex.quote(text)
++    return shlex.quote(_stringify(text))
+ 
+ 
+ def shquote_list(seq: Sequence[Any]) -> list[str]:

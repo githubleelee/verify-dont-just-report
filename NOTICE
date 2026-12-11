@@ -1,0 +1,20 @@
+Replication package: "Verify, Don't Just Report: Wrong and Recent API Names in Coding-Agent Project Rules" (Ze Li)
+
+Licensing summary (the author may change the licences of his own material; upstream licences cannot be changed):
+
+1. Code written for this study (code/ except the third-party material in item 3): MIT (LICENSE).
+2. Data produced by this study (data/, spec/, bank/ index files, code/human_check/ answers, keys and pages, and the
+   Zenodo archives): CC BY 4.0 (LICENSE-DATA.md).
+3. Third-party code, kept under its upstream licence:
+   - code/experiments/expC7/repos/*/repo/ and code/experiments/expC8/repos/*/repo/: excerpts of 58 open-source
+     projects at pinned commits, trimmed and with one injected bug each; licence text in LICENSE.upstream next to
+     each repo/ and in bank/licenses/; repository, commit and licence per task in bank/round8_tasks.csv.
+   - code/experiments/realbugs/tasks/*/repo/ and solution.patch: excerpts of real bug fixes (rounds 4-6); licence
+     text in each task folder (LICENSE*) and in bank/licenses/; details in bank/rounds4-6_tasks.csv.
+   - Episode records (Zenodo) quote this code as the agents read and edited it; those quotations keep the same
+     upstream licences.
+   Licences present: MIT, Apache-2.0, BSD-3-Clause, MPL-2.0, GPL-3.0, GPL-3.0-or-later, AGPL-3.0 (-only).
+4. Model outputs in the episode records were produced by DeepSeek-V4.1-Flash, GLM-5.3 and Kimi-K3.1-Pro (via the
+   OpenCode gateway) and Claude Opus 5.5 (in Claude Code); their use is subject to the providers' terms.
+5. code/experiments/sandbox/: Dockerfiles only; the Python wheels they install (pytest, numpy, pandas, pydantic, ...)
+   are not included and keep their own licences.

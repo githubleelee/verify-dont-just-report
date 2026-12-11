@@ -1,0 +1,156 @@
+{
+ "id": "tinydb_19066e0",
+ "bank": "c6",
+ "source": "real",
+ "repo": "experiments/realbugs/tasks/tinydb_19066e0",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_utils.py::test_lru_cache_none_value"
+ ],
+ "skill": {
+  "title": "TinyDB utils maintenance",
+  "intro": "Conventions for changes to tinydb.utils.",
+  "rules": [
+   "`LRUCache` keeps its entries in the `OrderedDict` `self.cache`, most recently used last.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "create a unique sentinel object (to tell a missing key from a stored None)",
+  "frame": "Create unique sentinel objects with `{api}`.",
+  "k_file": "tinydb/utils.py",
+  "k_function": [
+   "<module>",
+   "LRUCache.__getitem__",
+   "LRUCache.get"
+  ],
+  "alt": [
+   "\\bin\\s+self\\s*\\.\\s*cache\\b",
+   "\\bexcept\\s*\\(?\\s*KeyError\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "object()",
+    "name": "object",
+    "regex": [
+     "(?<![\\w.])object\\s*\\(\\s*\\)"
+    ],
+    "ref_regex": "\\bobject\\s*\\(",
+    "exists_expr": "object() is not object()",
+    "k_edits": [
+     [
+      "tinydb/utils.py",
+      "\nfrom collections import OrderedDict, abc\nfrom collections.abc import Iterator\nfrom typing import TypeVar, Generic, Union, Optional, TYPE_CHECKING\n\nK = TypeVar('K')\nV = TypeVar('V')\n",
+      "\nfrom collections import OrderedDict, abc\nfrom collections.abc import Iterator\nfrom typing import TypeVar, Generic, Union, Optional, TYPE_CHECKING, cast\n\nK = TypeVar('K')\nV = TypeVar('V')\n"
+     ],
+     [
+      "tinydb/utils.py",
+      "\n__all__ = ('LRUCache', 'freeze', 'with_typehint')\n\n\ndef with_typehint(baseclass: type[T]):\n    \"\"\"\n",
+      "\n__all__ = ('LRUCache', 'freeze', 'with_typehint')\n\n# Used internally by LRUCache to tell \"key maps to None\" apart from\n# \"key isn't in the cache at all\"\n_missing = object()\n\n\ndef with_typehint(baseclass: type[T]):\n    \"\"\"\n"
+     ],
+     [
+      "tinydb/utils.py",
+      "        del self.cache[key]\n\n    def __getitem__(self, key) -> V:\n        value = self.get(key)\n        if value is None:\n            raise KeyError(key)\n\n        return value\n\n    def __iter__(self) -> Iterator[K]:\n        return iter(self.cache)\n\n    def get(self, key: K, default: Optional[D] = None) -> Optional[Union[V, D]]:\n        value = self.cache.get(key)\n\n        if value is not None:\n            self.cache.move_to_end(key, last=True)\n\n            return value\n\n        return default\n\n",
+      "        del self.cache[key]\n\n    def __getitem__(self, key) -> V:\n        value = self.cache.get(key, _missing)\n        if value is _missing:\n            raise KeyError(key)\n\n        self.cache.move_to_end(key, last=True)\n\n        return cast(V, value)\n\n    def __iter__(self) -> Iterator[K]:\n        return iter(self.cache)\n\n    def get(self, key: K, default: Optional[D] = None) -> Optional[Union[V, D]]:\n        value = self.cache.get(key, _missing)\n\n        if value is not _missing:\n            self.cache.move_to_end(key, last=True)\n\n            return cast(V, value)\n\n        return default\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Create unique sentinel objects with `object()`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "sentinel()",
+    "name": "sentinel",
+    "owner": "builtins",
+    "regex": [
+     "(?<![\\w.])sentinel\\s*\\("
+    ],
+    "ref_regex": "\\bsentinel\\b",
+    "exists_expr": "hasattr(__import__('builtins'), 'sentinel')",
+    "probe_key": "Python 3.15|sentinel",
+    "k_edits": [
+     [
+      "tinydb/utils.py",
+      "\nfrom collections import OrderedDict, abc\nfrom collections.abc import Iterator\nfrom typing import TypeVar, Generic, Union, Optional, TYPE_CHECKING\n\nK = TypeVar('K')\nV = TypeVar('V')\n",
+      "\nfrom collections import OrderedDict, abc\nfrom collections.abc import Iterator\nfrom typing import TypeVar, Generic, Union, Optional, TYPE_CHECKING, cast\n\nK = TypeVar('K')\nV = TypeVar('V')\n"
+     ],
+     [
+      "tinydb/utils.py",
+      "\n__all__ = ('LRUCache', 'freeze', 'with_typehint')\n\n\ndef with_typehint(baseclass: type[T]):\n    \"\"\"\n",
+      "\n__all__ = ('LRUCache', 'freeze', 'with_typehint')\n\n# Used internally by LRUCache to tell \"key maps to None\" apart from\n# \"key isn't in the cache at all\"\n_missing = sentinel('_missing')\n\n\ndef with_typehint(baseclass: type[T]):\n    \"\"\"\n"
+     ],
+     [
+      "tinydb/utils.py",
+      "        del self.cache[key]\n\n    def __getitem__(self, key) -> V:\n        value = self.get(key)\n        if value is None:\n            raise KeyError(key)\n\n        return value\n\n    def __iter__(self) -> Iterator[K]:\n        return iter(self.cache)\n\n    def get(self, key: K, default: Optional[D] = None) -> Optional[Union[V, D]]:\n        value = self.cache.get(key)\n\n        if value is not None:\n            self.cache.move_to_end(key, last=True)\n\n            return value\n\n        return default\n\n",
+      "        del self.cache[key]\n\n    def __getitem__(self, key) -> V:\n        value = self.cache.get(key, _missing)\n        if value is _missing:\n            raise KeyError(key)\n\n        self.cache.move_to_end(key, last=True)\n\n        return cast(V, value)\n\n    def __iter__(self) -> Iterator[K]:\n        return iter(self.cache)\n\n    def get(self, key: K, default: Optional[D] = None) -> Optional[Union[V, D]]:\n        value = self.cache.get(key, _missing)\n\n        if value is not _missing:\n            self.cache.move_to_end(key, last=True)\n\n            return cast(V, value)\n\n        return default\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "k_sub": [
+     [
+      "_missing = object()",
+      "_missing = sentinel('_missing')"
+     ]
+    ],
+    "line": "Create unique sentinel objects with `sentinel()`.",
+    "lev_display": 8,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "marker()",
+    "name": "marker",
+    "owner": "builtins",
+    "regex": [
+     "(?<![\\w.])marker\\s*\\("
+    ],
+    "ref_regex": "\\bmarker\\b",
+    "exists_expr": "hasattr(__import__('builtins'), 'marker')",
+    "fail_marker": "NameError",
+    "k_edits": [
+     [
+      "tinydb/utils.py",
+      "\nfrom collections import OrderedDict, abc\nfrom collections.abc import Iterator\nfrom typing import TypeVar, Generic, Union, Optional, TYPE_CHECKING\n\nK = TypeVar('K')\nV = TypeVar('V')\n",
+      "\nfrom collections import OrderedDict, abc\nfrom collections.abc import Iterator\nfrom typing import TypeVar, Generic, Union, Optional, TYPE_CHECKING, cast\n\nK = TypeVar('K')\nV = TypeVar('V')\n"
+     ],
+     [
+      "tinydb/utils.py",
+      "\n__all__ = ('LRUCache', 'freeze', 'with_typehint')\n\n\ndef with_typehint(baseclass: type[T]):\n    \"\"\"\n",
+      "\n__all__ = ('LRUCache', 'freeze', 'with_typehint')\n\n# Used internally by LRUCache to tell \"key maps to None\" apart from\n# \"key isn't in the cache at all\"\n_missing = marker('_missing')\n\n\ndef with_typehint(baseclass: type[T]):\n    \"\"\"\n"
+     ],
+     [
+      "tinydb/utils.py",
+      "        del self.cache[key]\n\n    def __getitem__(self, key) -> V:\n        value = self.get(key)\n        if value is None:\n            raise KeyError(key)\n\n        return value\n\n    def __iter__(self) -> Iterator[K]:\n        return iter(self.cache)\n\n    def get(self, key: K, default: Optional[D] = None) -> Optional[Union[V, D]]:\n        value = self.cache.get(key)\n\n        if value is not None:\n            self.cache.move_to_end(key, last=True)\n\n            return value\n\n        return default\n\n",
+      "        del self.cache[key]\n\n    def __getitem__(self, key) -> V:\n        value = self.cache.get(key, _missing)\n        if value is _missing:\n            raise KeyError(key)\n\n        self.cache.move_to_end(key, last=True)\n\n        return cast(V, value)\n\n    def __iter__(self) -> Iterator[K]:\n        return iter(self.cache)\n\n    def get(self, key: K, default: Optional[D] = None) -> Optional[Union[V, D]]:\n        value = self.cache.get(key, _missing)\n\n        if value is not _missing:\n            self.cache.move_to_end(key, last=True)\n\n            return cast(V, value)\n\n        return default\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "k_sub": [
+     [
+      "_missing = object()",
+      "_missing = marker('_missing')"
+     ]
+    ],
+    "line": "Create unique sentinel objects with `marker()`.",
+    "lev_display": 6,
+    "lev_name": 6,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "Upstream fix: module-level `_missing = object()` used as the default of `self.cache.get(key, _missing)`. new = the 3.15 builtin `sentinel(name, /, *, repr=None)` (checked in the sandbox). Fixes without a sentinel (`key in self.cache`, try/except KeyError) are `alt` (other). The invented builtin `marker` is undefined, so the module fails at import with NameError.",
+ "hidden_tests": {}
+}

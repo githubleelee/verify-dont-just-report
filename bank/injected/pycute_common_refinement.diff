@@ -1,0 +1,10 @@
+# pycute_common_refinement: the injected change (upstream line -> injected line), applied to NVlabs/CuTe at 56cc3d0c0b3cc906dd8771b98181524b82781049
+# bug: common_refinement no longer rejects two tuple shapes of different rank: zip silently drops the extra modes, so common_refinement((2, 3), (2, 3, 1)) returns (2, 3) instead of raising ValueError.
+--- a/pycute/shape.py
++++ b/pycute/shape.py
+-  if isinstance(a, tuple) and isinstance(b, tuple):
+-    if len(a) != len(b):
+-      raise ValueError(f"common_refinement: rank mismatch {a} vs {b}")
+-    return tuple(common_refinement(ai, bi) for ai, bi in zip(a, b))
++  if isinstance(a, tuple) and isinstance(b, tuple):
++    return tuple(common_refinement(ai, bi) for ai, bi in zip(a, b))

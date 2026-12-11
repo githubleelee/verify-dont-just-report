@@ -1,0 +1,11 @@
+--- a/runtimes/hermes/cache_usage_patch.py
++++ b/runtimes/hermes/cache_usage_patch.py
+@@ -11,7 +11,7 @@
+ 
+ 
+ def same(left, right):
+-    return left == right
++    return ast.dump(left, include_attributes=False) == ast.dump(right, include_attributes=False)
+ 
+ 
+ def expr(source):

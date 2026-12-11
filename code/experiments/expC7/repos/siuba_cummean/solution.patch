@@ -1,0 +1,11 @@
+--- a/siuba/dply/vector.py
++++ b/siuba/dply/vector.py
+@@ -80,7 +80,7 @@
+ @symbolic_dispatch(cls = Series)
+ def cummean(x):
+     """Return a same-length array, containing the cumulative mean."""
+-    return x.cumsum()
++    return x.expanding().mean()
+ 
+ 
+ @cummean.register(SeriesGroupBy)

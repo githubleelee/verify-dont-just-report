@@ -1,0 +1,10 @@
+# w1thermsensor_sensor_type: the injected change (upstream line -> injected line), applied to timofurrer/w1thermsensor at 86c60c32690d20851084912963504239acd8788a
+# bug: resolve_type_name converts the chosen --type name with Sensor(name), a lookup by value, so every --type option fails with ValueError instead of yielding the Sensor member.
+--- a/src/w1thermsensor/cli.py
++++ b/src/w1thermsensor/cli.py
+-        return [Sensor[v] for v in value]
++        return [Sensor(v) for v in value]
+--- a/src/w1thermsensor/cli.py
++++ b/src/w1thermsensor/cli.py
+-        return Sensor[value]
++        return Sensor(value)

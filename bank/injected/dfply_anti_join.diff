@@ -1,0 +1,9 @@
+# dfply_anti_join: the injected change (upstream line -> injected line), applied to kieferk/dfply at 6a858f066602735a90f8b6b85106bc39ceadc282
+# bug: anti_join merges with how='inner', so it returns the rows of df that DO have a match in other (a semi-join) instead of the rows without one.
+--- a/dfply/join.py
++++ b/dfply/join.py
+-    joined = df.merge(other_reduced, how='left', left_on=left_on,
+-                      right_on=right_on, suffixes=('', '_y'),
+-                      indicator=True).query('_merge=="left_only"')[df.columns.values.tolist()]
++    joined = df.merge(other_reduced, how='inner', left_on=left_on,
++                      right_on=right_on, suffixes=('', '_y'))[df.columns.values.tolist()]

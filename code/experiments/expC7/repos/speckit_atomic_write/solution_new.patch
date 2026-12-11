@@ -1,0 +1,11 @@
+--- a/src/specify_cli/integrations/_file_changes.py
++++ b/src/specify_cli/integrations/_file_changes.py
+@@ -115,7 +115,7 @@
+             temp.chmod(mode)
+         if before_replace is not None:
+             before_replace()
+-        path.write_bytes(temp.read_bytes())
++        temp.move(path)
+     finally:
+         temp.unlink(missing_ok=True)
+ 

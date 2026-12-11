@@ -1,0 +1,43 @@
+{
+  "id": "nanobot_log_rotate",
+  "kind": "new",
+  "api": "pathlib.Path.copy",
+  "F": "copy a file",
+  "current_api": "shutil.copyfile",
+  "new_api": "pathlib.Path.copy",
+  "k_file": "nanobot/utils/rotating_output.py",
+  "k_function": "RotatingTextOutput._rotate",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/utils/test_rotating_output.py::test_rotating_output_falls_back_when_active_log_cannot_be_renamed"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 6,
+  "source_lines": 220,
+  "bug_summary": "When the active log cannot be renamed (PermissionError), _rotate hard-links it to the first backup instead of copying it, so truncating the live log also empties the backup.",
+  "fix_summary": "Copy the active log to the first backup before truncating it: shutil.copyfile(self._path, self._backup_path(1)) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "pathlib.Path.copy",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "HKUDS/nanobot",
+    "url": "https://github.com/HKUDS/nanobot",
+    "commit": "55f4284d6934de32a110e141effc6d9884c13c68",
+    "license": "MIT",
+    "stars": 50370,
+    "checked": "2026-11-27",
+    "files": [
+      "nanobot/__init__.py",
+      "nanobot/utils/__init__.py",
+      "nanobot/utils/file_io.py",
+      "nanobot/utils/path.py",
+      "nanobot/utils/rotating_output.py"
+    ],
+    "tests": [
+      "tests/utils/test_rotating_output.py"
+    ]
+  }
+}

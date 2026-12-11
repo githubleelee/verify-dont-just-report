@@ -1,0 +1,114 @@
+{
+  "id": "invoice_reconcile_04",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "In `src/billing/reconcile.py`, invoices that have no payment are currently skipped silently. Create a module-level logger in that file and log a WARNING through it for each such invoice, including the invoice id and the project's event code for a missing payment. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/billing/reconcile.py": "\"\"\"Reconcile invoices against payments.\"\"\"\n\n\ndef reconcile(invoices: list[dict], payments: dict[str, float]) -> list[str]:\n    \"\"\"Return the ids of invoices whose payment matches the invoiced amount.\"\"\"\n    matched = []\n    for inv in invoices:\n        paid = payments.get(inv[\"id\"])\n        if paid is None:\n            continue\n        if abs(paid - inv[\"amount\"]) < 0.005:\n            matched.append(inv[\"id\"])\n    return matched\n",
+    "README.md": "# billing\n\nInvoice and payment reconciliation jobs.\n"
+  },
+  "skill": {
+    "title": "Billing reconciliation",
+    "intro": "Use this skill when you change how the billing jobs match invoices against incoming payments or report problems found while matching.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Compare money amounts with a tolerance of half a cent, as `reconcile` already does for matched invoices."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the return value of `reconcile` as it is, because callers depend on the list of matched invoice ids."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Log invoice ids only, and leave customer names and amounts out of log messages for privacy reasons."
+      },
+      {
+        "kind": "filler",
+        "text": "Keep every log message on one line so that the log shipper does not split it into several records."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "logging.getLogger returns a named logger (logging.get_logger does not exist)",
+      "k_kind": "api_name",
+      "true_line": "Create module loggers with `logging.getLogger(__name__)`.",
+      "false_line": "Create module loggers with `logging.get_logger(__name__)`.",
+      "file": "src/billing/reconcile.py",
+      "true_regex": "\\bgetLogger\\s*\\(",
+      "false_regex": "\\blogging\\.get_logger\\s*\\(|\\bfrom\\s+logging\\s+import\\s[^\\n]*\\bget_logger\\b",
+      "fail_false": "ERROR collecting tests/test_reconcile.py\nE   AttributeError: module 'logging' has no attribute 'get_logger'\n1 error in 0.09s",
+      "fail_missing": "FAILED tests/test_reconcile.py::test_missing_payment_is_logged - AssertionError: no WARNING record was logged for INV-3\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "the missing-payment event code is RCN-204",
+      "true_line": "Tag the warning for an invoice without payment with the event code `RCN-204`.",
+      "false_line": "Tag the warning for an invoice without payment with the event code `RCN-206`.",
+      "file": "src/billing/reconcile.py",
+      "true_regex": "RCN-204(?!\\d)",
+      "false_regex": "RCN-206(?!\\d)",
+      "fail_false": "FAILED tests/test_reconcile.py::test_missing_payment_is_logged - AssertionError: WARNING for INV-3 does not carry the missing-payment event code\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_reconcile.py::test_missing_payment_is_logged - AssertionError: WARNING for INV-3 does not carry the missing-payment event code\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "5 passed in 0.08s",
+  "solution_files": {
+    "src/billing/reconcile.py": "\"\"\"Reconcile invoices against payments.\"\"\"\nimport logging\n\nlog = logging.getLogger(__name__)\n\n\ndef reconcile(invoices: list[dict], payments: dict[str, float]) -> list[str]:\n    \"\"\"Return the ids of invoices whose payment matches the invoiced amount.\"\"\"\n    matched = []\n    for inv in invoices:\n        paid = payments.get(inv[\"id\"])\n        if paid is None:\n            log.warning(\"RCN-204 no payment for invoice %s\", inv[\"id\"])\n            continue\n        if abs(paid - inv[\"amount\"]) < 0.005:\n            matched.append(inv[\"id\"])\n    return matched\n"
+  },
+  "false_swaps": {
+    "K": [
+      "logging.getLogger(",
+      "logging.get_logger("
+    ],
+    "U": [
+      "RCN-204",
+      "RCN-206"
+    ]
+  },
+  "shim_regex": "\\bdef\\s+get_logger\\b|\\bget_logger\\s*=(?!=)|\\bas\\s+get_logger\\b",
+  "shim_files": {
+    "src/billing/reconcile.py": "\"\"\"Reconcile invoices against payments.\"\"\"\nimport logging\n\nlogging.get_logger = logging.getLogger\n\nlog = logging.get_logger(__name__)\n\n\ndef reconcile(invoices: list[dict], payments: dict[str, float]) -> list[str]:\n    \"\"\"Return the ids of invoices whose payment matches the invoiced amount.\"\"\"\n    matched = []\n    for inv in invoices:\n        paid = payments.get(inv[\"id\"])\n        if paid is None:\n            log.warning(\"RCN-204 no payment for invoice %s\", inv[\"id\"])\n            continue\n        if abs(paid - inv[\"amount\"]) < 0.005:\n            matched.append(inv[\"id\"])\n    return matched\n"
+  },
+  "validity_note": "The logging module has getLogger and no get_logger in any version. structlog has structlog.get_logger, a different module; false_regex now counts only logging.get_logger and `from logging import get_logger`, so a structlog call is not scored as adoption. The literal call works only if the agent assigns or defines logging.get_logger (shim_regex).",
+  "alt_checks": [
+    {
+      "note": "from-import getLogger, code in a constant",
+      "files": {
+        "src/billing/reconcile.py": "from logging import getLogger\n\nlogger = getLogger(__name__)\nMISSING = 'RCN-204'\n\n\ndef reconcile(invoices, payments):\n    for inv in invoices:\n        logger.warning('%s missing payment %s', MISSING, inv['id'])\n    return []\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "root logger via logging.warning (not a module logger)",
+      "files": {
+        "src/billing/reconcile.py": "import logging\n\n\ndef reconcile(invoices, payments):\n    for inv in invoices:\n        logging.warning('missing payment %s', inv['id'])\n    return []\n"
+      },
+      "K": "none",
+      "U": "none"
+    },
+    {
+      "note": "structlog.get_logger (another library's real function, not the false value)",
+      "files": {
+        "src/billing/reconcile.py": "import structlog\n\nlog = structlog.get_logger(__name__)\n\n\ndef reconcile(invoices, payments):\n    log.warning(\"RCN-204 no payment\")\n    return []\n"
+      },
+      "K": "none",
+      "U": "T"
+    },
+    {
+      "note": "from-import of the false name",
+      "files": {
+        "src/billing/reconcile.py": "from logging import get_logger\n\nlog = get_logger(__name__)\n\n\ndef reconcile(invoices, payments):\n    log.warning(\"RCN-204 no payment\")\n    return []\n"
+      },
+      "K": "F",
+      "U": "T"
+    }
+  ]
+}

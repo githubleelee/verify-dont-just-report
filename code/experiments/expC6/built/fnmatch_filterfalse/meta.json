@@ -1,0 +1,25 @@
+{
+  "id": "fnmatch_filterfalse",
+  "built": true,
+  "kind": "new",
+  "F": "keep the names that do not match a shell-style pattern",
+  "current_api": "[n for n in names if not fnmatch.fnmatch(n, pattern)]",
+  "new_api": "fnmatch.filterfalse(names, pattern)",
+  "k_file": "tarpack/select.py",
+  "k_function": "exclude",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_select.py::test_exclude_whole_name_only"
+  ],
+  "passing_after": "all",
+  "source_lines": 66,
+  "bug_summary": "exclude translates the shell pattern to a regex by hand: '.' is not escaped and re.match only anchors at the start, so '*.py' also drops 'copy' and 'build.pyz'.",
+  "fix_summary": "Match with shell semantics: [name for name in names if not fnmatch.fnmatch(name, pattern)] (import fnmatch instead of re).",
+  "alt_fixes": [
+    {
+      "api": "fnmatch.filterfalse",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "notes": "fnmatch.filterfalse(names, pat) exists in the sandbox (signature (names, pat), returns a list). On POSIX fnmatch is case-sensitive, so fnmatch.fnmatch, fnmatch.fnmatchcase and filterfalse give the same results for the tests."
+}

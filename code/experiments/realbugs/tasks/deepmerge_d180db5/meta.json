@@ -1,0 +1,39 @@
+{
+  "id": "deepmerge_d180db5",
+  "upstream": "https://github.com/toumorokoshi/deepmerge",
+  "fix_commit": "d180db5",
+  "parent_ref": "d180db5~1",
+  "commit_date": "2026-08-17",
+  "license": "MIT",
+  "upstream_files": [
+    "deepmerge/strategy/type_conflict.py",
+    "deepmerge/tests/strategy/test_type_conflict.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "deepmerge/__init__.py",
+    "deepmerge/strategy/core.py",
+    "deepmerge/strategy/type_conflict.py",
+    "deepmerge/tests/strategy/test_type_conflict.py",
+    "conftest.py"
+  ],
+  "source_lines": 35,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "deepmerge/tests/strategy/test_type_conflict.py::test_merge_if_not_empty_falsy[zero int]",
+    "deepmerge/tests/strategy/test_type_conflict.py::test_merge_if_not_empty_falsy[false]",
+    "deepmerge/tests/strategy/test_type_conflict.py::test_merge_if_not_empty_falsy[zero float]",
+    "deepmerge/tests/strategy/test_type_conflict.py::test_merge_if_not_empty_falsy[zero complex]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "deepmerge/strategy/type_conflict.py: removed `import deepmerge.merger` (the rest of the file is byte-identical to the parent version; the `deepmerge.merger.Merger` annotations stay as unevaluated strings thanks to `from __future__ import annotations`)",
+    "Stub: deepmerge/strategy/core.py contains only `class StrategyList: NAME: str` (upstream core.py has the full StrategyList, strategy expansion and type aliases and imports the merger and exception modules, which are not part of the mini-repository)",
+    "Added empty deepmerge/__init__.py (upstream one imports Merger and builds the standard mergers) and empty conftest.py so pytest puts repo/ on sys.path; deepmerge/strategy has no __init__.py, as upstream",
+    "deepmerge/tests/strategy/test_type_conflict.py is the fix version unchanged except that the docstring of test_merge_if_not_empty_falsy ('Only null and empty sized values keep base; falsy primitives override it.') was removed because it states the intended behaviour change; the comment '# 0 == False, so compare types too' was kept"
+  ],
+  "bug_summary": "TypeConflictStrategies.strategy_override_if_not_empty is implemented as `nxt if nxt else base`, so falsy but valid primitive values (0, 0.0, False, 0j) are treated as empty and the old value is kept.",
+  "fix_summary": "Only None and sized empty values (isinstance(nxt, Sized) and len(nxt) == 0) keep base; every other value, including falsy primitives, overrides it. solution.patch also includes the upstream docstring expansion and the `from collections.abc import Sized` import.",
+  "test_adapted": false,
+  "notes": "Upstream test_merge_if_not_empty (pre-existing) and the parametrized regression test test_merge_if_not_empty_falsy are kept. Only the four parametrizations with falsy primitives fail before the fix; the other eight parametrizations and the pre-existing test pass before and after."
+}

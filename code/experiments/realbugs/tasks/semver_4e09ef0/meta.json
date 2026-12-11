@@ -1,0 +1,42 @@
+{
+  "id": "semver_4e09ef0",
+  "upstream": "https://github.com/python-semver/python-semver",
+  "fix_commit": "4e09ef0",
+  "parent_ref": "4e09ef0^",
+  "commit_date": "2026-07-15",
+  "license": "BSD-3-Clause",
+  "upstream_files": [
+    "src/semver/version.py",
+    "src/semver/_types.py",
+    "src/semver/__init__.py",
+    "tests/test_parsing.py"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "semver/__init__.py",
+    "semver/_types.py",
+    "semver/version.py",
+    "tests/test_parsing.py"
+  ],
+  "source_lines": 577,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_parsing.py::test_next_version_with_versioninfo[1.2.3+build.5-patch-1.2.4]",
+    "tests/test_parsing.py::test_next_version_with_versioninfo[1.0.0+build.5-patch-1.0.1]",
+    "tests/test_parsing.py::test_next_version_with_versioninfo[0.1.4+build.5-patch-0.1.5]",
+    "tests/test_parsing.py::test_next_version_with_versioninfo[1.2.0+build.5-minor-1.3.0]",
+    "tests/test_parsing.py::test_next_version_with_versioninfo[1.0.0+build.5-major-2.0.0]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "semver/version.py: removed methods __iter__, _increment_string, bump_build, __getitem__, finalize_version, match, is_valid, is_compatible (everything else, including imports, kept byte-identical; some imports are now unused)",
+    "semver/version.py: file is still 553 lines because the docstrings of the kept methods are long and were left untouched",
+    "semver/_types.py: unchanged copy",
+    "semver/__init__.py: rewritten to export only Version and VersionInfo (upstream imports the _deprecated module and __about__)",
+    "_deprecated.py and __about__.py not included",
+    "tests/test_parsing.py: identical to the fix-commit version except the import line: `from semver import Version, parse, parse_version_info` became `from semver import Version` plus `parse = parse_version_info = Version.parse` (the deprecated wrappers were dropped)",
+    "tests/test_parsing.py: removed the three upstream comment lines inside the test_next_version_with_versioninfo parametrize list that explained the build-only and prerelease+build cases (they hint at the bug); test cases unchanged (2026-11-19, user request)"
+  ],
+  "bug_summary": "Version.next_version treats a version with only build metadata (no prerelease) like a prerelease and merely strips the build, so \"1.2.3+build.5\".next_version(\"patch\") returns 1.2.3 instead of 1.2.4.",
+  "fix_summary": "Only a prerelease triggers the finalize shortcut: `if version.prerelease and (...)` instead of `(version.prerelease or version.build)`."
+}

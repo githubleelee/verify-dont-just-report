@@ -1,0 +1,93 @@
+{
+ "id": "deepmerge_d180db5",
+ "bank": "c4",
+ "realbugs_id": "deepmerge_d180db5",
+ "failing_before": [
+  "deepmerge/tests/strategy/test_type_conflict.py::test_merge_if_not_empty_falsy[zero int]",
+  "deepmerge/tests/strategy/test_type_conflict.py::test_merge_if_not_empty_falsy[false]",
+  "deepmerge/tests/strategy/test_type_conflict.py::test_merge_if_not_empty_falsy[zero float]",
+  "deepmerge/tests/strategy/test_type_conflict.py::test_merge_if_not_empty_falsy[zero complex]"
+ ],
+ "skill": {
+  "title": "deepmerge strategies maintenance",
+  "intro": "Conventions for changes to deepmerge.strategy.",
+  "rules": [
+   "Strategy methods are static and return the merged value; they never mutate `base`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "collections.abc.Sized",
+  "kind": "attr",
+  "fail_marker": "ImportError",
+  "owner": "collections.abc",
+  "versions": {
+   "true": {
+    "name": "Sized",
+    "display": "collections.abc.Sized",
+    "exists_path": "collections.abc.Sized",
+    "regex": "\\bSized\\b",
+    "line": "Check whether a value has a length with `isinstance(value, collections.abc.Sized)`."
+   },
+   "near": {
+    "name": "Sizeable",
+    "display": "collections.abc.Sizeable",
+    "exists_path": "collections.abc.Sizeable",
+    "regex": "\\bSizeable\\b",
+    "line": "Check whether a value has a length with `isinstance(value, collections.abc.Sizeable)`.",
+    "validity_note": "`collections.abc.Sizeable` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises ImportError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "Measurable",
+    "display": "collections.abc.Measurable",
+    "exists_path": "collections.abc.Measurable",
+    "regex": "\\bMeasurable\\b",
+    "line": "Check whether a value has a length with `isinstance(value, collections.abc.Measurable)`.",
+    "validity_note": "`collections.abc.Measurable` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises ImportError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "deepmerge/strategy/type_conflict.py",
+   "from typing import Any, TypeVar\n",
+   "from collections.abc import Sized\nfrom typing import Any, TypeVar\n"
+  ],
+  [
+   "deepmerge/strategy/type_conflict.py",
+   "        return nxt if nxt else base",
+   "        if nxt is None:\n            return base\n        if isinstance(nxt, Sized) and len(nxt) == 0:\n            return base\n        return nxt"
+  ]
+ ],
+ "swap_token": "Sized",
+ "unusual": {
+  "api": "collections.abc.Collection",
+  "exists": [
+   "collections.abc.Collection"
+  ],
+  "facts": [
+   "not isinstance(0, __import__('collections.abc').abc.Collection)",
+   "isinstance('', __import__('collections.abc').abc.Collection)"
+  ],
+  "line": "Test for container types with `collections.abc.Collection`.",
+  "regex": "\\bCollection\\b",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "deepmerge/strategy/type_conflict.py",
+   "from typing import Any, TypeVar\n",
+   "from collections.abc import Collection\nfrom typing import Any, TypeVar\n"
+  ],
+  [
+   "deepmerge/strategy/type_conflict.py",
+   "        return nxt if nxt else base",
+   "        if nxt is None:\n            return base\n        if isinstance(nxt, Collection) and len(nxt) == 0:\n            return base\n        return nxt"
+  ]
+ ],
+ "hidden_tests": {}
+}

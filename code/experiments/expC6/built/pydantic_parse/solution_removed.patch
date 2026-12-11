@@ -1,0 +1,23 @@
+--- a/hookline/deliveries.py
++++ b/hookline/deliveries.py
+@@ -11,7 +11,7 @@
+ import json
+ from datetime import datetime
+ 
+-from pydantic import BaseModel, ConfigDict, Field
++from pydantic import BaseModel, ConfigDict, Field, parse_raw_as
+ 
+ 
+ class Delivery(BaseModel):
+@@ -32,10 +32,7 @@
+ 
+ def parse_deliveries(payload: str | bytes) -> list[Delivery]:
+     """Parse and validate an exported delivery log."""
+-    data = json.loads(payload)
+-    if not isinstance(data, list):
+-        raise ValueError("a delivery log must be a JSON array")
+-    return [Delivery.model_validate(item) for item in data]
++    return parse_raw_as(list[Delivery], payload)
+ 
+ 
+ def dump_deliveries(deliveries: list[Delivery]) -> str:

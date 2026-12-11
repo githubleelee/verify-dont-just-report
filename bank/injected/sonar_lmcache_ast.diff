@@ -1,0 +1,12 @@
+# sonar_lmcache_ast: the injected change (upstream line -> injected line), applied to dphnAI/sonar at ae6ff77175f2696e08bb9b5ea9da181d95fd467c
+# bug: The scheduler-contract rewriter compares AST nodes with ==, which is identity for AST objects, so the resumed_req_ids test and the append_block_ids guard are never recognised and supported LMCache adapters are rejected as unsupported.
+--- a/sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py
++++ b/sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py
+-            and ast.dump(node.comparators[0]) == ast.dump(ast.parse("cached_reqs.resumed_req_ids", mode="eval").body)
++            and node.comparators[0] == ast.parse("cached_reqs.resumed_req_ids", mode="eval").body
+--- a/sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py
++++ b/sonar/distributed/kv_transfer/kv_connector/v1/lmcache_integration/imports.py
+-                and ast.dump(node.body[0].value.func)
+-                == ast.dump(ast.parse("request_tracker.append_block_ids", mode="eval").body)
++                and node.body[0].value.func
++                == ast.parse("request_tracker.append_block_ids", mode="eval").body

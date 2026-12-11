@@ -1,0 +1,20 @@
+--- a/dynaconf/utils/__init__.py
++++ b/dynaconf/utils/__init__.py
+@@ -139,7 +139,7 @@
+ ) -> str | None:
+     """Given a key, find the proper casing in data.
+ 
+-    Return 'None' for non-str key types.
++    Non-str keys in data are skipped.
+ 
+     Arguments:
+         key {str} -- A key to be searched in data
+@@ -152,7 +152,7 @@
+         return key
+     for k in data_keys:
+         if not isinstance(k, str):
+-            return None
++            continue
+         if k.lower() == key.lower():
+             return k
+         if k.replace(" ", "_").lower() == key.lower():

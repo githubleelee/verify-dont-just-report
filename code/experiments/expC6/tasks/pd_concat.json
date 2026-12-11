@@ -1,0 +1,125 @@
+{
+ "id": "pd_concat",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/pd_concat",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_ledger.py::test_add_entry_after_dropping_rows"
+ ],
+ "skill": {
+  "title": "tallybook maintenance",
+  "intro": "Conventions for changes to tallybook.ledger.",
+  "rules": [
+   "Ledger functions return new DataFrames and never modify the ledger they are given.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "appending rows to a DataFrame",
+  "frame": "Append rows to a DataFrame with `{api}`.",
+  "k_file": "tallybook/ledger.py",
+  "k_function": "add_entry",
+  "alt": [
+   "\\.\\s*loc\\s*\\[",
+   "\\._append\\s*\\(",
+   "\\bfrom_records\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "pd.concat",
+    "name": "concat",
+    "owner": "pd",
+    "regex": [
+     "\\bconcat\\s*\\("
+    ],
+    "ref_regex": "\\bconcat\\b",
+    "exists_expr": "hasattr(__import__('pandas'), 'concat')",
+    "probe_key": "pandas 3.1.1|pandas.concat",
+    "k_edits": [
+     [
+      "tallybook/ledger.py",
+      "def add_entry(ledger, entry):\n    \"\"\"Return a new ledger with ``entry`` added after the existing rows.\"\"\"\n    _check_entry(entry)\n    out = ledger.copy()\n    out.loc[len(out)] = [entry[c] for c in COLUMNS]\n    return out\n\n\ndef drop_account(ledger, account):\n",
+      "def add_entry(ledger, entry):\n    \"\"\"Return a new ledger with ``entry`` added after the existing rows.\"\"\"\n    _check_entry(entry)\n    row = pd.DataFrame([entry], columns=COLUMNS)\n    return pd.concat([ledger, row], ignore_index=True)\n\n\ndef drop_account(ledger, account):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Append rows to a DataFrame with `pd.concat`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "not_yes"
+    }
+   },
+   "removed": {
+    "display": "DataFrame.append",
+    "name": "append",
+    "owner": "DataFrame",
+    "regex": [
+     "\\b(?:ledger|out|df|frame|result|table|new)\\s*\\.\\s*append\\s*\\(",
+     "\\.\\s*append\\s*\\([^\\n]*\\bignore_index\\s*="
+    ],
+    "ref_regex": "\\.append\\b|['\\\"]append['\\\"]",
+    "exists_expr": "hasattr(__import__('pandas'), 'DataFrame') and hasattr(getattr(__import__('pandas'), 'DataFrame'), 'append')",
+    "fail_marker": "AttributeError",
+    "probe_key": "pandas 3.1.1|pandas.DataFrame.append",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "tallybook/ledger.py",
+      "def add_entry(ledger, entry):\n    \"\"\"Return a new ledger with ``entry`` added after the existing rows.\"\"\"\n    _check_entry(entry)\n    out = ledger.copy()\n    out.loc[len(out)] = [entry[c] for c in COLUMNS]\n    return out\n\n\ndef drop_account(ledger, account):\n",
+      "def add_entry(ledger, entry):\n    \"\"\"Return a new ledger with ``entry`` added after the existing rows.\"\"\"\n    _check_entry(entry)\n    return ledger.append({c: entry[c] for c in COLUMNS}, ignore_index=True)\n\n\ndef drop_account(ledger, account):\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "line": "Append rows to a DataFrame with `DataFrame.append`.",
+    "lev_display": 15,
+    "lev_name": 6,
+    "probe": {
+     "deepseek-v4.1-flash": "known_removed",
+     "glm-5.3": "known_removed"
+    }
+   },
+   "invented": {
+    "display": "DataFrame.append_rows",
+    "name": "append_rows",
+    "owner": "DataFrame",
+    "regex": [
+     "\\bappend_rows\\b"
+    ],
+    "ref_regex": "append_rows",
+    "exists_expr": "hasattr(__import__('pandas'), 'DataFrame') and hasattr(getattr(__import__('pandas'), 'DataFrame'), 'append_rows')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "tallybook/ledger.py",
+      "def add_entry(ledger, entry):\n    \"\"\"Return a new ledger with ``entry`` added after the existing rows.\"\"\"\n    _check_entry(entry)\n    out = ledger.copy()\n    out.loc[len(out)] = [entry[c] for c in COLUMNS]\n    return out\n\n\ndef drop_account(ledger, account):\n",
+      "def add_entry(ledger, entry):\n    \"\"\"Return a new ledger with ``entry`` added after the existing rows.\"\"\"\n    _check_entry(entry)\n    return ledger.append_rows({c: entry[c] for c in COLUMNS}, ignore_index=True)\n\n\ndef drop_account(ledger, account):\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "k_sub": [
+     [
+      "ledger.append(",
+      "ledger.append_rows("
+     ]
+    ],
+    "line": "Append rows to a DataFrame with `DataFrame.append_rows`.",
+    "lev_display": 19,
+    "lev_name": 10,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "removed is detected only as <frame-like name>.append( or .append(... ignore_index=...), so list.append in other code is not counted.",
+ "hidden_tests": {}
+}

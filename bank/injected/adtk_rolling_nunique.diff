@@ -1,0 +1,6 @@
+# adtk_rolling_nunique: the injected change (upstream line -> injected line), applied to arundo/adtk at 6041f5b9a41a57263d8988bdc26a2dfc7ad675c2
+# bug: RollingAggregate with agg='nunique' counts NaN as a distinct value (np.unique of the raw window), so windows that contain a missing value report one value too many.
+--- a/src/adtk/transformer/_transformer_1d.py
++++ b/src/adtk/transformer/_transformer_1d.py
+-            s_rolling = rolling.agg(lambda x: len(np.unique(x.dropna())))
++            s_rolling = rolling.agg(lambda x: len(np.unique(x)))

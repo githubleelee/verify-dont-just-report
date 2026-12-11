@@ -1,0 +1,19 @@
+--- a/routes/personal_routes.py
++++ b/routes/personal_routes.py
+@@ -5,6 +5,7 @@
+ import logging
+ import shutil
+ import uuid
++from pathlib import Path
+ from typing import Any, Dict, List, Tuple
+ from core.constants import BASE_DIR, PERSONAL_DIR, PERSONAL_UPLOADS_DIR
+ from src.path_confinement import confine
+@@ -86,7 +87,7 @@
+             for filename in files:
+                 source = os.path.abspath(os.path.join(root, filename))
+                 target = _unique_existing_target(os.path.abspath(os.path.join(target_root, filename)))
+-                shutil.copy2(source, target)
++                Path(source).move(target)
+                 path_map[source] = target
+                 moved_files += 1
+         _remove_empty_tree(old_dir)

@@ -1,0 +1,6 @@
+# fklearn_ndcg_sort: the injected change (upstream line -> injected line), applied to nubank/fklearn at eee9c0f86970d840925622cbfac6b8331b66f9c4
+# bug: ndcg_evaluator sorts the target ascending for the ideal ranking (np.sort without the reversal), so the ideal DCG is too small and NDCG is wrong.
+--- a/src/fklearn/validation/evaluators.py
++++ b/src/fklearn/validation/evaluators.py
+-    ideal_cum_gain = np.sort(test_data[target_column])[::-1][:k]
++    ideal_cum_gain = np.sort(test_data[target_column])[:k]

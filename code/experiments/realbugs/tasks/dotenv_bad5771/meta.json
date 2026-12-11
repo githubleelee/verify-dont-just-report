@@ -1,0 +1,33 @@
+{
+  "id": "dotenv_bad5771",
+  "upstream": "https://github.com/theskumar/python-dotenv",
+  "fix_commit": "bad5771ce54fd643538f177aab1465e4375e2039",
+  "parent_ref": "bad5771^ (parent hash not recorded)",
+  "commit_date": "2026-10-28",
+  "license": "BSD-3-Clause",
+  "upstream_files": [
+    "src/dotenv/parser.py",
+    "tests/test_parser.py"
+  ],
+  "repo_files": [
+    "dotenv/__init__.py",
+    "dotenv/parser.py",
+    "tests/test_parser.py",
+    "conftest.py"
+  ],
+  "source_lines": 191,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d-expected42]",
+    "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d\\r\\ne: f-expected43]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/dotenv/parser.py moved to dotenv/parser.py; whole module kept byte-identical (191 lines)",
+    "Added empty dotenv/__init__.py (upstream __init__ imports dropped modules)",
+    "tests/test_parser.py is the fix-commit version of upstream tests/test_parser.py, unmodified (imports already only use dotenv.parser); includes the two new CRLF cases",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "_rest_of_line regex lists the alternative \\r before \\r\\n, so when a malformed line ends in CRLF only the \\r is consumed; the leftover \\n is then treated as part of the next binding, corrupting its original string and line number.",
+  "fix_summary": "Reorder the alternation in _rest_of_line to (?:\\r\\n|\\n|\\r)?. solution.patch is code-line only (upstream commit changed no docstrings)."
+}

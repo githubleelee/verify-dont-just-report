@@ -1,0 +1,21 @@
+--- a/boltons/strutils.py	2026-11-19 16:17:03.049800561 +0800
++++ b/boltons/strutils.py	2026-11-19 16:17:03.049912834 +0800
+@@ -148,7 +148,7 @@
+         plural = irr_plural
+     elif word.endswith('y') and word[-2:-1] not in 'aeiou':
+         plural = word[:-1] + 'ies'
+-    elif word[-1] in 'sx' or word.endswith('ch') or word.endswith('sh'):
++    elif word[-1] in 'sxz' or word.endswith('ch') or word.endswith('sh'):
+         plural = word if word.endswith('es') else word + 'es'
+     else:
+         plural = word + 's'
+@@ -193,7 +193,8 @@
+             'octopus': 'octopi', 'offspring': 'offspring', 'ovum': 'ova',
+             'ox': 'oxen', 'paralysis': 'paralyses', 'parenthesis': 'parentheses',
+             'person': 'people', 'phenomenon': 'phenomena', 'potato': 'potatoes',
+-            'radius': 'radii', 'scarf': 'scarves', 'scissors': 'scissors',
++            'quiz': 'quizzes', 'radius': 'radii', 'scarf': 'scarves',
++            'scissors': 'scissors',
+             'self': 'selves', 'sense': 'senses', 'series': 'series', 'sheep':
+             'sheep', 'shelf': 'shelves', 'species': 'species', 'stimulus':
+             'stimuli', 'stratum': 'strata', 'syllabus': 'syllabi', 'symposium':

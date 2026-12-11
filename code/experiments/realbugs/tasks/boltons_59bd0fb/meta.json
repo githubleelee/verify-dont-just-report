@@ -1,0 +1,34 @@
+{
+  "id": "boltons_59bd0fb",
+  "upstream": "https://github.com/mahmoud/boltons",
+  "fix_commit": "59bd0fbc60352f5fe1ca96b758f363fb67729a66",
+  "parent_ref": "59bd0fbc60352f5fe1ca96b758f363fb67729a66~1",
+  "commit_date": "2026-10-25",
+  "license": "BSD-3-Clause",
+  "upstream_files": [
+    "boltons/mathutils.py",
+    "tests/test_mathutils.py"
+  ],
+  "repo_files": [
+    "boltons/__init__.py",
+    "boltons/mathutils.py",
+    "tests/test_mathutils.py",
+    "conftest.py"
+  ],
+  "source_lines": 227,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_mathutils.py::test_bits_negative_len",
+    "tests/test_mathutils.py::test_bits_rshift_past_width"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "License header comment block (28 lines) removed from the top of the module (no provenance in repo/); module otherwise whole and byte-identical to the parent version",
+    "Added empty boltons/__init__.py (upstream __init__ is dropped) and empty conftest.py so that pytest puts repo/ on sys.path",
+    "tests/test_mathutils.py is the fix-commit version of upstream tests/test_mathutils.py, unmodified (the two regression tests contain no explanatory comments)"
+  ],
+  "bug_summary": "Bits does not validate its length: Bits(0, -1) is accepted because 0 >= 2 ** -1 is False, and Bits.__rshift__ computes self.len - other without clamping, so shifting right by more than the width (Bits('101') >> 4) builds a Bits of negative length that breaks len() and as_bin().",
+  "fix_summary": "Bits.__init__ raises ValueError for len_ < 0, and __rshift__ uses max(0, self.len - other). One task covering both fixes in the commit; solution.patch is code-line only (no docstring or comment changes).",
+  "test_adapted": false,
+  "notes": "Whole mathutils module kept (227 lines after dropping the license header, i.e. below the 300-line target). Both upstream regression tests are included since the commit title and the task definition treat the two Bits fixes as one task."
+}

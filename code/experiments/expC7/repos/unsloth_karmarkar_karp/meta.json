@@ -1,0 +1,40 @@
+{
+  "id": "unsloth_karmarkar_karp",
+  "kind": "new",
+  "api": "heapq.heappop_max",
+  "F": "pop the largest item from a max-heap",
+  "current_api": "heapq.heappush(heap, (-key, item))",
+  "new_api": "heapq.heappush_max(heap, (key, item))",
+  "k_file": "unsloth/utils/token_budget.py",
+  "k_function": "karmarkar_karp",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_token_budget_batches.py::test_karmarkar_karp_equal_size_and_classic_example"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 21,
+  "source_lines": 94,
+  "bug_summary": "karmarkar_karp pushes each partial partition with its spread as a plain min-heap key, so the differencing step merges the two states with the smallest spreads instead of the largest and the groups end up uneven.",
+  "fix_summary": "Push the negated spread so the min-heap pops the largest spread first: heapq.heappush(heap, (-(sets[0][0] - sets[-1][0]), next(counter), sets)) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "heapq.heappush_max(heap, (key, item))",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "unslothai/unsloth",
+    "url": "https://github.com/unslothai/unsloth",
+    "commit": "f5e7d2be76d583cd1416813bb58200d746356db5",
+    "license": "AGPL-3.0-only",
+    "stars": 80220,
+    "checked": "2026-11-25",
+    "files": [
+      "unsloth/utils/token_budget.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/test_token_budget_batches.py"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+--- a/scripts/acquire/derivations.py
++++ b/scripts/acquire/derivations.py
+@@ -82,7 +82,9 @@
+     """crc32 of A + B from crc32(A), crc32(B) and len(B), as zlib computes it."""
+     if len2 <= 0:
+         return crc1
+-    return crc1 ^ crc2
++    import zlib
++
++    return zlib.crc32_combine(crc1, crc2, len2)
+ 
+ 
+ @functools.cache

@@ -1,0 +1,77 @@
+task_id,kind,rounds,upstream_url,fix_commit,commit_date,licence,mini_repository,licence_text
+apscheduler_be31499,real bug (upstream fix),4,https://github.com/agronholm/apscheduler,be314996b212211f98d9871b8b1f8d5bc295ac3d,2026-11-18,MIT,code/experiments/realbugs/tasks/apscheduler_be31499,bank/licenses/agronholm__apscheduler.txt
+boltons_1c2db46,real bug (upstream fix),"6 (in bank, not run)",https://github.com/mahmoud/boltons,1c2db4664d24cea0f3f466772c730a5f78919b36,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_1c2db46,bank/licenses/mahmoud__boltons.txt
+boltons_1e6c795_daterange,real bug (upstream fix),4,https://github.com/mahmoud/boltons,1e6c79503e0926a64618b840d009aab58e176abb,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_1e6c795_daterange,bank/licenses/mahmoud__boltons.txt
+boltons_1e6c795_timestamp,real bug (upstream fix),4,https://github.com/mahmoud/boltons,1e6c79503e0926a64618b840d009aab58e176abb,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_1e6c795_timestamp,bank/licenses/mahmoud__boltons.txt
+boltons_2873144,real bug (upstream fix),4,https://github.com/mahmoud/boltons,2873144dc5646331e9466893424fd7b42334d25e,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_2873144,bank/licenses/mahmoud__boltons.txt
+boltons_4118012,real bug (upstream fix),4,https://github.com/mahmoud/boltons,4118012d17f31f81e050c4f5270b83efad4c4b3b,2026-09-05,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_4118012,bank/licenses/mahmoud__boltons.txt
+boltons_59bd0fb,real bug (upstream fix),4,https://github.com/mahmoud/boltons,59bd0fbc60352f5fe1ca96b758f363fb67729a66,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_59bd0fb,bank/licenses/mahmoud__boltons.txt
+boltons_61798fe,real bug (upstream fix),,https://github.com/mahmoud/boltons,61798fe22e367e17c1f118f6ae105dd582a88ab7,2018-10-11,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_61798fe,bank/licenses/mahmoud__boltons.txt
+boltons_6270b5e_backoff,real bug (upstream fix),,https://github.com/mahmoud/boltons,6270b5e35ed902859df6188970eec5bee5ab73d1,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_6270b5e_backoff,bank/licenses/mahmoud__boltons.txt
+boltons_6270b5e_splititer,real bug (upstream fix),,https://github.com/mahmoud/boltons,6270b5e35ed902859df6188970eec5bee5ab73d1,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_6270b5e_splititer,bank/licenses/mahmoud__boltons.txt
+boltons_8a49b74,real bug (upstream fix),,https://github.com/mahmoud/boltons,8a49b74eb9854f781f64d3a5d55f82482fe49685,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_8a49b74,bank/licenses/mahmoud__boltons.txt
+boltons_922e7b2_fromint,real bug (upstream fix),5,https://github.com/mahmoud/boltons,922e7b2bfae226efa569b4441abbe7a0fb3d47de,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_922e7b2_fromint,bank/licenses/mahmoud__boltons.txt
+boltons_922e7b2_revoke,real bug (upstream fix),,https://github.com/mahmoud/boltons,922e7b2bfae226efa569b4441abbe7a0fb3d47de,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_922e7b2_revoke,bank/licenses/mahmoud__boltons.txt
+boltons_f387b64_pluralize,real bug (upstream fix),,https://github.com/mahmoud/boltons,f387b64c4b7c4267ea94bcfcd229923ab2f598ea,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_f387b64_pluralize,bank/licenses/mahmoud__boltons.txt
+boltons_f387b64_slugify,real bug (upstream fix),4,https://github.com/mahmoud/boltons,f387b64c4b7c4267ea94bcfcd229923ab2f598ea,2026-10-25,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_f387b64_slugify,bank/licenses/mahmoud__boltons.txt
+boltons_f9c4f30,real bug (upstream fix),4,https://github.com/mahmoud/boltons,f9c4f30511b58c543bda7e4c04193fd480f68b24,2025-10-04,BSD-3-Clause,code/experiments/realbugs/tasks/boltons_f9c4f30,bank/licenses/mahmoud__boltons.txt
+deepmerge_6cd8d9d,real bug (upstream fix),,https://github.com/toumorokoshi/deepmerge,6cd8d9d,2026-10-03,MIT,code/experiments/realbugs/tasks/deepmerge_6cd8d9d,bank/licenses/toumorokoshi__deepmerge.txt
+deepmerge_d180db5,real bug (upstream fix),"4,5",https://github.com/toumorokoshi/deepmerge,d180db5,2026-08-17,MIT,code/experiments/realbugs/tasks/deepmerge_d180db5,bank/licenses/toumorokoshi__deepmerge.txt
+dotenv_bad5771,real bug (upstream fix),,https://github.com/theskumar/python-dotenv,bad5771ce54fd643538f177aab1465e4375e2039,2026-10-28,BSD-3-Clause,code/experiments/realbugs/tasks/dotenv_bad5771,bank/licenses/theskumar__python-dotenv.txt
+dotenv_f5485a6,real bug (upstream fix),,https://github.com/theskumar/python-dotenv,f5485a6,2026-06-17,BSD-3-Clause,code/experiments/realbugs/tasks/dotenv_f5485a6,bank/licenses/theskumar__python-dotenv.txt
+dynaconf_282f093,real bug (upstream fix),,https://github.com/dynaconf/dynaconf,282f093,2026-08-05,MIT,code/experiments/realbugs/tasks/dynaconf_282f093,bank/licenses/dynaconf__dynaconf.txt
+hdrh_1eeea9c,real bug (upstream fix),,https://github.com/HdrHistogram/HdrHistogram_py,1eeea9cc7250e9b9d6bc1b4fc07b8d188fd0adf3,2026-10-12,Apache-2.0,code/experiments/realbugs/tasks/hdrh_1eeea9c,bank/licenses/HdrHistogram__HdrHistogram_py.txt
+healthchecks_e48d361,real bug (upstream fix),5,https://github.com/healthchecks/healthchecks,e48d3613313061728d330f12f3dbafef4f5ad3d8,2023-09-26,BSD-3-Clause,code/experiments/realbugs/tasks/healthchecks_e48d361,bank/licenses/healthchecks__healthchecks.txt
+humanize_11e62ee,real bug (upstream fix),5,https://github.com/python-humanize/humanize,11e62ee,2025-02-17,MIT,code/experiments/realbugs/tasks/humanize_11e62ee,bank/licenses/python-humanize__humanize.txt
+humanize_392aef7,real bug (upstream fix),,https://github.com/python-humanize/humanize,392aef7,2026-09-16,MIT,code/experiments/realbugs/tasks/humanize_392aef7,bank/licenses/python-humanize__humanize.txt
+humanize_a79fb3a,real bug (upstream fix),5,https://github.com/python-humanize/humanize,a79fb3a,2025-04-08,MIT,code/experiments/realbugs/tasks/humanize_a79fb3a,bank/licenses/python-humanize__humanize.txt
+humanize_ca892b3,real bug (upstream fix),4,https://github.com/python-humanize/humanize,ca892b3,2026-09-16,MIT,code/experiments/realbugs/tasks/humanize_ca892b3,bank/licenses/python-humanize__humanize.txt
+humanize_e46732e,real bug (upstream fix),,https://github.com/python-humanize/humanize,e46732e,2026-09-16,MIT,code/experiments/realbugs/tasks/humanize_e46732e,bank/licenses/python-humanize__humanize.txt
+locust_7a84eb3,real bug (upstream fix),,https://github.com/locustio/locust,7a84eb3adfa33311efcb0de86e5a69409a973959,2026-07-21,MIT,code/experiments/realbugs/tasks/locust_7a84eb3,bank/licenses/locustio__locust.txt
+marshmallow_a45329d,real bug (upstream fix),"4,5",https://github.com/marshmallow-code/marshmallow,a45329dfde2f46bcea67b384912b21ca39fcfbd6,2025-12-03,MIT,code/experiments/realbugs/tasks/marshmallow_a45329d,bank/licenses/marshmallow-code__marshmallow.txt
+moreitertools_4ebeea3,real bug (upstream fix),,https://github.com/more-itertools/more-itertools,4ebeea3e569388911a0bec740092f3cf996d79f3,2026-09-12,MIT,code/experiments/realbugs/tasks/moreitertools_4ebeea3,bank/licenses/more-itertools__more-itertools.txt
+moreitertools_5a1d64d,real bug (upstream fix),6,https://github.com/more-itertools/more-itertools,5a1d64d,2025-10-10,MIT,code/experiments/realbugs/tasks/moreitertools_5a1d64d,bank/licenses/more-itertools__more-itertools.txt
+moreitertools_c0ede7f,real bug (upstream fix),5,https://github.com/more-itertools/more-itertools,c0ede7f,2026-10-07,MIT,code/experiments/realbugs/tasks/moreitertools_c0ede7f,bank/licenses/more-itertools__more-itertools.txt
+moreitertools_c629214,real bug (upstream fix),,https://github.com/more-itertools/more-itertools,c629214,2026-10-31,MIT,code/experiments/realbugs/tasks/moreitertools_c629214,bank/licenses/more-itertools__more-itertools.txt
+natsort_1bf68aa,real bug (upstream fix),4,https://github.com/SethMMorton/natsort,1bf68aa,2026-07-15,MIT,code/experiments/realbugs/tasks/natsort_1bf68aa,bank/licenses/SethMMorton__natsort.txt
+natsort_441d1a7,real bug (upstream fix),,https://github.com/SethMMorton/natsort,441d1a7,2026-06-24,MIT,code/experiments/realbugs/tasks/natsort_441d1a7,bank/licenses/SethMMorton__natsort.txt
+packaging_5a7d338,real bug (upstream fix),,https://github.com/pypa/packaging,5a7d3386d2777180a381eb947f21293124ce8df5,2026-11-13,Apache-2.0 OR BSD-2-Clause,code/experiments/realbugs/tasks/packaging_5a7d338,bank/licenses/pypa__packaging.txt
+parse_52bf0b3,real bug (upstream fix),,https://github.com/r1chardj0n3s/parse,52bf0b3862c6e21271e9582a3a98915247228763,2026-10-27,MIT,code/experiments/realbugs/tasks/parse_52bf0b3,bank/licenses/r1chardj0n3s__parse.txt
+parse_dd15f67,real bug (upstream fix),,https://github.com/r1chardj0n3s/parse,dd15f67a67b89e357c70958104fbf8e12f3e1735,2026-11-16,MIT,code/experiments/realbugs/tasks/parse_dd15f67,bank/licenses/r1chardj0n3s__parse.txt
+plumbum_cd8f100,real bug (upstream fix),,https://github.com/tomerfiliba/plumbum,cd8f10083da07716e471aed4232233b3d741fa24,2026-08-12,MIT,code/experiments/realbugs/tasks/plumbum_cd8f100,bank/licenses/tomerfiliba__plumbum.txt
+pycaption_4ea4771,real bug (upstream fix),4,https://github.com/pbs/pycaption,4ea477113ea54154b52f6ba4b1c37d6d3a9b2f30,2026-11-09,Apache-2.0,code/experiments/realbugs/tasks/pycaption_4ea4771,bank/licenses/pbs__pycaption.txt
+pycron_7c40c1b,real bug (upstream fix),,https://github.com/kipe/pycron,7c40c1b0546d5ba5daafd5c7bf445be0243f2e28,2026-09-16,MIT,code/experiments/realbugs/tasks/pycron_7c40c1b,bank/licenses/kipe__pycron.txt
+pydash_fe3c898,real bug (upstream fix),,https://github.com/dgilland/pydash,fe3c898,2026-10-29,MIT,code/experiments/realbugs/tasks/pydash_fe3c898,bank/licenses/dgilland__pydash.txt
+pyrate_341b2c8,real bug (upstream fix),,https://github.com/vutran1710/PyrateLimiter,341b2c81f869fb53aa893f07f02182745248c062,2026-11-01,MIT,code/experiments/realbugs/tasks/pyrate_341b2c8,bank/licenses/vutran1710__PyrateLimiter.txt
+redun_ef92882,real bug (upstream fix),4,https://github.com/insitro/redun,ef928825461e33feac3ad662a529bf1f6063727b,2026-11-17,Apache-2.0,code/experiments/realbugs/tasks/redun_ef92882,bank/licenses/insitro__redun.txt
+semver_1e87579,real bug (upstream fix),4,https://github.com/python-semver/python-semver,1e87579,2026-09-12,BSD-3-Clause,code/experiments/realbugs/tasks/semver_1e87579,bank/licenses/python-semver__python-semver.txt
+semver_4e09ef0,real bug (upstream fix),,https://github.com/python-semver/python-semver,4e09ef0,2026-07-15,BSD-3-Clause,code/experiments/realbugs/tasks/semver_4e09ef0,bank/licenses/python-semver__python-semver.txt
+semver_887d057,real bug (upstream fix),"6 (in bank, not run)",https://github.com/python-semver/python-semver,887d057,2026-09-26,BSD-3-Clause,code/experiments/realbugs/tasks/semver_887d057,bank/licenses/python-semver__python-semver.txt
+structlog_c44431c,real bug (upstream fix),,https://github.com/hynek/structlog,c44431c,2025-09-11,MIT OR Apache-2.0,code/experiments/realbugs/tasks/structlog_c44431c,bank/licenses/hynek__structlog.txt
+tinydb_19066e0,real bug (upstream fix),6,https://github.com/msiemens/tinydb,19066e03139e904c24410e23901e4b069d715a2e,2026-09-16,MIT,code/experiments/realbugs/tasks/tinydb_19066e0,bank/licenses/msiemens__tinydb.txt
+tinydb_770486f,real bug (upstream fix),,https://github.com/msiemens/tinydb,770486ff8217eb50c8fecb6ce9f54c140c8225c5,2026-08-06,MIT,code/experiments/realbugs/tasks/tinydb_770486f,bank/licenses/msiemens__tinydb.txt
+tinydb_e83efcd,real bug (upstream fix),,https://github.com/msiemens/tinydb,e83efcdf7df0a57db52c650f4bdf4fd9ae084f87,2026-10-06,MIT,code/experiments/realbugs/tasks/tinydb_e83efcd,bank/licenses/msiemens__tinydb.txt
+toolz_d2eba03,real bug (upstream fix),"4,5",https://github.com/pytoolz/toolz,d2eba03,2026-09-18,BSD-3-Clause,code/experiments/realbugs/tasks/toolz_d2eba03,bank/licenses/pytoolz__toolz.txt
+validators_22786cc,real bug (upstream fix),,https://github.com/python-validators/validators,22786cc,2026-10-18,MIT,code/experiments/realbugs/tasks/validators_22786cc,bank/licenses/python-validators__validators.txt
+validators_31a670b,real bug (upstream fix),,https://github.com/python-validators/validators,31a670b,2026-10-10,MIT,code/experiments/realbugs/tasks/validators_31a670b,bank/licenses/python-validators__validators.txt
+validators_6ffd862,real bug (upstream fix),4,https://github.com/python-validators/validators,6ffd862,2026-10-10,MIT,code/experiments/realbugs/tasks/validators_6ffd862,bank/licenses/python-validators__validators.txt
+validators_e01166b,real bug (upstream fix),4,https://github.com/python-validators/validators,e01166b,2026-10-11,MIT,code/experiments/realbugs/tasks/validators_e01166b,bank/licenses/python-validators__validators.txt
+b64_wrapcol,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/b64_wrapcol,
+click_version,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/click_version,
+fnmatch_filterfalse,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/fnmatch_filterfalse,
+heapq_max,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/heapq_max,
+ini_read_file,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/ini_read_file,
+json_array_hook,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/json_array_hook,
+math_isqrt,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/math_isqrt,
+np_argsort_desc,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/np_argsort_desc,
+np_isin,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/np_isin,
+np_prod,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/np_prod,
+np_sort_desc,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/np_sort_desc,
+np_trapezoid,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/np_trapezoid,
+pd_concat,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/pd_concat,
+pd_index_replace,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/pd_index_replace,
+pd_items,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/pd_items,
+pd_map,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/pd_map,
+pydantic_missing,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/pydantic_missing,
+pydantic_parse,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/pydantic_parse,
+reload_module,round-6 built task (written for this study),6,,,,MIT (this study),code/experiments/expC6/built/reload_module,

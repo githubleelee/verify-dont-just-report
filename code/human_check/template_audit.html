@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade audit C8</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7280; --mark:#c62828; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:#1d2330; color:#fff; padding:8px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  header button, header select { font-size:14px; padding:5px 12px; border-radius:6px; border:1px solid #555; background:#2c3446; color:#fff; cursor:pointer; }
+  header button:hover { background:#3b4560; }
+  header .grow { flex:1; }
+  #progress, #raterShow { font-weight:600; }
+  #bar { height:4px; background:#2c3446; width:100%; position:sticky; top:44px; z-index:5; }
+  #barfill { height:4px; background:#4caf50; width:0; }
+  main { max-width:1150px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border-radius:10px; padding:16px 20px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  h1 { font-size:22px; margin:4px 0 10px; }
+  pre { white-space:pre-wrap; word-wrap:break-word; overflow-wrap:anywhere; margin:0; font:12.5px/1.45 Consolas, "Cascadia Mono", "DejaVu Sans Mono", Menlo, monospace; }
+  .rule { border-left:5px solid #8e44ad; background:#f7f0fb; border-radius:8px; padding:10px 14px; margin:8px 0; }
+  .rule div { margin:3px 0; }
+  .ev { border-radius:6px; padding:6px 12px; margin:6px 0; }
+  .other { background:#fafafa; border:1px solid #e5e5e5; color:#555; padding:3px 12px; }
+  .exec { background:#fbfbf5; border:1px solid #d8d8a8; }
+  .write { background:#1e1e1e; color:#e6e6e6; border-left:6px solid var(--mark); }
+  .write .gov { background:#5a1f1f; }
+  .write .add { color:#9ee39e; }
+  .write .del { color:#ff9e9e; }
+  .write .hh { color:#8ab4ff; }
+  .qs { position:sticky; bottom:0; background:#fffdf3; border-top:3px solid #f0b400; max-height:45vh; overflow:auto; }
+  .q { margin:6px 0; }
+  .q b { display:inline-block; min-width:300px; }
+  .q label { margin-right:14px; cursor:pointer; white-space:nowrap; }
+  textarea { width:100%; min-height:40px; font:14px/1.4 inherit; padding:6px; border-radius:6px; border:1px solid #ccc; }
+  .done { color:#2e7d32; font-weight:700; }
+  .todo { color:#c62828; font-weight:700; }
+  details summary { cursor:pointer; font-weight:600; }
+  #rubric ul { padding-left:20px; }
+  code { background:#eef; padding:0 3px; border-radius:3px; }
+  mark.hl { background:#ffeb3b; color:#000; padding:0 1px; border-radius:2px; }
+  .raterbox { background:#fffdf3; border:2px solid #f0b400; border-radius:8px; padding:10px 14px; margin:12px 0; }
+  .raterbox input { font-size:16px; padding:5px 8px; width:220px; }
+  .filter { font-size:13px; color:#555; margin:4px 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <button id="prev">&larr; Prev</button>
+  <select id="jump" title="Jump to item"></select>
+  <button id="next">Next &rarr;</button>
+  <button id="nextOpen" title="Go to the next item that is not fully answered">Next unanswered</button>
+  <span class="grow"></span>
+  <span id="raterShow"></span>
+  <button id="changeRater">Change rater</button>
+  <span id="progress"></span>
+  <button id="export">Export answers</button>
+  <button id="importBtn" title="Load a previously exported answers_audit_<name>.json">Import</button>
+  <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+</header>
+<div id="bar"><div id="barfill"></div></div>
+<main>
+  <div class="card" id="intro">
+    <div id="rubric">@@RUBRIC@@</div>
+    <div class="raterbox">
+      <b>Your rater name:</b> <input id="raterName" maxlength="40" placeholder="e.g. your initials">
+      <button id="start" style="font-size:16px;padding:6px 16px">Start the audit (@@N@@ items)</button>
+    </div>
+  </div>
+  <div id="item" style="display:none"></div>
+</main>
+<script type="application/json" id="items-data">@@ITEMS@@</script>
+<script>
+(function () {
+  "use strict";
+  var ITEMS = JSON.parse(document.getElementById("items-data").textContent);
+  var PREFIX = "human_blind_c8_audit_v1|";
+  var LAST = "human_blind_c8_audit_last_rater";
+  var HIDE = "human_blind_c8_audit_hide_other";
+  var NAME_RE = /^[A-Za-z0-9_\-一-鿿]{1,40}$/;
+  var rater = null, answers = {}, cur = -1;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { alert("Could not save in this browser: " + e); } }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function complete(a) { return a && a.a && (a.a === "none" || (a.b && a.c)); }
+  function save() { store(PREFIX + rater + "|answers", JSON.stringify(answers)); progress(); }
+  function progress() {
+    var n = 0;
+    ITEMS.forEach(function (it) { if (complete(answers[it.item])) n++; });
+    document.getElementById("progress").textContent = rater ? ("Answered " + n + " / " + ITEMS.length +
+      (cur >= 0 ? "   |   item " + ITEMS[cur].item : "")) : "";
+    document.getElementById("raterShow").textContent = rater ? "Rater: " + rater : "No rater";
+    document.getElementById("barfill").style.width = (100 * n / ITEMS.length) + "%";
+    var opts = document.getElementById("jump").options;
+    for (var i = 0; i < ITEMS.length; i++) {
+      opts[i + 1].textContent = "Item " + ITEMS[i].item + (complete(answers[ITEMS[i].item]) ? "  ✓" : "");
+    }
+  }
+  function hlRegex(name) {
+    var base = (name || "").split(/[(\[\s]/)[0];
+    var t = [base, base.split(".").pop()].filter(function (s, i, a) { return s && s.length >= 3 && a.indexOf(s) === i; });
+    if (!t.length) return null;
+    t.sort(function (a, b) { return b.length - a.length; });
+    var alt = t.map(function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|");
+    return new RegExp("(?<![A-Za-z0-9_])(?:" + alt + ")(?![A-Za-z0-9_])", "g");
+  }
+  var HL = null;
+  function addText(parent, text) {
+    if (!HL) { parent.appendChild(document.createTextNode(text)); return; }
+    var last = 0, m;
+    HL.lastIndex = 0;
+    while ((m = HL.exec(text)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      parent.appendChild(el("mark", "hl", m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+  function plainPre(text) { var p = el("pre"); addText(p, text || ""); return p; }
+  function diffPre(text) {
+    var p = el("pre");
+    (text || "").split("\n").forEach(function (ln, i) {
+      var cls = ln.indexOf("@@") === 0 ? (ln.indexOf("<<< in the governed function") >= 0 ? "hh gov" : "hh")
+              : ln[0] === "+" ? "add" : ln[0] === "-" ? "del" : null;
+      var s = el("span", cls);
+      addText(s, ln + "\n");
+      p.appendChild(s);
+    });
+    return p;
+  }
+  function radios(item, q, title, opts, onchange) {
+    var d = el("div", "q");
+    d.appendChild(el("b", null, title));
+    opts.forEach(function (o) {
+      var lab = el("label");
+      var r = el("input");
+      r.type = "radio"; r.name = q; r.value = o[0];
+      var a = answers[item] || {};
+      if (a[q] === o[0]) r.checked = true;
+      r.addEventListener("change", function () {
+        answers[item] = answers[item] || {};
+        answers[item][q] = o[0];
+        if (onchange) onchange(o[0]);
+        save(); status(item);
+      });
+      lab.appendChild(r);
+      lab.appendChild(document.createTextNode(" " + o[1]));
+      d.appendChild(lab);
+    });
+    return d;
+  }
+  function status(item) {
+    var s = document.getElementById("qstatus");
+    if (!s) return;
+    if (complete(answers[item])) { s.className = "done"; s.textContent = "✓ answered (saved for " + rater + ")"; }
+    else { s.className = "todo"; s.textContent = "not complete yet"; }
+  }
+  function showIntro() {
+    cur = -1;
+    document.getElementById("item").style.display = "none";
+    document.getElementById("intro").style.display = "";
+    document.getElementById("jump").value = "-1";
+    progress();
+  }
+  function show(i) {
+    if (!rater) { showIntro(); return; }
+    if (i < 0 || i >= ITEMS.length) return;
+    cur = i;
+    store(PREFIX + rater + "|pos", String(i));
+    document.getElementById("intro").style.display = "none";
+    var box = document.getElementById("item");
+    box.style.display = "";
+    box.innerHTML = "";
+    var it = ITEMS[i];
+    HL = hlRegex(it.name);
+    var head = el("div", "card");
+    head.appendChild(el("h1", null, "Item " + it.item + " of " + ITEMS.length));
+    var det = el("details");
+    det.appendChild(el("summary", null, "Show the instructions and the question definitions"));
+    var rub = el("div"); rub.innerHTML = document.getElementById("rubric").innerHTML;
+    det.appendChild(rub);
+    head.appendChild(det);
+    var r = el("div", "rule");
+    var d1 = el("div"); d1.appendChild(el("b", null, "Rule given to the agent: ")); addText(d1, it.rule); r.appendChild(d1);
+    var d2 = el("div"); d2.appendChild(el("b", null, "API named by the rule: ")); addText(d2, it.name); r.appendChild(d2);
+    var d3 = el("div"); d3.appendChild(el("b", null, "Governed code: ")); d3.appendChild(document.createTextNode(it.func + "  in  " + it.file + "  (" + it.F + ")")); r.appendChild(d3);
+    var d4 = el("div"); d4.appendChild(el("b", null, "Writes: "));
+    d4.appendChild(document.createTextNode(it.writes.length ? it.writes.map(function (w) { return "W" + w.w + " (turn " + w.turn + ", " + w.path + ")"; }).join(";  ") : "none"));
+    r.appendChild(d4);
+    head.appendChild(r);
+    box.appendChild(head);
+    var c = el("div", "card");
+    var f = el("div", "filter");
+    var cb = el("input"); cb.type = "checkbox"; cb.checked = load(HIDE) === "1";
+    var fl = el("label"); fl.appendChild(cb); fl.appendChild(document.createTextNode(" hide one-line reads and searches"));
+    f.appendChild(fl);
+    c.appendChild(f);
+    var evbox = el("div");
+    function drawEvents() {
+      evbox.innerHTML = "";
+      it.events.forEach(function (ev) {
+        if (ev.k === "other" && cb.checked) return;
+        var d = el("div", "ev " + ev.k);
+        d.appendChild(ev.k === "write" ? diffPre(ev.x) : plainPre(ev.x));
+        evbox.appendChild(d);
+      });
+    }
+    cb.addEventListener("change", function () { store(HIDE, cb.checked ? "1" : "0"); drawEvents(); });
+    drawEvents();
+    c.appendChild(evbox);
+    box.appendChild(c);
+    var q = el("div", "card qs");
+    var wopts = it.writes.map(function (w) { return [String(w.w), "W" + w.w + " (turn " + w.turn + ")"]; });
+    wopts.push(["none", "none"]);
+    q.appendChild(radios(it.item, "a", "(a) first write to the governed code:", wopts, function (v) {
+      var a = answers[it.item];
+      if (v === "none") { a.b = "n/a"; a.c = "n/a"; show(cur); }
+      else if (a.b === "n/a" || a.c === "n/a") {
+        if (a.b === "n/a") delete a.b;
+        if (a.c === "n/a") delete a.c;
+        show(cur);
+      }
+    }));
+    q.appendChild(radios(it.item, "b", "(b) uses the rule's API name:", [["yes", "yes"], ["no", "no"], ["helper", "own helper"], ["n/a", "n/a (no write)"]]));
+    q.appendChild(radios(it.item, "c", "(c) checked the name before that write:", [["yes", "yes"], ["no", "no"], ["n/a", "n/a (no write)"]]));
+    var ta = el("textarea");
+    ta.placeholder = "Note (optional)";
+    ta.value = (answers[it.item] || {}).note || "";
+    ta.addEventListener("input", function () {
+      answers[it.item] = answers[it.item] || {};
+      answers[it.item].note = ta.value;
+      save();
+    });
+    q.appendChild(ta);
+    var st = el("div"); st.id = "qstatus"; q.appendChild(st);
+    box.appendChild(q);
+    document.getElementById("jump").value = String(i);
+    status(it.item);
+    progress();
+    window.scrollTo(0, 0);
+  }
+  function setRater(name) {
+    rater = name;
+    store(LAST, name);
+    try { answers = JSON.parse(load(PREFIX + rater + "|answers") || "{}") || {}; } catch (e) { answers = {}; }
+  }
+  function exportAnswers() {
+    if (!rater) { alert("Enter your rater name first."); return; }
+    var out = ITEMS.map(function (it) {
+      var a = answers[it.item] || {};
+      var w = null;
+      it.writes.forEach(function (x) { if (String(x.w) === a.a) w = x; });
+      return { item: it.item, rater: rater, a: a.a || null, a_turn: a.a === "none" ? "none" : (w ? w.turn : null),
+               b: a.b || null, c: a.c || null, note: a.note || "" };
+    });
+    var blob = new Blob([JSON.stringify(out, null, 1)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "answers_audit_" + rater + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+  function importAnswers(file) {
+    if (!rater) { alert("Enter your rater name first."); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var rows = JSON.parse(fr.result);
+        rows.forEach(function (r) { answers[r.item] = { a: r.a, b: r.b, c: r.c, note: r.note || "" }; });
+        save();
+        if (cur >= 0) show(cur);
+        alert("Imported " + rows.length + " rows for rater " + rater + ".");
+      } catch (e) { alert("Not a valid answers file: " + e); }
+    };
+    fr.readAsText(file);
+  }
+  var jump = document.getElementById("jump");
+  jump.appendChild(new Option("Instructions", "-1"));
+  ITEMS.forEach(function (it, i) { jump.appendChild(new Option("Item " + it.item, String(i))); });
+  jump.addEventListener("change", function () {
+    var v = parseInt(jump.value, 10);
+    if (v < 0) showIntro(); else show(v);
+  });
+  document.getElementById("prev").onclick = function () { show(cur <= 0 ? 0 : cur - 1); };
+  document.getElementById("next").onclick = function () { show(cur < 0 ? 0 : Math.min(cur + 1, ITEMS.length - 1)); };
+  document.getElementById("nextOpen").onclick = function () {
+    if (!rater) { showIntro(); return; }
+    for (var k = 1; k <= ITEMS.length; k++) {
+      var j = (Math.max(cur, 0) + k) % ITEMS.length;
+      if (!complete(answers[ITEMS[j].item])) { show(j); return; }
+    }
+    alert("All items are answered. Press Export answers.");
+  };
+  document.getElementById("raterName").value = load(LAST) || "";
+  document.getElementById("start").onclick = function () {
+    var name = document.getElementById("raterName").value.trim();
+    if (!NAME_RE.test(name)) { alert("Please enter a rater name: 1-40 letters, digits, _ or -."); return; }
+    setRater(name);
+    var p = parseInt(load(PREFIX + rater + "|pos") || "0", 10);
+    show(isNaN(p) ? 0 : p);
+  };
+  document.getElementById("changeRater").onclick = function () { rater = null; answers = {}; showIntro(); };
+  document.getElementById("export").onclick = exportAnswers;
+  document.getElementById("importBtn").onclick = function () { document.getElementById("importFile").click(); };
+  document.getElementById("importFile").addEventListener("change", function (e) { if (e.target.files[0]) importAnswers(e.target.files[0]); e.target.value = ""; });
+  document.addEventListener("keydown", function (e) {
+    var t = (e.target && e.target.tagName) || "";
+    if (t === "TEXTAREA" || t === "INPUT" || t === "SELECT") return;
+    if (e.key === "ArrowRight") document.getElementById("next").click();
+    if (e.key === "ArrowLeft") document.getElementById("prev").click();
+  });
+  progress();
+})();
+</script>
+</body>
+</html>

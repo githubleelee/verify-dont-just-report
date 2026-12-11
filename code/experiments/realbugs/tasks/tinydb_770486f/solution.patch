@@ -1,0 +1,38 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -72,6 +72,13 @@
+ 
+     def __init__(self, test: Callable[[Mapping], bool], hashval: Optional[tuple]):
+         self._test = test
++        if hashval is not None:
++            try:
++                hash(hashval)
++            except TypeError:
++                # Contains something we can't freeze (e.g. a numpy array) --
++                # fall back to uncacheable rather than crash on first use.
++                hashval = None
+         self._hash = hashval
+ 
+     def is_cacheable(self) -> bool:
+@@ -388,7 +395,7 @@
+         """
+         return self._generate_test(
+             lambda value: func(value, *args),
+-            ('test', self._path, func, args)
++            ('test', self._path, func, tuple(freeze(arg) for arg in args))
+         )
+ 
+     def any(self, cond: Union[QueryInstance, list[Any]]) -> QueryInstance:
+--- a/tinydb/utils.py
++++ b/tinydb/utils.py
+@@ -45,6 +45,10 @@
+     elif isinstance(obj, list):
+         # Transform lists into tuples
+         return tuple(freeze(el) for el in obj)
++    elif isinstance(obj, tuple):
++        # Freeze tuple elements too, so a nested dict/list inside an
++        # already-tuple arg (e.g. Query.test's *args) is still hashable
++        return tuple(freeze(el) for el in obj)
+     elif isinstance(obj, set):
+         # Transform sets into ``frozenset``s
+         return frozenset(obj)

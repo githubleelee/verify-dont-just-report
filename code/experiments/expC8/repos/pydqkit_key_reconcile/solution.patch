@@ -1,0 +1,22 @@
+--- a/src/pydqkit/etl_validation.py
++++ b/src/pydqkit/etl_validation.py
+@@ -282,13 +282,17 @@
+         target_key_df,
+         on=key_columns,
+         how="left",
+-    )
++        indicator=True,
++    )
++    missing_keys_df = missing_keys_df[missing_keys_df["_merge"] == "left_only"].drop(columns=["_merge"])
+ 
+     extra_keys_df = target_key_df.merge(
+         source_key_df,
+         on=key_columns,
+         how="left",
+-    )
++        indicator=True,
++    )
++    extra_keys_df = extra_keys_df[extra_keys_df["_merge"] == "left_only"].drop(columns=["_merge"])
+ 
+     merged = source_df.merge(
+         target_df,

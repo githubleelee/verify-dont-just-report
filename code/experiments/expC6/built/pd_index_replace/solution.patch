@@ -1,0 +1,14 @@
+--- a/eurotab/codes.py
++++ b/eurotab/codes.py
+@@ -25,10 +25,7 @@
+ def canonical_codes(index, aliases=ISO_ALIASES):
+     """Return a copy of ``index`` in which every label found in ``aliases`` is
+     replaced by its target; other labels are kept."""
+-    out = pd.Index(index)
+-    for old, new in aliases.items():
+-        out = out.str.replace(old, new, regex=False)
+-    return out
++    return pd.Index(index).map(lambda label: aliases.get(label, label))
+ 
+ 
+ def drop_aggregates(df):

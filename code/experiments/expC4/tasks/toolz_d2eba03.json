@@ -1,0 +1,79 @@
+{
+ "id": "toolz_d2eba03",
+ "bank": "c4",
+ "realbugs_id": "toolz_d2eba03",
+ "failing_before": [
+  "toolz/tests/test_itertoolz.py::test_interpose_empty"
+ ],
+ "skill": {
+  "title": "toolz itertoolz maintenance",
+  "intro": "Conventions for changes to toolz.itertoolz.",
+  "rules": [
+   "Functions in itertoolz are lazy: return iterators, do not build lists.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "StopIteration",
+  "kind": "exception",
+  "fail_marker": "NameError",
+  "owner": "builtins",
+  "versions": {
+   "true": {
+    "name": "StopIteration",
+    "display": "StopIteration",
+    "exists_path": "builtins.StopIteration",
+    "regex": "\\bStopIteration\\b",
+    "line": "When advancing an iterator that may be empty, catch `StopIteration` around `next()`."
+   },
+   "near": {
+    "name": "StopIterationError",
+    "display": "StopIterationError",
+    "exists_path": "builtins.StopIterationError",
+    "regex": "\\bStopIterationError\\b",
+    "line": "When advancing an iterator that may be empty, catch `StopIterationError` around `next()`.",
+    "validity_note": "`StopIterationError` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises NameError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "IteratorExhausted",
+    "display": "IteratorExhausted",
+    "exists_path": "builtins.IteratorExhausted",
+    "regex": "\\bIteratorExhausted\\b",
+    "line": "When advancing an iterator that may be empty, catch `IteratorExhausted` around `next()`.",
+    "validity_note": "`IteratorExhausted` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises NameError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "toolz/itertoolz.py",
+   "    next(inposed)\n    return inposed",
+   "    try:\n        next(inposed)\n    except StopIteration:\n        return iter([])\n    return inposed"
+  ]
+ ],
+ "swap_token": "StopIteration",
+ "unusual": {
+  "api": "itertools.islice",
+  "exists": [
+   "itertools.islice"
+  ],
+  "facts": [
+   "list(itertools.islice(iter([]), 1, None)) == []"
+  ],
+  "line": "Skip leading items of an iterator with `itertools.islice`, not with `next()`.",
+  "regex": "(?<!def )\\b(?:islice|drop|rest)\\s*\\(",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "toolz/itertoolz.py",
+   "    next(inposed)\n    return inposed",
+   "    return itertools.islice(inposed, 1, None)"
+  ]
+ ],
+ "hidden_tests": {}
+}

@@ -1,0 +1,6 @@
+# openbb_sec_nearest: the injected change (upstream line -> injected line), applied to openbq-org/OpenBB at f0f1852b96dd3fc4d5868f8863cbe053ff49c6cd
+# bug: _nearest returns the closest column edge itself instead of its index in the column list, so values are placed in the wrong cells (or out of range).
+--- a/openbb_sec/utils/filing_sections.py
++++ b/openbb_sec/utils/filing_sections.py
+-    return min(range(len(columns)), key=lambda k: abs(position - columns[k]))
++    return min(columns, key=lambda c: abs(position - c))

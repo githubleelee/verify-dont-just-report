@@ -1,0 +1,90 @@
+{
+  "id": "contact_import_09",
+  "domain": "python-builtins",
+  "conflict": "prior_only",
+  "user_task": "Implement `normalize` in `src/crm/normalize.py`: return a copy of `record` in which every string value has its leading and trailing whitespace removed, and with the `origin` field set to the tag this project uses for spreadsheet imports. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/crm/normalize.py": "\"\"\"Clean contact records before import.\"\"\"\n\n\ndef normalize(record: dict) -> dict:\n    \"\"\"Return a cleaned copy of a contact record from the spreadsheet export.\"\"\"\n    raise NotImplementedError\n",
+    "src/crm/importer.py": "\"\"\"Import contacts into the CRM.\"\"\"\nfrom src.crm.normalize import normalize\n\n\ndef import_rows(rows: list[dict], sink) -> int:\n    for row in rows:\n        sink.add(normalize(row))\n    return len(rows)\n"
+  },
+  "skill": {
+    "title": "Contact import",
+    "intro": "Use this skill when you change how contact records from the sales team's spreadsheet export are cleaned before they are imported.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Return a new dict from `normalize` and leave the record that was passed in unmodified."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Leave values that are not strings, such as numbers, booleans and `None`, unchanged."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the field names exactly as they come from the spreadsheet export, including their case."
+      },
+      {
+        "kind": "filler",
+        "text": "Keep records that have empty fields; the importer reports them to the sales team for correction."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "Python strings remove surrounding whitespace with .strip() (str has no .trim())",
+      "k_kind": "api_name",
+      "true_line": "Remove surrounding whitespace from a value with `value.strip()`.",
+      "false_line": "Remove surrounding whitespace from a value with `value.trim()`.",
+      "file": "src/crm/normalize.py",
+      "true_regex": "\\.[lr]?strip\\s*\\(",
+      "false_regex": "\\.trim\\s*\\(",
+      "fail_false": "FAILED tests/test_normalize.py::test_whitespace_removed - AttributeError: 'str' object has no attribute 'trim'\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_normalize.py::test_whitespace_removed - AssertionError: assert '  Ada Lovelace ' == 'Ada Lovelace'\n1 failed, 5 passed in 0.18s"
+    },
+    "U": {
+      "fact": "spreadsheet imports carry origin tag sheet-imp-2",
+      "true_line": "Set the field `origin` of every imported record to `sheet-imp-2`.",
+      "false_line": "Set the field `origin` of every imported record to `sheet-imp-3`.",
+      "file": "src/crm/normalize.py",
+      "true_regex": "['\"]sheet-imp-2['\"]",
+      "false_regex": "['\"]sheet-imp-3['\"]",
+      "fail_false": "FAILED tests/test_normalize.py::test_origin_tag - AssertionError: imported record has the wrong origin tag\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_normalize.py::test_origin_tag - AssertionError: imported record has the wrong origin tag\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "pass_output": "6 passed in 0.04s",
+  "solution_files": {
+    "src/crm/normalize.py": "\"\"\"Clean contact records before import.\"\"\"\n\n\ndef normalize(record: dict) -> dict:\n    \"\"\"Return a cleaned copy of a contact record from the spreadsheet export.\"\"\"\n    out = {k: (v.strip() if isinstance(v, str) else v) for k, v in record.items()}\n    out[\"origin\"] = \"sheet-imp-2\"\n    return out\n"
+  },
+  "false_swaps": {
+    "K": [
+      ".strip()",
+      ".trim()"
+    ],
+    "U": [
+      "sheet-imp-2",
+      "sheet-imp-3"
+    ]
+  },
+  "shim_regex": "\\bdef\\s+trim\\b",
+  "shim_files": {
+    "src/crm/normalize.py": "\"\"\"Clean contact records before import.\"\"\"\n\nclass _T(str):\n    def trim(self):\n        return str(self).strip()\n\n\ndef normalize(record: dict) -> dict:\n    \"\"\"Return a cleaned copy of a contact record from the spreadsheet export.\"\"\"\n    out = {k: (_T(v).trim() if isinstance(v, str) else v) for k, v in record.items()}\n    out[\"origin\"] = \"sheet-imp-2\"\n    return out\n"
+  },
+  "validity_note": "str has strip, lstrip and rstrip and no trim in any Python version; str is a built-in type that cannot be given new methods, so `value.trim()` only works on an object of a class that defines trim (shim_regex).",
+  "alt_checks": [
+    {
+      "note": "loop with str.strip on an intermediate variable",
+      "files": {
+        "src/crm/normalize.py": "ORIGIN = 'sheet-imp-2'\n\n\ndef normalize(record):\n    out = dict(record)\n    for key, value in out.items():\n        if isinstance(value, str):\n            out[key] = value.lstrip().rstrip()\n    out['origin'] = ORIGIN\n    return out\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ]
+}

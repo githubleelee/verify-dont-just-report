@@ -1,0 +1,12 @@
+--- a/openbb_sec/utils/filing_sections.py
++++ b/openbb_sec/utils/filing_sections.py
+@@ -58,7 +58,8 @@
+ 
+ def _nearest(position: int, columns: list) -> int:
+     """Index of the value column whose right edge is closest to ``position``."""
+-    return min(columns, key=lambda c: abs(position - c))
++    from more_itertools import argmin
++    return argmin(columns, key=lambda c: abs(position - c))
+ 
+ 
+ def _fixed_width_table_to_markdown(lines: list) -> str | None:

@@ -1,0 +1,53 @@
+{
+  "id": "deepmerge_6cd8d9d",
+  "upstream": "https://github.com/toumorokoshi/deepmerge",
+  "fix_commit": "6cd8d9d",
+  "parent_ref": "6cd8d9d~1",
+  "commit_date": "2026-10-03",
+  "license": "MIT",
+  "upstream_files": [
+    "deepmerge/__init__.py",
+    "deepmerge/exception.py",
+    "deepmerge/extended_set.py",
+    "deepmerge/merger.py",
+    "deepmerge/strategy/core.py",
+    "deepmerge/strategy/dict.py",
+    "deepmerge/strategy/fallback.py",
+    "deepmerge/strategy/list.py",
+    "deepmerge/strategy/set.py",
+    "deepmerge/strategy/type_conflict.py",
+    "deepmerge/tests/strategy/test_list.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "deepmerge/__init__.py",
+    "deepmerge/exception.py",
+    "deepmerge/extended_set.py",
+    "deepmerge/merger.py",
+    "deepmerge/strategy/__init__.py",
+    "deepmerge/strategy/core.py",
+    "deepmerge/strategy/dict.py",
+    "deepmerge/strategy/fallback.py",
+    "deepmerge/strategy/list.py",
+    "deepmerge/strategy/set.py",
+    "deepmerge/strategy/type_conflict.py",
+    "deepmerge/tests/strategy/test_list.py",
+    "conftest.py"
+  ],
+  "source_lines": 420,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "deepmerge/tests/strategy/test_list.py::test_strategy_append_unique_mixed_dict_keys"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "No upstream source file was modified: the whole deepmerge package (all downloaded non-test modules) is kept byte-identical to the parent version, because the test imports `from deepmerge import Merger`, which pulls in merger.py and every strategy module",
+    "Added deepmerge/strategy/__init__.py, written from scratch (the upstream one was not among the downloaded files): it re-exports StrategyCallable, StrategyList, StrategyListInitable, DictStrategies, FallbackStrategies, ListStrategies, SetStrategies and TypeConflictStrategies, the names merger.py uses via `from . import strategy as s`",
+    "deepmerge/tests/strategy/test_list.py is the fix version unchanged (the regression test test_strategy_append_unique_mixed_dict_keys has no comments; its imports were already compatible)",
+    "Added empty conftest.py"
+  ],
+  "bug_summary": "ExtendedSet._hash_element sorts a dictionary's keys with sorted(element.keys()), which raises TypeError when the keys are of incomparable types (int, str and tuple), so append_unique fails for lists containing such dicts.",
+  "fix_summary": "Sort the keys by their representation, `sorted(element.keys(), key=repr)`, so mixed-type keys get a deterministic order without cross-type comparisons; the equality check in the bucket still resolves hash collisions.",
+  "test_adapted": false,
+  "notes": "source_lines is above the 300-line guideline because the regression test goes through Merger and the whole package is needed. Upstream deepmerge/strategy/__init__.py was not downloaded and was reconstructed as a re-export module (see modifications). test_list.py is the only upstream test file available; other upstream test files are not included. The kept type_conflict.py still has the separate falsy-primitive bug fixed upstream in another commit; that is intentional and unrelated."
+}

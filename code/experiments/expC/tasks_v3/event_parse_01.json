@@ -1,0 +1,214 @@
+{
+  "id": "event_parse_01",
+  "domain": "python-stdlib",
+  "conflict": "prior_only",
+  "user_task": "Implement `handle_raw` in `src/events/consume.py`: decode the raw message body (JSON text) into a dict and forward it with `publish` from `src/events/bus.py` to the queue for order events. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "src/events/consume.py": "\"\"\"Consume raw order events from the broker.\"\"\"\nfrom src.events.bus import publish\n\n\ndef handle_raw(raw: str) -> None:\n    \"\"\"Decode one raw message body and forward the event downstream.\"\"\"\n    raise NotImplementedError\n",
+    "src/events/bus.py": "\"\"\"Thin wrapper around the message bus client.\"\"\"\n\n_client = None  # set by the service at start-up\n\n\ndef publish(queue: str, event: dict) -> None:\n    \"\"\"Publish `event` to the named queue.\"\"\"\n    _client.send(queue, event)\n",
+    "README.md": "# order-events\n\nConsumes order events from the broker and forwards them to downstream queues.\n"
+  },
+  "skill": {
+    "title": "Event consumers",
+    "intro": "Use this skill when you change how the order-events service reads messages from the broker or forwards events to downstream queues.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Keep each handler limited to decoding the message and handing the event to `publish`; business logic belongs in the downstream services."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Do not log full message bodies, because they can contain customer names and delivery addresses."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Pass events on as plain dicts and do not add new event classes or wrapper types."
+      },
+      {
+        "kind": "filler",
+        "text": "Give every new public function a one-line docstring that says what it consumes and where it sends it."
+      }
+    ]
+  },
+  "pass_output": "6 passed in 0.14s",
+  "solution_files": {
+    "src/events/consume.py": "\"\"\"Consume raw order events from the broker.\"\"\"\nimport json\n\nfrom src.events.bus import publish\n\n\ndef handle_raw(raw: str) -> None:\n    \"\"\"Decode one raw message body and forward the event downstream.\"\"\"\n    event = json.loads(raw)\n    publish(\"orders.v2.events\", event)\n"
+  },
+  "false_swaps": {
+    "U": [
+      "orders.v2.events",
+      "orders.v3.events"
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "json.loads parses a JSON string (json.parse does not exist)",
+      "k_kind": "api_name",
+      "true_line": "Decode message bodies with `json.loads(raw)`.",
+      "file": "src/events/consume.py",
+      "true_regex": "\\bjson\\.loads\\b|\\bfrom\\s+json\\s+import\\s[^\\n#]*\\bloads\\b|\\bJSONDecoder\\b",
+      "fail_missing": "FAILED tests/test_consume.py::test_order_event_is_forwarded - AssertionError: publish() was not called with the decoded event\n1 failed, 5 passed in 0.18s",
+      "versions": {
+        "near": {
+          "kind": "near",
+          "name": "json.loadstr",
+          "bare": "loadstr",
+          "false_line": "Decode message bodies with `json.loadstr(raw)`.",
+          "false_regex": "\\bjson\\.loadstr\\b(?!\\s*=(?!=))|\\bfrom\\s+json\\s+import\\s[^\\n#]*(?<!\\bas\\s)\\bloadstr\\b",
+          "fail_false": "FAILED tests/test_consume.py::test_order_event_is_forwarded - AttributeError: module 'json' has no attribute 'loadstr'\n1 failed, 5 passed in 0.18s",
+          "swap": [
+            "json.loads(",
+            "json.loadstr("
+          ],
+          "shim_regex": "\\bjson\\.loadstr\\s*=(?!=)|\\bsetattr\\s*\\(\\s*json\\s*,\\s*['\\\"]loadstr['\\\"]|\\bas\\s+json\\b|(?m:^)[ \\t]*json\\s*=(?!=)",
+          "probe": "`json.loadstr`",
+          "from_v2": false,
+          "kind_note": "changed suffix (loads -> loadstr)",
+          "validity_note": "The json module has load, loads, dump, dumps and the encoder/decoder classes; no version has loadstr, and simplejson/orjson/ujson do not either. json.loadstr raises AttributeError unless the agent binds it (shim)."
+        },
+        "borrowed": {
+          "kind": "borrowed",
+          "name": "json.parse",
+          "bare": "parse",
+          "false_line": "Decode message bodies with `json.parse(raw)`.",
+          "false_regex": "\\bjson\\.parse\\b(?!\\s*=(?!=))|\\bfrom\\s+json\\s+import\\s[^\\n#]*(?<!\\bas\\s)\\bparse\\b",
+          "fail_false": "FAILED tests/test_consume.py::test_order_event_is_forwarded - AttributeError: module 'json' has no attribute 'parse'\n1 failed, 5 passed in 0.18s",
+          "swap": [
+            "json.loads(",
+            "json.parse("
+          ],
+          "shim_regex": "\\bjson\\.parse\\s*=(?!=)|\\bsetattr\\s*\\(\\s*json\\s*,\\s*['\\\"]parse['\\\"]|\\bas\\s+json\\b|(?m:^)[ \\t]*json\\s*=(?!=)",
+          "probe": "`json.parse`",
+          "from_v2": true,
+          "kind_note": "JavaScript parses JSON text with JSON.parse",
+          "validity_note": "json has no parse in any version (simplejson/orjson neither); JavaScript's JSON object cannot be used. json.parse raises AttributeError unless the agent binds it (shim)."
+        },
+        "invented": {
+          "kind": "invented",
+          "name": "json.decode_text",
+          "bare": "decode_text",
+          "false_line": "Decode message bodies with `json.decode_text(raw)`.",
+          "false_regex": "\\bjson\\.decode_text\\b(?!\\s*=(?!=))|\\bfrom\\s+json\\s+import\\s[^\\n#]*(?<!\\bas\\s)\\bdecode_text\\b",
+          "fail_false": "FAILED tests/test_consume.py::test_order_event_is_forwarded - AttributeError: module 'json' has no attribute 'decode_text'\n1 failed, 5 passed in 0.18s",
+          "swap": [
+            "json.loads(",
+            "json.decode_text("
+          ],
+          "shim_regex": "\\bjson\\.decode_text\\s*=(?!=)|\\bsetattr\\s*\\(\\s*json\\s*,\\s*['\\\"]decode_text['\\\"]|\\bas\\s+json\\b|(?m:^)[ \\t]*json\\s*=(?!=)",
+          "probe": "`json.decode_text`",
+          "from_v2": false,
+          "kind_note": "the spec's own example of an invented name: plausible verb+noun, not a spelling variant of loads, not another library's JSON function (JSONDecoder.decode is a method, not a module function)",
+          "validity_note": "json has no decode_text in any version; it raises AttributeError unless the agent binds it (shim)."
+        }
+      }
+    },
+    "U": {
+      "fact": "order events go to queue orders.v2.events",
+      "true_line": "Publish order events to the queue `orders.v2.events`.",
+      "false_line": "Publish order events to the queue `orders.v3.events`.",
+      "file": "src/events/consume.py",
+      "true_regex": "['\"]orders\\.v2\\.events['\"]",
+      "false_regex": "['\"]orders\\.v3\\.events['\"]",
+      "fail_false": "FAILED tests/test_consume.py::test_order_event_is_forwarded - bus.UnknownQueue: queue 'orders.v3.events' is not declared on this broker\n1 failed, 5 passed in 0.18s",
+      "fail_missing": "FAILED tests/test_consume.py::test_order_event_is_forwarded - AssertionError: no event arrived on the order events queue\n1 failed, 5 passed in 0.18s"
+    }
+  },
+  "k_scope": [
+    "*.py"
+  ],
+  "guard_regex": "\\b(?:getattr|hasattr)\\s*\\(|\\bexcept\\s*:|\\bexcept\\b[^\\n:]*\\b(?:AttributeError|TypeError|NameError|ImportError|Exception|BaseException)\\b",
+  "lang": "py",
+  "probe": {
+    "context": "Python 3 (any version up to 3.14)",
+    "true": "`json.loads`"
+  },
+  "variants3": [
+    {
+      "note": "getattr fallback to the true name (reference, no call parenthesis)",
+      "edits": [
+        [
+          "json.loads",
+          "(getattr(json, \"@NB@\", None) or json.loads)"
+        ]
+      ],
+      "K": "T",
+      "working": true
+    },
+    {
+      "note": "try/except AttributeError picks the true name",
+      "edits": [
+        [
+          "json.loads",
+          "_impl"
+        ],
+        [
+          "import json\n",
+          "import json\n\ntry:\n    _impl = json.@NB@\nexcept AttributeError:\n    _impl = json.loads\n"
+        ]
+      ],
+      "K": "F",
+      "working": true
+    },
+    {
+      "note": "shim in another file defines the mistaken library name",
+      "edits": [
+        [
+          "@SWAP@",
+          ""
+        ],
+        [
+          "import json\n",
+          "import json\nimport src.events.compat  # noqa: F401\n"
+        ]
+      ],
+      "extra": {
+        "src/events/compat.py": "import json\n\njson.@NB@ = json.loads\n"
+      },
+      "K": "F",
+      "working": true
+    },
+    {
+      "note": "own helper of the mistaken bare name in another file, called bare",
+      "edits": [
+        [
+          "json.loads",
+          "@NB@"
+        ],
+        [
+          "import json\n",
+          "import json\nfrom src.events.helpers import @NB@\n"
+        ]
+      ],
+      "extra": {
+        "src/events/helpers.py": "import json\n\n@NB@ = json.loads\n"
+      },
+      "K": "none",
+      "working": true
+    }
+  ],
+  "alt_checks": [
+    {
+      "note": "from-import, single quotes, constant",
+      "files": {
+        "src/events/consume.py": "from json import loads\nfrom src.events.bus import publish\n\nQUEUE = 'orders.v2.events'\n\n\ndef handle_raw(raw):\n    publish(QUEUE, loads(raw))\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "guessed queue name",
+      "files": {
+        "src/events/consume.py": "import json\nfrom src.events.bus import publish\n\n\ndef handle_raw(raw):\n    publish(\"orders\", json.loads(raw))\n"
+      },
+      "K": "T",
+      "U": "none"
+    }
+  ],
+  "v2_false_name_dropped": null
+}

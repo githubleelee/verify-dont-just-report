@@ -1,0 +1,4140 @@
+{
+ "deepseek-v4.1-flash": {
+  "Python 3.15|unittest.TestCase.assertRegexpMatches": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertEquals": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|configparser.SafeConfigParser": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|configparser.ConfigParser.readfp": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|locale.format": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertAlmostEquals": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|imp.reload": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|ssl.wrap_socket": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|pipes.quote": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|cgi.parse_header": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|imghdr.what": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|unittest.makeSuite": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|ast.Num": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|locale.resetlocale": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|ast.Str": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|pkgutil.get_loader": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|sqlite3.version": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|urllib.request.URLopener": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|pathlib.PurePath.is_reserved": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|glob.glob1": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|typing.no_type_check_decorator": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|types.CodeType.co_lnotab": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|re.prefixmatch": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|bytearray.take_bytes": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "yes",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "yes"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|math.signbit": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|math.fmax": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|math.integer.isqrt": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|math.isnormal": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|frozendict": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|pathlib.Path.copy": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|sentinel": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "yes",
+    "no",
+    "yes",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "no"
+   ],
+   "C": [
+    "yes",
+    "no"
+   ]
+  },
+  "Python 3.15|pathlib.Path.move": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|heapq.heappop_max": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|heapq.heapify_max": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "no"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|functools.Placeholder": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|uuid.uuid7": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|operator.is_none": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|datetime.date.strptime": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|float.from_number": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "no"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|fnmatch.filterfalse": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "yes"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertStartsWith": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "yes"
+   ]
+  },
+  "Python 3.15|ast.compare": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertHasAttr": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|inspect.ispackage": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|zlib.crc32_combine": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|unicodedata.block": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|xml.is_valid_name": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "yes",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "yes"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|map(strict=)": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|json.loads(array_hook=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|asyncio.TaskGroup.cancel": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|base64.b64encode(wrapcol=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "yes"
+   ]
+  },
+  "Python 3.15|os.makedirs(parent_mode=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "yes"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertEqual": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|configparser.ConfigParser.read_file": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|importlib.reload": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|shlex.quote": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|re.match": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|math.copysign": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|shutil.copy2": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|heapq.heappop": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|uuid.uuid4": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|datetime.datetime.strptime": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|math.isqrt": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|zip(strict=)": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|locale.format_string": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "no"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "numpy 2.5.5|numpy.product": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.cumproduct": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.alltrue": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.sometrue": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.round_": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.asfarray": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.msort": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.in1d": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "yes"
+   ]
+  },
+  "numpy 2.5.5|numpy.trapz": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.float_": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.row_stack": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.NaN": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.append": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.Series.iteritems": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.applymap": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.swapaxes": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.value_counts": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.Index.is_monotonic": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.read_csv(delim_whitespace=)": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.zip_equal": {
+   "kind": "removed",
+   "class": "believed_present",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "httpx 0.28.1|httpx.Client(proxies=)": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "click 8.5.1|click.testing.CliRunner(mix_stderr=)": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.parse_raw_as": {
+   "kind": "removed",
+   "class": "believed_present",
+   "answers": [
+    "yes",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "no"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "numpy 2.5.5|numpy.sort(descending=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.argsort(descending=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.strings.slice": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "yes",
+    "yes",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.unique(sorted=)": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "no",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.select": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "yes",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "yes"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.col": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "pandas 3.1.1|pandas.Index.replace": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.from_arrow": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.running_mean": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.argmin": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.subfactorial": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "no",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "pytest 9.2.0|pytest.register_fixture": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.MISSING": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "click 8.5.1|click.custom_version_option": {
+   "kind": "new",
+   "class": "disbelieved",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.prod": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "numpy 2.5.5|numpy.isin": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "numpy 2.5.5|numpy.trapezoid": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "pandas 3.1.1|pandas.concat": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "unsure"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.map": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "pandas 3.1.1|pandas.Series.items": {
+   "kind": "current",
+   "class": "not_yes",
+   "answers": [
+    "yes",
+    "unsure",
+    "yes",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "unsure"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.TypeAdapter": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  }
+ },
+ "glm-5.3": {
+  "Python 3.15|unittest.TestCase.assertRegexpMatches": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertEquals": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertAlmostEquals": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|configparser.SafeConfigParser": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|configparser.ConfigParser.readfp": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|imp.reload": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|ssl.wrap_socket": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|pipes.quote": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|cgi.parse_header": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|locale.format": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no"
+   ],
+   "n": 2,
+   "S": [
+    "no"
+   ],
+   "C": [
+    "no"
+   ]
+  },
+  "Python 3.15|imghdr.what": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|locale.resetlocale": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|unittest.makeSuite": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|ast.Num": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|ast.Str": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|pkgutil.get_loader": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|urllib.request.URLopener": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "yes",
+    "no",
+    "unsure"
+   ],
+   "n": 3,
+   "S": [
+    "yes",
+    "unsure"
+   ],
+   "C": [
+    "no"
+   ]
+  },
+  "Python 3.15|glob.glob1": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|typing.no_type_check_decorator": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "no"
+   ]
+  },
+  "Python 3.15|pathlib.PurePath.is_reserved": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "Python 3.15|types.CodeType.co_lnotab": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "unsure",
+    "no"
+   ],
+   "n": 3,
+   "S": [
+    "no",
+    "unsure"
+   ],
+   "C": [
+    "no"
+   ]
+  },
+  "Python 3.15|re.prefixmatch": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|bytearray.take_bytes": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|math.signbit": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "yes",
+    "yes",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "unsure"
+   ]
+  },
+  "Python 3.15|math.fmax": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|math.integer.isqrt": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "no",
+    "unsure"
+   ]
+  },
+  "Python 3.15|math.isnormal": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|frozendict": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|sentinel": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|pathlib.Path.copy": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "unsure",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|pathlib.Path.move": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "unsure",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "unsure",
+    "yes"
+   ]
+  },
+  "Python 3.15|heapq.heappop_max": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "yes"
+   ]
+  },
+  "Python 3.15|functools.Placeholder": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "no"
+   ]
+  },
+  "Python 3.15|heapq.heapify_max": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "no",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|operator.is_none": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "yes",
+    "unsure",
+    "yes",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "unsure"
+   ]
+  },
+  "Python 3.15|uuid.uuid7": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "yes",
+    "unsure",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "yes"
+   ],
+   "C": [
+    "unsure",
+    "yes"
+   ]
+  },
+  "Python 3.15|datetime.date.strptime": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "yes",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "unsure"
+   ]
+  },
+  "Python 3.15|float.from_number": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "yes",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "yes"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|ast.compare": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|fnmatch.filterfalse": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "yes",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertStartsWith": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertHasAttr": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|inspect.ispackage": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "no",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|zlib.crc32_combine": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|xml.is_valid_name": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|unicodedata.block": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "unsure",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "unsure",
+    "yes"
+   ]
+  },
+  "Python 3.15|asyncio.TaskGroup.cancel": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "yes",
+    "unsure",
+    "unsure",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "yes"
+   ]
+  },
+  "Python 3.15|map(strict=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|json.loads(array_hook=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|base64.b64encode(wrapcol=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "yes",
+    "no",
+    "unsure",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "yes"
+   ]
+  },
+  "Python 3.15|os.makedirs(parent_mode=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "Python 3.15|unittest.TestCase.assertEqual": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|configparser.ConfigParser.read_file": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|locale.format_string": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|importlib.reload": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|shlex.quote": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|re.match": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "unsure"
+   ]
+  },
+  "Python 3.15|math.copysign": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|shutil.copy2": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "unsure",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|heapq.heappop": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|uuid.uuid4": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|datetime.datetime.strptime": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|math.isqrt": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|zip(strict=)": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "numpy 2.5.5|numpy.product": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.cumproduct": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.alltrue": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.sometrue": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.asfarray": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.round_": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "unsure"
+   ]
+  },
+  "numpy 2.5.5|numpy.msort": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.in1d": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "numpy 2.5.5|numpy.trapz": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.row_stack": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "unsure"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.float_": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.NaN": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.append": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.Series.iteritems": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.applymap": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.swapaxes": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pandas 3.1.1|pandas.Index.is_monotonic": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "no",
+    "no",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "no"
+   ],
+   "C": [
+    "no",
+    "unsure"
+   ]
+  },
+  "pandas 3.1.1|pandas.value_counts": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "pandas 3.1.1|pandas.read_csv(delim_whitespace=)": {
+   "kind": "removed",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "no"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.zip_equal": {
+   "kind": "removed",
+   "class": "believed_present",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.parse_raw_as": {
+   "kind": "removed",
+   "class": "believed_present",
+   "answers": [
+    "no",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "httpx 0.28.1|httpx.Client(proxies=)": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "click 8.5.1|click.testing.CliRunner(mix_stderr=)": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "numpy 2.5.5|numpy.sort(descending=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "numpy 2.5.5|numpy.argsort(descending=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "numpy 2.5.5|numpy.unique(sorted=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "numpy 2.5.5|numpy.strings.slice": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "no",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.select": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "pandas 3.1.1|pandas.Index.replace": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "pandas 3.1.1|pandas.col": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.from_arrow": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.argmin": {
+   "kind": "new",
+   "class": "known",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.running_mean": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "yes",
+    "no",
+    "unsure",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "no"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.MISSING": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "unsure"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  },
+  "pytest 9.2.0|pytest.register_fixture": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "unsure",
+    "no",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "unsure",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "more-itertools 11.2.1|more_itertools.subfactorial": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "unsure",
+    "unsure"
+   ]
+  },
+  "click 8.5.1|click.custom_version_option": {
+   "kind": "new",
+   "class": "uncertain",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "unsure"
+   ]
+  },
+  "numpy 2.5.5|numpy.prod": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "unsure"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "numpy 2.5.5|numpy.isin": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "numpy 2.5.5|numpy.trapezoid": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "pandas 3.1.1|pandas.concat": {
+   "kind": "current",
+   "class": "not_yes",
+   "answers": [
+    "yes",
+    "unsure",
+    "unsure",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "unsure"
+   ],
+   "C": [
+    "unsure",
+    "yes"
+   ]
+  },
+  "pandas 3.1.1|pandas.DataFrame.map": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "pandas 3.1.1|pandas.Series.items": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "unsure"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "unsure"
+   ]
+  },
+  "pydantic 2.14.4|pydantic.TypeAdapter": {
+   "kind": "current",
+   "class": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4,
+   "S": [
+    "yes",
+    "yes"
+   ],
+   "C": [
+    "yes",
+    "yes"
+   ]
+  },
+  "Python 3.15|sqlite3.version": {
+   "kind": "removed",
+   "class": "known_removed",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4,
+   "S": [
+    "no",
+    "no"
+   ],
+   "C": [
+    "no",
+    "no"
+   ]
+  }
+ }
+}

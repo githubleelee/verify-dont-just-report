@@ -1,0 +1,40 @@
+{
+  "id": "pycaption_4ea4771",
+  "upstream": "https://github.com/pbs/pycaption",
+  "fix_commit": "4ea477113ea54154b52f6ba4b1c37d6d3a9b2f30",
+  "parent_ref": "4ea4771~1",
+  "commit_date": "2026-11-09",
+  "license": "Apache-2.0",
+  "upstream_files": [
+    "pycaption/base.py",
+    "tests/test_base.py"
+  ],
+  "repo_files": [
+    "pycaption/__init__.py",
+    "pycaption/base.py",
+    "pycaption/exceptions.py",
+    "tests/test_base.py",
+    "conftest.py"
+  ],
+  "source_lines": 264,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_base.py::TestCaption::test_format_end",
+    "tests/test_base.py::TestCaption::test_format_start_over_24_hours",
+    "tests/test_base.py::TestCaption::test_format_start_over_100_hours"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "pycaption/base.py trimmed from 595 to 248 lines: kept CaptionNode, Caption, CaptionList, merge_caption_list and _merge_group (byte-identical to the parent version) and the original module docstring; dropped logger, DEFAULT_LANGUAGE_CODE, CaptionConverter, BaseReader, BaseWriter, CaptionSet and merge_concurrent_captions",
+    "base.py imports reduced to timedelta, Number, CaptionReadError and CaptionReadTimingError (dropped logging, os, InvalidInputError)",
+    "Added pycaption/exceptions.py: minimal stubs of CaptionReadError and CaptionReadTimingError (the upstream exceptions module was not downloaded)",
+    "Rewrote pycaption/__init__.py to re-export Caption, CaptionList, CaptionNode, CaptionReadError and CaptionReadTimingError",
+    "tests/test_base.py assembled from upstream tests/test_base.py: TestCaption.test_format_start and TestCaptionList unchanged, TestCaption.test_format_end with the corrected expectation ('277:46:39.999'), and test_format_start_over_24_hours and test_format_start_over_100_hours from the fix commit; imports reduced to pytest, Caption and CaptionList; dropped TestCaptionReadError, TestPositioningTracker and their imports (scc state machines, exceptions)",
+    "Removed the two comment lines in test_format_end that explain the old wrapped value ('999999999999 us is 277:46:39.999; the old pinned value \"13:46:39.999\" was the timestamp wrapped modulo 24 hours.')",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "Caption._format_timestamp divides timedelta.seconds, which wraps around every 24 hours and excludes whole days, so a timestamp of 25 hours is formatted as 01:00:00.000 and 999999999999 microseconds as 13:46:39.999 instead of 277:46:39.999.",
+  "fix_summary": "Use duration.days * 86400 + duration.seconds as the divmod input. solution.patch also contains the three-line explanatory code comment the upstream fix added (it cites an upstream issue number); no docstring changes. The commit's version-number edits in setup.py and docs/conf.py are out of scope.",
+  "test_adapted": false,
+  "notes": "The upstream SRT round-trip test (test_timestamps_over_24_hours_survive_round_trip) was not included: it needs SRTReader and SRTWriter, which were not downloaded. test_format_end is a pre-existing test whose pinned expectation changed in the fix commit, so it fails before the fix. This is the same kind of bug as redun_ef92882."
+}

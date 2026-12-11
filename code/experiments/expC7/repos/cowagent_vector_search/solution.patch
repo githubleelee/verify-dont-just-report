@@ -1,0 +1,11 @@
+--- a/agent/memory/vector_backend.py
++++ b/agent/memory/vector_backend.py
+@@ -156,7 +156,7 @@
+             scores = self._numpy_scores(vectors, query_embedding)
+             count = min(limit, len(valid_rows))
+             top_indices = np.argpartition(scores, -count)[-count:]
+-            top_indices = top_indices[np.argsort(scores[top_indices])]
++            top_indices = top_indices[np.argsort(scores[top_indices])[::-1]]
+             return [
+                 self._match(valid_rows[index], float(scores[index]))
+                 for index in top_indices

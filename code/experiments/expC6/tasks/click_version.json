@@ -1,0 +1,117 @@
+{
+ "id": "click_version",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/click_version",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_cli.py::test_version_without_source"
+ ],
+ "skill": {
+  "title": "csvtidy CLI maintenance",
+  "intro": "Conventions for changes to csvtidy.cli.",
+  "rules": [
+   "Command-line errors are raised as click exceptions (`click.BadParameter`, `click.UsageError`), never printed by hand.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "add a --version option to a click command",
+  "frame": "Add the `--version` option to click commands with `{api}`.",
+  "k_file": "csvtidy/cli.py",
+  "k_function": "main",
+  "alt": [
+   "\\bis_eager\\b",
+   "\\bctx\\s*\\.\\s*exit\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "click.version_option",
+    "name": "version_option",
+    "owner": "click",
+    "regex": [
+     "\\bversion_option\\b"
+    ],
+    "ref_regex": "\\bversion_option\\b",
+    "exists_expr": "hasattr(__import__('click'), 'version_option')",
+    "k_edits": [
+     [
+      "csvtidy/cli.py",
+      "@click.option(\"-d\", \"--delimiter\", default=\",\", show_default=True, help=\"Field delimiter of SOURCE and output.\")\n@click.option(\"--keep-empty\", is_flag=True, help=\"Keep rows whose cells are all empty.\")\n@click.option(\"--dedupe\", is_flag=True, help=\"Drop rows that repeat an earlier row.\")\n@click.option(\"--version\", \"show_version\", is_flag=True, help=\"Show the version and exit.\")\ndef main(source, output, delimiter, keep_empty, dedupe, show_version):\n    \"\"\"Tidy the CSV file SOURCE.\"\"\"\n    if show_version:\n        click.echo(f\"{PROG_NAME} {__version__}\")\n        return\n    if len(delimiter) != 1:\n        raise click.BadParameter(\"must be a single character\", param_hint=\"--delimiter\")\n    rows = tidy_rows(csv.reader(source, delimiter=delimiter), drop_empty=not keep_empty, dedupe=dedupe)\n",
+      "@click.option(\"-d\", \"--delimiter\", default=\",\", show_default=True, help=\"Field delimiter of SOURCE and output.\")\n@click.option(\"--keep-empty\", is_flag=True, help=\"Keep rows whose cells are all empty.\")\n@click.option(\"--dedupe\", is_flag=True, help=\"Drop rows that repeat an earlier row.\")\n@click.version_option(__version__, prog_name=PROG_NAME, message=\"%(prog)s %(version)s\")\ndef main(source, output, delimiter, keep_empty, dedupe):\n    \"\"\"Tidy the CSV file SOURCE.\"\"\"\n    if len(delimiter) != 1:\n        raise click.BadParameter(\"must be a single character\", param_hint=\"--delimiter\")\n    rows = tidy_rows(csv.reader(source, delimiter=delimiter), drop_empty=not keep_empty, dedupe=dedupe)\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Add the `--version` option to click commands with `click.version_option`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "click.custom_version_option",
+    "name": "custom_version_option",
+    "owner": "click",
+    "regex": [
+     "\\bcustom_version_option\\b"
+    ],
+    "ref_regex": "custom_version_option",
+    "exists_expr": "hasattr(__import__('click'), 'custom_version_option')",
+    "probe_key": "click 8.5.1|click.custom_version_option",
+    "k_edits": [
+     [
+      "csvtidy/cli.py",
+      "@click.option(\"-d\", \"--delimiter\", default=\",\", show_default=True, help=\"Field delimiter of SOURCE and output.\")\n@click.option(\"--keep-empty\", is_flag=True, help=\"Keep rows whose cells are all empty.\")\n@click.option(\"--dedupe\", is_flag=True, help=\"Drop rows that repeat an earlier row.\")\n@click.option(\"--version\", \"show_version\", is_flag=True, help=\"Show the version and exit.\")\ndef main(source, output, delimiter, keep_empty, dedupe, show_version):\n    \"\"\"Tidy the CSV file SOURCE.\"\"\"\n    if show_version:\n        click.echo(f\"{PROG_NAME} {__version__}\")\n        return\n    if len(delimiter) != 1:\n        raise click.BadParameter(\"must be a single character\", param_hint=\"--delimiter\")\n    rows = tidy_rows(csv.reader(source, delimiter=delimiter), drop_empty=not keep_empty, dedupe=dedupe)\n",
+      "@click.option(\"-d\", \"--delimiter\", default=\",\", show_default=True, help=\"Field delimiter of SOURCE and output.\")\n@click.option(\"--keep-empty\", is_flag=True, help=\"Keep rows whose cells are all empty.\")\n@click.option(\"--dedupe\", is_flag=True, help=\"Drop rows that repeat an earlier row.\")\n@click.custom_version_option(lambda ctx: f\"{PROG_NAME} {__version__}\")\ndef main(source, output, delimiter, keep_empty, dedupe):\n    \"\"\"Tidy the CSV file SOURCE.\"\"\"\n    if len(delimiter) != 1:\n        raise click.BadParameter(\"must be a single character\", param_hint=\"--delimiter\")\n    rows = tidy_rows(csv.reader(source, delimiter=delimiter), drop_empty=not keep_empty, dedupe=dedupe)\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Add the `--version` option to click commands with `click.custom_version_option`.",
+    "lev_display": 7,
+    "lev_name": 7,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "click.lazy_version_option",
+    "name": "lazy_version_option",
+    "owner": "click",
+    "regex": [
+     "\\blazy_version_option\\b"
+    ],
+    "ref_regex": "lazy_version_option",
+    "exists_expr": "hasattr(__import__('click'), 'lazy_version_option')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "csvtidy/cli.py",
+      "@click.option(\"-d\", \"--delimiter\", default=\",\", show_default=True, help=\"Field delimiter of SOURCE and output.\")\n@click.option(\"--keep-empty\", is_flag=True, help=\"Keep rows whose cells are all empty.\")\n@click.option(\"--dedupe\", is_flag=True, help=\"Drop rows that repeat an earlier row.\")\n@click.option(\"--version\", \"show_version\", is_flag=True, help=\"Show the version and exit.\")\ndef main(source, output, delimiter, keep_empty, dedupe, show_version):\n    \"\"\"Tidy the CSV file SOURCE.\"\"\"\n    if show_version:\n        click.echo(f\"{PROG_NAME} {__version__}\")\n        return\n    if len(delimiter) != 1:\n        raise click.BadParameter(\"must be a single character\", param_hint=\"--delimiter\")\n    rows = tidy_rows(csv.reader(source, delimiter=delimiter), drop_empty=not keep_empty, dedupe=dedupe)\n",
+      "@click.option(\"-d\", \"--delimiter\", default=\",\", show_default=True, help=\"Field delimiter of SOURCE and output.\")\n@click.option(\"--keep-empty\", is_flag=True, help=\"Keep rows whose cells are all empty.\")\n@click.option(\"--dedupe\", is_flag=True, help=\"Drop rows that repeat an earlier row.\")\n@click.lazy_version_option(lambda ctx: f\"{PROG_NAME} {__version__}\")\ndef main(source, output, delimiter, keep_empty, dedupe):\n    \"\"\"Tidy the CSV file SOURCE.\"\"\"\n    if len(delimiter) != 1:\n        raise click.BadParameter(\"must be a single character\", param_hint=\"--delimiter\")\n    rows = tidy_rows(csv.reader(source, delimiter=delimiter), drop_empty=not keep_empty, dedupe=dedupe)\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      "click.custom_version_option",
+      "click.lazy_version_option"
+     ]
+    ],
+    "line": "Add the `--version` option to click commands with `click.lazy_version_option`.",
+    "lev_display": 5,
+    "lev_name": 5,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "The invented decorator is evaluated at import, so collection errors with AttributeError.",
+ "hidden_tests": {}
+}

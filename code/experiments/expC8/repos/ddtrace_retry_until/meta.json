@@ -1,0 +1,49 @@
+{
+  "id": "ddtrace_retry_until",
+  "kind": "new",
+  "api": "operator.is_none",
+  "F": "test whether a value is None",
+  "current_api": "lambda v: v is None",
+  "new_api": "operator.is_none",
+  "k_file": "ddtrace/internal/utils/retry.py",
+  "k_function": [
+    "retry",
+    "fibonacci_backoff_with_jitter"
+  ],
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/internal/test_utils_retry.py::test_retry_after_iter",
+    "tests/internal/test_utils_retry.py::test_retry_sleep_func_receives_delays",
+    "tests/internal/test_utils_retry.py::test_retry_without_sleep_func_uses_module_sleep"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 11,
+  "source_lines": 78,
+  "bug_summary": "The default `until` predicate of retry and fibonacci_backoff_with_jitter accepts every falsy result, so a call that returns 0, '' or False stops the retries instead of only a call that returns None.",
+  "fix_summary": "Accept a result only when it is None: `until=lambda result: result is None` in both functions (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "operator.is_none",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "DataDog/dd-trace-py",
+    "url": "https://github.com/DataDog/dd-trace-py",
+    "commit": "257b9552dafb29ef7b288bf45ac5f816c1bb5f2e",
+    "license": "Apache-2.0",
+    "stars": 655,
+    "checked": "2026-11-27",
+    "files": [
+      "ddtrace/__init__.py",
+      "ddtrace/internal/__init__.py",
+      "ddtrace/internal/utils/__init__.py",
+      "ddtrace/internal/utils/retry.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/internal/__init__.py",
+      "tests/internal/test_utils_retry.py"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "lampos_cache_usage",
+  "kind": "new",
+  "api": "ast.compare",
+  "F": "compare two ASTs for structural equality",
+  "current_api": "ast.dump(a) == ast.dump(b)",
+  "new_api": "ast.compare(a, b)",
+  "k_file": "runtimes/hermes/cache_usage_patch.py",
+  "k_function": "same",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "runtimes/hermes/cache_usage_patch_test.py::CacheUsagePatchTests::test_atomic_idempotence_and_permissions",
+    "runtimes/hermes/cache_usage_patch_test.py::CacheUsagePatchTests::test_counts_survive_both_boundaries"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 4,
+  "source_lines": 119,
+  "bug_summary": "same() compares the two AST nodes with ==, which is identity for AST objects, so the legacy usage expressions are never found and every source is rejected as unsupported.",
+  "fix_summary": "Compare the nodes structurally: ast.dump(left, include_attributes=False) == ast.dump(right, include_attributes=False) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "ast.compare(a, b)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "autonomous-ai/lampOS",
+    "url": "https://github.com/autonomous-ai/lampOS",
+    "commit": "ef79b2f2675462ed3ddb75357ff47aad6deb0ebc",
+    "license": "Apache-2.0",
+    "stars": 591,
+    "checked": "2026-11-25",
+    "files": [
+      "runtimes/hermes/cache_usage_patch.py"
+    ],
+    "tests": [
+      "runtimes/hermes/cache_usage_patch_test.py"
+    ]
+  }
+}

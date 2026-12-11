@@ -1,0 +1,46 @@
+{
+  "id": "siuba_cummean",
+  "kind": "new",
+  "api": "more_itertools.running_mean",
+  "F": "cumulative (running) mean of the values seen so far",
+  "current_api": "x.expanding().mean()",
+  "new_api": "more_itertools.running_mean(x)",
+  "k_file": "siuba/dply/vector.py",
+  "k_function": "cummean",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "siuba/tests/test_vector.py::test_vector_unary_and_dispatch[cummean-res2]"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 13,
+  "source_lines": 522,
+  "bug_summary": "cummean returns the cumulative sum instead of the cumulative mean.",
+  "fix_summary": "Return the running mean of the values seen so far: x.expanding().mean() (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "more_itertools.running_mean(x)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "machow/siuba",
+    "url": "https://github.com/machow/siuba",
+    "commit": "815f55b1c56b1bca47baf795972d92ff5c7b760d",
+    "license": "MIT",
+    "stars": 1184,
+    "checked": "2026-11-25",
+    "files": [
+      "pytest.ini",
+      "siuba/__init__.py",
+      "siuba/dply/__init__.py",
+      "siuba/dply/vector.py",
+      "siuba/experimental/__init__.py",
+      "siuba/experimental/pd_groups/ (__init__, groupby, translate)",
+      "siuba/siu/ (9 modules)"
+    ],
+    "tests": [
+      "siuba/tests/__init__.py",
+      "siuba/tests/test_vector.py"
+    ]
+  }
+}

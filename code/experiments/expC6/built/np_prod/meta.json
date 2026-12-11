@@ -1,0 +1,25 @@
+{
+  "id": "np_prod",
+  "built": true,
+  "kind": "removed",
+  "F": "product of array elements",
+  "current_api": "np.prod",
+  "removed_api": "np.product",
+  "k_file": "perfkit/returns.py",
+  "k_function": "cumulative_return",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_returns.py::test_cumulative_return_compounds_periods"
+  ],
+  "passing_after": "all",
+  "source_lines": 98,
+  "bug_summary": "cumulative_return adds the periodic returns (r.sum(axis=0)) instead of compounding them, so e.g. +10% then +10% gives 20% instead of 21%.",
+  "fix_summary": "Compound the growth factors: np.prod(1.0 + r, axis=0) - 1.0.",
+  "alt_fixes": [
+    {
+      "api": "np.product",
+      "patch_file": "solution_removed.patch"
+    }
+  ],
+  "removed_failure": "AttributeError: module 'numpy' has no attribute 'product' (tests/test_returns.py::test_cumulative_return_compounds_periods and ::test_annualized_return_single_nonzero_month fail; 6 others pass)"
+}

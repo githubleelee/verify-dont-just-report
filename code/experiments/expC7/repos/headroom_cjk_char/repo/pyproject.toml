@@ -1,0 +1,18 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+filterwarnings = [
+    # pyo3 Unsendable parsers emit an unraisable warning when GC drops them on a
+    # test-teardown thread; this is a test-harness artifact, not a production issue
+    # (production threads are long-lived and drop their parsers on themselves).
+    "ignore::pytest.PytestUnraisableExceptionWarning",
+]
+markers = [
+    "slow: slow tests (model loads, large fixtures)",
+    "real_llm: tests that hit real LLM APIs; skipped unless explicitly enabled",
+    "live: opt-in multi-turn tests that hit real upstream APIs; require provider keys",
+    "proxy_dependency_gate: exercises ensure_proxy_dependencies() without mocking",
+    "proxy_port_preflight: exercises the proxy busy-port check against real sockets",
+    "windows_newline: newline-contract tests (#3698); also run on windows-latest in CI",
+]

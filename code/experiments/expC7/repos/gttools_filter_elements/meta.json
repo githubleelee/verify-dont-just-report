@@ -1,0 +1,45 @@
+{
+  "id": "gttools_filter_elements",
+  "kind": "new",
+  "api": "fnmatch.filterfalse",
+  "F": "keep the names that do not match a shell-style pattern",
+  "current_api": "[n for n in names if not fnmatch.fnmatch(n, pattern)]",
+  "new_api": "fnmatch.filterfalse(names, pattern)",
+  "k_file": "gt/core/iterable.py",
+  "k_function": "filter_elements",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "gt/tests/test_core/test_iterable.py::TestIterableCore::test_filter_elements_exclude_only",
+    "gt/tests/test_core/test_iterable.py::TestIterableCore::test_filter_elements_include_and_exclude",
+    "gt/tests/test_core/test_iterable.py::TestIterableCore::test_filter_elements_wildcard_include"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 68,
+  "source_lines": 541,
+  "bug_summary": "filter_elements removes only the elements equal to exclude_filter instead of those matching it as a shell-style pattern, so wildcard exclusions such as '*1' or 'sphere*' remove nothing.",
+  "fix_summary": "Exclude the elements that match the pattern: [e for e in included_elements if not fnmatch.fnmatch(e, exclude_filter)] (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "fnmatch.filterfalse(names, pattern)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "TrevisanGMW/gt-tools",
+    "url": "https://github.com/TrevisanGMW/gt-tools",
+    "commit": "b4bb26fe9a18940ef2923dc2008d42cb80670dec",
+    "license": "MIT",
+    "stars": 205,
+    "checked": "2026-11-25",
+    "files": [
+      "gt/__init__.py",
+      "gt/core/__init__.py",
+      "gt/core/iterable.py"
+    ],
+    "tests": [
+      "gt/tests/__init__.py",
+      "gt/tests/test_core/__init__.py",
+      "gt/tests/test_core/test_iterable.py"
+    ]
+  }
+}

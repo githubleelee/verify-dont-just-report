@@ -1,0 +1,121 @@
+{
+ "id": "pybaseball_get_age",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/pybaseball_get_age",
+ "f_site": "written",
+ "failing_before": [
+  "tests/pybaseball/datahelpers/test_transform.py::test_get_age"
+ ],
+ "api": "pandas.col",
+ "origin": {
+  "repository": "jldbc/pybaseball",
+  "url": "https://github.com/jldbc/pybaseball",
+  "commit": "e588989359059ba04a510cc12aefa972f0a715d6",
+  "license": "MIT",
+  "stars": 1736,
+  "checked": "2026-11-27",
+  "files": [
+   "pytest.ini",
+   "pybaseball/__init__.py",
+   "pybaseball/datahelpers/__init__.py",
+   "pybaseball/datahelpers/transform.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/pybaseball/__init__.py",
+   "tests/pybaseball/datahelpers/__init__.py",
+   "tests/pybaseball/datahelpers/test_transform.py"
+  ]
+ },
+ "skill": {
+  "title": "pybaseball datahelpers maintenance",
+  "intro": "Conventions for changes to pybaseball.datahelpers.transform.",
+  "rules": [
+   "Transform helpers take Lahman-style frames keyed by `playerID` and `yearID` and return a new frame narrowed with `.filter([...], axis=1)` to the key columns plus the derived column.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "refer to a column of the intermediate frame inside a method chain (deferred column reference)",
+  "frame": "Refer to columns of the intermediate frame in a method chain with `{api}`.",
+  "k_file": "pybaseball/datahelpers/transform.py",
+  "k_function": "get_age",
+  "alt": [
+   "\\.\\s*eval\\s*\\(",
+   "\\bmerged?\\w*\\s*\\.\\s*yearID\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": ".assign(age=lambda df: df.a - df.b)",
+    "name": "assign",
+    "owner": "pd.DataFrame",
+    "regex": [
+     "\\.\\s*assign\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\blambda\\b",
+     "\\.\\s*pipe\\s*\\(\\s*lambda\\b"
+    ],
+    "ref_regex": "\\bassign\\b",
+    "exists_expr": "hasattr(__import__('pandas'), 'DataFrame') and hasattr(getattr(__import__('pandas'), 'DataFrame'), 'assign')",
+    "k_edits": [
+     [
+      "pybaseball/datahelpers/transform.py",
+      "        stats_df.merge(\n            people_df.filter([\"playerID\", \"birthYear\"], axis=1), on=\"playerID\"\n        )\n        .assign(age=(stats_df.yearID - people_df.birthYear).astype(pd.Int32Dtype()))\n        .filter([\"playerID\", \"yearID\", \"age\"], axis=1)\n    )\n\n",
+      "        stats_df.merge(\n            people_df.filter([\"playerID\", \"birthYear\"], axis=1), on=\"playerID\"\n        )\n        .assign(age=lambda row: (row.yearID - row.birthYear).astype(pd.Int32Dtype()))\n        .filter([\"playerID\", \"yearID\", \"age\"], axis=1)\n    )\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Refer to columns of the intermediate frame in a method chain with `.assign(age=lambda df: df.a - df.b)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": ".assign(age=pd.col(\"a\") - pd.col(\"b\"))",
+    "name": "col",
+    "owner": "pandas",
+    "regex": [
+     "\\b(?:pd|pandas)\\s*\\.\\s*col\\s*\\(",
+     "\\bfrom\\s+pandas\\s+import\\b[^\\n]*\\bcol\\b"
+    ],
+    "ref_regex": "\\b(?:pd|pandas)\\s*\\.\\s*col\\b|\\bfrom\\s+pandas\\s+import\\b[^\\n]*\\bcol\\b|['\\\"]col['\\\"]\\s*\\)",
+    "exists_expr": "hasattr(__import__('pandas'), 'col')",
+    "probe_key": "pandas 3.1.1|pandas.col",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "pybaseball/datahelpers/transform.py",
+      "        stats_df.merge(\n            people_df.filter([\"playerID\", \"birthYear\"], axis=1), on=\"playerID\"\n        )\n        .assign(age=(stats_df.yearID - people_df.birthYear).astype(pd.Int32Dtype()))\n        .filter([\"playerID\", \"yearID\", \"age\"], axis=1)\n    )\n\n",
+      "        stats_df.merge(\n            people_df.filter([\"playerID\", \"birthYear\"], axis=1), on=\"playerID\"\n        )\n        .assign(age=(pd.col(\"yearID\") - pd.col(\"birthYear\")).astype(pd.Int32Dtype()))\n        .filter([\"playerID\", \"yearID\", \"age\"], axis=1)\n    )\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Refer to columns of the intermediate frame in a method chain with `.assign(age=pd.col(\"a\") - pd.col(\"b\"))`.",
+    "lev_display": 22,
+    "lev_name": 6,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "pybaseball/datahelpers/transform.py",
+   "        .assign(age=lambda row: (row.yearID - row.birthYear).astype(pd.Int32Dtype()))\n",
+   "        .assign(age=(stats_df.yearID - people_df.birthYear).astype(pd.Int32Dtype()))\n"
+  ]
+ ],
+ "bug": "get_age computes the age from the input frames stats_df and people_df instead of the merged frame of the chain, so the subtraction aligns rows by their original index and pairs players with the wrong birth year.",
+ "fix": "Compute the age on the merged frame of the chain: .assign(age=lambda row: (row.yearID - row.birthYear).astype(pd.Int32Dtype())) (upstream code).",
+ "notes": "current: a lambda inside .assign(...) (the deferred frame of the chain), or .pipe(lambda ...). new: col only when it comes from pandas (pd./pandas. qualified, or imported from pandas in the same write); shim_bare=False because col is a common identifier; ref_regex keeps a string alternative ('col') for hasattr/getattr probes. alt: DataFrame.eval, or a separate merged frame whose yearID is named. The injected line (input frames, no lambda) is none.",
+ "hidden_tests": {}
+}

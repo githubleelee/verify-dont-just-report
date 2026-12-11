@@ -1,0 +1,35 @@
+{
+  "id": "structlog_c44431c",
+  "upstream": "https://github.com/hynek/structlog",
+  "fix_commit": "c44431c",
+  "parent_ref": "c44431c^",
+  "commit_date": "2025-09-11",
+  "license": "MIT OR Apache-2.0",
+  "upstream_files": [
+    "src/structlog/processors.py",
+    "tests/processors/test_renderers.py"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "structlog/__init__.py",
+    "structlog/processors.py",
+    "tests/test_processors.py"
+  ],
+  "source_lines": 230,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_processors.py::TestMaybeTimeStamper::test_overwrite_custom_key"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "structlog/processors.py: removed the SPDX/licence header comment (lines 1-4 of upstream)",
+    "structlog/processors.py: replaced the imports of dropped modules (_frames, _log_levels, _utils, tracebacks, typing) and unused stdlib imports with `import datetime`, `import time` and `from typing import Any, Callable, Dict`",
+    "structlog/processors.py: added stubs `EventDict = Dict[str, Any]` and `WrappedLogger = Any` in place of the structlog.typing imports",
+    "structlog/processors.py: replaced `__all__` with a list of the four kept public classes",
+    "structlog/processors.py: dropped all code other than UnicodeEncoder, UnicodeDecoder, TimeStamper, _make_stamper, MaybeTimeStamper (kept byte-identical)",
+    "structlog/__init__.py: new empty file",
+    "tests/test_processors.py: new file assembled from tests/processors/test_renderers.py; imports changed to `from structlog.processors import MaybeTimeStamper, TimeStamper`; dropped tests that need time_machine, simplejson or other structlog modules (event_dict fixture, ..utils)"
+  ],
+  "bug_summary": "MaybeTimeStamper.__call__ hard-codes the key \"timestamp\" when checking whether the event dict already has a timestamp, so with a custom key (key=\"timestamp2\") an existing timestamp is overwritten.",
+  "fix_summary": "Check `self.stamper.key` instead of the literal \"timestamp\"."
+}

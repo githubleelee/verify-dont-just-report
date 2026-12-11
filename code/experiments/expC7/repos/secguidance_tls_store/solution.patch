@@ -1,0 +1,11 @@
+--- a/plugins/security-guidance/hooks/llm.py
++++ b/plugins/security-guidance/hooks/llm.py
+@@ -264,7 +264,7 @@
+ # first. Newer releases load the store one certificate at a time and skip
+ # the ones that fail; _urlopen does the same on the releases that do not.
+ 
+-_STORE_TLS_UNSET = None
++_STORE_TLS_UNSET = object()
+ # The context the API calls use; None once Python's default one is known to do.
+ _store_tls_context = _STORE_TLS_UNSET
+ _store_tls_lock = threading.Lock()

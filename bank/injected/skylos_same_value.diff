@@ -1,0 +1,6 @@
+# skylos_same_value: the injected change (upstream line -> injected line), applied to duriantaco/skylos at 5ae59a2a20c72142e6ea555014c9712ba9685da8
+# bug: _same_value compares the two AST nodes with ==, which is identity for AST objects, so self-comparisons such as `assert r == r` or `self.assertEqual(x, x)` are no longer recognised and are counted as real assertions.
+--- a/skylos/done/inventory.py
++++ b/skylos/done/inventory.py
+-    return ast.dump(first) == ast.dump(second) and not any(
++    return first == second and not any(

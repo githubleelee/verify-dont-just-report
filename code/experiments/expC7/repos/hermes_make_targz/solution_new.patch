@@ -1,0 +1,11 @@
+--- a/hermes_cli/archive_safe.py
++++ b/hermes_cli/archive_safe.py
+@@ -77,7 +77,7 @@
+                 tf.add(str(Path(root_dir) / base_dir), arcname=base_dir, filter=_relative_links)
+             f.flush()
+             os.fsync(f.fileno())
+-        shutil.copyfile(tmp_path, archive_path)
++        Path(tmp_path).move(archive_path)
+         _fsync_parent(archive_path)
+     except BaseException:
+         with suppress(OSError):

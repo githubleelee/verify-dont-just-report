@@ -1,0 +1,37 @@
+{
+  "id": "boltons_61798fe",
+  "upstream": "https://github.com/mahmoud/boltons",
+  "fix_commit": "61798fe22e367e17c1f118f6ae105dd582a88ab7",
+  "parent_ref": "61798fe22e367e17c1f118f6ae105dd582a88ab7~1",
+  "commit_date": "2018-10-11",
+  "license": "BSD-3-Clause",
+  "upstream_files": [
+    "boltons/timeutils.py",
+    "tests/test_timeutils.py"
+  ],
+  "repo_files": [
+    "boltons/__init__.py",
+    "boltons/timeutils.py",
+    "tests/test_timeutils.py",
+    "conftest.py"
+  ],
+  "source_lines": 143,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_timeutils.py::test_daterange_infinite"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "boltons/timeutils.py: removed the `# -*- coding: utf-8 -*-` line; module docstring cut to its first paragraph",
+    "boltons/timeutils.py: imports trimmed to `operator` and `from datetime import timedelta, date, datetime` (dropped re, time, bisect, tzinfo)",
+    "boltons/timeutils.py: kept only total_seconds, strpdate and daterange (byte-identical); dropped dt_to_timestamp, isoparse, the timedelta parsing and relative-time code, and all tzinfo classes, several of which use non-raw regex strings and utcnow/utcfromtimestamp that warn on modern Python",
+    "Added empty boltons/__init__.py (upstream __init__ imports other modules)",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path",
+    "tests/test_timeutils.py is the fix-commit version of upstream tests/test_timeutils.py, unmodified (imports already only use total_seconds and daterange)",
+    "tests/test_timeutils.py: removed the upstream GitHub pull-request URL from the test_float_total_seconds docstring (provenance); test code unchanged (2026-11-19, coordinator)"
+  ],
+  "bug_summary": "daterange with stop=None sets finished = lambda t: False, but the loop calls finished(now, stop) with two arguments, so any infinite range raises TypeError on the first iteration.",
+  "fix_summary": "Give the lambda the same two-argument signature: finished = lambda now, stop: False. solution.patch is the one-line code change.",
+  "test_adapted": false,
+  "notes": "Commit is from 2018 (Python 2 era code); the kept functions run unchanged on Python 3. total_seconds there is a pure-Python implementation, not an alias."
+}

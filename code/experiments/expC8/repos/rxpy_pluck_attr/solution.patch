@@ -1,0 +1,11 @@
+--- a/reactivex/operators/_pluck.py
++++ b/reactivex/operators/_pluck.py
+@@ -41,7 +41,7 @@
+     element, use pluck.
+     """
+ 
+-    return ops.map(lambda x: x[prop])
++    return ops.map(lambda x: getattr(x, prop))
+ 
+ 
+ __all__ = ["pluck_", "pluck_attr_"]

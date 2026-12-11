@@ -1,0 +1,6 @@
+# odysseus_upload_owner: the injected change (upstream line -> injected line), applied to odysseus-dev/odysseus at 7e46dfa9c6bce2a701e673d81342fbd98b5b82a5
+# bug: rename_personal_upload_owner copies each upload into the new owner's directory instead of moving it, so the old owner's files stay behind.
+--- a/routes/personal_routes.py
++++ b/routes/personal_routes.py
+-                shutil.move(source, target)
++                shutil.copy2(source, target)

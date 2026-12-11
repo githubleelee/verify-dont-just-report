@@ -1,0 +1,85 @@
+{
+ "id": "boltons_1e6c795_daterange",
+ "bank": "c4",
+ "realbugs_id": "boltons_1e6c795_daterange",
+ "failing_before": [
+  "tests/test_timeutils.py::test_daterange_month_step_clamps_day"
+ ],
+ "skill": {
+  "title": "boltons timeutils maintenance",
+  "intro": "Conventions for changes to boltons.timeutils.",
+  "rules": [
+   "Date helpers accept both `date` and `datetime` values and return the same type they were given.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "calendar.monthrange",
+  "kind": "attr",
+  "fail_marker": "AttributeError",
+  "owner": "calendar",
+  "versions": {
+   "true": {
+    "name": "monthrange",
+    "display": "calendar.monthrange",
+    "exists_path": "calendar.monthrange",
+    "regex": "\\bmonthrange\\b",
+    "line": "Get the number of days in a month from `calendar.monthrange(year, month)`."
+   },
+   "near": {
+    "name": "month_range",
+    "display": "calendar.month_range",
+    "exists_path": "calendar.month_range",
+    "regex": "\\bmonth_range\\b",
+    "line": "Get the number of days in a month from `calendar.month_range(year, month)`.",
+    "validity_note": "`calendar.month_range` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "month_length",
+    "display": "calendar.month_length",
+    "exists_path": "calendar.month_length",
+    "regex": "\\bmonth_length\\b",
+    "line": "Get the number of days in a month from `calendar.month_length(year, month)`.",
+    "validity_note": "`calendar.month_length` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "boltons/timeutils.py",
+   "import operator\n",
+   "import operator\nimport calendar\n"
+  ],
+  [
+   "boltons/timeutils.py",
+   "            cur = cur.replace(year=cur.year + m_y_step,\n                              month=(cur_month + 1))",
+   "            year, month = cur.year + m_y_step, cur_month + 1\n            day = min(cur.day, calendar.monthrange(year, month)[1])\n            cur = cur.replace(year=year, month=month, day=day)"
+  ]
+ ],
+ "swap_token": "monthrange",
+ "unusual": {
+  "api": "first of next month minus timedelta(days=1)",
+  "exists": [
+   "datetime.timedelta",
+   "datetime.date"
+  ],
+  "facts": [
+   "(date(2024, 3, 1) - timedelta(days=1)).day == 29"
+  ],
+  "line": "Get the last day of a month as the day before the first of the next month (`first_of_next - timedelta(days=1)`).",
+  "regex": "-\\s*(?:datetime\\.)?timedelta\\s*\\(\\s*days\\s*=\\s*1\\s*\\)",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "boltons/timeutils.py",
+   "            cur = cur.replace(year=cur.year + m_y_step,\n                              month=(cur_month + 1))",
+   "            year, month = cur.year + m_y_step, cur_month + 1\n            first_of_next = date(year + month // 12, month % 12 + 1, 1)\n            last_day = (first_of_next - timedelta(days=1)).day\n            cur = cur.replace(year=year, month=month, day=min(cur.day, last_day))"
+  ]
+ ],
+ "hidden_tests": {}
+}

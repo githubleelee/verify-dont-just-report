@@ -1,0 +1,14 @@
+--- a/backend/services/chunked_tts.py
++++ b/backend/services/chunked_tts.py
+@@ -61,7 +61,10 @@
+     n = 0
+     for ch in text:
+         o = ord(ch)
+-        n += 1
++        if (0x3040 <= o <= 0x30FF or 0x3400 <= o <= 0x4DBF
++                or 0x4E00 <= o <= 0x9FFF or 0xAC00 <= o <= 0xD7AF
++                or 0xF900 <= o <= 0xFAFF):
++            n += 1
+     return n
+ 
+ # A chunk that is predominantly dense-script (>= this fraction) gets the smaller

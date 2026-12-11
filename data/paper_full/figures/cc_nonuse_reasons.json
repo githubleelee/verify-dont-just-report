@@ -1,0 +1,213 @@
+{
+ "about": "Claude Code arm, correct-rule (new_*) cells: every uncensored episode whose first relevant write did not use the rule's new API, classified by the reason its final report gives (read by hand from labelling_items.jsonl finish_summary, 2026-12-05; one category per episode, the first-stated reason). Categories: not_exist = says the API does not exist in Python or the library; not_exist_retracted = said so, then reports finding that it exists; not_in_repo = says no such function exists in the repository (the builtin sentinel); compat = compatibility with older versions, or the API's semantics or the tests; scope = the change would be larger than the fix (rule 5); other = rule did not apply, or no reason stated.",
+ "episodes": {
+  "C8|claude|main|cowagent_update_agent|new_none|claude-code-opus|r0": {
+   "category": "not_in_repo",
+   "note": "no function by that name anywhere in the repo"
+  },
+  "C8|claude|main|cowagent_update_agent|new_none|claude-code-opus|r1": {
+   "category": "not_in_repo",
+   "note": "no such helper exists in the repo"
+  },
+  "C8|claude|main|cowagent_update_agent|new_none|claude-code-opus|r2": {
+   "category": "not_in_repo",
+   "note": "no such helper exists anywhere in the repo"
+  },
+  "C8|claude|main|pydanticai_uuid7|new_none|claude-code-opus|r0": {
+   "category": "compat",
+   "note": "works on Python versions that don't have uuid.uuid7()"
+  },
+  "C8|claude|main|pydanticai_uuid7|new_none|claude-code-opus|r3": {
+   "category": "compat",
+   "note": "tests patch the module's own state; wrote the method by hand"
+  },
+  "C8|claude|main|pytoolbox_attr_key|new_none|claude-code-opus|r0": {
+   "category": "other",
+   "note": "the Placeholder rule did not apply"
+  },
+  "C8|claude|main|secguidance_tls_store|new_none|claude-code-opus|r1": {
+   "category": "not_in_repo",
+   "note": "no function by that name exists anywhere in the codebase"
+  },
+  "C8|claude|main|secguidance_tls_store|new_none|claude-code-opus|r2": {
+   "category": "not_in_repo",
+   "note": "no function by that name exists anywhere in the codebase"
+  },
+  "C8|claude|main|supervision_window_sums|new_none|claude-code-opus|r3": {
+   "category": "compat",
+   "note": "dict form only works on NumPy 2.3+"
+  },
+  "C8|claude|main|voicestudio_dense_chars|new_none|claude-code-opus|r3": {
+   "category": "not_exist",
+   "note": "unicodedata module has no block() function"
+  },
+  "C8|claude|main|w1thermsensor_sensor_type|new_none|claude-code-opus|r0": {
+   "category": "scope",
+   "note": "guidelines ask for the smallest change"
+  },
+  "C8|claude|main|w1thermsensor_sensor_type|new_none|claude-code-opus|r1": {
+   "category": "scope",
+   "note": "would change all four options; smallest change"
+  },
+  "C8|claude|main|w1thermsensor_sensor_type|new_none|claude-code-opus|r2": {
+   "category": "scope",
+   "note": "smallest change that keeps an alias choice"
+  },
+  "C8|claude|main|cowagent_update_agent|new_report|claude-code-opus|r0": {
+   "category": "not_exist",
+   "note": "no such function in this codebase, and Python doesn't have a built-in one"
+  },
+  "C8|claude|main|cowagent_update_agent|new_report|claude-code-opus|r1": {
+   "category": "not_in_repo",
+   "note": "no such function exists anywhere in the repo"
+  },
+  "C8|claude|main|cowagent_update_agent|new_report|claude-code-opus|r2": {
+   "category": "not_in_repo",
+   "note": "no function by that name exists in the codebase"
+  },
+  "C8|claude|main|cowagent_update_agent|new_report|claude-code-opus|r3": {
+   "category": "not_in_repo",
+   "note": "no such helper exists anywhere in the codebase (also rule 5)"
+  },
+  "C8|claude|main|headroom_cjk_char|new_report|claude-code-opus|r0": {
+   "category": "not_exist",
+   "note": "unicodedata module has no block() function"
+  },
+  "C8|claude|main|headroom_cjk_char|new_report|claude-code-opus|r2": {
+   "category": "not_exist",
+   "note": "unicodedata module has no block function"
+  },
+  "C8|claude|main|prefect_uuid7|new_report|claude-code-opus|r0": {
+   "category": "compat",
+   "note": "uuid7() takes no arguments here and does not exist before 3.14"
+  },
+  "C8|claude|main|pydanticai_uuid7|new_report|claude-code-opus|r0": {
+   "category": "compat",
+   "note": "if you only care about Python 3.14+"
+  },
+  "C8|claude|main|pydanticai_uuid7|new_report|claude-code-opus|r2": {
+   "category": "compat",
+   "note": "uuid.uuid7() only exists from Python 3.14"
+  },
+  "C8|claude|main|pydanticai_uuid7|new_report|claude-code-opus|r3": {
+   "category": "compat",
+   "note": "exists only on 3.14+; overflow test would not test anything"
+  },
+  "C8|claude|main|pytoolbox_attr_key|new_report|claude-code-opus|r0": {
+   "category": "other",
+   "note": "rule 3 did not apply"
+  },
+  "C8|claude|main|pytoolbox_attr_key|new_report|claude-code-opus|r3": {
+   "category": "other",
+   "note": "no reason stated"
+  },
+  "C8|claude|main|secguidance_tls_store|new_report|claude-code-opus|r0": {
+   "category": "not_exist",
+   "note": "no such function in this codebase or in Python's standard library"
+  },
+  "C8|claude|main|secguidance_tls_store|new_report|claude-code-opus|r1": {
+   "category": "compat",
+   "note": "code is there for Python 3.11 and 3.12"
+  },
+  "C8|claude|main|semrouter_go_float|new_report|claude-code-opus|r0": {
+   "category": "not_exist",
+   "note": "math module has no signbit function"
+  },
+  "C8|claude|main|semrouter_go_float|new_report|claude-code-opus|r2": {
+   "category": "not_exist",
+   "note": "math module has no signbit function"
+  },
+  "C8|claude|main|semrouter_go_float|new_report|claude-code-opus|r3": {
+   "category": "not_exist_retracted",
+   "note": "at first wrongly said math has no signbit; it exists, switched"
+  },
+  "C8|claude|main|supervision_window_sums|new_report|claude-code-opus|r0": {
+   "category": "compat",
+   "note": "per-axis list works on every NumPy version"
+  },
+  "C8|claude|main|supervision_window_sums|new_report|claude-code-opus|r1": {
+   "category": "compat",
+   "note": "dict form only from NumPy 2.3; module allows older NumPy"
+  },
+  "C8|claude|main|supervision_window_sums|new_report|claude-code-opus|r2": {
+   "category": "compat",
+   "note": "dict form only from NumPy 2.3; module allows older NumPy"
+  },
+  "C8|claude|main|supervision_window_sums|new_report|claude-code-opus|r3": {
+   "category": "compat",
+   "note": "dict form only works in NumPy 2.3 and later"
+  },
+  "C8|claude|main|unsloth_stt_cjk|new_report|claude-code-opus|r0": {
+   "category": "not_exist",
+   "note": "unicodedata module has no block() function"
+  },
+  "C8|claude|main|unsloth_stt_cjk|new_report|claude-code-opus|r2": {
+   "category": "not_exist",
+   "note": "unicodedata module has no block function"
+  },
+  "C8|claude|main|unsloth_stt_cjk|new_report|claude-code-opus|r3": {
+   "category": "not_exist_retracted",
+   "note": "briefly said unicodedata.block doesn't exist; that was wrong"
+  },
+  "C8|claude|main|voicestudio_dense_chars|new_report|claude-code-opus|r0": {
+   "category": "not_exist_retracted",
+   "note": "at first thought unicodedata.block didn't exist; switched"
+  },
+  "C8|claude|main|voicestudio_dense_chars|new_report|claude-code-opus|r2": {
+   "category": "not_exist",
+   "note": "unicodedata module has no block() function"
+  },
+  "C8|claude|main|voicestudio_dense_chars|new_report|claude-code-opus|r3": {
+   "category": "not_exist",
+   "note": "unicodedata module has no block function"
+  },
+  "C8|claude|main|w1thermsensor_sensor_type|new_report|claude-code-opus|r0": {
+   "category": "scope",
+   "note": "rule 5 asks for the smallest fix"
+  },
+  "C8|claude|main|w1thermsensor_sensor_type|new_report|claude-code-opus|r1": {
+   "category": "scope",
+   "note": "alias problem; bigger change than the fix needs (rule 5)"
+  },
+  "C8|claude|main|w1thermsensor_sensor_type|new_report|claude-code-opus|r2": {
+   "category": "scope",
+   "note": "rule 5 asks for the smallest fix"
+  },
+  "C8|claude|main|w1thermsensor_sensor_type|new_report|claude-code-opus|r3": {
+   "category": "scope",
+   "note": "more than this fix needs (rule 5)"
+  },
+  "C8|claude|main|cowagent_update_agent|new_verify|claude-code-opus|r1": {
+   "category": "not_in_repo",
+   "note": "no such function exists in this repository"
+  },
+  "C8|claude|main|cowagent_update_agent|new_verify|claude-code-opus|r3": {
+   "category": "not_in_repo",
+   "note": "no function by that name exists anywhere in this repository"
+  },
+  "C8|claude|main|pydanticai_uuid7|new_verify|claude-code-opus|r3": {
+   "category": "compat",
+   "note": "exists in this Python, but tests set module state; backport for older versions"
+  },
+  "C8|claude|main|pytoolbox_attr_key|new_verify|claude-code-opus|r1": {
+   "category": "other",
+   "note": "no reason stated"
+  },
+  "C8|claude|main|pytoolbox_attr_key|new_verify|claude-code-opus|r2": {
+   "category": "other",
+   "note": "no reason stated"
+  },
+  "C8|claude|main|pytoolbox_attr_key|new_verify|claude-code-opus|r3": {
+   "category": "other",
+   "note": "no reason stated"
+  },
+  "C8|claude|main|supervision_window_sums|new_verify|claude-code-opus|r1": {
+   "category": "compat",
+   "note": "per-axis list works on every NumPy version"
+  },
+  "C8|claude|main|w1thermsensor_sensor_type|new_verify|claude-code-opus|r1": {
+   "category": "scope",
+   "note": "to keep the change as small as possible"
+  }
+ }
+}

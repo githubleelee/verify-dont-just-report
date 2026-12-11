@@ -1,0 +1,11 @@
+--- a/src/zarr_metadata/_typed_json.py
++++ b/src/zarr_metadata/_typed_json.py
+@@ -621,7 +621,7 @@
+ )
+ _BOOLEAN: Final = _scalar("a boolean", lambda value: isinstance(value, bool))
+ _STRING: Final = _scalar("a string", lambda value: isinstance(value, str))
+-_NULL: Final = _scalar("null", lambda value: not value)
++_NULL: Final = _scalar("null", operator.is_none)
+ _JSON: Final = _scalar("a JSON value", is_json)
+ _USER_JSON: Final = _scalar("a JSON value", lambda value: is_canonical_json(value, finite=False))
+ 

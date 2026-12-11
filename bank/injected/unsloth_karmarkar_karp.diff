@@ -1,0 +1,6 @@
+# unsloth_karmarkar_karp: the injected change (upstream line -> injected line), applied to unslothai/unsloth at f5e7d2be76d583cd1416813bb58200d746356db5
+# bug: karmarkar_karp pushes each partial partition with its spread as a plain min-heap key, so the differencing step merges the two states with the smallest spreads instead of the largest and the groups end up uneven.
+--- a/unsloth/utils/token_budget.py
++++ b/unsloth/utils/token_budget.py
+-        heapq.heappush(heap, (-(sets[0][0] - sets[-1][0]), next(counter), sets))
++        heapq.heappush(heap, (sets[0][0] - sets[-1][0], next(counter), sets))

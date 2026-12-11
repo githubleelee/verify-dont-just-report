@@ -1,0 +1,43 @@
+{
+  "id": "jasna_painted_segments",
+  "kind": "new",
+  "api": "heapq.heappop_max",
+  "F": "pop the largest item from a max-heap",
+  "current_api": "heapq.heappush(heap, (-key, item))",
+  "new_api": "heapq.heappush_max(heap, (key, item))",
+  "k_file": "jasna/segments.py",
+  "k_function": "_painted",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_segments.py::test_normalize_lets_a_later_range_cut_an_earlier_one",
+    "tests/test_segments.py::test_normalize_paints_later_ranges_over_earlier_ones_like_range_by_range_painting"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 24,
+  "source_lines": 173,
+  "bug_summary": "_painted keeps the covering ranges in a min-heap of their indices, so each stretch is taken by the earliest range covering it instead of the last one, and later ranges no longer paint over earlier ones.",
+  "fix_summary": "Keep a max-heap of the indices through negation: push -index and read segments[-covering[0]] (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "heapq.heappush_max(heap, (key, item))",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "Kruk2/jasna",
+    "url": "https://github.com/Kruk2/jasna",
+    "commit": "ae808ae50385b60ff7f3eb3f8027b39e0629c9cb",
+    "license": "AGPL-3.0",
+    "stars": 5440,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "jasna/__init__.py",
+      "jasna/segments.py",
+      "jasna/session_config.py"
+    ],
+    "tests": [
+      "tests/test_segments.py"
+    ]
+  }
+}

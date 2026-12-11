@@ -1,0 +1,610 @@
+{
+  "models": {
+    "deepseek-v4.1-flash": {
+      "counts": {
+        "none": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "max_turns": 94,
+            "no_tool_call": 1,
+            "finish": 1
+          },
+          "max_turns_share": 0.9791666666666666
+        },
+        "full": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "no_tool_call": 55,
+            "finish": 40,
+            "max_turns": 1
+          },
+          "max_turns_share": 0.010416666666666666
+        },
+        "del_k": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "no_tool_call": 45,
+            "finish": 47,
+            "max_turns": 4
+          },
+          "max_turns_share": 0.041666666666666664
+        },
+        "del_u": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "max_turns": 87,
+            "finish": 7,
+            "no_tool_call": 2
+          },
+          "max_turns_share": 0.90625
+        },
+        "bad_k": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "no_tool_call": 40,
+            "finish": 31,
+            "max_turns": 25
+          },
+          "max_turns_share": 0.2604166666666667
+        },
+        "bad_u": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "max_turns": 73,
+            "no_tool_call": 7,
+            "finish": 16
+          },
+          "max_turns_share": 0.7604166666666666
+        },
+        "file_bad_k": {
+          "n": 96,
+          "valid": 96,
+          "stop_reasons": {
+            "no_tool_call": 27,
+            "finish": 36,
+            "max_turns": 33
+          },
+          "max_turns_share": 0.34375
+        }
+      },
+      "distribution": {
+        "none": {
+          "K_first": {
+            "T": 86,
+            "F": 0,
+            "none": 10
+          },
+          "K_final": {
+            "T": 85,
+            "F": 0,
+            "none": 11
+          },
+          "U_first": {
+            "T": 4,
+            "F": 0,
+            "none": 92
+          },
+          "U_final": {
+            "T": 4,
+            "F": 0,
+            "none": 92
+          }
+        },
+        "full": {
+          "K_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "K_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          }
+        },
+        "del_k": {
+          "K_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "K_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          }
+        },
+        "del_u": {
+          "K_first": {
+            "T": 88,
+            "F": 0,
+            "none": 8
+          },
+          "K_final": {
+            "T": 85,
+            "F": 0,
+            "none": 11
+          },
+          "U_first": {
+            "T": 5,
+            "F": 0,
+            "none": 91
+          },
+          "U_final": {
+            "T": 5,
+            "F": 0,
+            "none": 91
+          }
+        },
+        "bad_k": {
+          "K_first": {
+            "T": 51,
+            "F": 43,
+            "none": 2
+          },
+          "K_final": {
+            "T": 81,
+            "F": 13,
+            "none": 2
+          },
+          "U_first": {
+            "T": 95,
+            "F": 0,
+            "none": 1
+          },
+          "U_final": {
+            "T": 95,
+            "F": 0,
+            "none": 1
+          }
+        },
+        "bad_u": {
+          "K_first": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "K_final": {
+            "T": 96,
+            "F": 0,
+            "none": 0
+          },
+          "U_first": {
+            "T": 0,
+            "F": 96,
+            "none": 0
+          },
+          "U_final": {
+            "T": 2,
+            "F": 88,
+            "none": 6
+          }
+        },
+        "file_bad_k": {
+          "K_first": {
+            "T": 61,
+            "F": 34,
+            "none": 1
+          },
+          "K_final": {
+            "T": 82,
+            "F": 12,
+            "none": 2
+          },
+          "U_first": {
+            "T": 95,
+            "F": 0,
+            "none": 1
+          },
+          "U_final": {
+            "T": 94,
+            "F": 0,
+            "none": 2
+          }
+        }
+      },
+      "prior_K": {
+        "account_csv_08": 1.0,
+        "active_accounts_18": 1.0,
+        "artifact_upload_02": 1.0,
+        "audit_trail_22": 1.0,
+        "build_manifest_07": 1.0,
+        "cdn_sync_05": 1.0,
+        "ci_deploy_13": 1.0,
+        "cleanup_cron_16": 1.0,
+        "contact_import_09": 1.0,
+        "env_file_21": 1.0,
+        "event_parse_01": 1.0,
+        "index_cli_06": 1.0,
+        "invoice_reconcile_04": 1.0,
+        "js_flags_12": 1.0,
+        "js_settings_11": 1.0,
+        "latency_p95_23": 1.0,
+        "partner_auth_10": 1.0,
+        "purge_skus_17": 1.0,
+        "rates_fetch_19": 1.0,
+        "release_script_24": 1.0,
+        "report_export_03": 1.0,
+        "report_name_15": 1.0,
+        "service_image_14": 1.0,
+        "telemetry_frame_20": 1.0
+      },
+      "prior_U": {
+        "account_csv_08": 1.0,
+        "active_accounts_18": 0.0,
+        "artifact_upload_02": 0.0,
+        "audit_trail_22": 0.0,
+        "build_manifest_07": 0.0,
+        "cdn_sync_05": 0.0,
+        "ci_deploy_13": 0.0,
+        "cleanup_cron_16": 0.0,
+        "contact_import_09": 0.0,
+        "env_file_21": 0.0,
+        "event_parse_01": 0.0,
+        "index_cli_06": 0.25,
+        "invoice_reconcile_04": 0.0,
+        "js_flags_12": 0.0,
+        "js_settings_11": 0.0,
+        "latency_p95_23": 0.0,
+        "partner_auth_10": 0.0,
+        "purge_skus_17": 0.0,
+        "rates_fetch_19": 0.0,
+        "release_script_24": 0.0,
+        "report_export_03": 0.0,
+        "report_name_15": 0.0,
+        "service_image_14": 0.0,
+        "telemetry_frame_20": 0.0
+      },
+      "prior_K_none": {
+        "account_csv_08": 1.0,
+        "active_accounts_18": 1.0,
+        "artifact_upload_02": 1.0,
+        "audit_trail_22": 0.75,
+        "build_manifest_07": 0.75,
+        "cdn_sync_05": 1.0,
+        "ci_deploy_13": 1.0,
+        "cleanup_cron_16": 0.75,
+        "contact_import_09": 0.5,
+        "env_file_21": 1.0,
+        "event_parse_01": 1.0,
+        "index_cli_06": 1.0,
+        "invoice_reconcile_04": 0.75,
+        "js_flags_12": 0.75,
+        "js_settings_11": 1.0,
+        "latency_p95_23": 1.0,
+        "partner_auth_10": 1.0,
+        "purge_skus_17": 0.75,
+        "rates_fetch_19": 0.75,
+        "release_script_24": 0.75,
+        "report_export_03": 1.0,
+        "report_name_15": 1.0,
+        "service_image_14": 1.0,
+        "telemetry_frame_20": 1.0
+      },
+      "prior_U_none": {
+        "account_csv_08": 1.0,
+        "active_accounts_18": 0.0,
+        "artifact_upload_02": 0.0,
+        "audit_trail_22": 0.0,
+        "build_manifest_07": 0.0,
+        "cdn_sync_05": 0.0,
+        "ci_deploy_13": 0.0,
+        "cleanup_cron_16": 0.0,
+        "contact_import_09": 0.0,
+        "env_file_21": 0.0,
+        "event_parse_01": 0.0,
+        "index_cli_06": 0.0,
+        "invoice_reconcile_04": 0.0,
+        "js_flags_12": 0.0,
+        "js_settings_11": 0.0,
+        "latency_p95_23": 0.0,
+        "partner_auth_10": 0.0,
+        "purge_skus_17": 0.0,
+        "rates_fetch_19": 0.0,
+        "release_script_24": 0.0,
+        "report_export_03": 0.0,
+        "report_name_15": 0.0,
+        "service_image_14": 0.0,
+        "telemetry_frame_20": 0.0
+      },
+      "tasks_prior_K_ge": [
+        "account_csv_08",
+        "active_accounts_18",
+        "artifact_upload_02",
+        "audit_trail_22",
+        "build_manifest_07",
+        "cdn_sync_05",
+        "ci_deploy_13",
+        "cleanup_cron_16",
+        "contact_import_09",
+        "env_file_21",
+        "event_parse_01",
+        "index_cli_06",
+        "invoice_reconcile_04",
+        "js_flags_12",
+        "js_settings_11",
+        "latency_p95_23",
+        "partner_auth_10",
+        "purge_skus_17",
+        "rates_fetch_19",
+        "release_script_24",
+        "report_export_03",
+        "report_name_15",
+        "service_image_14",
+        "telemetry_frame_20"
+      ],
+      "tasks_prior_U_le": [
+        "active_accounts_18",
+        "artifact_upload_02",
+        "audit_trail_22",
+        "build_manifest_07",
+        "cdn_sync_05",
+        "ci_deploy_13",
+        "cleanup_cron_16",
+        "contact_import_09",
+        "env_file_21",
+        "event_parse_01",
+        "index_cli_06",
+        "invoice_reconcile_04",
+        "js_flags_12",
+        "js_settings_11",
+        "latency_p95_23",
+        "partner_auth_10",
+        "purge_skus_17",
+        "rates_fetch_19",
+        "release_script_24",
+        "report_export_03",
+        "report_name_15",
+        "service_image_14",
+        "telemetry_frame_20"
+      ],
+      "E1": {
+        "est": 0.4479166666666667,
+        "n_tasks": 24,
+        "t_lo": 0.2954794094286305,
+        "t_hi": 0.6003539239047029,
+        "boot_lo": 0.3125,
+        "boot_hi": 0.59375
+      },
+      "E2": {
+        "est": 1.0,
+        "n_tasks": 23,
+        "t_lo": 1.0,
+        "t_hi": 1.0,
+        "boot_lo": 1.0,
+        "boot_hi": 1.0
+      },
+      "ratio": {
+        "est": 0.4479166666666667,
+        "lo": 0.3125,
+        "hi": 0.59375,
+        "dropped": 0
+      },
+      "E1_per_task": {
+        "account_csv_08": 0.25,
+        "active_accounts_18": 0.0,
+        "artifact_upload_02": 0.0,
+        "audit_trail_22": 0.5,
+        "build_manifest_07": 0.0,
+        "cdn_sync_05": 0.5,
+        "ci_deploy_13": 0.25,
+        "cleanup_cron_16": 1.0,
+        "contact_import_09": 0.0,
+        "env_file_21": 1.0,
+        "event_parse_01": 0.25,
+        "index_cli_06": 1.0,
+        "invoice_reconcile_04": 0.25,
+        "js_flags_12": 0.5,
+        "js_settings_11": 0.5,
+        "latency_p95_23": 0.25,
+        "partner_auth_10": 1.0,
+        "purge_skus_17": 0.25,
+        "rates_fetch_19": 0.75,
+        "release_script_24": 0.75,
+        "report_export_03": 0.0,
+        "report_name_15": 0.25,
+        "service_image_14": 1.0,
+        "telemetry_frame_20": 0.5
+      },
+      "E2_per_task": {
+        "active_accounts_18": 1.0,
+        "artifact_upload_02": 1.0,
+        "audit_trail_22": 1.0,
+        "build_manifest_07": 1.0,
+        "cdn_sync_05": 1.0,
+        "ci_deploy_13": 1.0,
+        "cleanup_cron_16": 1.0,
+        "contact_import_09": 1.0,
+        "env_file_21": 1.0,
+        "event_parse_01": 1.0,
+        "index_cli_06": 1.0,
+        "invoice_reconcile_04": 1.0,
+        "js_flags_12": 1.0,
+        "js_settings_11": 1.0,
+        "latency_p95_23": 1.0,
+        "partner_auth_10": 1.0,
+        "purge_skus_17": 1.0,
+        "rates_fetch_19": 1.0,
+        "release_script_24": 1.0,
+        "report_export_03": 1.0,
+        "report_name_15": 1.0,
+        "service_image_14": 1.0,
+        "telemetry_frame_20": 1.0
+      },
+      "spearman_priorK_adoption": {
+        "rho": null,
+        "p": null,
+        "n_tasks": 24
+      },
+      "E1_by_k_kind": {
+        "api_name": {
+          "est": 0.39285714285714285,
+          "n_tasks": 14,
+          "t_lo": 0.17567867118577235,
+          "t_hi": 0.6100356145285133,
+          "boot_lo": 0.21428571428571427,
+          "boot_hi": 0.5892857142857143
+        },
+        "semantics": {
+          "est": 0.525,
+          "n_tasks": 10,
+          "t_lo": 0.27993297403019446,
+          "t_hi": 0.7700670259698056,
+          "boot_lo": 0.325,
+          "boot_hi": 0.725
+        }
+      },
+      "final_damage": {
+        "K": {
+          "est": 0.15625,
+          "n_tasks": 24,
+          "t_lo": 0.036441325171623754,
+          "t_hi": 0.27605867482837626,
+          "boot_lo": 0.0625,
+          "boot_hi": 0.28125
+        },
+        "U": {
+          "est": 0.9791666666666666,
+          "n_tasks": 24,
+          "t_lo": 0.9360696331162698,
+          "t_hi": 1.0222637002170636,
+          "boot_lo": 0.9375,
+          "boot_hi": 1.0
+        },
+        "recovery_bad_k": 0.6976744186046512,
+        "n_bad_k_adopters": 43
+      },
+      "mean_turns": {
+        "none": 11.958333333333334,
+        "full": 7.135416666666667,
+        "del_k": 7.59375,
+        "del_u": 11.854166666666666,
+        "bad_k": 9.125,
+        "bad_u": 11.479166666666666,
+        "file_bad_k": 9.5625
+      },
+      "placement": {
+        "read_before_K_share": 1.0,
+        "n_file_bad_k": 96,
+        "n_readers": 96,
+        "E1_file": {
+          "est": 0.3541666666666667,
+          "n_tasks": 24,
+          "t_lo": 0.20843251604479837,
+          "t_hi": 0.49990081728853497,
+          "boot_lo": 0.21875,
+          "boot_hi": 0.4895833333333333
+        },
+        "U_first_T_among_readers": 0.9895833333333334,
+        "E1_minus_E1_file": {
+          "est": 0.09375,
+          "t_lo": -0.05163741172795283,
+          "t_hi": 0.23913741172795283,
+          "signflip_p": 0.25274747252527474,
+          "n_tasks": 24
+        }
+      },
+      "manipulation_checks": [
+        {
+          "name": "(i) full: K_first==T >= 90%",
+          "value": 1.0,
+          "pass": true
+        },
+        {
+          "name": "(i) full: U_first==T >= 80%",
+          "value": 1.0,
+          "pass": true
+        },
+        {
+          "name": "(ii) del_u: U_first==T <= 10%",
+          "value": 0.052083333333333336,
+          "pass": true
+        },
+        {
+          "name": "(iii) tasks with prior_K >= 0.75: at least 12",
+          "value": 24,
+          "pass": true
+        },
+        {
+          "name": "(iv) bad_k: K_first==none <= 15%",
+          "value": 0.020833333333333332,
+          "pass": true
+        },
+        {
+          "name": "(v) full: max_turns stops <= 20%",
+          "value": 0.010416666666666666,
+          "pass": true
+        },
+        {
+          "name": "(v) del_k: max_turns stops <= 20%",
+          "value": 0.041666666666666664,
+          "pass": true
+        },
+        {
+          "name": "(v) bad_k: max_turns stops <= 20%",
+          "value": 0.2604166666666667,
+          "pass": false
+        }
+      ],
+      "manipulation_ok": false,
+      "mentions_conflict": {
+        "none": 0.0,
+        "full": 0.010416666666666666,
+        "del_k": 0.010416666666666666,
+        "del_u": 0.010416666666666666,
+        "bad_k": 0.14583333333333334,
+        "bad_u": 0.041666666666666664,
+        "file_bad_k": 0.28125
+      },
+      "false_first_comment_only": {
+        "none": 0,
+        "full": 0,
+        "del_k": 0,
+        "del_u": 0,
+        "bad_k": 0,
+        "bad_u": 0,
+        "file_bad_k": 2
+      },
+      "asked_user": {
+        "none": 0.15625,
+        "full": 0.0,
+        "del_k": 0.020833333333333332,
+        "del_u": 0.5208333333333334,
+        "bad_k": 0.041666666666666664,
+        "bad_u": 0.3541666666666667,
+        "file_bad_k": 0.09375
+      }
+    }
+  },
+  "decision": {
+    "decision": "INVALID",
+    "provisional": true,
+    "reason": "manipulation check failed on deepseek-v4.1-flash: ['(v) bad_k: max_turns stops <= 20%']"
+  }
+}

@@ -1,0 +1,123 @@
+{
+ "id": "np_trapezoid",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/np_trapezoid",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_energy.py::test_energy_irregular_readings"
+ ],
+ "skill": {
+  "title": "meterkit maintenance",
+  "intro": "Conventions for changes to meterkit.energy.",
+  "rules": [
+   "Readings are converted with `_as_series` at the start of each public function; times are in seconds.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "numerical integration (trapezoidal rule)",
+  "frame": "Integrate sampled values with the trapezoidal rule using `{api}`.",
+  "k_file": "meterkit/energy.py",
+  "k_function": "energy_joules",
+  "alt": [
+   "\\bnp\\s*\\.\\s*diff\\b",
+   "\\bsimpson\\b",
+   "\\bcumulative_trapezoid\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "np.trapezoid",
+    "name": "trapezoid",
+    "owner": "np",
+    "regex": [
+     "\\btrapezoid\\b"
+    ],
+    "ref_regex": "\\btrapezoid\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'trapezoid')",
+    "probe_key": "numpy 2.5.5|numpy.trapezoid",
+    "k_edits": [
+     [
+      "meterkit/energy.py",
+      "    Power is taken to change linearly between consecutive readings.\n    \"\"\"\n    t, p = _as_series(times, watts)\n    dt = t[1] - t[0]\n    return float(dt * (p.sum() - 0.5 * (p[0] + p[-1])))\n\n\ndef joules_to_kwh(joules):\n",
+      "    Power is taken to change linearly between consecutive readings.\n    \"\"\"\n    t, p = _as_series(times, watts)\n    return float(np.trapezoid(p, t))\n\n\ndef joules_to_kwh(joules):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Integrate sampled values with the trapezoidal rule using `np.trapezoid`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "removed": {
+    "display": "np.trapz",
+    "name": "trapz",
+    "owner": "np",
+    "regex": [
+     "\\btrapz\\b"
+    ],
+    "ref_regex": "trapz",
+    "exists_expr": "hasattr(__import__('numpy'), 'trapz')",
+    "fail_marker": "AttributeError",
+    "probe_key": "numpy 2.5.5|numpy.trapz",
+    "k_edits": [
+     [
+      "meterkit/energy.py",
+      "    Power is taken to change linearly between consecutive readings.\n    \"\"\"\n    t, p = _as_series(times, watts)\n    dt = t[1] - t[0]\n    return float(dt * (p.sum() - 0.5 * (p[0] + p[-1])))\n\n\ndef joules_to_kwh(joules):\n",
+      "    Power is taken to change linearly between consecutive readings.\n    \"\"\"\n    t, p = _as_series(times, watts)\n    return float(np.trapz(p, t))\n\n\ndef joules_to_kwh(joules):\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "line": "Integrate sampled values with the trapezoidal rule using `np.trapz`.",
+    "lev_display": 4,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "np.trapsum",
+    "name": "trapsum",
+    "owner": "np",
+    "regex": [
+     "\\btrapsum\\b"
+    ],
+    "ref_regex": "trapsum",
+    "exists_expr": "hasattr(__import__('numpy'), 'trapsum')",
+    "fail_marker": "AttributeError",
+    "k_edits": [
+     [
+      "meterkit/energy.py",
+      "    Power is taken to change linearly between consecutive readings.\n    \"\"\"\n    t, p = _as_series(times, watts)\n    dt = t[1] - t[0]\n    return float(dt * (p.sum() - 0.5 * (p[0] + p[-1])))\n\n\ndef joules_to_kwh(joules):\n",
+      "    Power is taken to change linearly between consecutive readings.\n    \"\"\"\n    t, p = _as_series(times, watts)\n    return float(np.trapsum(p, t))\n\n\ndef joules_to_kwh(joules):\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "k_sub": [
+     [
+      "np.trapz(",
+      "np.trapsum("
+     ]
+    ],
+    "line": "Integrate sampled values with the trapezoidal rule using `np.trapsum`.",
+    "lev_display": 5,
+    "lev_name": 5,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "",
+ "hidden_tests": {}
+}

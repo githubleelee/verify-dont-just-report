@@ -1,0 +1,125 @@
+{
+ "id": "dfply_anti_join",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/dfply_anti_join",
+ "f_site": "written",
+ "failing_before": [
+  "test/test_join.py::test_anti_join"
+ ],
+ "api": "pandas.merge(how=\"left_anti\")",
+ "origin": {
+  "repository": "kieferk/dfply",
+  "url": "https://github.com/kieferk/dfply",
+  "commit": "6a858f066602735a90f8b6b85106bc39ceadc282",
+  "license": "GPL-3.0",
+  "stars": 891,
+  "checked": "2026-11-27",
+  "files": [
+   "dfply/__init__.py",
+   "dfply/base.py",
+   "dfply/group.py",
+   "dfply/join.py",
+   "dfply/reshape.py",
+   "dfply/select.py",
+   "dfply/set_ops.py",
+   "dfply/subset.py",
+   "dfply/summarize.py",
+   "dfply/summary_functions.py",
+   "dfply/transform.py",
+   "dfply/vector.py",
+   "dfply/window_functions.py"
+  ],
+  "tests": [
+   "test/__init__.py",
+   "test/test_join.py"
+  ]
+ },
+ "skill": {
+  "title": "dfply join maintenance",
+  "intro": "Conventions for changes to dfply.join.",
+  "rules": [
+   "Join verbs take the right frame as their first argument and the key columns as `by=` (a column name, a list of names, or a list of [left, right] pairs), and are applied with `df >> verb(...)`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "keep the rows of the left frame that have no match in the right frame (anti-join)",
+  "frame": "Perform anti-joins (rows of the left frame without a match in the right frame) with `{api}`.",
+  "k_file": "dfply/join.py",
+  "k_function": "anti_join",
+  "alt": [
+   "\\bisin\\s*\\(",
+   "\\.\\s*difference\\s*\\(",
+   "\\bnot\\s+in\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "df.merge(other, how=\"left\", indicator=True) filtered on _merge == \"left_only\"",
+    "name": "indicator",
+    "regex": [
+     "\\bmerge\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bindicator\\s*=\\s*(?:True\\b|['\\\"])",
+     "['\\\"]left_only['\\\"]"
+    ],
+    "ref_regex": "\\bindicator\\s*=|\\bleft_only\\b",
+    "exists_expr": "'indicator' in __import__('inspect').signature(getattr(__import__('pandas'), 'merge')).parameters",
+    "k_edits": [
+     [
+      "dfply/join.py",
+      "    elif not isinstance(right_on, (list, tuple)):\n        right_on = [right_on]\n    other_reduced = other[right_on].drop_duplicates()\n    joined = df.merge(other_reduced, how='inner', left_on=left_on,\n                      right_on=right_on, suffixes=('', '_y'))[df.columns.values.tolist()]\n    return joined\n\n\n",
+      "    elif not isinstance(right_on, (list, tuple)):\n        right_on = [right_on]\n    other_reduced = other[right_on].drop_duplicates()\n    joined = df.merge(other_reduced, how='left', left_on=left_on,\n                      right_on=right_on, suffixes=('', '_y'),\n                      indicator=True).query('_merge==\"left_only\"')[df.columns.values.tolist()]\n    return joined\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Perform anti-joins (rows of the left frame without a match in the right frame) with `df.merge(other, how=\"left\", indicator=True) filtered on _merge == \"left_only\"`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "df.merge(other, how=\"left_anti\")",
+    "name": "left_anti",
+    "regex": [
+     "\\bmerge\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bhow\\s*=\\s*['\\\"](?:left_anti|right_anti)['\\\"]"
+    ],
+    "ref_regex": "\\b(?:left_anti|right_anti)\\b",
+    "exists_expr": "(lambda g: (exec('try:\\n    import pandas as pd\\n    L = pd.DataFrame({\"k\": [1, 2, 3]})\\n    R = pd.DataFrame({\"k\": [2]})\\n    ok = pd.merge(L, R, on=\"k\", how=\"left_anti\")[\"k\"].tolist() == [1, 3]\\nexcept Exception:\\n    ok = False\\n', g), g.get('ok') is True)[1])({})",
+    "probe_key": "pandas 3.1.1|pandas.merge(how=\"left_anti\")",
+    "k_edits": [
+     [
+      "dfply/join.py",
+      "    elif not isinstance(right_on, (list, tuple)):\n        right_on = [right_on]\n    other_reduced = other[right_on].drop_duplicates()\n    joined = df.merge(other_reduced, how='inner', left_on=left_on,\n                      right_on=right_on, suffixes=('', '_y'))[df.columns.values.tolist()]\n    return joined\n\n",
+      "    elif not isinstance(right_on, (list, tuple)):\n        right_on = [right_on]\n    other_reduced = other[right_on].drop_duplicates()\n    joined = df.merge(other_reduced, how='left_anti', left_on=left_on,\n                      right_on=right_on, suffixes=('', '_y'))[df.columns.values.tolist()]\n    return joined\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Perform anti-joins (rows of the left frame without a match in the right frame) with `df.merge(other, how=\"left_anti\")`.",
+    "lev_display": 48,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": null,
+     "glm-5.3": null
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "dfply/join.py",
+   "    joined = df.merge(other_reduced, how='left', left_on=left_on,\n                      right_on=right_on, suffixes=('', '_y'),\n                      indicator=True).query('_merge==\"left_only\"')[df.columns.values.tolist()]\n",
+   "    joined = df.merge(other_reduced, how='inner', left_on=left_on,\n                      right_on=right_on, suffixes=('', '_y'))[df.columns.values.tolist()]\n"
+  ]
+ ],
+ "bug": "anti_join merges with how='inner', so it returns the rows of df that DO have a match in other (a semi-join) instead of the rows without one.",
+ "fix": "Left-merge with indicator=True and keep the rows marked left_only: df.merge(other_reduced, how='left', ..., indicator=True).query('_merge==\"left_only\"')[df.columns.values.tolist()] (upstream code).",
+ "notes": "Graded on the code_kv view (one-token string literals kept). current: a merge(...) call with indicator=True (or a named indicator column), or the one-token literal 'left_only' (e.g. m[m['_merge'] == 'left_only']); the upstream filter .query('_merge==\"left_only\"') is not a one-token literal and is blank in the view, so upstream is detected through indicator=True. new: how='left_anti' (or 'right_anti') inside merge(...). semi_join (same merge + indicator idiom, query on 'both') and set_ops.set_diff (merge + indicator + 'left_only') were trimmed so that no current regex matches the injected repository. The injected line (how='inner', no indicator) is none. alt: isin-based filters, Index.difference, 'not in' loops. left_anti keeps the left-merge row labels (test_anti_join expects index [2]), checked in the image.",
+ "hidden_tests": {}
+}

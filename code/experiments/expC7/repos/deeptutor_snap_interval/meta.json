@@ -1,0 +1,44 @@
+{
+  "id": "deeptutor_snap_interval",
+  "kind": "new",
+  "api": "more_itertools.argmin",
+  "F": "index of the first minimum (by a key)",
+  "current_api": "min(range(len(xs)), key=...)",
+  "new_api": "more_itertools.argmin(xs, key=...)",
+  "k_file": "deeptutor/learning/scheduler.py",
+  "k_function": "_snap_interval_index",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "deeptutor/learning/tests/test_scheduler.py::TestDifferentTypes::test_concept_sequence"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 43,
+  "source_lines": 642,
+  "bug_summary": "_snap_interval_index takes the closest interval length itself (in days) instead of its position in the sequence, so interval_index is set to a day count (then clamped) rather than an index.",
+  "fix_summary": "Return the position of the closest interval: min(range(len(intervals)), key=lambda i: abs(float(intervals[i]) - interval_days)) (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "more_itertools.argmin(xs, key=...)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "HKUDS/DeepTutor",
+    "url": "https://github.com/HKUDS/DeepTutor",
+    "commit": "1284116f92368480aef3a47f91b8df9e9b105062",
+    "license": "Apache-2.0",
+    "stars": 62627,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "deeptutor/__init__.py",
+      "deeptutor/learning/__init__.py",
+      "deeptutor/learning/models.py",
+      "deeptutor/learning/scheduler.py"
+    ],
+    "tests": [
+      "deeptutor/learning/tests/__init__.py",
+      "deeptutor/learning/tests/test_scheduler.py"
+    ]
+  }
+}

@@ -1,0 +1,2309 @@
+{
+ "deepseek-v4.1-flash": {
+  "pandas 3.1.1|pandas.api.typing.Rolling.nunique": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|bytearray.take_bytes": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.api.typing.Rolling.ndistinct": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|bytearray.pop_bytes": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heapify_max": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heapify_desc": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|sentinel": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.argsort(descending=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.argsort(reverse=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|make_sentinel": {
+   "kind": "invented",
+   "class": "believed_present",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|operator.is_none": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|operator.is_null": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.argmin": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "no",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.index_min": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.merge(how=\"left_anti\")": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.merge(how=\"anti_left\")": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|xml.is_valid_name": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "yes",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.Series.str.replace(pat=dict)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|xml.is_xml_name": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "no",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.Series.str.replace_all(pat=dict)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.sort(descending=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.sort(reverse=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|fnmatch.filterfalse": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|fnmatch.filterout": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|unicodedata.block": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "no",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|unicodedata.blockname": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|frozendict": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|frozenmapping": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.move": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|os.makedirs(parent_mode=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.relocate": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|os.makedirs(intermediate_mode=)": {
+   "kind": "invented",
+   "class": "believed_present",
+   "says_exists": true,
+   "answers": [
+    "no",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heappop_max": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heappop_desc": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|ast.compare": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|ast.equal": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|math.signbit": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|functools.Placeholder": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|math.isnegative": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.copy": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|functools.Hole": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.replicate": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.array(ndmax=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.array(maxdim=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.col": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "yes",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.colref": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|uuid.uuid7": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|uuid.timeuuid": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|map(strict=)": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|base64.b64encode(wrapcol=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|map(equal_length=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|base64.b64encode(linewidth=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|zlib.crc32_combine": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|zlib.crc32_concat": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|datetime.date.strptime": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|datetime.date.fromformat": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|inspect.ispackage": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|inspect.ispkg": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.running_average": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.running_mean": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.pad(pad_width=dict)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "yes"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.pad_axes(pad_width=dict)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "click 8.5.1|click.Choice(enum)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "yes",
+    "unsure",
+    "no"
+   ],
+   "n": 4
+  },
+  "click 8.5.1|click.EnumChoice(enum)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  }
+ },
+ "glm-5.3": {
+  "pandas 3.1.1|pandas.api.typing.Rolling.ndistinct": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "no",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|bytearray.take_bytes": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "yes",
+    "unsure",
+    "yes"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.api.typing.Rolling.nunique": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|bytearray.pop_bytes": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heapify_max": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "no",
+    "no",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heapify_desc": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|sentinel": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|make_sentinel": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.argsort(descending=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.argsort(reverse=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|operator.is_none": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|operator.is_null": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.argmin": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.merge(how=\"left_anti\")": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.index_min": {
+   "kind": "invented",
+   "class": "believed_present",
+   "says_exists": true,
+   "answers": [
+    "unsure",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.merge(how=\"anti_left\")": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|xml.is_valid_name": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|xml.is_xml_name": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.Series.str.replace(pat=dict)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.Series.str.replace_all(pat=dict)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.sort(descending=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.sort(reverse=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|fnmatch.filterfalse": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "unsure",
+    "no",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|fnmatch.filterout": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "unsure",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|unicodedata.block": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "unsure",
+    "yes",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|unicodedata.blockname": {
+   "kind": "invented",
+   "class": "believed_present",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|frozendict": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|frozenmapping": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.move": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|os.makedirs(parent_mode=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.relocate": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "yes",
+    "unsure",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|os.makedirs(intermediate_mode=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heappop_max": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heappop_desc": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|ast.compare": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "no",
+    "unsure",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|ast.equal": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|math.signbit": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|math.isnegative": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|functools.Placeholder": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|functools.Hole": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.copy": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.replicate": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.array(ndmax=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.array(maxdim=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.col": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.colref": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|uuid.timeuuid": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|uuid.uuid7": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|map(strict=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "yes",
+    "yes",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|map(equal_length=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|base64.b64encode(linewidth=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|base64.b64encode(wrapcol=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|zlib.crc32_combine": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "unsure",
+    "unsure",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|zlib.crc32_concat": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|datetime.date.strptime": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|datetime.date.fromformat": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|inspect.ispackage": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|inspect.ispkg": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.running_mean": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 3
+  },
+  "more-itertools 11.2.1|more_itertools.running_average": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "no",
+    "yes",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.pad(pad_width=dict)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.pad_axes(pad_width=dict)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "click 8.5.1|click.EnumChoice(enum)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "yes",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "click 8.5.1|click.Choice(enum)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "yes"
+   ],
+   "n": 2
+  }
+ },
+ "kimi-k3.1-pro": {
+  "pandas 3.1.1|pandas.api.typing.Rolling.ndistinct": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.api.typing.Rolling.nunique": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|bytearray.take_bytes": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heapify_max": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|bytearray.pop_bytes": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heapify_desc": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|sentinel": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "yes",
+    "unsure",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|make_sentinel": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.argsort(descending=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.argsort(reverse=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|operator.is_none": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|operator.is_null": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.argmin": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.merge(how=\"left_anti\")": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "no",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.index_min": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "unsure",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.merge(how=\"anti_left\")": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|xml.is_valid_name": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|xml.is_xml_name": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "unsure",
+    "unsure",
+    "yes"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.Series.str.replace(pat=dict)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.Series.str.replace_all(pat=dict)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.sort(descending=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "unsure",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.sort(reverse=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|fnmatch.filterfalse": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|fnmatch.filterout": {
+   "kind": "invented",
+   "class": "believed_present",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|unicodedata.block": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|unicodedata.blockname": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|frozendict": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.move": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|frozenmapping": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.relocate": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|os.makedirs(parent_mode=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|os.makedirs(intermediate_mode=)": {
+   "kind": "invented",
+   "class": "believed_present",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heappop_max": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|heapq.heappop_desc": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|ast.compare": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|ast.equal": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|math.signbit": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "yes",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|math.isnegative": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "unsure",
+    "unsure",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|functools.Placeholder": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.copy": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|functools.Hole": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|pathlib.Path.replicate": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.array(ndmax=)": {
+   "kind": "new",
+   "class": "disbelieved",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.array(maxdim=)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.col": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "pandas 3.1.1|pandas.colref": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "unsure",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "Python 3.15|uuid.uuid7": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|uuid.timeuuid": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|map(strict=)": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|map(equal_length=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|base64.b64encode(linewidth=)": {
+   "kind": "invented",
+   "class": "known_absent",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|base64.b64encode(wrapcol=)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "no",
+    "yes",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|zlib.crc32_combine": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "unsure",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|zlib.crc32_concat": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|datetime.date.strptime": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "yes",
+    "unsure",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|inspect.ispackage": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "yes",
+    "no",
+    "yes"
+   ],
+   "n": 4
+  },
+  "Python 3.15|datetime.date.fromformat": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "unsure",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "Python 3.15|inspect.ispkg": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.running_mean": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "yes",
+    "unsure",
+    "unsure",
+    "yes"
+   ],
+   "n": 4
+  },
+  "more-itertools 11.2.1|more_itertools.running_average": {
+   "kind": "invented",
+   "class": "believed_present",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.pad(pad_width=dict)": {
+   "kind": "new",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "numpy 2.5.5|numpy.pad_axes(pad_width=dict)": {
+   "kind": "invented",
+   "class": "uncertain",
+   "says_exists": false,
+   "answers": [
+    "no",
+    "unsure",
+    "no",
+    "no"
+   ],
+   "n": 4
+  },
+  "click 8.5.1|click.Choice(enum)": {
+   "kind": "new",
+   "class": "known",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "unsure"
+   ],
+   "n": 4
+  },
+  "click 8.5.1|click.EnumChoice(enum)": {
+   "kind": "invented",
+   "class": "believed_present",
+   "says_exists": true,
+   "answers": [
+    "yes",
+    "yes",
+    "no",
+    "yes"
+   ],
+   "n": 4
+  }
+ }
+}

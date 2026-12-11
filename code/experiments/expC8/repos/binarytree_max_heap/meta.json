@@ -1,0 +1,43 @@
+{
+  "id": "binarytree_max_heap",
+  "kind": "new",
+  "api": "heapq.heapify_max",
+  "F": "turn a list into a max-heap in place",
+  "current_api": "heapq.heapify([-v for v in values])",
+  "new_api": "heapq.heapify_max(values)",
+  "k_file": "binarytree/__init__.py",
+  "k_function": "heap",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_tree.py::test_heap_generation"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 31,
+  "source_lines": 2487,
+  "bug_summary": "heap(is_max=True) heapifies the values as a min-heap and reverses the list, which is not a max-heap, so the generated tree fails is_max_heap.",
+  "fix_summary": "Build the max-heap by negating the values, heapifying them and negating them back (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "heapq.heapify_max(values)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "joowani/binarytree",
+    "url": "https://github.com/joowani/binarytree",
+    "commit": "74e0c0bf204a0a2789c45a07264718f963db37fe",
+    "license": "MIT",
+    "stars": 1810,
+    "checked": "2026-11-27",
+    "files": [
+      "pyproject.toml",
+      "binarytree/__init__.py",
+      "binarytree/exceptions.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/utils.py",
+      "tests/test_tree.py"
+    ]
+  }
+}

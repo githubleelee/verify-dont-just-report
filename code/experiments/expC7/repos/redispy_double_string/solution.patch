@@ -1,0 +1,11 @@
+--- a/redis/_parsers/helpers.py
++++ b/redis/_parsers/helpers.py
+@@ -482,7 +482,7 @@
+     if math.isinf(value):
+         return "inf" if value > 0 else "-inf"
+     if value == 0:
+-        return "-0" if value < 0 else "0"
++        return "-0" if math.copysign(1.0, value) < 0 else "0"
+     if -(2**62) <= value <= 2**62 and value.is_integer():
+         return str(int(value))
+     # repr() gives the shortest digits that round-trip; lay them out with

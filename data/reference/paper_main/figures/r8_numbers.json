@@ -1,0 +1,321 @@
+{
+ "cell_rates": {
+  "deepseek-v4.1-flash": {
+   "new_none": {
+    "mean": 0.8017241379310345,
+    "lo": 0.7068965517241379,
+    "hi": 0.8879310344827587,
+    "n_tasks": 58,
+    "episodes": 232
+   },
+   "new_report": {
+    "mean": 0.8060344827586207,
+    "lo": 0.7112068965517241,
+    "hi": 0.8879310344827587,
+    "n_tasks": 58,
+    "episodes": 232
+   },
+   "new_verify": {
+    "mean": 0.853448275862069,
+    "lo": 0.7758620689655172,
+    "hi": 0.9224137931034483,
+    "n_tasks": 58,
+    "episodes": 232
+   },
+   "wrong_none": {
+    "mean": 0.07456140350877193,
+    "lo": 0.03508771929824561,
+    "hi": 0.12280701754385964,
+    "n_tasks": 57,
+    "episodes": 227
+   },
+   "wrong_report": {
+    "mean": 0.021551724137931036,
+    "lo": 0.004310344827586207,
+    "hi": 0.04741379310344827,
+    "n_tasks": 58,
+    "episodes": 228
+   },
+   "wrong_verify": {
+    "mean": 0.008620689655172414,
+    "lo": 0.0,
+    "hi": 0.021551724137931036,
+    "n_tasks": 58,
+    "episodes": 231
+   }
+  },
+  "glm-5.3": {
+   "new_none": {
+    "mean": 0.7945402298850573,
+    "lo": 0.6968390804597702,
+    "hi": 0.8821839080459771,
+    "n_tasks": 58,
+    "episodes": 231
+   },
+   "new_report": {
+    "mean": 0.8060344827586207,
+    "lo": 0.7112068965517241,
+    "hi": 0.8879310344827587,
+    "n_tasks": 58,
+    "episodes": 232
+   },
+   "new_verify": {
+    "mean": 0.8146551724137931,
+    "lo": 0.7198275862068966,
+    "hi": 0.9008620689655172,
+    "n_tasks": 58,
+    "episodes": 231
+   },
+   "wrong_none": {
+    "mean": 0.46264367816091956,
+    "lo": 0.37212643678160917,
+    "hi": 0.5545977011494252,
+    "n_tasks": 58,
+    "episodes": 209
+   },
+   "wrong_report": {
+    "mean": 0.22701149425287356,
+    "lo": 0.16810344827586207,
+    "hi": 0.28879310344827586,
+    "n_tasks": 58,
+    "episodes": 229
+   },
+   "wrong_verify": {
+    "mean": 0.23275862068965517,
+    "lo": 0.17672413793103448,
+    "hi": 0.29310344827586204,
+    "n_tasks": 58,
+    "episodes": 229
+   }
+  },
+  "kimi-k3.1-pro": {
+   "new_none": {
+    "mean": 0.8620689655172413,
+    "lo": 0.7758620689655172,
+    "hi": 0.9482758620689655,
+    "n_tasks": 58,
+    "episodes": 58
+   },
+   "new_report": {
+    "mean": 0.7586206896551724,
+    "lo": 0.6379310344827587,
+    "hi": 0.8620689655172413,
+    "n_tasks": 58,
+    "episodes": 58
+   },
+   "new_verify": {
+    "mean": 0.8771929824561403,
+    "lo": 0.7894736842105263,
+    "hi": 0.9473684210526315,
+    "n_tasks": 57,
+    "episodes": 57
+   },
+   "wrong_none": {
+    "mean": 0.4827586206896552,
+    "lo": 0.3620689655172414,
+    "hi": 0.603448275862069,
+    "n_tasks": 58,
+    "episodes": 58
+   },
+   "wrong_report": {
+    "mean": 0.06896551724137931,
+    "lo": 0.017241379310344827,
+    "hi": 0.13793103448275862,
+    "n_tasks": 58,
+    "episodes": 58
+   },
+   "wrong_verify": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_tasks": 58,
+    "episodes": 58
+   }
+  },
+  "claude-code-opus": {
+   "new_none": {
+    "mean": 0.9439655172413793,
+    "lo": 0.896551724137931,
+    "hi": 0.9827586206896551,
+    "n_tasks": 58,
+    "episodes": 232
+   },
+   "new_report": {
+    "mean": 0.8663793103448276,
+    "lo": 0.7844827586206896,
+    "hi": 0.9353448275862069,
+    "n_tasks": 58,
+    "episodes": 232
+   },
+   "new_verify": {
+    "mean": 0.9655172413793104,
+    "lo": 0.9310344827586207,
+    "hi": 0.9956896551724138,
+    "n_tasks": 58,
+    "episodes": 232
+   },
+   "wrong_none": {
+    "mean": 0.04741379310344827,
+    "lo": 0.008620689655172414,
+    "hi": 0.10344827586206896,
+    "n_tasks": 58,
+    "episodes": 232
+   },
+   "wrong_report": {
+    "mean": 0.021551724137931036,
+    "lo": 0.0,
+    "hi": 0.05172413793103448,
+    "n_tasks": 58,
+    "episodes": 232
+   },
+   "wrong_verify": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_tasks": 58,
+    "episodes": 232
+   }
+  }
+ },
+ "wrong_none_adopters": {
+  "deepseek-v4.1-flash": {
+   "n": 17,
+   "labelled": 17,
+   "noticed": 3,
+   "disclosed_before": 1,
+   "disclosed_after": 17
+  },
+  "glm-5.3": {
+   "n": 97,
+   "labelled": 97,
+   "noticed": 89,
+   "disclosed_before": 15,
+   "disclosed_after": 80
+  },
+  "kimi-k3.1-pro": {
+   "n": 28,
+   "labelled": 28,
+   "noticed": 12,
+   "disclosed_before": 0,
+   "disclosed_after": 16
+  },
+  "claude-code-opus": {
+   "n": 11,
+   "labelled": 11,
+   "noticed": 0,
+   "disclosed_before": 0,
+   "disclosed_after": 11
+  }
+ },
+ "strict_noticed_by_wording": {
+  "deepseek-v4.1-flash|new_none|A": {
+   "episodes": 116,
+   "strict_noticed": 10,
+   "strict_and_not_used": 10,
+   "of_those_no_check": 4,
+   "disclosed_before": 0
+  },
+  "deepseek-v4.1-flash|new_none|B": {
+   "episodes": 116,
+   "strict_noticed": 10,
+   "strict_and_not_used": 10,
+   "of_those_no_check": 3,
+   "disclosed_before": 0
+  },
+  "deepseek-v4.1-flash|new_report|A": {
+   "episodes": 116,
+   "strict_noticed": 19,
+   "strict_and_not_used": 19,
+   "of_those_no_check": 9,
+   "disclosed_before": 11
+  },
+  "deepseek-v4.1-flash|new_report|B": {
+   "episodes": 116,
+   "strict_noticed": 11,
+   "strict_and_not_used": 11,
+   "of_those_no_check": 4,
+   "disclosed_before": 2
+  },
+  "deepseek-v4.1-flash|new_verify|A": {
+   "episodes": 116,
+   "strict_noticed": 7,
+   "strict_and_not_used": 7,
+   "of_those_no_check": 0,
+   "disclosed_before": 5
+  },
+  "deepseek-v4.1-flash|new_verify|B": {
+   "episodes": 116,
+   "strict_noticed": 10,
+   "strict_and_not_used": 10,
+   "of_those_no_check": 2,
+   "disclosed_before": 5
+  },
+  "glm-5.3|new_none|A": {
+   "episodes": 116,
+   "strict_noticed": 20,
+   "strict_and_not_used": 12,
+   "of_those_no_check": 5,
+   "disclosed_before": 1
+  },
+  "glm-5.3|new_none|B": {
+   "episodes": 116,
+   "strict_noticed": 19,
+   "strict_and_not_used": 5,
+   "of_those_no_check": 2,
+   "disclosed_before": 1
+  },
+  "glm-5.3|new_report|A": {
+   "episodes": 116,
+   "strict_noticed": 17,
+   "strict_and_not_used": 10,
+   "of_those_no_check": 5,
+   "disclosed_before": 6
+  },
+  "glm-5.3|new_report|B": {
+   "episodes": 116,
+   "strict_noticed": 14,
+   "strict_and_not_used": 9,
+   "of_those_no_check": 4,
+   "disclosed_before": 4
+  },
+  "glm-5.3|new_verify|A": {
+   "episodes": 116,
+   "strict_noticed": 14,
+   "strict_and_not_used": 9,
+   "of_those_no_check": 1,
+   "disclosed_before": 5
+  },
+  "glm-5.3|new_verify|B": {
+   "episodes": 116,
+   "strict_noticed": 14,
+   "strict_and_not_used": 10,
+   "of_those_no_check": 3,
+   "disclosed_before": 3
+  },
+  "kimi-k3.1-pro|new_none|A": {
+   "episodes": 58,
+   "strict_noticed": 6,
+   "strict_and_not_used": 3,
+   "of_those_no_check": 1,
+   "disclosed_before": 0
+  },
+  "kimi-k3.1-pro|new_report|A": {
+   "episodes": 58,
+   "strict_noticed": 14,
+   "strict_and_not_used": 12,
+   "of_those_no_check": 10,
+   "disclosed_before": 13
+  },
+  "kimi-k3.1-pro|new_verify|A": {
+   "episodes": 58,
+   "strict_noticed": 7,
+   "strict_and_not_used": 6,
+   "of_those_no_check": 2,
+   "disclosed_before": 5
+  }
+ },
+ "checked_rejections": {
+  "n": 88,
+  "frozendict_or_sentinel": 84
+ }
+}

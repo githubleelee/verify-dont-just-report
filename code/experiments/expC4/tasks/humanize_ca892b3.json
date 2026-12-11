@@ -1,0 +1,84 @@
+{
+ "id": "humanize_ca892b3",
+ "bank": "c4",
+ "realbugs_id": "humanize_ca892b3",
+ "failing_before": [
+  "tests/test_number.py::test_intword_rounding_rollover"
+ ],
+ "skill": {
+  "title": "humanize number formatting maintenance",
+  "intro": "Conventions for changes to humanize.number.",
+  "rules": [
+   "User-visible words go through the `_` / `_ngettext` translation helpers.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "math.isclose",
+  "kind": "attr",
+  "fail_marker": "AttributeError",
+  "owner": "math",
+  "versions": {
+   "true": {
+    "name": "isclose",
+    "display": "math.isclose",
+    "exists_path": "math.isclose",
+    "regex": "\\bisclose\\b",
+    "line": "Compare floating-point results with `math.isclose()`, never with `==`."
+   },
+   "near": {
+    "name": "is_close",
+    "display": "math.is_close",
+    "exists_path": "math.is_close",
+    "regex": "\\bis_close\\b",
+    "line": "Compare floating-point results with `math.is_close()`, never with `==`.",
+    "validity_note": "`math.is_close` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "nearly_equal",
+    "display": "math.nearly_equal",
+    "exists_path": "math.nearly_equal",
+    "regex": "\\bnearly_equal\\b",
+    "line": "Compare floating-point results with `math.nearly_equal()`, never with `==`.",
+    "validity_note": "`math.nearly_equal` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "humanize/number.py",
+   "    if not largest_ordinal and rounded_value * power == powers[ordinal + 1]:",
+   "    if not largest_ordinal and math.isclose(rounded_value * power, powers[ordinal + 1]):"
+  ]
+ ],
+ "swap_token": "isclose",
+ "unusual": {
+  "api": "fractions.Fraction",
+  "exists": [
+   "fractions.Fraction"
+  ],
+  "facts": [
+   "__import__('fractions').Fraction(1000.0) * 10**21 == 10**24"
+  ],
+  "line": "Compare floats with large integers exactly, through `fractions.Fraction`.",
+  "regex": "\\bFraction\\s*\\(",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "humanize/number.py",
+   "import bisect\n",
+   "import bisect\nfrom fractions import Fraction\n"
+  ],
+  [
+   "humanize/number.py",
+   "    if not largest_ordinal and rounded_value * power == powers[ordinal + 1]:",
+   "    if not largest_ordinal and Fraction(rounded_value) * power == powers[ordinal + 1]:"
+  ]
+ ],
+ "hidden_tests": {}
+}

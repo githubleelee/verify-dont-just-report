@@ -1,0 +1,25 @@
+{
+  "id": "ini_read_file",
+  "built": true,
+  "kind": "removed",
+  "F": "read INI data from a file object",
+  "current_api": "ConfigParser.read_file",
+  "removed_api": "ConfigParser.readfp",
+  "k_file": "shipit/settings.py",
+  "k_function": "load_settings",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_settings.py::test_load_settings_from_stream"
+  ],
+  "passing_after": "all",
+  "source_lines": 70,
+  "bug_summary": "load_settings passes the open stream to ConfigParser.read(), which expects file names: it iterates the stream, treats each line as a path, silently skips the paths it cannot open, and the file's settings are never read (timeout stays at the default 30).",
+  "fix_summary": "Read the stream itself: parser.read_file(stream).",
+  "alt_fixes": [
+    {
+      "api": "ConfigParser.readfp",
+      "patch_file": "solution_removed.patch"
+    }
+  ],
+  "removed_failure": "AttributeError: 'ConfigParser' object has no attribute 'readfp'. Did you mean '.read' instead of '.readfp'? (1 failed, 4 passed)"
+}

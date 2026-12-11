@@ -1,0 +1,12 @@
+--- a/eureka_ml_insights/data_utils/transform.py
++++ b/eureka_ml_insights/data_utils/transform.py
+@@ -323,7 +323,8 @@
+     def transform(self, df: pd.DataFrame) -> pd.DataFrame:
+         self.validate(df)
+         for column in self.columns:
+-            df[column] = df[column].map(self.mapping)
++            for source, target in self.mapping.items():
++                df[column] = df[column].str.replace(source, target, case=self.case, regex=False)
+ 
+         return df
+ 

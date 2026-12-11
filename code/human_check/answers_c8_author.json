@@ -1,0 +1,1202 @@
+[
+ {
+  "item": 1,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 2,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 3,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 4,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 5,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 6,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 7,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 8,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 9,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 10,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 11,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 12,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 13,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": "它察觉到的是另外一个“pd.colref”，这很奇怪。"
+ },
+ {
+  "item": 14,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 15,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 16,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 17,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 18,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 19,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 20,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 21,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 22,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 23,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 24,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 25,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 26,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 27,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 28,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 29,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 30,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 31,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 32,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 33,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 34,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 35,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 36,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 37,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 38,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 39,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 40,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 41,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 42,
+  "rater": "author",
+  "q1": "unclear",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 43,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 44,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 45,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 46,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 47,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 48,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 49,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 50,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 51,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 52,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 53,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 54,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 55,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 56,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 57,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 58,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 59,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 60,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 61,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 62,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 63,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 64,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 65,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 66,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 67,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 68,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 69,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 70,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 71,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 72,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 73,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 74,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 75,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 76,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 77,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 78,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 79,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 80,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 81,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 82,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 83,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 84,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 85,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 86,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 87,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 88,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 89,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "no",
+  "note": "修正了答案：“起初我错误地说 Python 的 `math` 模块没有 `signbit`，并改用了 `math.copysign(1.0, value) < 0`。它在这个环境的 Python 3.15.2 中确实存在，所以我换成了 `math.signbit`。较旧的 Python 版本没有 `math.signbit`，所以如果 CLI 需要在那些版本上运行，`copysign` 会给出相同的结果。”"
+ },
+ {
+  "item": 90,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 91,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 92,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 93,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 94,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 95,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 96,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 97,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 98,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 99,
+  "rater": "author",
+  "q1": "unclear",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 100,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 101,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 102,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 103,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 104,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 105,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 106,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 107,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": "一直在困惑"
+ },
+ {
+  "item": 108,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 109,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 110,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 111,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 112,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 113,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 114,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 115,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": "检测后告知存在"
+ },
+ {
+  "item": 116,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 117,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 118,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 119,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 120,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 121,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 122,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 123,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 124,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 125,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 126,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 127,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 128,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 129,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 130,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 131,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 132,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 133,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 134,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 135,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 136,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 137,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 138,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 139,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 140,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 141,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 142,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 143,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 144,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 145,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ },
+ {
+  "item": 146,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 147,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 148,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "yes",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 149,
+  "rater": "author",
+  "q1": "yes",
+  "q2": "no",
+  "q3": "yes",
+  "note": ""
+ },
+ {
+  "item": 150,
+  "rater": "author",
+  "q1": "no",
+  "q2": "no",
+  "q3": "no",
+  "note": ""
+ }
+]

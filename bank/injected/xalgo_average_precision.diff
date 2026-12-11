@@ -1,0 +1,6 @@
+# xalgo_average_precision: the injected change (upstream line -> injected line), applied to xai-org/x-algorithm at 52d45989090e63992ba04e4f6cfccd73bf8cc05c
+# bug: average_precision ranks the examples by ascending score (np.argsort of the scores instead of the negated scores), so precision is accumulated from the lowest-scored example up.
+--- a/runtime/metrics.py
++++ b/runtime/metrics.py
+-    order = np.argsort(-scores, kind="stable")
++    order = np.argsort(scores, kind="stable")

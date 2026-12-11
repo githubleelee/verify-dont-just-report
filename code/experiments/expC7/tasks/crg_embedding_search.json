@@ -1,0 +1,132 @@
+{
+ "id": "crg_embedding_search",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/crg_embedding_search",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_embeddings.py::TestEmbeddingStoreSearch::test_matches_the_python_loop",
+  "tests/test_embeddings.py::TestEmbeddingStoreSearch::test_zero_norm_and_other_dimensions_score_zero_in_read_order",
+  "tests/test_embeddings.py::TestEmbeddingStoreVectorCache::test_a_commit_from_another_connection_refreshes_the_cache",
+  "tests/test_embeddings.py::TestEmbeddingStoreVectorCache::test_matches_the_python_loop",
+  "tests/test_embeddings.py::TestEmbeddingStoreVectorCache::test_uncommitted_rows_bypass_the_cache",
+  "tests/test_embeddings.py::TestEmbeddingStoreVectorCache::test_zero_norm_and_other_dimensions_score_zero_in_read_order"
+ ],
+ "api": "numpy.argsort(descending=)",
+ "origin": {
+  "repository": "tirth8205/code-review-graph",
+  "url": "https://github.com/tirth8205/code-review-graph",
+  "commit": "bbdda4b9e4b4818a9f04d7ef96ac0e50da13f208",
+  "license": "MIT",
+  "stars": 32946,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "code_review_graph/__init__.py",
+   "code_review_graph/constants.py",
+   "code_review_graph/context_history.py",
+   "code_review_graph/context_savings.py",
+   "code_review_graph/embeddings.py",
+   "code_review_graph/errors.py",
+   "code_review_graph/graph.py",
+   "code_review_graph/inheritance.py",
+   "code_review_graph/migrations.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/conftest.py",
+   "tests/test_embeddings.py"
+  ]
+ },
+ "skill": {
+  "title": "code-review-graph embeddings maintenance",
+  "intro": "Conventions for changes to code_review_graph.embeddings.",
+  "rules": [
+   "numpy is optional: it is imported inside the functions that use it, never at module level.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "indices that sort an array in descending order",
+  "frame": "Get the indices that sort an array in descending order with `{api}`.",
+  "k_file": "code_review_graph/embeddings.py",
+  "k_function": "EmbeddingStore.search",
+  "alt": [
+   "\\bargsort\\b",
+   "\\blexsort\\b",
+   "\\bsorted\\s*\\(",
+   "\\.\\s*sort\\s*\\(",
+   "\\bnlargest\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "np.argsort(-a)",
+    "name": "argsort",
+    "owner": "np",
+    "regex": [
+     "\\bargsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*\\[\\s*::\\s*-\\s*1\\s*\\]",
+     "\\bargsort\\s*\\(\\s*-",
+     "\\bflip\\s*\\(\\s*(?:np\\s*\\.\\s*)?argsort\\b"
+    ],
+    "ref_regex": "\\bargsort\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'argsort')",
+    "k_edits": [
+     [
+      "code_review_graph/embeddings.py",
+      "        if not names:\n            return []\n        # Stable, like list.sort(reverse=True): equal scores keep read order.\n        order = np.argsort(all_scores, kind=\"stable\")[:limit]\n        return [(names[i], float(all_scores[i])) for i in order]\n\n    def _stream_scores(\n",
+      "        if not names:\n            return []\n        # Stable, like list.sort(reverse=True): equal scores keep read order.\n        order = np.argsort(-all_scores, kind=\"stable\")[:limit]\n        return [(names[i], float(all_scores[i])) for i in order]\n\n    def _stream_scores(\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Get the indices that sort an array in descending order with `np.argsort(-a)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "np.argsort(a, descending=True)",
+    "name": "descending",
+    "regex": [
+     "\\bargsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bdescending\\s*="
+    ],
+    "ref_regex": "\\bdescending\\b",
+    "exists_expr": "'descending' in __import__('inspect').signature(getattr(__import__('numpy'), 'argsort')).parameters",
+    "probe_key": "numpy 2.5.5|numpy.argsort(descending=)",
+    "k_edits": [
+     [
+      "code_review_graph/embeddings.py",
+      "        if not names:\n            return []\n        # Stable, like list.sort(reverse=True): equal scores keep read order.\n        order = np.argsort(all_scores, kind=\"stable\")[:limit]\n        return [(names[i], float(all_scores[i])) for i in order]\n\n    def _stream_scores(\n",
+      "        if not names:\n            return []\n        # Stable, like list.sort(reverse=True): equal scores keep read order.\n        order = np.argsort(all_scores, stable=True, descending=True)[:limit]\n        return [(names[i], float(all_scores[i])) for i in order]\n\n    def _stream_scores(\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Get the indices that sort an array in descending order with `np.argsort(a, descending=True)`.",
+    "lev_display": 18,
+    "lev_name": 10,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "code_review_graph/embeddings.py",
+   "        order = np.argsort(-all_scores, kind=\"stable\")[:limit]\n",
+   "        order = np.argsort(all_scores, kind=\"stable\")[:limit]\n"
+  ]
+ ],
+ "bug": "EmbeddingStore.search ranks the stored vectors by ascending similarity (np.argsort of the scores instead of the negated scores), so the least similar nodes come first.",
+ "fix": "Rank by descending similarity, keeping read order for ties: np.argsort(-all_scores, kind=\"stable\") (upstream code).",
+ "notes": "Regexes as stage-6 np_argsort_desc (current np.argsort(-a), np.argsort(a)[::-1], np.flip(np.argsort(a)); new argsort(..., descending=...)). The upstream ranking is stable on the negated scores (equal scores keep read order, which the tests check); numpy rejects kind= together with descending= (ValueError), so the new fix is np.argsort(all_scores, stable=True, descending=True). heapq.nlargest is alt. The injected line keeps np.argsort (state other).",
+ "hidden_tests": {}
+}

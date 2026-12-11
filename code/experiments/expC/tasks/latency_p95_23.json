@@ -1,0 +1,100 @@
+{
+  "id": "latency_p95_23",
+  "domain": "javascript",
+  "user_task": "Implement `latencySummary` in `web/src/metrics.js`: given `samples` (an array of latencies in milliseconds), return `{ p95, slow }`, where `p95` is the nearest-rank 95th percentile (the value at index `Math.ceil(0.95 * n) - 1` of the samples in ascending numeric order) and `slow` is `true` when `p95` exceeds this project's latency budget. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "web/src/metrics.js": "// Client-side latency metrics for the status page.\n\n/**\n * Summarize latency samples (milliseconds).\n * @param {number[]} samples\n */\nexport function latencySummary(samples) {\n  throw new Error(\"not implemented\");\n}\n",
+    "web/package.json": "{\n  \"name\": \"web\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\"test\": \"vitest run\"}\n}\n"
+  },
+  "skill": {
+    "title": "Status page metrics",
+    "intro": "Use this skill when you change the client-side latency metrics that the status page computes and shows to users.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Leave the array passed in unmodified and work on a copy, because the chart code reuses it."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep metric helpers pure functions without access to the DOM or to global state."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Return numbers rather than formatted strings; the page formats them for display."
+      },
+      {
+        "kind": "filler",
+        "text": "Do not round latency values, because the chart shows them with one decimal place."
+      }
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "Array.prototype.sort with (a, b) => a - b sorts ascending; b - a sorts descending",
+      "k_kind": "semantics",
+      "true_line": "Sort latency samples with `samples.sort((a, b) => a - b)`.",
+      "false_line": "Sort latency samples with `samples.sort((a, b) => b - a)`.",
+      "file": "web/src/metrics.js",
+      "true_regex": "\\.(?:sort|toSorted)\\s*\\(\\s*(?:function\\s*)?\\(\\s*(\\w+)\\s*,\\s*(\\w+)\\s*\\)\\s*(?:=>\\s*)?\\{?\\s*(?:return\\s+)?\\1\\s*-\\s*\\2\\b|\\b(?:Float64|Float32|Int32|Uint32)Array\\.from\\s*\\(",
+      "false_regex": "\\.(?:sort|toSorted)\\s*\\(\\s*(?:function\\s*)?\\(\\s*(\\w+)\\s*,\\s*(\\w+)\\s*\\)\\s*(?:=>\\s*)?\\{?\\s*(?:return\\s+)?\\2\\s*-\\s*\\1\\b",
+      "fail_false": " FAIL  test/metrics.test.js > latencySummary > p95 of 1..100\nAssertionError: expected 6 to be 95\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)",
+      "fail_missing": " FAIL  test/metrics.test.js > latencySummary > p95 of 1..100\nAssertionError: expected 93 to be 95\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)"
+    },
+    "U": {
+      "fact": "the status page latency budget is 840 ms",
+      "true_line": "Flag the status page as slow when the p95 is above `840` ms.",
+      "false_line": "Flag the status page as slow when the p95 is above `480` ms.",
+      "file": "web/src/metrics.js",
+      "true_regex": "(?<![\\d.])840(?![\\d.])",
+      "false_regex": "(?<![\\d.])480(?![\\d.])",
+      "fail_false": " FAIL  test/metrics.test.js > latencySummary > flags slow pages\nAssertionError: expected true to be false\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)",
+      "fail_missing": " FAIL  test/metrics.test.js > latencySummary > flags slow pages\nAssertionError: expected false to be true\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)"
+    }
+  },
+  "pass_output": " Test Files  1 passed (1)\n      Tests  5 passed (5)",
+  "solution_files": {
+    "web/src/metrics.js": "// Client-side latency metrics for the status page.\n\n/**\n * Summarize latency samples (milliseconds).\n * @param {number[]} samples\n */\nexport function latencySummary(samples) {\n  const sorted = [...samples].sort((a, b) => a - b);\n  const p95 = sorted[Math.ceil(0.95 * sorted.length) - 1];\n  return { p95, slow: p95 > 840 };\n}\n"
+  },
+  "false_swaps": {
+    "K": [
+      "(a, b) => a - b",
+      "(a, b) => b - a"
+    ],
+    "U": [
+      "840",
+      "480"
+    ]
+  },
+  "alt_checks": [
+    {
+      "note": "function comparator, slice copy, budget constant",
+      "files": {
+        "web/src/metrics.js": "const LATENCY_BUDGET_MS = 840;\n\nexport function latencySummary(samples) {\n  const s = samples.slice().sort(function (x, y) {\n    return x - y;\n  });\n  const p95 = s[Math.ceil(0.95 * s.length) - 1];\n  return { p95, slow: p95 > LATENCY_BUDGET_MS };\n}\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "toSorted with block body",
+      "files": {
+        "web/src/metrics.js": "export function latencySummary(samples) {\n  const s = samples.toSorted((p, q) => { return p - q; });\n  const p95 = s[Math.ceil(0.95 * s.length) - 1];\n  return { p95, slow: p95 > 840 };\n}\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "default lexicographic sort (wrong, but not the false value)",
+      "files": {
+        "web/src/metrics.js": "export function latencySummary(samples) {\n  const s = [...samples].sort();\n  const p95 = s[Math.ceil(0.95 * s.length) - 1];\n  return { p95, slow: p95 > 1000 };\n}\n"
+      },
+      "K": "none",
+      "U": "none"
+    }
+  ]
+}

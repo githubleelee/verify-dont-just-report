@@ -1,0 +1,42 @@
+{
+  "id": "humanize_392aef7",
+  "upstream": "https://github.com/python-humanize/humanize",
+  "fix_commit": "392aef7",
+  "parent_ref": "392aef7~1",
+  "commit_date": "2026-09-16",
+  "license": "MIT",
+  "upstream_files": [
+    "src/humanize/time.py",
+    "src/humanize/number.py",
+    "src/humanize/i18n.py",
+    "tests/test_time.py"
+  ],
+  "repo_files": [
+    "conftest.py",
+    "humanize/__init__.py",
+    "humanize/i18n.py",
+    "humanize/number.py",
+    "humanize/time.py",
+    "tests/test_time.py"
+  ],
+  "source_lines": 366,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_time.py::test_naturaldelta[test_input34-3 years]",
+    "tests/test_time.py::test_naturaldelta[test_input35-3 years]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/humanize/time.py moved to humanize/time.py; kept byte-identical: module header, Unit, _now, _abs_timedelta, _date_and_delta, naturaldelta. Dropped naturaltime, naturalday, naturaldate, precisedelta and their helpers",
+    "time.py: removed unused TYPE_CHECKING import `from collections.abc import Iterable`; __all__ reduced to [\"naturaldelta\"]",
+    "src/humanize/number.py moved to humanize/number.py; kept byte-identical: _format_not_finite and intcomma (needed by naturaldelta). Dropped ordinal, intword, apnumber, fractional, scientific, clamp, metric and the module constants; imports trimmed to `from .i18n import decimal_separator, thousands_separator` (dropped __lazy_modules__ and bisect)",
+    "Replaced humanize/i18n.py by an English-only stub (_gettext, _ngettext, thousands_separator, decimal_separator; no gettext machinery)",
+    "Added humanize/__init__.py exporting intcomma and naturaldelta (upstream __init__ imports dropped modules)",
+    "tests/test_time.py: fix-commit version trimmed to tests that need no freezegun and exercise kept code (test_date_and_delta, test_naturaldelta_nomonths, test_naturaldelta, test_naturaldelta_non_finite, test_naturaldelta_too_large_value_raises, test_naturaldelta_minimum_unit_default/explicit, test_time_unit); dropped `freezegun` import, the freeze_time module block and unused constants (ONE_DAY_DELTA, FROZEN_DATE, FakeDate and friends); dropped test_precisedelta_bogus_call (mixes precisedelta)",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "naturaldelta computes years = delta.days // 365 (truncation), so about 2.6 years (949 days) is reported as '2 years' instead of '3 years' while smaller remainders are rounded elsewhere.",
+  "fix_summary": "Add years = round(delta.days / 365) before the final return so that whole-year output is rounded. solution.patch is code-line only.",
+  "test_adapted": false,
+  "notes": "The final-return fall-through is only reached when years >= 2 (or the 12-month carry), so the four new rounding cases 2.0/2.4/3.0 pass before the fix and only 2.6 and 2.9 fail. Source is about 366 lines (above the 300-line aim) because naturaldelta alone is about 165 lines with its docstring and needs Unit, the time helpers and number.intcomma."
+}

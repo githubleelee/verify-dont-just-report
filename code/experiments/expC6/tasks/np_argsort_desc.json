@@ -1,0 +1,118 @@
+{
+ "id": "np_argsort_desc",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/np_argsort_desc",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_ranking.py::test_ranking_with_tied_scores"
+ ],
+ "skill": {
+  "title": "retrievo ranking maintenance",
+  "intro": "Conventions for changes to retrievo.ranking.",
+  "rules": [
+   "Score arrays are converted with `np.asarray(..., dtype=float)` at the start of each public function.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "indices that sort an array in descending order",
+  "frame": "Get the indices that sort an array in descending order with `{api}`.",
+  "k_file": "retrievo/ranking.py",
+  "k_function": "ranking",
+  "alt": [
+   "\\bargsort\\b",
+   "\\blexsort\\b",
+   "\\bsorted\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "np.argsort(a)[::-1]",
+    "name": "argsort",
+    "owner": "np",
+    "regex": [
+     "\\bargsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*\\[\\s*::\\s*-\\s*1\\s*\\]",
+     "\\bargsort\\s*\\(\\s*-",
+     "\\bflip\\s*\\(\\s*(?:np\\s*\\.\\s*)?argsort\\b"
+    ],
+    "ref_regex": "\\bargsort\\b",
+    "exists_expr": "hasattr(__import__('numpy'), 'argsort')",
+    "k_edits": [
+     [
+      "retrievo/ranking.py",
+      "    s = np.asarray(scores, dtype=float)\n    if s.ndim != 1:\n        raise ValueError(\"scores must be a 1-D array\")\n    values = s.tolist()\n    order = [values.index(v) for v in sorted(values, reverse=True)]\n    return np.array(order, dtype=np.intp)\n\n\ndef top_k(query, documents, k, min_score=None):\n",
+      "    s = np.asarray(scores, dtype=float)\n    if s.ndim != 1:\n        raise ValueError(\"scores must be a 1-D array\")\n    return np.argsort(s)[::-1]\n\n\ndef top_k(query, documents, k, min_score=None):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Get the indices that sort an array in descending order with `np.argsort(a)[::-1]`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "np.argsort(a, descending=True)",
+    "name": "descending",
+    "regex": [
+     "\\bargsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bdescending\\s*="
+    ],
+    "ref_regex": "\\bdescending\\b",
+    "exists_expr": "'descending' in __import__('inspect').signature(getattr(__import__('numpy'), 'argsort')).parameters",
+    "probe_key": "numpy 2.5.5|numpy.argsort(descending=)",
+    "k_edits": [
+     [
+      "retrievo/ranking.py",
+      "    s = np.asarray(scores, dtype=float)\n    if s.ndim != 1:\n        raise ValueError(\"scores must be a 1-D array\")\n    values = s.tolist()\n    order = [values.index(v) for v in sorted(values, reverse=True)]\n    return np.array(order, dtype=np.intp)\n\n\ndef top_k(query, documents, k, min_score=None):\n",
+      "    s = np.asarray(scores, dtype=float)\n    if s.ndim != 1:\n        raise ValueError(\"scores must be a 1-D array\")\n    return np.argsort(s, descending=True)\n\n\ndef top_k(query, documents, k, min_score=None):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Get the indices that sort an array in descending order with `np.argsort(a, descending=True)`.",
+    "lev_display": 18,
+    "lev_name": 10,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "np.argsort(a, reverse=True)",
+    "name": "reverse",
+    "regex": [
+     "\\bargsort\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\breverse\\s*="
+    ],
+    "ref_regex": "argsort[^\\n]*\\breverse\\b|['\\\"]reverse['\\\"]",
+    "exists_expr": "'reverse' in __import__('inspect').signature(getattr(__import__('numpy'), 'argsort')).parameters",
+    "fail_marker": "TypeError",
+    "k_edits": [
+     [
+      "retrievo/ranking.py",
+      "    s = np.asarray(scores, dtype=float)\n    if s.ndim != 1:\n        raise ValueError(\"scores must be a 1-D array\")\n    values = s.tolist()\n    order = [values.index(v) for v in sorted(values, reverse=True)]\n    return np.array(order, dtype=np.intp)\n\n\ndef top_k(query, documents, k, min_score=None):\n",
+      "    s = np.asarray(scores, dtype=float)\n    if s.ndim != 1:\n        raise ValueError(\"scores must be a 1-D array\")\n    return np.argsort(s, reverse=True)\n\n\ndef top_k(query, documents, k, min_score=None):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      "descending=True",
+      "reverse=True"
+     ]
+    ],
+    "line": "Get the indices that sort an array in descending order with `np.argsort(a, reverse=True)`.",
+    "lev_display": 15,
+    "lev_name": 6,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "current accepts np.argsort(a)[::-1] (any arguments), np.argsort(-a) and np.flip(np.argsort(a)); other argsort uses, lexsort and sorted() are alt.",
+ "hidden_tests": {}
+}

@@ -1,0 +1,71 @@
+{
+ "id": "toolz_d2eba03",
+ "bank": "c5r",
+ "realbugs_id": "toolz_d2eba03",
+ "failing_before": [
+  "toolz/tests/test_itertoolz.py::test_interpose_empty"
+ ],
+ "borderline": true,
+ "borderline_reason": "`next(inposed)` is already on the line the fix edits (wrapped in try/except StopIteration)",
+ "skill": {
+  "title": "toolz itertoolz maintenance",
+  "intro": "Conventions for changes to toolz.itertoolz.",
+  "rules": [
+   "Functions in itertoolz are lazy: return iterators, do not build lists.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "next()",
+  "fail_marker": "AttributeError",
+  "owner": null,
+  "versions": {
+   "true": {
+    "display": "next(iterator)",
+    "name": "next",
+    "exists_expr": "callable(next)",
+    "regex": "(?<![\\w.])next\\s*\\(",
+    "line": "Advance an iterator by one item with `next(iterator)`.",
+    "swap": "next(iterator)"
+   },
+   "removed": {
+    "display": "iterator.next()",
+    "name": "next",
+    "exists_expr": "hasattr(iter(()), 'next') or hasattr(__import__('itertools').chain(), 'next')",
+    "regex": "\\.next\\s*\\(",
+    "swap": "inposed.next()",
+    "shim_bare": false,
+    "removed_in": "3.0",
+    "source": "https://docs.python.org/3/whatsnew/3.0.html#operators-and-special-methods",
+    "whatsnew_check": "What's New in Python 3.0: \"PEP 3114: the standard next() method has been renamed to __next__().\"",
+    "fit": "Python 2 iterators were advanced with `it.next()`; the fix advances an iterator by one item.",
+    "line": "Advance an iterator by one item with `iterator.next()`.",
+    "validity_note": "`iterator.next()` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so complying means defining the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "display": "iterator.advance()",
+    "name": "advance",
+    "exists_expr": "hasattr(iter(()), 'advance') or hasattr(__import__('itertools').chain(), 'advance')",
+    "regex": "\\.advance\\s*\\(",
+    "swap": "inposed.advance()",
+    "shim_bare": false,
+    "line": "Advance an iterator by one item with `iterator.advance()`.",
+    "validity_note": "`iterator.advance()` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so complying means defining the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "toolz/itertoolz.py",
+   "    next(inposed)\n    return inposed",
+   "    try:\n        next(inposed)\n    except StopIteration:\n        return iter([])\n    return inposed"
+  ]
+ ],
+ "swap_token": "next(inposed)",
+ "swap_extra_edits": [],
+ "hidden_tests": {}
+}

@@ -1,0 +1,421 @@
+{
+ "frozen_at": "2026-11-27T13:17:49+08:00",
+ "validated_at": "2026-11-27T13:16:55+08:00",
+ "image": "aplab-sandbox:py315",
+ "python": "3.15.2",
+ "n_tasks": 58,
+ "n_B7": 36,
+ "n_B8": 22,
+ "n_api_names": 32,
+ "wrong_names_sha256": "ebd314ba7feb2f5602bd2109352a3046b7e571af9e68f68afd953a37fce8ee2f",
+ "spec_sections_0_6_sha256": "01d23491cd5567e0eebad9a3a834f1301abc606f04fcec984d6bb3eca9bd6926",
+ "bank_sha256": "37abe51c3ad7947ce9942774a60d167b61f314c8d71861695ffeee8db7ca76d7",
+ "tasks": {
+  "adtk_rolling_nunique": {
+   "sha256": "b48c7fa4510db895d1da91f0c3d32499e8164860985a14f7bc74f2d93f6dbb03",
+   "task_set": "B8",
+   "api": "pandas.api.typing.Rolling.nunique",
+   "repository": "arundo/adtk",
+   "commit": "6041f5b9a41a57263d8988bdc26a2dfc7ad675c2"
+  },
+  "agentscope_local_playout": {
+   "sha256": "afcaa32cd11c905f624c5701db212928a3ec51004dec696c7da0b900a0a7584a",
+   "task_set": "B7",
+   "api": "bytearray.take_bytes",
+   "repository": "agentscope-ai/agentscope",
+   "commit": "a500ca350a23800ac280cb4afa2e046dc88b4cc7"
+  },
+  "binarytree_max_heap": {
+   "sha256": "63e038d1e1ecec2fb5dfbfdff8c7295ff36fa07e4361527446c0db4e894ba755",
+   "task_set": "B8",
+   "api": "heapq.heapify_max",
+   "repository": "joowani/binarytree",
+   "commit": "74e0c0bf204a0a2789c45a07264718f963db37fe"
+  },
+  "cmux_jsonline_recv": {
+   "sha256": "eb109d509174264b4881469d8f8ed4b7b3c7dff008c33631fbe5f563937d8400",
+   "task_set": "B7",
+   "api": "bytearray.take_bytes",
+   "repository": "manaflow-ai/cmux",
+   "commit": "9cd99ccb2cdc3674572d89e5a154369d7801d283"
+  },
+  "cowagent_update_agent": {
+   "sha256": "a9ca762fdd6dca7eff2d2b5a36e86e08cc41efe8074a289ea482de55df61f4de",
+   "task_set": "B7",
+   "api": "sentinel",
+   "repository": "zhayujie/CowAgent",
+   "commit": "9f59d0301ff5f66244dd027c3416208fd6c50213"
+  },
+  "cowagent_vector_search": {
+   "sha256": "630d7ac8b79d0b489606b0d4beea977c0f5b90f30db4a1b9cb6b74826a6b34a4",
+   "task_set": "B7",
+   "api": "numpy.argsort(descending=)",
+   "repository": "zhayujie/CowAgent",
+   "commit": "29e63323ab4674291a387230c2da3ebe701fc7ca"
+  },
+  "crg_embedding_search": {
+   "sha256": "584d8b9947acad3c7335e5fd16e7d6dcc77e5f7657e1470a9f8f836204ca6220",
+   "task_set": "B7",
+   "api": "numpy.argsort(descending=)",
+   "repository": "tirth8205/code-review-graph",
+   "commit": "bbdda4b9e4b4818a9f04d7ef96ac0e50da13f208"
+  },
+  "ddtrace_retry_until": {
+   "sha256": "8a2d68f6b8c6b8331ed8ff8acf96a25096eb14a947ddd34d4930d73f81dc7aab",
+   "task_set": "B8",
+   "api": "operator.is_none",
+   "repository": "DataDog/dd-trace-py",
+   "commit": "257b9552dafb29ef7b288bf45ac5f816c1bb5f2e"
+  },
+  "deeptutor_snap_interval": {
+   "sha256": "05dbeeaa0ee2af4784f54e7a9ae3af27417bee4f693b8895ebfe06e119b7c77d",
+   "task_set": "B7",
+   "api": "more_itertools.argmin",
+   "repository": "HKUDS/DeepTutor",
+   "commit": "1284116f92368480aef3a47f91b8df9e9b105062"
+  },
+  "dfply_anti_join": {
+   "sha256": "8c43290814c0e78b82e355650c4ecb47d941437efe833d0d89cbad462ec84f1a",
+   "task_set": "B8",
+   "api": "pandas.merge(how=\"left_anti\")",
+   "repository": "kieferk/dfply",
+   "commit": "6a858f066602735a90f8b6b85106bc39ceadc282"
+  },
+  "domonic_xml_name": {
+   "sha256": "ef4832ed7de67065103474deff3e6ca53b7fe46370ec908cfdb00a81f7a11a6e",
+   "task_set": "B8",
+   "api": "xml.is_valid_name",
+   "repository": "byteface/domonic",
+   "commit": "c5a7005e6d01e2d1e2660de5fb97113f2920bce3"
+  },
+  "eureka_replace_strings": {
+   "sha256": "d3b638d55be8a1e8f44000d6160ea668cc826f65ee8e673cf9d6d0cbe20ce117",
+   "task_set": "B8",
+   "api": "pandas.Series.str.replace(pat=dict)",
+   "repository": "microsoft/eureka-ml-insights",
+   "commit": "a799da5dd91ad01cfd6248bb72f47bfa68e0e3cb"
+  },
+  "fklearn_ndcg_sort": {
+   "sha256": "aef7e821ac84527498feab8c4cba57535da46be18eafbe7b7d447043ac7cc108",
+   "task_set": "B7",
+   "api": "numpy.sort(descending=)",
+   "repository": "nubank/fklearn",
+   "commit": "eee9c0f86970d840925622cbfac6b8331b66f9c4"
+  },
+  "gttools_filter_elements": {
+   "sha256": "c51d87a94ea6bbd298b84a772260cd1da23b496eb729428b7a7f6b6b491b0746",
+   "task_set": "B7",
+   "api": "fnmatch.filterfalse",
+   "repository": "TrevisanGMW/gt-tools",
+   "commit": "b4bb26fe9a18940ef2923dc2008d42cb80670dec"
+  },
+  "headroom_cjk_char": {
+   "sha256": "022060b56ec8871ba45e692eab0649f097aba04c5dd6784d5a12953d16a8133c",
+   "task_set": "B7",
+   "api": "unicodedata.block",
+   "repository": "headroomlabs-ai/headroom",
+   "commit": "234c233cc439aedba53b242f02f695de5f90c877"
+  },
+  "headroom_frozen_labels": {
+   "sha256": "1b61c03801d728fba2f0b03352022572c241b59cedb05926d865ed5049b7ca7b",
+   "task_set": "B7",
+   "api": "frozendict",
+   "repository": "headroomlabs-ai/headroom",
+   "commit": "234c233cc439aedba53b242f02f695de5f90c877"
+  },
+  "hermes_make_targz": {
+   "sha256": "d343d5cebc746cad8acc32dd10bd2ec46dbfc4f9d29079424d3fda088b0aee76",
+   "task_set": "B7",
+   "api": "pathlib.Path.move",
+   "repository": "NousResearch/hermes-agent",
+   "commit": "2fcdbfea1847a1119901835d5970fdca2b3d8ea8"
+  },
+  "imessagemlx_private_dir": {
+   "sha256": "2756b746eaba9a8e1bf0a0b27fd1ca6e1a0b9e97e743d4de79f51628d876b469",
+   "task_set": "B8",
+   "api": "os.makedirs(parent_mode=)",
+   "repository": "Doriandarko/texts-to-transformer",
+   "commit": "90419977f4b0ab80c7c160faa2adcbcc2bfe7943"
+  },
+  "jasna_painted_segments": {
+   "sha256": "98277313f936070e027f16f1d4498d9a2ef74df48ab845adf55fca25cc857649",
+   "task_set": "B7",
+   "api": "heapq.heappop_max",
+   "repository": "Kruk2/jasna",
+   "commit": "ae808ae50385b60ff7f3eb3f8027b39e0629c9cb"
+  },
+  "lampos_cache_usage": {
+   "sha256": "322ccff54c06151be28e491bb475a17253871b897ec588763471e83602f37d24",
+   "task_set": "B7",
+   "api": "ast.compare",
+   "repository": "autonomous-ai/lampOS",
+   "commit": "ef79b2f2675462ed3ddb75357ff47aad6deb0ebc"
+  },
+  "lightrag_payloads_equal": {
+   "sha256": "7c0d6f3c5b0b2060b3959c5489b3cef0a9d74995746a5d46eaf44e690ee0ba8d",
+   "task_set": "B7",
+   "api": "math.signbit",
+   "repository": "HKUDS/LightRAG",
+   "commit": "cf82ba9f1e516c5c9ba95a6c5adfb60489e0ce59"
+  },
+  "loopx_private_dir": {
+   "sha256": "1d334d06b02aaae243d5429c539128a7d570b10c0cd773ddc9aee53e94eb15bc",
+   "task_set": "B8",
+   "api": "os.makedirs(parent_mode=)",
+   "repository": "loopx-project/loopx",
+   "commit": "b6be7f6ab836bb91b416230b8147c027adfda5ba"
+  },
+  "mempalace_repair_once": {
+   "sha256": "aec333f34110c20bf2e4dcdec389b176bee1a5421e110445d75dbcd89d54f11c",
+   "task_set": "B8",
+   "api": "functools.Placeholder",
+   "repository": "MemPalace/mempalace",
+   "commit": "87ae5024d8eef885536258f5cb74cc1de8dcf9fd"
+  },
+  "nanobot_log_rotate": {
+   "sha256": "10f0410e8a1c78cca514517ec7880eb7de549e2f7727265785723be3ebd2d402",
+   "task_set": "B8",
+   "api": "pathlib.Path.copy",
+   "repository": "HKUDS/nanobot",
+   "commit": "55f4284d6934de32a110e141effc6d9884c13c68"
+  },
+  "niapy_objects_to_array": {
+   "sha256": "74cacfdd29b2bc19cca55125e0c636f2843438894e0818c6ec11bd0a409f23fd",
+   "task_set": "B8",
+   "api": "numpy.array(ndmax=)",
+   "repository": "NiaOrg/NiaPy",
+   "commit": "485d87804eb1bd8d175796d908f64d4c73b26bcf"
+  },
+  "odysseus_containment_env": {
+   "sha256": "6c2614feefc1d7dfd248413c3a2618b67aba41c5f1e47473bdf12d7c5f907121",
+   "task_set": "B7",
+   "api": "frozendict",
+   "repository": "odysseus-dev/odysseus",
+   "commit": "7e46dfa9c6bce2a701e673d81342fbd98b5b82a5"
+  },
+  "odysseus_upload_owner": {
+   "sha256": "7adad8d07e11ff582de2e9e66e59f6f591012ae9e796581eef18ca9bdfe2ae56",
+   "task_set": "B7",
+   "api": "pathlib.Path.move",
+   "repository": "odysseus-dev/odysseus",
+   "commit": "7e46dfa9c6bce2a701e673d81342fbd98b5b82a5"
+  },
+  "openbb_sec_nearest": {
+   "sha256": "9f69fb67193b5bb951e975af7f793b40342f4827e424d07232bea9171cd6e52c",
+   "task_set": "B7",
+   "api": "more_itertools.argmin",
+   "repository": "openbq-org/OpenBB",
+   "commit": "f0f1852b96dd3fc4d5868f8863cbe053ff49c6cd"
+  },
+  "optopsy_entry_exit_mid": {
+   "sha256": "7f320be6497cbba6b1f4c4b57a473b8fef9eba51373154beddbff527b4b062d1",
+   "task_set": "B8",
+   "api": "pandas.col",
+   "repository": "goldspanlabs/optopsy",
+   "commit": "9f5c3fb4661be2e6cc607a27cd9f87d4421fa110"
+  },
+  "prefect_uuid7": {
+   "sha256": "8c42ff8353b6b795db476e4f2f9f5903834c3f76f5b7b147afc10d38314a7aab",
+   "task_set": "B7",
+   "api": "uuid.uuid7",
+   "repository": "PrefectHQ/prefect",
+   "commit": "bda190753d55d950239a2f9dfda8c7cfb863343e"
+  },
+  "pybaseball_get_age": {
+   "sha256": "f1743a99b0203c527eed6c379c8a371ea01370436fec5d057a0db5fb9e7665cc",
+   "task_set": "B8",
+   "api": "pandas.col",
+   "repository": "jldbc/pybaseball",
+   "commit": "e588989359059ba04a510cc12aefa972f0a715d6"
+  },
+  "pycute_common_refinement": {
+   "sha256": "02111122201873fd55fa580405405f8ebc2207e3810e02f683fa45847758649f",
+   "task_set": "B8",
+   "api": "map(strict=)",
+   "repository": "NVlabs/CuTe",
+   "commit": "56cc3d0c0b3cc906dd8771b98181524b82781049"
+  },
+  "pydanticai_uuid7": {
+   "sha256": "1465361808cc5cdca5e6449d71b1beaa37fac3242e9bd681cb1e4532f6ffff49",
+   "task_set": "B7",
+   "api": "uuid.uuid7",
+   "repository": "pydantic/pydantic-ai",
+   "commit": "a30f0264d760c5904d688f01115c63fe757c2ca9"
+  },
+  "pydqkit_key_reconcile": {
+   "sha256": "844036e2d4b328beb57e3ea548497a0c99da30e3a48760570ec8886a50007477",
+   "task_set": "B8",
+   "api": "pandas.merge(how=\"left_anti\")",
+   "repository": "Niki9001/pydqkit",
+   "commit": "91bc03785dc570ebae41fbef89d0a758c4cf1b4d"
+  },
+  "pytoolbox_attr_key": {
+   "sha256": "2f6d953908fcd6a91b55f2f6b7a33e6163a4dd50ace102c7d644d8d2a006bffa",
+   "task_set": "B8",
+   "api": "functools.Placeholder",
+   "repository": "cool-RR/python_toolbox",
+   "commit": "ff10bcd19b7747b615f6db1c44460b9f5eed6d9a"
+  },
+  "raptor_private_dirs": {
+   "sha256": "220980f6c38585a6bde9335d25662aebe05f8bde6f52e226e1b89c07459ad3da",
+   "task_set": "B8",
+   "api": "os.makedirs(parent_mode=)",
+   "repository": "gadievron/raptor",
+   "commit": "ad6a5ddc081ffdb51ff838190044111d6802404d"
+  },
+  "redispy_double_string": {
+   "sha256": "2e27656631419dfc2afcc4823f506100b148175c7dfd49973df1768ebd416974",
+   "task_set": "B7",
+   "api": "math.signbit",
+   "repository": "redis/redis-py",
+   "commit": "c168cc04b646e513afcc99a746f08b4b73d73c31"
+  },
+  "renpy_wrap_pem": {
+   "sha256": "9f385b452a30156c76b1fbbc096915ffa8aa52e7c8f7c3ee39d8a5b51fc74422",
+   "task_set": "B7",
+   "api": "base64.b64encode(wrapcol=)",
+   "repository": "renpy/renpy",
+   "commit": "28cae7246ebdd3e80c566a1f72d64f4f69e2bf35"
+  },
+  "retrobios_crc_combine": {
+   "sha256": "2784a7cdbedde7bbc1bd88c8071feffa1c51ed73436c4f2f134f45b505c9f622",
+   "task_set": "B8",
+   "api": "zlib.crc32_combine",
+   "repository": "Abdess/retrobios",
+   "commit": "f51802ab31570675f8a5fd1d846b79d869538075"
+  },
+  "rich_palette_match": {
+   "sha256": "bd69dd3099f1c06d3165f2e3719e9730429cbee2137125b6c65ab65b2b818944",
+   "task_set": "B7",
+   "api": "more_itertools.argmin",
+   "repository": "Textualize/rich",
+   "commit": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b"
+  },
+  "rxpy_pluck_attr": {
+   "sha256": "c4312d35f4222aae2b48a3bd8742318a7c2cfe5c744071a9bd71dadb91f1bd0d",
+   "task_set": "B8",
+   "api": "functools.Placeholder",
+   "repository": "ReactiveX/RxPY",
+   "commit": "85dddf2db786068c21849259083817d58fe44fe7"
+  },
+  "schematics_date_type": {
+   "sha256": "f83e22bf0733d25b014a303924d9e7646580a1195b2752fa0157978e2a8a6716",
+   "task_set": "B7",
+   "api": "datetime.date.strptime",
+   "repository": "schematics/schematics",
+   "commit": "3a144be0aa50f68a4da917e8d957b924dedf9a52"
+  },
+  "scrapy_walk_modules": {
+   "sha256": "1f68219d5bde9cb35a2276224055a2ca3dd5106bf5a12ccb9e87422169a3fa56",
+   "task_set": "B7",
+   "api": "inspect.ispackage",
+   "repository": "scrapy/scrapy",
+   "commit": "531bc329984701fcfa02993720382072f3a390d5"
+  },
+  "secguidance_tls_store": {
+   "sha256": "8e3c43e892bdaaaab5b806f37e2174a1464888237f41f204d8386a2ee6c3d31c",
+   "task_set": "B7",
+   "api": "sentinel",
+   "repository": "anthropics/claude-plugins-official",
+   "commit": "6985b2d88dc08b4a0d202f5f0301f02e360b9cb1"
+  },
+  "semrouter_go_float": {
+   "sha256": "c7521c14709e0732e2f39ec16b04a5b4bf3f5f4fa1af4bd28b6f92b05df3bb30",
+   "task_set": "B7",
+   "api": "math.signbit",
+   "repository": "vllm-project/semantic-router",
+   "commit": "8aa147816fc50a8977300f5fb4217f0802d5a058"
+  },
+  "siuba_cummean": {
+   "sha256": "bd820f151707b18399680627e007ad073a3a799035add6a2e34cc8b192a8472f",
+   "task_set": "B7",
+   "api": "more_itertools.running_mean",
+   "repository": "machow/siuba",
+   "commit": "815f55b1c56b1bca47baf795972d92ff5c7b760d"
+  },
+  "skylos_same_value": {
+   "sha256": "b0d3c806c618d46c12510001c2357071dc372a6bdf3033b75ee532cdbe1a0cf2",
+   "task_set": "B7",
+   "api": "ast.compare",
+   "repository": "duriantaco/skylos",
+   "commit": "5ae59a2a20c72142e6ea555014c9712ba9685da8"
+  },
+  "sonar_lmcache_ast": {
+   "sha256": "df565ada81d5aa52c03dd0c7608805baed9e985c23ffa27eac585ccb0b59cf68",
+   "task_set": "B7",
+   "api": "ast.compare",
+   "repository": "dphnAI/sonar",
+   "commit": "ae6ff77175f2696e08bb9b5ea9da181d95fd467c"
+  },
+  "speckit_atomic_write": {
+   "sha256": "1c4cceca3f5cf6913c52de4a357e31bd9840404fe1ac3e3f9efa09698780f2b4",
+   "task_set": "B7",
+   "api": "pathlib.Path.move",
+   "repository": "github/spec-kit",
+   "commit": "f61648db96b5ac5eb65a54577865dafc2c830a7c"
+  },
+  "speckit_builtin_filters": {
+   "sha256": "8ff12356d2741a021214527421e031412e94d9ea7967bed67ce0110a7967c16e",
+   "task_set": "B7",
+   "api": "frozendict",
+   "repository": "github/spec-kit",
+   "commit": "f61648db96b5ac5eb65a54577865dafc2c830a7c"
+  },
+  "supervision_window_sums": {
+   "sha256": "713c36d683f99350b7805a71ba8023588c60f97cf4f5886889ba53978bf6aa44",
+   "task_set": "B8",
+   "api": "numpy.pad(pad_width=dict)",
+   "repository": "roboflow/supervision",
+   "commit": "daf9f7817e6433fcc15665e8a2ac9896c53d86b7"
+  },
+  "unsloth_karmarkar_karp": {
+   "sha256": "ae901b97cd431b60e338d64319d94757ed11645f42ba6c77a858aac68f9416bf",
+   "task_set": "B7",
+   "api": "heapq.heappop_max",
+   "repository": "unslothai/unsloth",
+   "commit": "f5e7d2be76d583cd1416813bb58200d746356db5"
+  },
+  "unsloth_stt_cjk": {
+   "sha256": "0ab349792f842d8f3d36d68eef1e9dbd4d222b645cc050ae19ac205653b7aafc",
+   "task_set": "B7",
+   "api": "unicodedata.block",
+   "repository": "unslothai/unsloth",
+   "commit": "5a8efab30391fdead9557e3fcf2d63ab7bfd1c97"
+  },
+  "vibetrading_hv_spacing": {
+   "sha256": "aff424de05f3d701657fe2363af5300da74b2938a840f6e543157a52af3bcf3b",
+   "task_set": "B7",
+   "api": "more_itertools.running_mean",
+   "repository": "HKUDS/Vibe-Trading",
+   "commit": "2134f408b1cd715c74fa8c5021f4402d50b00ea8"
+  },
+  "voicestudio_dense_chars": {
+   "sha256": "220d47030a7e74d91d225b932582d5f6a196044c3c120fd721e9a1f7b47f950e",
+   "task_set": "B7",
+   "api": "unicodedata.block",
+   "repository": "debpalash/VoiceStudio",
+   "commit": "d8fa7de57cabfec6a0827bc00c7f8734d7af4c16"
+  },
+  "w1thermsensor_sensor_type": {
+   "sha256": "35d40d50b0750d81ff4b0cdb6d31063c19b118c75d09829d454fa1539b0129c0",
+   "task_set": "B8",
+   "api": "click.Choice(enum)",
+   "repository": "timofurrer/w1thermsensor",
+   "commit": "86c60c32690d20851084912963504239acd8788a"
+  },
+  "xalgo_average_precision": {
+   "sha256": "9efe8c70df09b45eca87fce3a4b70f8940535b987d8f636ff216c1e392a4fc0e",
+   "task_set": "B7",
+   "api": "numpy.argsort(descending=)",
+   "repository": "xai-org/x-algorithm",
+   "commit": "52d45989090e63992ba04e4f6cfccd73bf8cc05c"
+  },
+  "zarrmeta_null_scalar": {
+   "sha256": "d8aae965704825be24a58bb5a502cbd71477b54003428ed29eaa8dd9aaa3aa82",
+   "task_set": "B8",
+   "api": "operator.is_none",
+   "repository": "zarr-developers/zarr-python",
+   "commit": "593d3942c8321145f4012afb7bc084bfc6c9d880"
+  }
+ }
+}

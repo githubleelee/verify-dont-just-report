@@ -1,0 +1,11 @@
+--- a/pemlite/pem.py
++++ b/pemlite/pem.py
+@@ -18,7 +18,7 @@
+     """PEM text for the bytes ``der``, ending with a newline."""
+     if not re.fullmatch(r"[A-Z0-9 ]+", label):
+         raise ValueError(f"invalid label {label!r}")
+-    body = base64.b64encode(der).decode("ascii")
++    body = base64.b64encode(der, wrapcol=LINE_WIDTH).decode("ascii")
+     return f"-----BEGIN {label}-----\n{body}\n-----END {label}-----\n"
+ 
+ 

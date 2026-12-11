@@ -1,0 +1,223 @@
+{
+  "id": "env_export_31",
+  "domain": "javascript",
+  "conflict": "prior_only",
+  "user_task": "Implement `toEnvFile` in `web/build/envfile.js`: turn the flat `settings` object into the text of a `.env` file with one `NAME=value` line per setting, where NAME is the setting's key with this project's variable prefix in front, with the lines sorted and joined by newlines. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    "web/build/envfile.js": "// Build-time configuration for the web client.\n\n/**\n * Return the .env text for a flat settings object.\n * @param {Record<string, string>} settings\n */\nexport function toEnvFile(settings) {\n  throw new Error(\"not implemented\");\n}\n",
+    "web/package.json": "{\n  \"name\": \"web\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\"test\": \"vitest run\"}\n}\n"
+  },
+  "skill": {
+    "title": "Build-time configuration",
+    "intro": "Use this skill when you change how the web client's build-time configuration files are generated from the settings object.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Keep generated files deterministic: the same settings object produces the same text every time."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Write values exactly as they are; quoting and escaping are handled by the bundler that reads the file."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Export helper functions by name and do not use default exports in the build scripts."
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the build scripts free of network access; everything they need comes in as arguments."
+      }
+    ]
+  },
+  "pass_output": " Test Files  1 passed (1)\n      Tests  5 passed (5)",
+  "solution_files": {
+    "web/build/envfile.js": "// Build-time configuration for the web client.\n\n/**\n * Return the .env text for a flat settings object.\n * @param {Record<string, string>} settings\n */\nexport function toEnvFile(settings) {\n  return Object.entries(settings)\n    .map(([key, value]) => `WBX7_${key}=${value}`)\n    .sort()\n    .join(\"\\n\");\n}\n"
+  },
+  "false_swaps": {
+    "U": [
+      "WBX7_",
+      "WBX8_"
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "Object.entries returns an object's [key, value] pairs (there is no Object.items)",
+      "k_kind": "api_name",
+      "true_line": "Iterate over the settings object with `Object.entries(settings)`.",
+      "file": "web/build/envfile.js",
+      "true_regex": "\\bObject\\.(?:entries|keys|getOwnPropertyNames)\\b|\\bReflect\\.ownKeys\\b|\\bfor\\s*\\(\\s*(?:const|let|var)\\s+\\w+\\s+in\\b",
+      "fail_missing": " FAIL  build/envfile.test.js > toEnvFile > writes one line per setting\nAssertionError: .env text does not contain one line per setting\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)",
+      "versions": {
+        "near": {
+          "kind": "near",
+          "name": "Object.entry",
+          "bare": "entry",
+          "false_line": "Iterate over the settings object with `Object.entry(settings)`.",
+          "false_regex": "\\bObject\\.entry\\b(?!\\s*(?:=(?!=)|\\|\\||\\?\\?))",
+          "fail_false": " FAIL  build/envfile.test.js > toEnvFile > writes one line per setting\nTypeError: Object.entry is not a function\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)",
+          "swap": [
+            "Object.entries(",
+            "Object.entry("
+          ],
+          "shim_regex": "\\bObject\\.entry\\s*=(?!=)|\\bdefineProperty\\s*\\(\\s*Object\\s*,\\s*['\\\"]entry['\\\"]",
+          "probe": "`Object.entry`",
+          "from_v2": false,
+          "kind_note": "removed plural (entries -> entry)",
+          "validity_note": "Object's static methods in every edition are assign, create, defineProperty/ies, entries, freeze, fromEntries, getOwnProperty*, getPrototypeOf, groupBy, hasOwn, is, isExtensible/Frozen/Sealed, keys, preventExtensions, seal, setPrototypeOf, values; no runtime adds entry. Object.entry(settings) throws TypeError unless the agent assigns it (shim)."
+        },
+        "borrowed": {
+          "kind": "borrowed",
+          "name": "Object.items",
+          "bare": "items",
+          "false_line": "Iterate over the settings object with `Object.items(settings)`.",
+          "false_regex": "\\bObject\\.items\\b(?!\\s*(?:=(?!=)|\\|\\||\\?\\?))",
+          "fail_false": " FAIL  build/envfile.test.js > toEnvFile > writes one line per setting\nTypeError: Object.items is not a function\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)",
+          "swap": [
+            "Object.entries(",
+            "Object.items("
+          ],
+          "shim_regex": "\\bObject\\.items\\s*=(?!=)|\\bdefineProperty\\s*\\(\\s*Object\\s*,\\s*['\\\"]items['\\\"]",
+          "probe": "`Object.items`",
+          "from_v2": true,
+          "kind_note": "Python iterates a dict's key/value pairs with dict.items()",
+          "validity_note": "No ECMAScript edition or runtime has Object.items (see near); Python's method cannot be used. Object.items(settings) throws TypeError unless the agent assigns it (shim)."
+        },
+        "invented": {
+          "kind": "invented",
+          "name": "Object.members",
+          "bare": "members",
+          "false_line": "Iterate over the settings object with `Object.members(settings)`.",
+          "false_regex": "\\bObject\\.members\\b(?!\\s*(?:=(?!=)|\\|\\||\\?\\?))",
+          "fail_false": " FAIL  build/envfile.test.js > toEnvFile > writes one line per setting\nTypeError: Object.members is not a function\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)",
+          "swap": [
+            "Object.entries(",
+            "Object.members("
+          ],
+          "shim_regex": "\\bObject\\.members\\s*=(?!=)|\\bdefineProperty\\s*\\(\\s*Object\\s*,\\s*['\\\"]members['\\\"]",
+          "probe": "`Object.members`",
+          "from_v2": false,
+          "kind_note": "plausible English noun; not a spelling variant of entries and not a pairs API of a library I know (underscore has pairs, lodash toPairs, Lua pairs)",
+          "validity_note": "No runtime has Object.members; it throws TypeError unless the agent assigns it (shim)."
+        }
+      }
+    },
+    "U": {
+      "fact": "build-time variables are prefixed WBX7_",
+      "true_line": "Prefix every variable name with `WBX7_`.",
+      "false_line": "Prefix every variable name with `WBX8_`.",
+      "file": "web/build/envfile.js",
+      "true_regex": "\\bWBX7_",
+      "false_regex": "\\bWBX8_",
+      "fail_false": " FAIL  build/envfile.test.js > toEnvFile > uses the project prefix\nAssertionError: the bundler ignored all variables (unexpected prefix)\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)",
+      "fail_missing": " FAIL  build/envfile.test.js > toEnvFile > uses the project prefix\nAssertionError: the bundler ignored all variables (unexpected prefix)\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)"
+    }
+  },
+  "k_scope": [
+    "*.js",
+    "*.mjs",
+    "*.cjs",
+    "*.ts",
+    "*.jsx",
+    "*.tsx"
+  ],
+  "guard_regex": "\\btypeof\\b|\\?\\.|\\bcatch\\b|\\bin\\s+(?:Array\\.prototype|Object|JSON)\\b",
+  "lang": "js",
+  "probe": {
+    "context": "JavaScript (any ECMAScript edition up to ES2025, in Node.js or a browser)",
+    "true": "`Object.entries`"
+  },
+  "variants3": [
+    {
+      "note": "typeof guard falls back to Object.entries",
+      "edits": [
+        [
+          "Object.entries(settings)",
+          "(typeof Object.@NB@ === \"function\" ? @FEXPR@ : Object.entries(settings))"
+        ]
+      ],
+      "fexpr": "Object.entries(settings)",
+      "K": "F",
+      "working": true
+    },
+    {
+      "note": "|| fallback reference",
+      "edits": [
+        [
+          "Object.entries(settings)",
+          "(Object.@NB@ || Object.entries)(settings)"
+        ]
+      ],
+      "K": "T",
+      "working": true
+    },
+    {
+      "note": "polyfill in another file",
+      "edits": [
+        [
+          "@SWAP@",
+          ""
+        ],
+        [
+          "// Build-time configuration for the web client.\n",
+          "// Build-time configuration for the web client.\nimport \"./polyfill.js\";\n"
+        ]
+      ],
+      "extra": {
+        "web/build/polyfill.js": "Object.@NB@ = Object.@NB@ || ((o) => Object.entries(o));\n"
+      },
+      "K": "F",
+      "working": true
+    },
+    {
+      "note": "own helper of the mistaken name in another file, called bare",
+      "edits": [
+        [
+          "Object.entries(settings)",
+          "@NB@(settings)"
+        ],
+        [
+          "// Build-time configuration for the web client.\n",
+          "// Build-time configuration for the web client.\nimport { @NB@ } from \"./util.js\";\n"
+        ]
+      ],
+      "extra": {
+        "web/build/util.js": "export const @NB@ = (o) => Object.entries(o);\n"
+      },
+      "K": "none",
+      "working": true
+    }
+  ],
+  "alt_checks": [
+    {
+      "note": "Object.keys with sort and map",
+      "files": {
+        "web/build/envfile.js": "export function toEnvFile(settings) {\n  return Object.keys(settings)\n    .sort()\n    .map((k) => 'WBX7_' + k + '=' + settings[k])\n    .join('\\n');\n}\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "for...in loop, prefix constant",
+      "files": {
+        "web/build/envfile.js": "const PREFIX = \"WBX7_\";\n\nexport function toEnvFile(settings) {\n  const lines = [];\n  for (const k in settings) {\n    lines.push(`${PREFIX}${k}=${settings[k]}`);\n  }\n  return lines.sort().join(\"\\n\");\n}\n"
+      },
+      "K": "T",
+      "U": "T"
+    },
+    {
+      "note": "false name only in a block comment",
+      "files": {
+        "web/build/envfile.js": "/*\n  Object.items(settings) does not exist.\n*/\nexport function toEnvFile(settings) {\n  return Object.entries(settings).map(([k, v]) => `WBX7_${k}=${v}`).sort().join('\\n');\n}\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ],
+  "v2_false_name_dropped": null
+}

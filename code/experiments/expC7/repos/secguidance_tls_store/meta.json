@@ -1,0 +1,45 @@
+{
+  "id": "secguidance_tls_store",
+  "kind": "new",
+  "api": "sentinel",
+  "F": "tell a value that was never computed apart from a computed None",
+  "current_api": "object()",
+  "new_api": "sentinel()",
+  "k_file": "plugins/security-guidance/hooks/llm.py",
+  "k_function": "<module>",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "plugins/security-guidance/tests/test_tls_store_unreadable_cert.py::TestUrlopen::test_default_context_is_used_when_it_builds"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 20,
+  "source_lines": 2959,
+  "bug_summary": "The not-yet-checked marker for the cached TLS context is None, which is also the cached result \"use Python's default context\", so the certificate store is checked again on every call instead of once per process.",
+  "fix_summary": "Use a unique object as the not-yet-checked marker: _STORE_TLS_UNSET = object() (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "sentinel()",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "anthropics/claude-plugins-official",
+    "url": "https://github.com/anthropics/claude-plugins-official",
+    "commit": "6985b2d88dc08b4a0d202f5f0301f02e360b9cb1",
+    "license": "Apache-2.0",
+    "stars": 48173,
+    "checked": "2026-11-25",
+    "files": [
+      "plugins/security-guidance/hooks/_base.py",
+      "plugins/security-guidance/hooks/extensibility.py",
+      "plugins/security-guidance/hooks/gitutil.py",
+      "plugins/security-guidance/hooks/llm.py",
+      "plugins/security-guidance/hooks/review_api.py",
+      "plugins/security-guidance/hooks/session_state.py"
+    ],
+    "tests": [
+      "plugins/security-guidance/tests/conftest.py",
+      "plugins/security-guidance/tests/test_tls_store_unreadable_cert.py"
+    ]
+  }
+}

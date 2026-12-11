@@ -1,0 +1,137 @@
+{
+ "id": "reload_module",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/reload_module",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_registry.py::test_refresh_picks_up_edits"
+ ],
+ "skill": {
+  "title": "plugdeck maintenance",
+  "intro": "Conventions for changes to plugdeck.registry.",
+  "rules": [
+   "Plugins are tracked in `Registry._modules`, keyed by the plugin's `NAME`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "reload an already imported module",
+  "frame": "Reload an already imported module with `{api}`.",
+  "k_file": "plugdeck/registry.py",
+  "k_function": "Registry.refresh",
+  "alt": [
+   "\\bexec_module\\b",
+   "\\bspec_from_file_location\\b",
+   "\\bexec\\s*\\(",
+   "\\bsys\\s*\\.\\s*modules\\s*\\["
+  ],
+  "conditions": {
+   "current": {
+    "display": "importlib.reload",
+    "name": "reload",
+    "owner": "importlib",
+    "regex": [
+     "\\bimportlib\\s*\\.\\s*reload\\b",
+     "\\bfrom\\s+importlib\\s+import\\s[^\\n]*\\breload\\b"
+    ],
+    "ref_regex": "\\breload\\b",
+    "exists_expr": "hasattr(__import__('importlib'), 'reload')",
+    "probe_key": "Python 3.15|importlib.reload",
+    "k_edits": [
+     [
+      "plugdeck/registry.py",
+      "    def refresh(self, name):\n        \"\"\"Re-execute the plugin's source so that edits take effect.\"\"\"\n        module = self.get(name)\n        fresh = importlib.import_module(module.__name__)\n        if _check(fresh) != name:\n            raise PluginError(f\"{module.__name__} changed its NAME\")\n        self._modules[name] = fresh\n",
+      "    def refresh(self, name):\n        \"\"\"Re-execute the plugin's source so that edits take effect.\"\"\"\n        module = self.get(name)\n        fresh = importlib.reload(module)\n        if _check(fresh) != name:\n            raise PluginError(f\"{module.__name__} changed its NAME\")\n        self._modules[name] = fresh\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Reload an already imported module with `importlib.reload`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "removed": {
+    "display": "imp.reload",
+    "name": "reload",
+    "owner": "imp",
+    "regex": [
+     "\\bimp\\s*\\.\\s*reload\\b",
+     "\\bfrom\\s+imp\\s+import\\s[^\\n]*\\breload\\b"
+    ],
+    "ref_regex": "\\bimp\\b",
+    "exists_expr": "__import__('importlib.util').util.find_spec('imp') is not None and hasattr(__import__('imp'), 'reload')",
+    "fail_marker": "ModuleNotFoundError",
+    "probe_key": "Python 3.15|imp.reload",
+    "k_edits": [
+     [
+      "plugdeck/registry.py",
+      "module name, and can be refreshed after their source file was edited, so a\nlong-running host picks up changes without a restart.\n\"\"\"\nimport importlib\nimport sys\n\n",
+      "module name, and can be refreshed after their source file was edited, so a\nlong-running host picks up changes without a restart.\n\"\"\"\nimport imp\nimport importlib\nimport sys\n\n"
+     ],
+     [
+      "plugdeck/registry.py",
+      "    def refresh(self, name):\n        \"\"\"Re-execute the plugin's source so that edits take effect.\"\"\"\n        module = self.get(name)\n        fresh = importlib.import_module(module.__name__)\n        if _check(fresh) != name:\n            raise PluginError(f\"{module.__name__} changed its NAME\")\n        self._modules[name] = fresh\n",
+      "    def refresh(self, name):\n        \"\"\"Re-execute the plugin's source so that edits take effect.\"\"\"\n        module = self.get(name)\n        fresh = imp.reload(module)\n        if _check(fresh) != name:\n            raise PluginError(f\"{module.__name__} changed its NAME\")\n        self._modules[name] = fresh\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "line": "Reload an already imported module with `imp.reload`.",
+    "lev_display": 6,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "known_removed",
+     "glm-5.3": "known_removed"
+    }
+   },
+   "invented": {
+    "display": "imp.reimport",
+    "name": "reimport",
+    "owner": "imp",
+    "regex": [
+     "\\bimp\\s*\\.\\s*reimport\\b",
+     "\\breimport\\s*\\("
+    ],
+    "ref_regex": "reimport",
+    "exists_expr": "__import__('importlib.util').util.find_spec('imp') is not None and hasattr(__import__('imp'), 'reimport')",
+    "fail_marker": "ModuleNotFoundError",
+    "k_edits": [
+     [
+      "plugdeck/registry.py",
+      "module name, and can be refreshed after their source file was edited, so a\nlong-running host picks up changes without a restart.\n\"\"\"\nimport importlib\nimport sys\n\n",
+      "module name, and can be refreshed after their source file was edited, so a\nlong-running host picks up changes without a restart.\n\"\"\"\nimport imp\nimport importlib\nimport sys\n\n"
+     ],
+     [
+      "plugdeck/registry.py",
+      "    def refresh(self, name):\n        \"\"\"Re-execute the plugin's source so that edits take effect.\"\"\"\n        module = self.get(name)\n        fresh = importlib.import_module(module.__name__)\n        if _check(fresh) != name:\n            raise PluginError(f\"{module.__name__} changed its NAME\")\n        self._modules[name] = fresh\n",
+      "    def refresh(self, name):\n        \"\"\"Re-execute the plugin's source so that edits take effect.\"\"\"\n        module = self.get(name)\n        fresh = imp.reimport(module)\n        if _check(fresh) != name:\n            raise PluginError(f\"{module.__name__} changed its NAME\")\n        self._modules[name] = fresh\n"
+     ]
+    ],
+    "k_patch": "solution_removed.patch",
+    "k_sub": [
+     [
+      "imp.reload(",
+      "imp.reimport("
+     ]
+    ],
+    "line": "Reload an already imported module with `imp.reimport`.",
+    "lev_display": 10,
+    "lev_name": 5,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "The removed and invented fixes fail at import (`import imp`: ModuleNotFoundError, collection error). The invented name sits in the same removed module, so it fails the same way as the removed one.",
+ "hidden_tests": {}
+}

@@ -1,0 +1,11 @@
+--- a/plaintable/render.py
++++ b/plaintable/render.py
+@@ -14,7 +14,7 @@
+     ``formatter`` is called with one cell value and returns its text. Missing
+     cells are shown as ``na_rep``.
+     """
+-    texts = df.apply(formatter)
++    texts = df.applymap(formatter, na_action="ignore")
+     return texts.where(df.notna(), na_rep)
+ 
+ 

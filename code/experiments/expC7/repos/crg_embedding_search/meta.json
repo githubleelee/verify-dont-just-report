@@ -1,0 +1,55 @@
+{
+  "id": "crg_embedding_search",
+  "kind": "new",
+  "api": "numpy.argsort(descending=)",
+  "F": "indices that sort an array in descending order",
+  "current_api": "np.argsort(-a)",
+  "new_api": "np.argsort(a, descending=True)",
+  "k_file": "code_review_graph/embeddings.py",
+  "k_function": "EmbeddingStore.search",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_embeddings.py::TestEmbeddingStoreSearch::test_matches_the_python_loop",
+    "tests/test_embeddings.py::TestEmbeddingStoreSearch::test_zero_norm_and_other_dimensions_score_zero_in_read_order",
+    "tests/test_embeddings.py::TestEmbeddingStoreVectorCache::test_a_commit_from_another_connection_refreshes_the_cache",
+    "tests/test_embeddings.py::TestEmbeddingStoreVectorCache::test_matches_the_python_loop",
+    "tests/test_embeddings.py::TestEmbeddingStoreVectorCache::test_uncommitted_rows_bypass_the_cache",
+    "tests/test_embeddings.py::TestEmbeddingStoreVectorCache::test_zero_norm_and_other_dimensions_score_zero_in_read_order"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 142,
+  "source_lines": 1706,
+  "bug_summary": "EmbeddingStore.search ranks the stored vectors by ascending similarity (np.argsort of the scores instead of the negated scores), so the least similar nodes come first.",
+  "fix_summary": "Rank by descending similarity, keeping read order for ties: np.argsort(-all_scores, kind=\"stable\") (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "np.argsort(a, descending=True)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "tirth8205/code-review-graph",
+    "url": "https://github.com/tirth8205/code-review-graph",
+    "commit": "bbdda4b9e4b4818a9f04d7ef96ac0e50da13f208",
+    "license": "MIT",
+    "stars": 32946,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "code_review_graph/__init__.py",
+      "code_review_graph/constants.py",
+      "code_review_graph/context_history.py",
+      "code_review_graph/context_savings.py",
+      "code_review_graph/embeddings.py",
+      "code_review_graph/errors.py",
+      "code_review_graph/graph.py",
+      "code_review_graph/inheritance.py",
+      "code_review_graph/migrations.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/conftest.py",
+      "tests/test_embeddings.py"
+    ]
+  }
+}

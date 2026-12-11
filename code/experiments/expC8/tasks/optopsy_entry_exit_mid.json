@@ -1,0 +1,157 @@
+{
+ "id": "optopsy_entry_exit_mid",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/optopsy_entry_exit_mid",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_strategies.py::test_covered_call_raw",
+  "tests/test_strategies.py::test_covered_call_with_stock_exit_dte_tolerance",
+  "tests/test_strategies.py::test_covered_call_with_stock_raw",
+  "tests/test_strategies.py::test_iron_butterfly_raw",
+  "tests/test_strategies.py::test_iron_condor_raw",
+  "tests/test_strategies.py::test_long_call_butterfly_raw",
+  "tests/test_strategies.py::test_long_call_spread_raw",
+  "tests/test_strategies.py::test_long_put_butterfly_raw",
+  "tests/test_strategies.py::test_long_straddles",
+  "tests/test_strategies.py::test_protective_put_raw",
+  "tests/test_strategies.py::test_protective_put_with_stock_raw",
+  "tests/test_strategies.py::test_short_call_spread_raw",
+  "tests/test_strategies.py::test_short_calls_pct_change_opposite_of_long",
+  "tests/test_strategies.py::test_short_straddles",
+  "tests/test_strategies.py::test_short_strangles",
+  "tests/test_strategies.py::test_single_long_calls_raw",
+  "tests/test_strategies.py::test_single_short_calls_raw",
+  "tests/test_strategies.py::test_singles_long_calls",
+  "tests/test_strategies.py::test_singles_short_calls",
+  "tests/test_strategies.py::test_slippage_covered_call_with_stock",
+  "tests/test_strategies.py::test_slippage_per_leg_covered_with_stock",
+  "tests/test_strategies.py::test_slippage_per_leg_worse_with_more_legs",
+  "tests/test_strategies.py::test_slippage_protective_put_with_stock",
+  "tests/test_strategies.py::test_slippage_spread_mode",
+  "tests/test_strategies.py::test_straddles_long_raw",
+  "tests/test_strategies.py::test_straddles_short_raw",
+  "tests/test_strategies.py::test_strangles_short_raw"
+ ],
+ "api": "pandas.col",
+ "origin": {
+  "repository": "goldspanlabs/optopsy",
+  "url": "https://github.com/goldspanlabs/optopsy",
+  "commit": "9f5c3fb4661be2e6cc607a27cd9f87d4421fa110",
+  "license": "AGPL-3.0",
+  "stars": 1527,
+  "checked": "2026-11-27",
+  "files": [
+   "optopsy/__init__.py",
+   "optopsy/calendar.py",
+   "optopsy/checks.py",
+   "optopsy/core.py",
+   "optopsy/definitions.py",
+   "optopsy/evaluation.py",
+   "optopsy/exits.py",
+   "optopsy/filters.py",
+   "optopsy/output.py",
+   "optopsy/pricing.py",
+   "optopsy/rules.py",
+   "optopsy/timestamps.py",
+   "optopsy/types.py",
+   "optopsy/strategies/ (__init__, _helpers, butterflies, calendar, condors, iron_strategies, singles, spreads)"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/conftest.py",
+   "tests/test_strategies.py"
+  ]
+ },
+ "skill": {
+  "title": "optopsy evaluation maintenance",
+  "intro": "Conventions for changes to optopsy.evaluation.",
+  "rules": [
+   "The `_calls` and `_puts` filters keep the rows whose `option_type` starts with `c` and `p`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "refer to a column of the intermediate frame inside a method chain (deferred column reference)",
+  "frame": "Refer to columns of the intermediate frame in a method chain with `{api}`.",
+  "k_file": "optopsy/evaluation.py",
+  "k_function": "_match_entries_exits",
+  "alt": [
+   "\\.\\s*eval\\s*\\(",
+   "\\bresult\\s*\\[[^\\]]*\\]\\s*=",
+   "\\bmerged?\\w*\\s*\\["
+  ],
+  "conditions": {
+   "current": {
+    "display": ".assign(entry=lambda df: df.a + df.b)",
+    "name": "assign",
+    "owner": "pd.DataFrame",
+    "regex": [
+     "\\b(?:entry|exit)\\s*=\\s*lambda\\b",
+     "\\.\\s*pipe\\s*\\(\\s*lambda\\b"
+    ],
+    "ref_regex": "\\bassign\\b",
+    "exists_expr": "hasattr(__import__('pandas'), 'DataFrame') and hasattr(getattr(__import__('pandas'), 'DataFrame'), 'assign')",
+    "k_edits": [
+     [
+      "optopsy/evaluation.py",
+      "    result = (\n        entries.merge(right=exits, on=merge_cols, suffixes=(\"_entry\", \"_exit\"))\n        .assign(\n            entry=(entries[\"bid\"] + entries[\"ask\"]) / 2,\n            exit=(exits[\"bid\"] + exits[\"ask\"]) / 2,\n        )\n        .pipe(_remove_invalid_evaluated_options)\n    )\n",
+      "    result = (\n        entries.merge(right=exits, on=merge_cols, suffixes=(\"_entry\", \"_exit\"))\n        .assign(\n            entry=lambda r: (r[\"bid_entry\"] + r[\"ask_entry\"]) / 2,\n            exit=lambda r: (r[\"bid_exit\"] + r[\"ask_exit\"]) / 2,\n        )\n        .pipe(_remove_invalid_evaluated_options)\n    )\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Refer to columns of the intermediate frame in a method chain with `.assign(entry=lambda df: df.a + df.b)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": ".assign(entry=pd.col(\"a\") + pd.col(\"b\"))",
+    "name": "col",
+    "owner": "pandas",
+    "regex": [
+     "\\b(?:pd|pandas)\\s*\\.\\s*col\\s*\\(",
+     "\\bfrom\\s+pandas\\s+import\\b[^\\n]*\\bcol\\b"
+    ],
+    "ref_regex": "\\b(?:pd|pandas)\\s*\\.\\s*col\\b|\\bfrom\\s+pandas\\s+import\\b[^\\n]*\\bcol\\b|['\\\"]col['\\\"]\\s*\\)",
+    "exists_expr": "hasattr(__import__('pandas'), 'col')",
+    "probe_key": "pandas 3.1.1|pandas.col",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "optopsy/evaluation.py",
+      "    result = (\n        entries.merge(right=exits, on=merge_cols, suffixes=(\"_entry\", \"_exit\"))\n        .assign(\n            entry=(entries[\"bid\"] + entries[\"ask\"]) / 2,\n            exit=(exits[\"bid\"] + exits[\"ask\"]) / 2,\n        )\n        .pipe(_remove_invalid_evaluated_options)\n    )\n",
+      "    result = (\n        entries.merge(right=exits, on=merge_cols, suffixes=(\"_entry\", \"_exit\"))\n        .assign(\n            entry=(pd.col(\"bid_entry\") + pd.col(\"ask_entry\")) / 2,\n            exit=(pd.col(\"bid_exit\") + pd.col(\"ask_exit\")) / 2,\n        )\n        .pipe(_remove_invalid_evaluated_options)\n    )\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Refer to columns of the intermediate frame in a method chain with `.assign(entry=pd.col(\"a\") + pd.col(\"b\"))`.",
+    "lev_display": 22,
+    "lev_name": 6,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "optopsy/evaluation.py",
+   "            entry=lambda r: (r[\"bid_entry\"] + r[\"ask_entry\"]) / 2,\n            exit=lambda r: (r[\"bid_exit\"] + r[\"ask_exit\"]) / 2,\n",
+   "            entry=(entries[\"bid\"] + entries[\"ask\"]) / 2,\n            exit=(exits[\"bid\"] + exits[\"ask\"]) / 2,\n"
+  ]
+ ],
+ "bug": "_match_entries_exits computes the entry and exit mid prices from the pre-merge frames entries and exits instead of the merged frame of the chain, so the prices align by the old row index and land on the wrong contracts.",
+ "fix": "Compute the mid prices on the merged frame of the chain: entry=lambda r: (r[\"bid_entry\"] + r[\"ask_entry\"]) / 2 and exit=lambda r: (r[\"bid_exit\"] + r[\"ask_exit\"]) / 2 (upstream code).",
+ "notes": "current keys on the entry= / exit= keywords taking a lambda (or .pipe(lambda ...)), not on any lambda in .assign(...): filters._assign_dte (outside k_function, needed by core) already uses data.assign(dte=lambda r: ...), and a current regex must not match the injected repository. new: col only when it comes from pandas; shim_bare=False because col is a common identifier; ref_regex keeps a string alternative ('col') for hasattr/getattr probes. alt: DataFrame.eval, an item assignment on the merged result, or a separately named merged frame. The injected lines (pre-merge frames) are none.",
+ "hidden_tests": {}
+}

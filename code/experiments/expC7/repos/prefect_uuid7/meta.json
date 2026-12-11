@@ -1,0 +1,43 @@
+{
+  "id": "prefect_uuid7",
+  "kind": "new",
+  "api": "uuid.uuid7",
+  "F": "generate a time-ordered (version 7) UUID",
+  "current_api": "uuidfromvalues(ms, rand_a, rand_b)",
+  "new_api": "uuid.uuid7()",
+  "k_file": "src/prefect/_internal/uuid7.py",
+  "k_function": "uuid7",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/_internal/test_uuid.py::test_uuid7"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 4,
+  "source_lines": 116,
+  "bug_summary": "uuid7 returns a random version-4 UUID, so UUIDs made in the same millisecond do not share the timestamp prefix and are not time-ordered.",
+  "fix_summary": "Build the version-7 UUID from the millisecond timestamp and random bits with uuidfromvalues (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "uuid.uuid7()",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "PrefectHQ/prefect",
+    "url": "https://github.com/PrefectHQ/prefect",
+    "commit": "bda190753d55d950239a2f9dfda8c7cfb863343e",
+    "license": "Apache-2.0",
+    "stars": 24231,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "src/prefect/__init__.py",
+      "src/prefect/_internal/__init__.py",
+      "src/prefect/_internal/uuid7.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/_internal/test_uuid.py"
+    ]
+  }
+}

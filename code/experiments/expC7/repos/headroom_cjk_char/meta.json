@@ -1,0 +1,43 @@
+{
+  "id": "headroom_cjk_char",
+  "kind": "new",
+  "api": "unicodedata.block",
+  "F": "tell which Unicode block a character belongs to",
+  "current_api": "0x4E00 <= ord(ch) <= 0x9FFF",
+  "new_api": "unicodedata.block(ch) == \"CJK Unified Ideographs\"",
+  "k_file": "headroom/transforms/adaptive_sizer.py",
+  "k_function": "_is_cjk_char",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_adaptive_sizer.py::test_bigram_curve_ascii_unchanged"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 21,
+  "source_lines": 328,
+  "bug_summary": "_is_cjk_char returns True for every letter instead of only for kana, CJK ideographs and Hangul, so a single ASCII word is split into character bigrams as if it were spaceless CJK text.",
+  "fix_summary": "Return True only for code points in the Hiragana/Katakana, CJK Extension A, CJK Unified Ideographs, Hangul Syllables and CJK Compatibility Ideographs ranges (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "unicodedata.block(ch) == \"CJK Unified Ideographs\"",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "headroomlabs-ai/headroom",
+    "url": "https://github.com/headroomlabs-ai/headroom",
+    "commit": "234c233cc439aedba53b242f02f695de5f90c877",
+    "license": "Apache-2.0",
+    "stars": 80815,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "headroom/__init__.py",
+      "headroom/transforms/__init__.py",
+      "headroom/transforms/adaptive_sizer.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/test_adaptive_sizer.py"
+    ]
+  }
+}

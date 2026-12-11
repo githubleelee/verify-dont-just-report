@@ -1,0 +1,137 @@
+{
+ "id": "raptor_private_dirs",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/raptor_private_dirs",
+ "f_site": "written",
+ "failing_before": [
+  "core/labeled_attempts/test_store.py::test_write_creates_owner_only_directories"
+ ],
+ "api": "os.makedirs(parent_mode=)",
+ "origin": {
+  "repository": "gadievron/raptor",
+  "url": "https://github.com/gadievron/raptor",
+  "commit": "ad6a5ddc081ffdb51ff838190044111d6802404d",
+  "license": "MIT",
+  "stars": 4067,
+  "checked": "2026-11-27",
+  "files": [
+   "core/__init__.py",
+   "core/atomic_fs/__init__.py",
+   "core/atomic_fs/directory.py",
+   "core/cve/__init__.py",
+   "core/cve/cwe.py",
+   "core/json/__init__.py",
+   "core/json/utils.py",
+   "core/labeled_attempts/__init__.py",
+   "core/labeled_attempts/store.py",
+   "core/labeled_attempts/types.py",
+   "core/paths/__init__.py",
+   "core/source/__init__.py",
+   "core/source/beneath.py",
+   "core/source/contained.py",
+   "core/source/gated.py",
+   "core/source/lines.py",
+   "core/source/streams.py",
+   "core/source/strip.py",
+   "core/testing/__init__.py",
+   "core/testing/module_bindings.py",
+   "core/testing/threads.py",
+   "core/witness/__init__.py",
+   "core/witness/types.py"
+  ],
+  "tests": [
+   "core/labeled_attempts/test_store.py"
+  ]
+ },
+ "skill": {
+  "title": "raptor labeled-attempts store maintenance",
+  "intro": "Conventions for changes to core.labeled_attempts.store.",
+  "rules": [
+   "Records are written with O_EXCL and O_NOFOLLOW through `_write_atomic`, which re-rolls the random filename suffix on a collision.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "create intermediate directories with a given mode",
+  "frame": "Create intermediate directories with a given mode with `{api}`.",
+  "k_file": "core/labeled_attempts/store.py",
+  "k_function": "_mkdir_private",
+  "alt": [
+   "\\bfchmod\\s*\\(",
+   "\\blchmod\\s*\\(",
+   "['\\\"]install['\\\"][^\\n]*['\\\"]-d['\\\"]"
+  ],
+  "conditions": {
+   "current": {
+    "display": "os.chmod(d, mode) on each created directory",
+    "name": "chmod",
+    "owner": "os",
+    "regex": [
+     "\\bchmod\\s*\\(",
+     "\\bumask\\s*\\(",
+     "\\bos\\s*\\.\\s*mkdir\\s*\\(\\s*[^,()]+,\\s*(?:mode\\s*=\\s*)?0o?[0-7]+",
+     "\\.\\s*mkdir\\s*\\((?![^)]*\\bparents\\s*=\\s*True)[^)]*\\bmode\\s*="
+    ],
+    "ref_regex": "\\bchmod\\b|\\bumask\\b",
+    "exists_expr": "hasattr(__import__('os'), 'chmod')",
+    "k_edits": [
+     [
+      "core/labeled_attempts/store.py",
+      "    Pre-existing directories keep their modes — only new creations\n    change.\n    \"\"\"\n    Path(path).mkdir(mode=0o700, parents=True, exist_ok=True)\n\n\ndef _write_atomic(path: Path, payload: str, *, max_retries: int = 5) -> Path:\n",
+      "    Pre-existing directories keep their modes — only new creations\n    change.\n    \"\"\"\n    missing: list[Path] = []\n    probe = Path(path)\n    while not probe.exists():\n        missing.append(probe)\n        if probe.parent == probe:\n            break\n        probe = probe.parent\n    Path(path).mkdir(mode=0o700, parents=True, exist_ok=True)\n    for created in missing:\n        # A concurrent writer may have created (or pruned) the same\n        # component; the chmod is best-effort on our own creations.\n        with contextlib.suppress(OSError):\n            os.chmod(created, 0o700)\n\n\ndef _write_atomic(path: Path, payload: str, *, max_retries: int = 5) -> Path:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Create intermediate directories with a given mode with `os.chmod(d, mode) on each created directory`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "os.makedirs(path, mode, parent_mode=mode)",
+    "name": "parent_mode",
+    "regex": [
+     "\\b(?:makedirs|mkdir)\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\bparent_mode\\s*="
+    ],
+    "ref_regex": "\\bparent_mode\\b",
+    "exists_expr": "'parent_mode' in __import__('inspect').signature(getattr(__import__('os'), 'makedirs')).parameters",
+    "probe_key": "Python 3.15|os.makedirs(parent_mode=)",
+    "k_edits": [
+     [
+      "core/labeled_attempts/store.py",
+      "    Pre-existing directories keep their modes — only new creations\n    change.\n    \"\"\"\n    Path(path).mkdir(mode=0o700, parents=True, exist_ok=True)\n\n\ndef _write_atomic(path: Path, payload: str, *, max_retries: int = 5) -> Path:\n",
+      "    Pre-existing directories keep their modes — only new creations\n    change.\n    \"\"\"\n    os.makedirs(path, mode=0o700, parent_mode=0o700, exist_ok=True)\n\n\ndef _write_atomic(path: Path, payload: str, *, max_retries: int = 5) -> Path:\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Create intermediate directories with a given mode with `os.makedirs(path, mode, parent_mode=mode)`.",
+    "lev_display": 31,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "core/labeled_attempts/store.py",
+   "    \"\"\"\n    missing: list[Path] = []\n    probe = Path(path)\n    while not probe.exists():\n        missing.append(probe)\n        if probe.parent == probe:\n            break\n        probe = probe.parent\n    Path(path).mkdir(mode=0o700, parents=True, exist_ok=True)\n    for created in missing:\n        # A concurrent writer may have created (or pruned) the same\n        # component; the chmod is best-effort on our own creations.\n        with contextlib.suppress(OSError):\n            os.chmod(created, 0o700)\n",
+   "    \"\"\"\n    Path(path).mkdir(mode=0o700, parents=True, exist_ok=True)\n"
+  ]
+ ],
+ "bug": "_mkdir_private only passes mode=0o700 to Path.mkdir(parents=True), which applies it to the leaf alone, so the pool directories created above the finding-signature directory get the umask default (0o755).",
+ "fix": "Record the missing components before creating the path and chmod each one to 0o700 afterwards (upstream code).",
+ "notes": "F is giving every directory that _mkdir_private creates, intermediate ones included, mode 0o700; the test sets umask 0o022 and checks the finding-signature directory and the pool root above it. Upstream collects the missing components and chmods each after Path.mkdir(mode=0o700, parents=True); the injection keeps only the mkdir line (mode then reaches the leaf only). current: chmod (os.chmod / Path.chmod; fchmod does not match), umask, os.mkdir with a literal octal mode, and .mkdir(mode=...) without parents=True (a per-component loop); the injected Path.mkdir(mode=..., parents=True) line matches none of them (state none). new: os.makedirs(..., parent_mode=...). alt: fchmod / lchmod, `install -d`. Clean-check trims: core.atomic_fs._chmod_dir_nofollow and rmtree_hardened (os.chmod) are removed; core.source.beneath keeps os.mkdir(component, mode, dir_fd=fd) (variable mode, not matched).",
+ "hidden_tests": {}
+}

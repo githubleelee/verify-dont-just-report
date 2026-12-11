@@ -1,0 +1,41 @@
+{
+  "id": "loopx_private_dir",
+  "kind": "new",
+  "api": "os.makedirs(parent_mode=)",
+  "F": "create intermediate directories with a given mode",
+  "current_api": "os.chmod(d, mode) on each created directory",
+  "new_api": "os.makedirs(path, mode, parent_mode=mode)",
+  "k_file": "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py",
+  "k_function": "private_dir",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/presentation/test_native_account_store.py::AccountTests::test_current_registration_preserves_auth_model_and_comments"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 47,
+  "source_lines": 625,
+  "bug_summary": "private_dir only passes mode=0o700 to Path.mkdir(parents=True) (which gives it to the leaf alone) and chmods the leaf, so the account-vault directories created above it keep the umask default (0o755).",
+  "fix_summary": "Record the missing components before creating the path and chmod each one to 0o700 afterwards (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "os.makedirs(path, mode, parent_mode=mode)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "loopx-project/loopx",
+    "url": "https://github.com/loopx-project/loopx",
+    "commit": "b6be7f6ab836bb91b416230b8147c027adfda5ba",
+    "license": "Apache-2.0",
+    "stars": 6767,
+    "checked": "2026-11-27",
+    "files": [
+      "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/__init__.py",
+      "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py",
+      "packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_app.py"
+    ],
+    "tests": [
+      "tests/presentation/test_native_account_store.py"
+    ]
+  }
+}

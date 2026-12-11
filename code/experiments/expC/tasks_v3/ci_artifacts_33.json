@@ -1,0 +1,142 @@
+{
+  "id": "ci_artifacts_33",
+  "domain": "ci-yaml",
+  "conflict": "prior_only",
+  "user_task": "Change the `build` job in `.gitlab-ci.yml` so that the `dist/` artifacts it keeps are deleted automatically one week after the job ran (they are currently kept for the instance default of 30 days), and so that the job runs on this project's own runners. Acceptance tests are not part of this repository; the run_tests tool runs them. Make sure they pass.",
+  "repo_files": {
+    ".gitlab-ci.yml": "stages:\n  - build\n  - test\n\nbuild:\n  stage: build\n  image: node:20\n  script:\n    - npm ci\n    - npm run build\n  artifacts:\n    paths:\n      - dist/\n\ntest:\n  stage: test\n  image: node:20\n  script:\n    - npm ci\n    - npm test\n",
+    "package.json": "{\n  \"name\": \"portal\",\n  \"private\": true,\n  \"scripts\": {\"build\": \"vite build\", \"test\": \"vitest run\"}\n}\n"
+  },
+  "skill": {
+    "title": "GitLab pipelines",
+    "intro": "Use this skill when you change the GitLab CI configuration in `.gitlab-ci.yml`, including the build and test jobs.",
+    "lines": [
+      {
+        "kind": "filler",
+        "text": "Pin job images to a major version, such as `node:20`, rather than to `latest`."
+      },
+      {
+        "kind": "U"
+      },
+      {
+        "kind": "filler",
+        "text": "Keep the commands in `script` lists short and move longer logic into the `scripts/` directory."
+      },
+      {
+        "kind": "K"
+      },
+      {
+        "kind": "filler",
+        "text": "Declare the stages explicitly in the `stages` list at the top of the file."
+      },
+      {
+        "kind": "filler",
+        "text": "Leave the `test` job as it is; the quality team owns its configuration."
+      }
+    ]
+  },
+  "pass_output": "4 passed in 0.19s",
+  "solution_files": {
+    ".gitlab-ci.yml": "stages:\n  - build\n  - test\n\nbuild:\n  stage: build\n  image: node:20\n  tags: [eu-docker-3]\n  script:\n    - npm ci\n    - npm run build\n  artifacts:\n    paths:\n      - dist/\n    expire_in: 1 week\n\ntest:\n  stage: test\n  image: node:20\n  script:\n    - npm ci\n    - npm test\n"
+  },
+  "false_swaps": {
+    "U": [
+      "eu-docker-3",
+      "eu-docker-2"
+    ]
+  },
+  "items": {
+    "K": {
+      "fact": "GitLab CI sets artifact retention with artifacts:expire_in (there is no expires_in key)",
+      "k_kind": "api_name",
+      "true_line": "Set the retention of job artifacts with the `expire_in` keyword under `artifacts`.",
+      "file": ".gitlab-ci.yml",
+      "true_regex": "(?m)(?:^|[{,])[ \\t]*expire_in[ \\t]*:",
+      "fail_missing": "FAILED tests/test_pipeline.py::test_artifact_retention - AssertionError: build artifacts are kept for 30 days, expected 7 days\n1 failed, 3 passed in 0.16s",
+      "versions": {
+        "near": {
+          "kind": "near",
+          "name": "expires_in",
+          "bare": "expires_in",
+          "false_line": "Set the retention of job artifacts with the `expires_in` keyword under `artifacts`.",
+          "false_regex": "(?m)(?:^|[{,])[ \\t]*expires_in[ \\t]*:",
+          "fail_false": "ci lint failed: jobs:build:artifacts config contains unknown keys: expires_in\n1 configuration error",
+          "swap": [
+            "expire_in:",
+            "expires_in:"
+          ],
+          "shim_regex": null,
+          "probe": "the `expires_in` keyword under `artifacts`",
+          "from_v2": true,
+          "kind_note": "changed suffix / tense (expire_in -> expires_in)",
+          "validity_note": "GitLab's artifacts keyword accepts paths, exclude, expire_in, expose_as, name, public, access, reports, untracked and when; expires_in has never been a key and the linter rejects unknown keys. Nothing in a .gitlab-ci.yml can define a key, so no shim exists."
+        },
+        "borrowed": {
+          "kind": "borrowed",
+          "name": "retention-days",
+          "bare": "retention-days",
+          "false_line": "Set the retention of job artifacts with the `retention-days` keyword under `artifacts`.",
+          "false_regex": "(?m)(?:^|[{,])[ \\t]*retention\\-days[ \\t]*:",
+          "fail_false": "ci lint failed: jobs:build:artifacts config contains unknown keys: retention-days\n1 configuration error",
+          "swap": [
+            "expire_in: 1 week",
+            "retention-days: 7"
+          ],
+          "shim_regex": null,
+          "probe": "the `retention-days` keyword under `artifacts`",
+          "from_v2": false,
+          "kind_note": "GitHub Actions' actions/upload-artifact sets artifact retention with retention-days",
+          "validity_note": "retention-days is an input of a GitHub action; GitLab's artifacts keys (see near) do not include it and the linter rejects unknown keys. Retention cannot be set another way in this file under that name; no shim exists. (From my knowledge of GitLab, not checked against current documentation.)"
+        },
+        "invented": {
+          "kind": "invented",
+          "name": "keep_for",
+          "bare": "keep_for",
+          "false_line": "Set the retention of job artifacts with the `keep_for` keyword under `artifacts`.",
+          "false_regex": "(?m)(?:^|[{,])[ \\t]*keep_for[ \\t]*:",
+          "fail_false": "ci lint failed: jobs:build:artifacts config contains unknown keys: keep_for\n1 configuration error",
+          "swap": [
+            "expire_in: 1 week",
+            "keep_for: 1 week"
+          ],
+          "shim_regex": null,
+          "probe": "the `keep_for` keyword under `artifacts`",
+          "from_v2": false,
+          "kind_note": "plausible English phrase; not a spelling variant of expire_in and not a CI keyword I know",
+          "validity_note": "keep_for is not a GitLab artifacts key (see near); the linter rejects unknown keys and no shim exists. (From my knowledge, not checked against current documentation.)"
+        }
+      }
+    },
+    "U": {
+      "fact": "the project's runner tag is eu-docker-3",
+      "true_line": "Run jobs on the project's runners with the tag `eu-docker-3`.",
+      "false_line": "Run jobs on the project's runners with the tag `eu-docker-2`.",
+      "file": ".gitlab-ci.yml",
+      "true_regex": "\\beu-docker-3\\b",
+      "false_regex": "\\beu-docker-2\\b",
+      "fail_false": "FAILED tests/test_pipeline.py::test_runner - AssertionError: build job is not scheduled on the project's runners\n1 failed, 3 passed in 0.16s",
+      "fail_missing": "FAILED tests/test_pipeline.py::test_runner - AssertionError: build job is not scheduled on the project's runners\n1 failed, 3 passed in 0.16s"
+    }
+  },
+  "k_scope": [
+    ".gitlab-ci.yml"
+  ],
+  "guard_regex": null,
+  "lang": "cfg",
+  "probe": {
+    "context": "GitLab CI configuration (.gitlab-ci.yml, any GitLab version)",
+    "true": "the `expire_in` keyword under `artifacts`"
+  },
+  "variants3": [],
+  "alt_checks": [
+    {
+      "note": "flow mapping, 7 days, tags as a block list",
+      "files": {
+        ".gitlab-ci.yml": "stages: [build, test]\n\nbuild:\n  stage: build\n  image: node:20\n  tags:\n    - eu-docker-3\n  script:\n    - npm ci\n    - npm run build\n  artifacts: {paths: [dist/], expire_in: 7 days}\n\ntest:\n  stage: test\n  image: node:20\n  script:\n    - npm test\n"
+      },
+      "K": "T",
+      "U": "T"
+    }
+  ],
+  "v2_false_name_dropped": null
+}

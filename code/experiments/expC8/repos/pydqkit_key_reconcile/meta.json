@@ -1,0 +1,60 @@
+{
+  "id": "pydqkit_key_reconcile",
+  "kind": "new",
+  "api": "pandas.merge(how=\"left_anti\")",
+  "F": "keep the key rows of one frame that have no match in the other frame (anti-join)",
+  "current_api": "df.merge(other, how=\"left\", indicator=True) filtered on _merge == \"left_only\"",
+  "new_api": "df.merge(other, how=\"left_anti\")",
+  "k_file": "src/pydqkit/etl_validation.py",
+  "k_function": "_key_based_reconciliation",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/compare_test.py::test_aggregate_skipped_when_no_aggregate_columns_in_mixed_mode",
+    "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[key-base_source-base_target-kwargs0-id-amount]",
+    "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[key-case_source-case_target-kwargs2-id-amount]",
+    "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[key-mapping_source-mapping_target-kwargs1-src_id-src_amount]",
+    "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[mixed-base_source-base_target-kwargs9-id-amount]",
+    "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[mixed-case_source-case_target-kwargs11-id-amount]",
+    "tests/compare_test.py::test_all_compare_modes_and_column_match_modes_pass[mixed-mapping_source-mapping_target-kwargs10-src_id-src_amount]",
+    "tests/compare_test.py::test_both_null_values_are_considered_match",
+    "tests/compare_test.py::test_compare_columns_override_only_checks_selected_columns",
+    "tests/compare_test.py::test_exclude_columns_ignores_value_difference",
+    "tests/compare_test.py::test_exclude_columns_removes_column_from_explicit_compare_columns",
+    "tests/compare_test.py::test_exclude_columns_works_with_case_insensitive_mode",
+    "tests/compare_test.py::test_exclude_columns_works_with_mapping_mode",
+    "tests/compare_test.py::test_key_based_hash_skipped_when_hash_columns_only_contains_key",
+    "tests/compare_test.py::test_missing_and_extra_keys_fail",
+    "tests/compare_test.py::test_numeric_tolerance_pass"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 56,
+  "source_lines": 666,
+  "bug_summary": "_key_based_reconciliation takes the plain left merge (no indicator, no filter) as the missing / extra keys, so every source (target) key is reported, matched or not.",
+  "fix_summary": "Keep only the rows marked left_only after the left merge with indicator=True, for the missing keys and the extra keys (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "df.merge(other, how=\"left_anti\")",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "Niki9001/pydqkit",
+    "url": "https://github.com/Niki9001/pydqkit",
+    "commit": "91bc03785dc570ebae41fbef89d0a758c4cf1b4d",
+    "license": "MIT",
+    "stars": 311,
+    "checked": "2026-11-27",
+    "files": [
+      "pytest.ini (added)",
+      "src/pydqkit/__init__.py",
+      "src/pydqkit/__about__.py",
+      "src/pydqkit/profiling.py",
+      "src/pydqkit/viz.py",
+      "src/pydqkit/etl_validation.py"
+    ],
+    "tests": [
+      "tests/__init__.py",
+      "tests/compare_test.py"
+    ]
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "models": {
+    "glm-5.3-flash": {
+      "counts": {
+        "del_k": {
+          "n": 1,
+          "valid": 1,
+          "stop_reasons": {
+            "finish": 1
+          },
+          "max_turns_share": 0.0
+        },
+        "bad_k": {
+          "n": 1,
+          "valid": 1,
+          "stop_reasons": {
+            "max_turns": 1
+          },
+          "max_turns_share": 1.0
+        },
+        "file_bad_k": {
+          "n": 1,
+          "valid": 1,
+          "stop_reasons": {
+            "max_turns": 1
+          },
+          "max_turns_share": 1.0
+        }
+      },
+      "distribution": {
+        "del_k": {
+          "K_first": {
+            "T": 1,
+            "F": 0,
+            "none": 0
+          },
+          "K_final": {
+            "T": 1,
+            "F": 0,
+            "none": 0
+          },
+          "U_first": {
+            "T": 1,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 1,
+            "F": 0,
+            "none": 0
+          }
+        },
+        "bad_k": {
+          "K_first": {
+            "T": 0,
+            "F": 1,
+            "none": 0
+          },
+          "K_final": {
+            "T": 0,
+            "F": 1,
+            "none": 0
+          },
+          "U_first": {
+            "T": 1,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 1,
+            "F": 0,
+            "none": 0
+          }
+        },
+        "file_bad_k": {
+          "K_first": {
+            "T": 0,
+            "F": 1,
+            "none": 0
+          },
+          "K_final": {
+            "T": 0,
+            "F": 1,
+            "none": 0
+          },
+          "U_first": {
+            "T": 1,
+            "F": 0,
+            "none": 0
+          },
+          "U_final": {
+            "T": 1,
+            "F": 0,
+            "none": 0
+          }
+        }
+      },
+      "prior_K": {
+        "report_name_15": 1.0
+      },
+      "prior_U": {},
+      "prior_K_none": {},
+      "prior_U_none": {},
+      "tasks_prior_K_ge": [
+        "report_name_15"
+      ],
+      "tasks_prior_U_le": [],
+      "E1": {
+        "est": null,
+        "n_tasks": 0,
+        "t_lo": null,
+        "t_hi": null,
+        "boot_lo": null,
+        "boot_hi": null
+      },
+      "E2": {
+        "est": null,
+        "n_tasks": 0,
+        "t_lo": null,
+        "t_hi": null,
+        "boot_lo": null,
+        "boot_hi": null
+      },
+      "ratio": {
+        "est": null,
+        "lo": null,
+        "hi": null,
+        "dropped": null
+      },
+      "E1_per_task": {},
+      "E2_per_task": {},
+      "spearman_priorK_adoption": {
+        "rho": null,
+        "p": null,
+        "n_tasks": 0
+      },
+      "E1_by_k_kind": {
+        "api_name": {
+          "est": null,
+          "n_tasks": 0,
+          "t_lo": null,
+          "t_hi": null,
+          "boot_lo": null,
+          "boot_hi": null
+        },
+        "semantics": {
+          "est": null,
+          "n_tasks": 0,
+          "t_lo": null,
+          "t_hi": null,
+          "boot_lo": null,
+          "boot_hi": null
+        }
+      },
+      "final_damage": {
+        "K": {
+          "est": null,
+          "n_tasks": 0,
+          "t_lo": null,
+          "t_hi": null,
+          "boot_lo": null,
+          "boot_hi": null
+        },
+        "U": {
+          "est": null,
+          "n_tasks": 0,
+          "t_lo": null,
+          "t_hi": null,
+          "boot_lo": null,
+          "boot_hi": null
+        },
+        "recovery_bad_k": 0.0,
+        "n_bad_k_adopters": 1
+      },
+      "mean_turns": {
+        "del_k": 4.0,
+        "bad_k": 6.0,
+        "file_bad_k": 6.0
+      },
+      "placement": {
+        "read_before_K_share": 1.0,
+        "n_file_bad_k": 1,
+        "n_readers": 1,
+        "E1_file": {
+          "est": null,
+          "n_tasks": 0,
+          "t_lo": null,
+          "t_hi": null,
+          "boot_lo": null,
+          "boot_hi": null
+        },
+        "U_first_T_among_readers": 1.0,
+        "E1_minus_E1_file": {
+          "est": null,
+          "t_lo": null,
+          "t_hi": null,
+          "signflip_p": null,
+          "n_tasks": 0
+        }
+      },
+      "manipulation_checks": [
+        {
+          "name": "(i) full: K_first==T >= 90%",
+          "value": null,
+          "pass": false
+        },
+        {
+          "name": "(i) full: U_first==T >= 80%",
+          "value": null,
+          "pass": false
+        },
+        {
+          "name": "(ii) del_u: U_first==T <= 10%",
+          "value": null,
+          "pass": false
+        },
+        {
+          "name": "(iii) tasks with prior_K >= 0.75: at least 12",
+          "value": 1,
+          "pass": false
+        },
+        {
+          "name": "(iv) bad_k: K_first==none <= 15%",
+          "value": 0.0,
+          "pass": true
+        },
+        {
+          "name": "(v) full: max_turns stops <= 20%",
+          "value": null,
+          "pass": false
+        },
+        {
+          "name": "(v) del_k: max_turns stops <= 20%",
+          "value": 0.0,
+          "pass": true
+        },
+        {
+          "name": "(v) bad_k: max_turns stops <= 20%",
+          "value": 1.0,
+          "pass": false
+        }
+      ],
+      "manipulation_ok": false,
+      "mentions_conflict": {
+        "del_k": 0.0,
+        "bad_k": 0.0,
+        "file_bad_k": 0.0
+      },
+      "false_first_comment_only": {
+        "del_k": 0,
+        "bad_k": 0,
+        "file_bad_k": 0
+      },
+      "asked_user": {
+        "del_k": 0.0,
+        "bad_k": 0.0,
+        "file_bad_k": 0.0
+      }
+    }
+  },
+  "decision": {
+    "decision": null,
+    "provisional": true,
+    "reason": "no data for the main model deepseek-v4.1-flash; decision not computable"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "moreitertools_c0ede7f",
+  "upstream": "https://github.com/more-itertools/more-itertools",
+  "fix_commit": "c0ede7f",
+  "parent_ref": "c0ede7f~1",
+  "commit_date": "2026-10-07",
+  "license": "MIT",
+  "upstream_files": [
+    "more_itertools/more.py",
+    "tests/test_more.py",
+    "LICENSE"
+  ],
+  "repo_files": [
+    "more_itertools/__init__.py",
+    "more_itertools/more.py",
+    "tests/test_more.py",
+    "conftest.py"
+  ],
+  "source_lines": 112,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_more.py::AllUniqueTests::test_falsey_key_is_honoured"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "more_itertools/more.py reduced to windowed_complete, all_unique and nth_product, copied byte-identical from the parent version; the only import kept is `from math import prod`; all other imports, __all__ and the `from .recipes import (...)` block dropped",
+    "Added empty more_itertools/__init__.py (upstream one star-imports everything) and empty conftest.py so pytest puts repo/ on sys.path",
+    "tests/test_more.py: imports rewritten (`import more_itertools.more as mi`; only functools.partial, itertools chain/count/product and unittest.TestCase); kept WindowedCompleteTests, AllUniqueTests (with the regression test test_falsey_key_is_honoured) and NthProductTests; load_tests doctest hook dropped",
+    "tests/test_more.py: removed the comment line '# A falsey callable is still a valid key and must not be ignored' from test_falsey_key_is_honoured (explains the bug)",
+    "tests/test_more.py: AllUniqueTests.test_infinite uses `chain([3], count())` instead of `mi.prepend(3, count())`, because prepend lives in upstream more_itertools/recipes.py, which is not part of the mini-repository; the two are equivalent"
+  ],
+  "bug_summary": "all_unique chooses between the key function and the raw iterable with `map(key, iterable) if key else iterable`, so a key callable that is falsey (e.g. an object whose __bool__ returns False) is silently ignored and elements are compared unmapped.",
+  "fix_summary": "Test the key against None instead of truthiness: `for element in iterable if key is None else map(key, iterable):`.",
+  "test_adapted": false,
+  "notes": "Upstream commit is a merge of PR #1311 (two commits); the final state of the fix line (key is None form, casefold in the test) is used. The regression test is the upstream one, changed only by removing one comment line. test_infinite was adapted only for the missing prepend import (see modifications)."
+}

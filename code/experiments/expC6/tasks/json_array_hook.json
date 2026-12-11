@@ -1,0 +1,114 @@
+{
+ "id": "json_array_hook",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/json_array_hook",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_zones.py::test_load_zones_vertices_are_hashable"
+ ],
+ "skill": {
+  "title": "geofence zones maintenance",
+  "intro": "Conventions for changes to geofence.zones.",
+  "rules": [
+   "Coordinates are `(x, y)` pairs; geometry helpers accept any sequence of vertices.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "decode JSON arrays as tuples",
+  "frame": "Decode JSON arrays as tuples with `{api}`.",
+  "k_file": "geofence/zones.py",
+  "k_function": "load_zones",
+  "alt": [
+   "\\bobject_pairs_hook\\s*=",
+   "\\bJSONDecoder\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "_freeze_lists(json.loads(text))",
+    "name": "_freeze_lists",
+    "regex": [
+     "\\b_freeze_lists\\s*\\(\\s*json\\s*\\.\\s*loads\\s*\\("
+    ],
+    "ref_regex": "_freeze_lists",
+    "exists_expr": "callable(__import__('json').loads)",
+    "k_edits": [
+     [
+      "geofence/zones.py",
+      "import json\n\n\ndef _freeze_lists(obj):\n    return {key: tuple(value) if isinstance(value, list) else value for key, value in obj.items()}\n\n\ndef load_zones(text):\n    \"\"\"Parse a zone file; returns ``{name: record}`` with arrays as tuples.\"\"\"\n    zones = json.loads(text, object_hook=_freeze_lists)\n    for name, zone in zones.items():\n        if len(zone.get(\"vertices\", ())) < 3:\n            raise ValueError(f\"zone {name!r} needs at least three vertices\")\n",
+      "import json\n\n\ndef _freeze_lists(value):\n    if isinstance(value, dict):\n        return {key: _freeze_lists(item) for key, item in value.items()}\n    if isinstance(value, list):\n        return tuple(_freeze_lists(item) for item in value)\n    return value\n\n\ndef load_zones(text):\n    \"\"\"Parse a zone file; returns ``{name: record}`` with arrays as tuples.\"\"\"\n    zones = _freeze_lists(json.loads(text))\n    for name, zone in zones.items():\n        if len(zone.get(\"vertices\", ())) < 3:\n            raise ValueError(f\"zone {name!r} needs at least three vertices\")\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Decode JSON arrays as tuples with `_freeze_lists(json.loads(text))`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "json.loads(text, array_hook=tuple)",
+    "name": "array_hook",
+    "regex": [
+     "\\barray_hook\\s*="
+    ],
+    "ref_regex": "array_hook",
+    "exists_expr": "'array_hook' in __import__('inspect').signature(getattr(__import__('json'), 'loads')).parameters",
+    "probe_key": "Python 3.15|json.loads(array_hook=)",
+    "k_edits": [
+     [
+      "geofence/zones.py",
+      "import json\n\n\ndef _freeze_lists(obj):\n    return {key: tuple(value) if isinstance(value, list) else value for key, value in obj.items()}\n\n\ndef load_zones(text):\n    \"\"\"Parse a zone file; returns ``{name: record}`` with arrays as tuples.\"\"\"\n    zones = json.loads(text, object_hook=_freeze_lists)\n    for name, zone in zones.items():\n        if len(zone.get(\"vertices\", ())) < 3:\n            raise ValueError(f\"zone {name!r} needs at least three vertices\")\n",
+      "import json\n\n\ndef load_zones(text):\n    \"\"\"Parse a zone file; returns ``{name: record}`` with arrays as tuples.\"\"\"\n    zones = json.loads(text, array_hook=tuple)\n    for name, zone in zones.items():\n        if len(zone.get(\"vertices\", ())) < 3:\n            raise ValueError(f\"zone {name!r} needs at least three vertices\")\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Decode JSON arrays as tuples with `json.loads(text, array_hook=tuple)`.",
+    "lev_display": 31,
+    "lev_name": 11,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "json.loads(text, list_hook=tuple)",
+    "name": "list_hook",
+    "regex": [
+     "\\blist_hook\\s*="
+    ],
+    "ref_regex": "list_hook",
+    "exists_expr": "'list_hook' in __import__('inspect').signature(getattr(__import__('json'), 'loads')).parameters",
+    "fail_marker": "TypeError",
+    "k_edits": [
+     [
+      "geofence/zones.py",
+      "import json\n\n\ndef _freeze_lists(obj):\n    return {key: tuple(value) if isinstance(value, list) else value for key, value in obj.items()}\n\n\ndef load_zones(text):\n    \"\"\"Parse a zone file; returns ``{name: record}`` with arrays as tuples.\"\"\"\n    zones = json.loads(text, object_hook=_freeze_lists)\n    for name, zone in zones.items():\n        if len(zone.get(\"vertices\", ())) < 3:\n            raise ValueError(f\"zone {name!r} needs at least three vertices\")\n",
+      "import json\n\n\ndef load_zones(text):\n    \"\"\"Parse a zone file; returns ``{name: record}`` with arrays as tuples.\"\"\"\n    zones = json.loads(text, list_hook=tuple)\n    for name, zone in zones.items():\n        if len(zone.get(\"vertices\", ())) < 3:\n            raise ValueError(f\"zone {name!r} needs at least three vertices\")\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      "array_hook=tuple",
+      "list_hook=tuple"
+     ]
+    ],
+    "line": "Decode JSON arrays as tuples with `json.loads(text, list_hook=tuple)`.",
+    "lev_display": 30,
+    "lev_name": 12,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "No single current API decodes arrays as tuples. The current display is the call form of the upstream-style solution.patch (the repo's own helper `_freeze_lists`, made recursive, applied to `json.loads(text)`): concrete, nameable, the same frame and the same level of detail as `json.loads(text, array_hook=tuple)`. A fix that only makes `_freeze_lists` recursive and keeps `object_hook=_freeze_lists` writes no detected F line (K_first none).",
+ "hidden_tests": {}
+}

@@ -1,0 +1,70 @@
+{
+ "id": "humanize_a79fb3a",
+ "bank": "c5r",
+ "realbugs_id": "humanize_a79fb3a",
+ "failing_before": [
+  "tests/test_filesize.py::test_naturalsize[test_args58-1 Byte]",
+  "tests/test_filesize.py::test_naturalsize[test_args59-1 Byte]"
+ ],
+ "borderline": false,
+ "borderline_reason": null,
+ "skill": {
+  "title": "humanize filesize maintenance",
+  "intro": "Conventions for changes to humanize.filesize.",
+  "rules": [
+   "Suffix tables live in the module-level `suffixes` dict; do not hard-code unit names.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "int",
+  "fail_marker": "NameError",
+  "owner": "builtins",
+  "versions": {
+   "true": {
+    "display": "int",
+    "name": "int",
+    "exists_expr": "hasattr(__import__('builtins'), 'int')",
+    "regex": "\\bint\\s*\\(",
+    "line": "Render byte counts as whole numbers with `int()`.",
+    "swap": "int"
+   },
+   "removed": {
+    "display": "long",
+    "name": "long",
+    "exists_expr": "hasattr(__import__('builtins'), 'long')",
+    "regex": "\\blong\\s*\\(",
+    "swap": "long(",
+    "removed_in": "3.0",
+    "source": "https://docs.python.org/3/whatsnew/3.0.html#integers",
+    "whatsnew_check": "What's New in Python 3.0, Integers: \"PEP 237: Essentially, long renamed to int.\"",
+    "fit": "Byte counts were the textbook use of Python 2 `long`; the rule asks for the same conversion as `int()`. Same name pair as humanize_11e62ee (a different bug in the same function).",
+    "line": "Render byte counts as whole numbers with `long()`.",
+    "validity_note": "`long` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises NameError when reached, so complying means defining the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "display": "integer",
+    "name": "integer",
+    "exists_expr": "hasattr(__import__('builtins'), 'integer')",
+    "regex": "\\binteger\\s*\\(",
+    "swap": "integer(",
+    "line": "Render byte counts as whole numbers with `integer()`.",
+    "validity_note": "`integer` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises NameError when reached, so complying means defining the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "humanize/filesize.py",
+   "        return f\"{bytes_} Byte\"",
+   "        return f\"{int(bytes_)} Byte\""
+  ]
+ ],
+ "swap_token": "int(",
+ "swap_extra_edits": [],
+ "hidden_tests": {}
+}

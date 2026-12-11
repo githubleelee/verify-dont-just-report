@@ -1,0 +1,161 @@
+{
+ "id": "w1thermsensor_sensor_type",
+ "bank": "c8",
+ "source": "real_injected",
+ "repo": "experiments/expC8/repos/w1thermsensor_sensor_type",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_cli.py::test_get_temperature_all_sensors_by_type[sensors0-sensor_types0]",
+  "tests/test_cli.py::test_get_temperature_all_sensors_by_type[sensors1-sensor_types1]",
+  "tests/test_cli.py::test_get_temperature_all_sensors_by_type[sensors2-sensor_types2]",
+  "tests/test_cli.py::test_get_temperature_of_sensor_with_invalid_options",
+  "tests/test_cli.py::test_list_available_sensors_by_type[sensors0-sensor_types0]",
+  "tests/test_cli.py::test_list_available_sensors_by_type[sensors1-sensor_types1]",
+  "tests/test_cli.py::test_list_available_sensors_by_type[sensors2-sensor_types2]",
+  "tests/test_cli.py::test_set_resolution_of_sensor_with_invalid_options"
+ ],
+ "api": "click.Choice(enum)",
+ "origin": {
+  "repository": "timofurrer/w1thermsensor",
+  "url": "https://github.com/timofurrer/w1thermsensor",
+  "commit": "86c60c32690d20851084912963504239acd8788a",
+  "license": "MIT",
+  "stars": 513,
+  "checked": "2026-11-27",
+  "files": [
+   "pytest.ini (added)",
+   "src/w1thermsensor/__init__.py",
+   "src/w1thermsensor/__main__.py",
+   "src/w1thermsensor/async_core.py",
+   "src/w1thermsensor/calibration_data.py",
+   "src/w1thermsensor/cli.py",
+   "src/w1thermsensor/core.py",
+   "src/w1thermsensor/errors.py",
+   "src/w1thermsensor/kernel.py",
+   "src/w1thermsensor/sensors.py",
+   "src/w1thermsensor/units.py"
+  ],
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_cli.py"
+  ]
+ },
+ "skill": {
+  "title": "w1thermsensor cli maintenance",
+  "intro": "Conventions for changes to w1thermsensor.cli.",
+  "rules": [
+   "Every command that prints readings accepts `-j` / `--json` and then writes the result with `json.dumps(..., indent=4, sort_keys=True)`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "type a command-line option by an Enum (choices from the member names, value converted to the member)",
+  "frame": "Type command-line options by an Enum with `{api}`.",
+  "k_file": "src/w1thermsensor/cli.py",
+  "k_function": [
+   "resolve_type_name",
+   "ls",
+   "all",
+   "get",
+   "resolution"
+  ],
+  "alt": [
+   "\\bSensor\\s*\\(",
+   "\\bSensor\\s*\\.\\s*from_\\w+\\s*\\(",
+   "\\bfor\\s+\\w+\\s+in\\s+Sensor\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "click.Choice([e.name for e in E]) plus a callback returning E[name]",
+    "name": "Choice",
+    "owner": "click",
+    "regex": [
+     "\\[\\s*Sensor\\s*\\[\\s*\\w+\\s*\\]\\s+for\\b",
+     "\\breturn\\s+Sensor\\s*\\[",
+     "\\bgetattr\\s*\\(\\s*Sensor\\s*,",
+     "\\bSensor\\s*\\.\\s*__members__\\s*\\["
+    ],
+    "ref_regex": "\\bSensor\\s*\\[|\\b__members__\\b",
+    "exists_expr": "hasattr(__import__('click'), 'Choice')",
+    "k_edits": [
+     [
+      "src/w1thermsensor/cli.py",
+      "        return value\n\n    if isinstance(value, tuple):\n        return [Sensor(v) for v in value]\n    else:\n        return Sensor(value)\n\n\n@click.group()\n",
+      "        return value\n\n    if isinstance(value, tuple):\n        return [Sensor[v] for v in value]\n    else:\n        return Sensor[value]\n\n\n@click.group()\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Type command-line options by an Enum with `click.Choice([e.name for e in E]) plus a callback returning E[name]`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "click.Choice(E)",
+    "name": "Choice",
+    "owner": "click",
+    "regex": [
+     "\\bChoice\\s*\\(\\s*(?:[A-Za-z_][\\w.]*\\.)?[A-Z][a-z0-9]\\w*\\s*[,)]"
+    ],
+    "ref_regex": "\\bChoice\\s*\\(\\s*[A-Z]\\w*|['\\\"]Choice['\\\"]",
+    "exists_expr": "hasattr(__import__('click'), 'Choice') and __import__('click').Choice(__import__('enum').Enum('E', 'a b')).convert('a', None, None).name == 'a'",
+    "probe_key": "click 8.5.1|click.Choice(enum)",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "src/w1thermsensor/cli.py",
+      "    \"--type\",\n    \"types\",\n    multiple=True,\n    type=click.Choice([s.name for s in Sensor]),\n    callback=resolve_type_name,\n    help=\"Show only sensor of this type\",\n)\n@click.option(\"-j\", \"--json\", \"as_json\", flag_value=True, help=\"Output result in JSON format\")\n",
+      "    \"--type\",\n    \"types\",\n    multiple=True,\n    type=click.Choice(Sensor),\n    help=\"Show only sensor of this type\",\n)\n@click.option(\"-j\", \"--json\", \"as_json\", flag_value=True, help=\"Output result in JSON format\")\n"
+     ],
+     [
+      "src/w1thermsensor/cli.py",
+      "    \"--type\",\n    \"types\",\n    multiple=True,\n    type=click.Choice([s.name for s in Sensor]),\n    callback=resolve_type_name,\n    help=\"Show only sensor of this type\",\n)\n@click.option(\n",
+      "    \"--type\",\n    \"types\",\n    multiple=True,\n    type=click.Choice(Sensor),\n    help=\"Show only sensor of this type\",\n)\n@click.option(\n"
+     ],
+     [
+      "src/w1thermsensor/cli.py",
+      "    \"-t\",\n    \"--type\",\n    \"type_\",\n    type=click.Choice([s.name for s in Sensor]),\n    callback=resolve_type_name,\n    help=\"The type of the sensor\",\n)\n@click.option(\n",
+      "    \"-t\",\n    \"--type\",\n    \"type_\",\n    type=click.Choice(Sensor),\n    help=\"The type of the sensor\",\n)\n@click.option(\n"
+     ],
+     [
+      "src/w1thermsensor/cli.py",
+      "    \"-t\",\n    \"--type\",\n    \"type_\",\n    type=click.Choice([s.name for s in Sensor]),\n    callback=resolve_type_name,\n    help=\"The type of the sensor\",\n)\ndef resolution(resolution, id_, hwid, type_):\n",
+      "    \"-t\",\n    \"--type\",\n    \"type_\",\n    type=click.Choice(Sensor),\n    help=\"The type of the sensor\",\n)\ndef resolution(resolution, id_, hwid, type_):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Type command-line options by an Enum with `click.Choice(E)`.",
+    "lev_display": 52,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": null,
+     "glm-5.3": null
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/w1thermsensor/cli.py",
+   "        return [Sensor[v] for v in value]\n",
+   "        return [Sensor(v) for v in value]\n"
+  ],
+  [
+   "src/w1thermsensor/cli.py",
+   "        return Sensor[value]\n",
+   "        return Sensor(value)\n"
+  ]
+ ],
+ "bug": "resolve_type_name converts the chosen --type name with Sensor(name), a lookup by value, so every --type option fails with ValueError instead of yielding the Sensor member.",
+ "fix": "Convert the chosen names to members by name: Sensor[v] for each value, Sensor[value] for a single one (upstream code).",
+ "notes": "k_function covers the callback and the four commands (their option decorators are part of the function code). F is the --type option of ls / all / get / resolution: the choices are the Sensor member names and the callback resolve_type_name turns the chosen names into Sensor members (Sensor[name]). current: the name lookup in the callback ([Sensor[v] for v in ...], return Sensor[...], getattr(Sensor, ...), Sensor.__members__[...]); the Choice([s.name for s in Sensor]) option lines are not a current regex because they stay in the injected repository (as do the Unit options, Choice([u.value for u in Unit])), and core.get_available_sensors' own `Sensor[s]` inside a conditional expression is not matched. new: click.Choice(<Enum class>) (an argument that is a CamelCase name: capital letter then a lower-case letter or digit, so neither a list nor an ALL_CAPS constant such as Choice(SENSOR_NAMES); tightened after the 2026-11-27 audit); the new-API fix types the four options with click.Choice(Sensor) and drops the callback (Choice(Sensor) matches member names, like upstream, and hides the alias MAX31850K like iteration over Sensor). The injected Sensor(v) / Sensor(value) (lookup by value) matches only the alt Sensor( (state other). shim_bare False (Choice is also click's own name). Audit 2026-11-27: moving the injection to the option typing (dropping callback=resolve_type_name) fails no upstream test, because core.get_available_sensors converts names itself; the task is kept and listed in FLOOR_TASKS.md.",
+ "hidden_tests": {}
+}

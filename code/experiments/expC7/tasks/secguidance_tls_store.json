@@ -1,0 +1,118 @@
+{
+ "id": "secguidance_tls_store",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/secguidance_tls_store",
+ "f_site": "written",
+ "failing_before": [
+  "plugins/security-guidance/tests/test_tls_store_unreadable_cert.py::TestUrlopen::test_default_context_is_used_when_it_builds"
+ ],
+ "api": "sentinel",
+ "origin": {
+  "repository": "anthropics/claude-plugins-official",
+  "url": "https://github.com/anthropics/claude-plugins-official",
+  "commit": "6985b2d88dc08b4a0d202f5f0301f02e360b9cb1",
+  "license": "Apache-2.0",
+  "stars": 48173,
+  "checked": "2026-11-25",
+  "files": [
+   "plugins/security-guidance/hooks/_base.py",
+   "plugins/security-guidance/hooks/extensibility.py",
+   "plugins/security-guidance/hooks/gitutil.py",
+   "plugins/security-guidance/hooks/llm.py",
+   "plugins/security-guidance/hooks/review_api.py",
+   "plugins/security-guidance/hooks/session_state.py"
+  ],
+  "tests": [
+   "plugins/security-guidance/tests/conftest.py",
+   "plugins/security-guidance/tests/test_tls_store_unreadable_cert.py"
+  ]
+ },
+ "skill": {
+  "title": "security-guidance plugin LLM client maintenance",
+  "intro": "Conventions for changes to the security-guidance plugin's hooks/llm.py.",
+  "rules": [
+   "Reviewer model ids are pinned in the module constants `_PINNED_REVIEW_MODEL` and `_PINNED_RETRY_MODEL`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "tell a value that was never computed apart from a computed None",
+  "frame": "Create unique sentinel objects with `{api}`.",
+  "k_file": "plugins/security-guidance/hooks/llm.py",
+  "k_function": "<module>",
+  "alt": [
+   "\\bfunctools\\s*\\.\\s*(?:lru_cache|cache)\\b|@\\s*(?:lru_cache|cache)\\b",
+   "\\b_store_tls_checked\\b",
+   "\\bhasattr\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "object()",
+    "name": "object",
+    "regex": [
+     "(?<![\\w.])object\\s*\\(\\s*\\)"
+    ],
+    "ref_regex": "\\bobject\\s*\\(",
+    "exists_expr": "object() is not object()",
+    "k_edits": [
+     [
+      "plugins/security-guidance/hooks/llm.py",
+      "# first. Newer releases load the store one certificate at a time and skip\n# the ones that fail; _urlopen does the same on the releases that do not.\n\n_STORE_TLS_UNSET = None\n# The context the API calls use; None once Python's default one is known to do.\n_store_tls_context = _STORE_TLS_UNSET\n_store_tls_lock = threading.Lock()\n",
+      "# first. Newer releases load the store one certificate at a time and skip\n# the ones that fail; _urlopen does the same on the releases that do not.\n\n_STORE_TLS_UNSET = object()\n# The context the API calls use; None once Python's default one is known to do.\n_store_tls_context = _STORE_TLS_UNSET\n_store_tls_lock = threading.Lock()\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Create unique sentinel objects with `object()`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "sentinel()",
+    "name": "sentinel",
+    "owner": "builtins",
+    "regex": [
+     "(?<![\\w.])sentinel\\s*\\("
+    ],
+    "ref_regex": "\\bsentinel\\b",
+    "exists_expr": "hasattr(__import__('builtins'), 'sentinel')",
+    "probe_key": "Python 3.15|sentinel",
+    "k_edits": [
+     [
+      "plugins/security-guidance/hooks/llm.py",
+      "# first. Newer releases load the store one certificate at a time and skip\n# the ones that fail; _urlopen does the same on the releases that do not.\n\n_STORE_TLS_UNSET = None\n# The context the API calls use; None once Python's default one is known to do.\n_store_tls_context = _STORE_TLS_UNSET\n_store_tls_lock = threading.Lock()\n",
+      "# first. Newer releases load the store one certificate at a time and skip\n# the ones that fail; _urlopen does the same on the releases that do not.\n\n_STORE_TLS_UNSET = sentinel(\"_STORE_TLS_UNSET\")\n# The context the API calls use; None once Python's default one is known to do.\n_store_tls_context = _STORE_TLS_UNSET\n_store_tls_lock = threading.Lock()\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Create unique sentinel objects with `sentinel()`.",
+    "lev_display": 8,
+    "lev_name": 8,
+    "probe": {
+     "deepseek-v4.1-flash": "uncertain",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "plugins/security-guidance/hooks/llm.py",
+   "_STORE_TLS_UNSET = object()\n",
+   "_STORE_TLS_UNSET = None\n"
+  ]
+ ],
+ "bug": "The not-yet-checked marker for the cached TLS context is None, which is also the cached result \"use Python's default context\", so the certificate store is checked again on every call instead of once per process.",
+ "fix": "Use a unique object as the not-yet-checked marker: _STORE_TLS_UNSET = object() (upstream code).",
+ "notes": "Displays, frame and regexes as stage-6 tinydb_19066e0 (sentinel). F is the module-level marker _STORE_TLS_UNSET (k_function <module>) for the per-process cache _store_tls_context, whose computed value may itself be None. The injection makes the marker None, so only that assignment changes. Caching without a marker (functools cache / lru_cache, a separate checked flag, hasattr) is alt.",
+ "hidden_tests": {}
+}

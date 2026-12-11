@@ -1,0 +1,115 @@
+{
+ "id": "lampos_cache_usage",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/lampos_cache_usage",
+ "f_site": "written",
+ "failing_before": [
+  "runtimes/hermes/cache_usage_patch_test.py::CacheUsagePatchTests::test_atomic_idempotence_and_permissions",
+  "runtimes/hermes/cache_usage_patch_test.py::CacheUsagePatchTests::test_counts_survive_both_boundaries"
+ ],
+ "api": "ast.compare",
+ "origin": {
+  "repository": "autonomous-ai/lampOS",
+  "url": "https://github.com/autonomous-ai/lampOS",
+  "commit": "ef79b2f2675462ed3ddb75357ff47aad6deb0ebc",
+  "license": "Apache-2.0",
+  "stars": 591,
+  "checked": "2026-11-25",
+  "files": [
+   "runtimes/hermes/cache_usage_patch.py"
+  ],
+  "tests": [
+   "runtimes/hermes/cache_usage_patch_test.py"
+  ]
+ },
+ "skill": {
+  "title": "lampOS hermes cache_usage_patch maintenance",
+  "intro": "Conventions for changes to runtimes/hermes/cache_usage_patch.py.",
+  "rules": [
+   "The patcher splices replacement text at the byte offsets of the matched nodes and leaves every other line of the patched source unchanged.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "compare two ASTs for structural equality",
+  "frame": "Compare two ASTs for structural equality with `{api}`.",
+  "k_file": "runtimes/hermes/cache_usage_patch.py",
+  "k_function": "same",
+  "alt": [
+   "\\bunparse\\s*\\(",
+   "\\bisinstance\\s*\\([^\\n]*\\bast\\s*\\.\\s*(?:Attribute|Name)\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "ast.dump(a) == ast.dump(b)",
+    "name": "dump",
+    "owner": "ast",
+    "regex": [
+     "\\bdump\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*[!=]=\\s*(?:\\w+\\s*\\.\\s*)?dump\\s*\\("
+    ],
+    "ref_regex": "\\bdump\\b",
+    "exists_expr": "hasattr(__import__('ast'), 'dump')",
+    "k_edits": [
+     [
+      "runtimes/hermes/cache_usage_patch.py",
+      "\n\ndef same(left, right):\n    return left == right\n\n\ndef expr(source):\n",
+      "\n\ndef same(left, right):\n    return ast.dump(left, include_attributes=False) == ast.dump(right, include_attributes=False)\n\n\ndef expr(source):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Compare two ASTs for structural equality with `ast.dump(a) == ast.dump(b)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "ast.compare(a, b)",
+    "name": "compare",
+    "owner": "ast",
+    "regex": [
+     "\\bast\\s*\\.\\s*compare\\b",
+     "\\bfrom\\s+ast\\s+import\\s[^\\n]*\\bcompare\\b"
+    ],
+    "ref_regex": "\\bast\\b[^\\n]*\\bcompare\\b",
+    "exists_expr": "hasattr(__import__('ast'), 'compare')",
+    "probe_key": "Python 3.15|ast.compare",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "runtimes/hermes/cache_usage_patch.py",
+      "\n\ndef same(left, right):\n    return left == right\n\n\ndef expr(source):\n",
+      "\n\ndef same(left, right):\n    return ast.compare(left, right)\n\n\ndef expr(source):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Compare two ASTs for structural equality with `ast.compare(a, b)`.",
+    "lev_display": 16,
+    "lev_name": 5,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "runtimes/hermes/cache_usage_patch.py",
+   "    return ast.dump(left, include_attributes=False) == ast.dump(right, include_attributes=False)\n",
+   "    return left == right\n"
+  ]
+ ],
+ "bug": "same() compares the two AST nodes with ==, which is identity for AST objects, so the legacy usage expressions are never found and every source is rejected as unsupported.",
+ "fix": "Compare the nodes structurally: ast.dump(left, include_attributes=False) == ast.dump(right, include_attributes=False) (upstream code).",
+ "notes": "Detection as sonar_lmcache_ast. ast.compare ignores attributes by default, as the upstream include_attributes=False dump does.",
+ "hidden_tests": {}
+}

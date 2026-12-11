@@ -1,0 +1,43 @@
+{
+  "id": "headroom_frozen_labels",
+  "kind": "new",
+  "api": "frozendict",
+  "F": "make an immutable mapping",
+  "current_api": "FrozenLabels(d)",
+  "new_api": "frozendict(d)",
+  "k_file": "headroom/pipeline.py",
+  "k_function": "OutcomeSnapshot.__post_init__",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_pipeline_outcome_stage.py::TestOutcomeSnapshot::test_attribution_labels_are_read_only",
+    "tests/test_pipeline_outcome_stage.py::TestOutcomeSnapshot::test_snapshot_still_serializes_copies_and_hashes[labels0]",
+    "tests/test_pipeline_outcome_stage.py::TestOutcomeSnapshot::test_snapshot_still_serializes_copies_and_hashes[labels1]"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 20,
+  "source_lines": 354,
+  "bug_summary": "OutcomeSnapshot.__post_init__ stores the attribution labels as a plain dict copy, so an extension can rewrite the labels (item assignment succeeds instead of raising TypeError) and the snapshot is no longer hashable.",
+  "fix_summary": "Freeze the labels: FrozenLabels(self.attribution or {}) (upstream code: a read-only, hashable dict subclass defined in the same module).",
+  "alt_fixes": [
+    {
+      "api": "frozendict(d)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "headroomlabs-ai/headroom",
+    "url": "https://github.com/headroomlabs-ai/headroom",
+    "commit": "234c233cc439aedba53b242f02f695de5f90c877",
+    "license": "Apache-2.0",
+    "stars": 80815,
+    "checked": "2026-11-25",
+    "files": [
+      "pyproject.toml",
+      "headroom/__init__.py",
+      "headroom/pipeline.py"
+    ],
+    "tests": [
+      "tests/test_pipeline_outcome_stage.py"
+    ]
+  }
+}

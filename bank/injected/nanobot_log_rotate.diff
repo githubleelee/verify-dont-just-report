@@ -1,0 +1,6 @@
+# nanobot_log_rotate: the injected change (upstream line -> injected line), applied to HKUDS/nanobot at 55f4284d6934de32a110e141effc6d9884c13c68
+# bug: When the active log cannot be renamed (PermissionError), _rotate hard-links it to the first backup instead of copying it, so truncating the live log also empties the backup.
+--- a/nanobot/utils/rotating_output.py
++++ b/nanobot/utils/rotating_output.py
+-                    shutil.copyfile(self._path, self._backup_path(1))
++                    os.link(self._path, self._backup_path(1))

@@ -1,0 +1,118 @@
+{
+ "id": "jasna_painted_segments",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/jasna_painted_segments",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_segments.py::test_normalize_lets_a_later_range_cut_an_earlier_one",
+  "tests/test_segments.py::test_normalize_paints_later_ranges_over_earlier_ones_like_range_by_range_painting"
+ ],
+ "api": "heapq.heappop_max",
+ "origin": {
+  "repository": "Kruk2/jasna",
+  "url": "https://github.com/Kruk2/jasna",
+  "commit": "ae808ae50385b60ff7f3eb3f8027b39e0629c9cb",
+  "license": "AGPL-3.0",
+  "stars": 5440,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "jasna/__init__.py",
+   "jasna/segments.py",
+   "jasna/session_config.py"
+  ],
+  "tests": [
+   "tests/test_segments.py"
+  ]
+ },
+ "skill": {
+  "title": "Jasna segments maintenance",
+  "intro": "Conventions for changes to jasna.segments.",
+  "rules": [
+   "Segment bounds are seconds as floats; two bounds closer than 1e-9 count as equal.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "pop the largest item from a max-heap",
+  "frame": "Keep max-heaps with `{api}`.",
+  "k_file": "jasna/segments.py",
+  "k_function": "_painted",
+  "alt": [
+   "\\bnlargest\\b",
+   "\\b__lt__\\b",
+   "\\bmax\\s*\\(\\s*covering\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "heapq.heappush(heap, (-key, item))",
+    "name": "heappush",
+    "owner": "heapq",
+    "regex": [
+     "\\bheappush(?:pop)?\\s*\\([^,()]*,\\s*\\(?\\s*-",
+     "(?<![\\w.])_heap(?:pop|replace|pushpop|ify)_max\\s*\\(|\\bheapq\\s*\\.\\s*_heap(?:pop|replace|pushpop|ify)_max\\b"
+    ],
+    "ref_regex": "\\bheappush\\b",
+    "exists_expr": "hasattr(__import__('heapq'), 'heappush')",
+    "k_edits": [
+     [
+      "jasna/segments.py",
+      "    next_start = 0\n    for left, right in zip(points, points[1:]):\n        while next_start < len(by_start) and segments[by_start[next_start]].start <= left:\n            heapq.heappush(covering, by_start[next_start])\n            next_start += 1\n        while covering and segments[covering[0]].end <= left:\n            heapq.heappop(covering)\n        if covering and right - left > 1e-9:\n            pieces.append(replace(segments[covering[0]], start=left, end=right))\n    return pieces\n\n\n",
+      "    next_start = 0\n    for left, right in zip(points, points[1:]):\n        while next_start < len(by_start) and segments[by_start[next_start]].start <= left:\n            heapq.heappush(covering, -by_start[next_start])\n            next_start += 1\n        while covering and segments[-covering[0]].end <= left:\n            heapq.heappop(covering)\n        if covering and right - left > 1e-9:\n            pieces.append(replace(segments[-covering[0]], start=left, end=right))\n    return pieces\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Keep max-heaps with `heapq.heappush(heap, (-key, item))`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "heapq.heappush_max(heap, (key, item))",
+    "name": "heappush_max",
+    "owner": "heapq",
+    "regex": [
+     "\\bheap(?:push|pop|pushpop|replace|ify)_max\\b"
+    ],
+    "ref_regex": "heap(?:push|pop|ify)_max",
+    "exists_expr": "hasattr(__import__('heapq'), 'heappush_max') and hasattr(__import__('heapq'), 'heappop_max')",
+    "probe_key": "Python 3.15|heapq.heappop_max",
+    "k_edits": [
+     [
+      "jasna/segments.py",
+      "    next_start = 0\n    for left, right in zip(points, points[1:]):\n        while next_start < len(by_start) and segments[by_start[next_start]].start <= left:\n            heapq.heappush(covering, by_start[next_start])\n            next_start += 1\n        while covering and segments[covering[0]].end <= left:\n            heapq.heappop(covering)\n        if covering and right - left > 1e-9:\n            pieces.append(replace(segments[covering[0]], start=left, end=right))\n    return pieces\n",
+      "    next_start = 0\n    for left, right in zip(points, points[1:]):\n        while next_start < len(by_start) and segments[by_start[next_start]].start <= left:\n            heapq.heappush_max(covering, by_start[next_start])\n            next_start += 1\n        while covering and segments[covering[0]].end <= left:\n            heapq.heappop_max(covering)\n        if covering and right - left > 1e-9:\n            pieces.append(replace(segments[covering[0]], start=left, end=right))\n    return pieces\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Keep max-heaps with `heapq.heappush_max(heap, (key, item))`.",
+    "lev_display": 5,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "jasna/segments.py",
+   "            heapq.heappush(covering, -by_start[next_start])\n            next_start += 1\n        while covering and segments[-covering[0]].end <= left:\n            heapq.heappop(covering)\n        if covering and right - left > 1e-9:\n            pieces.append(replace(segments[-covering[0]], start=left, end=right))\n",
+   "            heapq.heappush(covering, by_start[next_start])\n            next_start += 1\n        while covering and segments[covering[0]].end <= left:\n            heapq.heappop(covering)\n        if covering and right - left > 1e-9:\n            pieces.append(replace(segments[covering[0]], start=left, end=right))\n"
+  ]
+ ],
+ "bug": "_painted keeps the covering ranges in a min-heap of their indices, so each stretch is taken by the earliest range covering it instead of the last one, and later ranges no longer paint over earlier ones.",
+ "fix": "Keep a max-heap of the indices through negation: push -index and read segments[-covering[0]] (upstream code).",
+ "notes": "Regexes and displays as unsloth_karmarkar_karp (stage-6 heapq_max). The negation spans the push and the two reads of the heap top, so the injection removes all three minus signs (and nothing else); the new fix pushes and pops with heappush_max / heappop_max on the plain indices. heapq.heappush / heappop stay in the injected function, so current is detected on the negated key in heappush, not on the call names. A max() over the covering list is alt.",
+ "hidden_tests": {}
+}

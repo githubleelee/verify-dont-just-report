@@ -1,0 +1,44 @@
+{
+  "id": "cowagent_vector_search",
+  "kind": "new",
+  "api": "numpy.argsort(descending=)",
+  "F": "indices that sort an array in descending order",
+  "current_api": "np.argsort(a)[::-1]",
+  "new_api": "np.argsort(a, descending=True)",
+  "k_file": "agent/memory/vector_backend.py",
+  "k_function": "SQLiteVectorBackend.search",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_vector_backend.py::test_sqlite_vector_backend_preserves_filtering_and_score_order"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 12,
+  "source_lines": 270,
+  "bug_summary": "SQLiteVectorBackend.search orders the top candidates by ascending score (np.argsort without the reversal), so the best match comes last.",
+  "fix_summary": "Order the top candidates by descending score: top_indices[np.argsort(scores[top_indices])[::-1]] (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "np.argsort(a, descending=True)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "zhayujie/CowAgent",
+    "url": "https://github.com/zhayujie/CowAgent",
+    "commit": "29e63323ab4674291a387230c2da3ebe701fc7ca",
+    "license": "MIT",
+    "stars": 48065,
+    "checked": "2026-11-25",
+    "files": [
+      "agent/memory/__init__.py",
+      "agent/memory/storage.py",
+      "agent/memory/vector_backend.py",
+      "common/log.py"
+    ],
+    "tests": [
+      "tests/conftest.py",
+      "tests/test_vector_backend.py",
+      "tests/test_vector_row_corruption.py"
+    ]
+  }
+}

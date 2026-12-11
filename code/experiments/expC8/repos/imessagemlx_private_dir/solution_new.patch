@@ -1,0 +1,11 @@
+--- a/src/imessage_mlx/utils.py
++++ b/src/imessage_mlx/utils.py
+@@ -11,7 +11,7 @@
+ 
+ def ensure_private_dir(path: str | Path) -> Path:
+     directory = Path(path)
+-    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
++    os.makedirs(directory, mode=0o700, parent_mode=0o700, exist_ok=True)
+     directory.chmod(0o700)
+     return directory
+ 

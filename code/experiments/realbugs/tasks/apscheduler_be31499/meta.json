@@ -1,0 +1,49 @@
+{
+  "id": "apscheduler_be31499",
+  "upstream": "https://github.com/agronholm/apscheduler",
+  "fix_commit": "be314996b212211f98d9871b8b1f8d5bc295ac3d",
+  "parent_ref": "be314996b212211f98d9871b8b1f8d5bc295ac3d~1",
+  "commit_date": "2026-11-18",
+  "license": "MIT",
+  "upstream_files": [
+    "src/apscheduler/triggers/interval.py",
+    "src/apscheduler/triggers/base.py",
+    "src/apscheduler/util.py",
+    "tests/triggers/test_interval.py"
+  ],
+  "repo_files": [
+    "apscheduler/__init__.py",
+    "apscheduler/triggers/__init__.py",
+    "apscheduler/triggers/base.py",
+    "apscheduler/triggers/interval.py",
+    "apscheduler/util.py",
+    "tzlocal.py",
+    "tests/conftest.py",
+    "tests/triggers/test_interval.py",
+    "conftest.py"
+  ],
+  "source_lines": 305,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/triggers/test_interval.py::test_start_date_across_fold[future-start-direct]",
+    "tests/triggers/test_interval.py::test_start_date_across_fold[future-start-pickle]",
+    "tests/triggers/test_interval.py::test_start_date_across_fold[same-wall-time-direct]",
+    "tests/triggers/test_interval.py::test_start_date_across_fold[same-wall-time-pickle]",
+    "tests/triggers/test_interval.py::test_start_date_across_fold[past-start-direct]",
+    "tests/triggers/test_interval.py::test_start_date_across_fold[past-start-pickle]"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/apscheduler/triggers/interval.py and base.py moved to apscheduler/triggers/ and kept byte-identical (whole modules)",
+    "apscheduler/util.py: kept only the module docstring, astimezone, _DATE_REGEX, convert_to_datetime, datetime_repr, normalize and localize (byte-identical); removed __all__, the other helpers, and the imports sys, timegm, partial, inspect, asyncio iscoroutinefunction and the backports.zoneinfo fallback (now 'from zoneinfo import ZoneInfo')",
+    "Added tzlocal.py, a stub of the third-party tzlocal package: get_localzone() returns datetime.now().astimezone().tzinfo (the real one returns the system's IANA zone); interval.py imports it unchanged",
+    "Added empty apscheduler/__init__.py and apscheduler/triggers/__init__.py (upstream __init__ files import dropped modules)",
+    "Added tests/conftest.py with a 'timezone' fixture returning ZoneInfo('Europe/Berlin'); upstream's conftest was not downloaded, so the fixture is reconstructed from the expectations of the kept tests (repr shows timezone='Europe/Berlin')",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path",
+    "tests/triggers/test_interval.py: imports reduced to pickle, datetime, Mock, ZoneInfo, pytest, IntervalTrigger, localize (dropped pytz, CronTrigger and the python<3.9 backports branch); kept every upstream test except test_different_tz and test_jitter_dst_change (need pytz) and test_space_in_expr (needs CronTrigger); the regression test test_start_date_across_fold is byte-identical (it contains no comments)"
+  ],
+  "bug_summary": "IntervalTrigger.get_next_fire_time compares start_date > now as aware datetimes. Python compares datetimes that share the same tzinfo object by naive wall time and ignores fold, so during a repeated DST hour (clock rollback) a start_date and a now that are different instants can compare equal or in the wrong order, giving a first fire time before start_date or before now.",
+  "fix_summary": "Compare instants: elif self.start_date.timestamp() > now.timestamp(). solution.patch is code-line only (the upstream docs/versionhistory.rst entry is not included).",
+  "test_adapted": false,
+  "notes": "Uses only the standard library zoneinfo with the Europe/Berlin zone on 2026-10-25; this needs a tz database on the machine (system tzdata) as the other kept zoneinfo-based tests do. The 'same-fold-control' case passes before and after the fix."
+}

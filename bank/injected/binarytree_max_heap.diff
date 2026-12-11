@@ -1,0 +1,13 @@
+# binarytree_max_heap: the injected change (upstream line -> injected line), applied to joowani/binarytree at 74e0c0bf204a0a2789c45a07264718f963db37fe
+# bug: heap(is_max=True) heapifies the values as a min-heap and reverses the list, which is not a max-heap, so the generated tree fails is_max_heap.
+--- a/binarytree/__init__.py
++++ b/binarytree/__init__.py
+-    if is_max:
+-        negated = [-v for v in values]
+-        heapq.heapify(negated)
+-        values = [-v for v in negated]
+-    else:
++    if is_max:
++        heapq.heapify(values)
++        values.reverse()
++    else:

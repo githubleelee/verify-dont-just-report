@@ -1,0 +1,11 @@
+--- a/gt/core/iterable.py
++++ b/gt/core/iterable.py
+@@ -501,7 +501,7 @@
+     included_elements = [e for e in elements if any(fnmatch.fnmatch(e, pattern) for pattern in include_patterns)]
+ 
+     # Exclude elements that match the exclude_filter pattern
+-    filtered_elements = [e for e in included_elements if e != exclude_filter]
++    filtered_elements = fnmatch.filterfalse(included_elements, exclude_filter)
+ 
+     return filtered_elements
+ 

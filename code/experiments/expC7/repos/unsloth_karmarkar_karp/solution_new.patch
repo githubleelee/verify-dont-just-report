@@ -1,0 +1,22 @@
+--- a/unsloth/utils/token_budget.py
++++ b/unsloth/utils/token_budget.py
+@@ -57,7 +57,7 @@
+ 
+     def push(sets):
+         sets.sort(key = lambda s: (s[0], len(s[1]), s[1]), reverse = True)
+-        heapq.heappush(heap, (sets[0][0] - sets[-1][0], next(counter), sets))
++        heapq.heappush_max(heap, (sets[0][0] - sets[-1][0], next(counter), sets))
+ 
+     if equal_size:
+         for start in range(0, n, k):
+@@ -68,8 +68,8 @@
+     if not heap:
+         return [[] for _ in range(k)]
+     while len(heap) > 1:
+-        a = heapq.heappop(heap)[2]
+-        b = heapq.heappop(heap)[2]
++        a = heapq.heappop_max(heap)[2]
++        b = heapq.heappop_max(heap)[2]
+         # Largest of one state with the smallest of the other cancels the biggest difference.
+         push([[a[j][0] + b[k - 1 - j][0], a[j][1] + b[k - 1 - j][1]] for j in range(k)])
+     return [sorted(s[1]) for s in heap[0][2]]

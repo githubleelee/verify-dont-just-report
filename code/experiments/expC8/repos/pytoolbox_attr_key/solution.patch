@@ -1,0 +1,11 @@
+--- a/python_toolbox/comparison_tools.py
++++ b/python_toolbox/comparison_tools.py
+@@ -27,7 +27,7 @@
+         return key_function_or_attribute_name
+     else:
+         assert isinstance(key_function_or_attribute_name, str)
+-        return lambda key: key[key_function_or_attribute_name]
++        return lambda key: getattr(key, key_function_or_attribute_name)
+ 
+ 
+ 

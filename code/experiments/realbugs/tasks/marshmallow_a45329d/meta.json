@@ -1,0 +1,38 @@
+{
+  "id": "marshmallow_a45329d",
+  "upstream": "https://github.com/marshmallow-code/marshmallow",
+  "fix_commit": "a45329dfde2f46bcea67b384912b21ca39fcfbd6",
+  "parent_ref": "a45329dfde2f46bcea67b384912b21ca39fcfbd6~1",
+  "commit_date": "2025-12-03",
+  "license": "MIT",
+  "upstream_files": [
+    "src/marshmallow/validate.py",
+    "src/marshmallow/exceptions.py",
+    "tests/test_validate.py"
+  ],
+  "repo_files": [
+    "marshmallow/__init__.py",
+    "marshmallow/exceptions.py",
+    "marshmallow/validate.py",
+    "tests/test_validate.py",
+    "conftest.py"
+  ],
+  "source_lines": 296,
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_validate.py::test_url_custom_scheme_case_insensitive"
+  ],
+  "passing_after": "all",
+  "modifications": [
+    "src/marshmallow/validate.py moved to marshmallow/validate.py; kept the module docstring, Validator, URL (including the RegexMemoizer and its large regex) and Email byte-identical; dropped And, Range, Length, Equal, Regexp, Predicate, NoneOf, OneOf, ContainsOnly and ContainsNoneOf",
+    "marshmallow/validate.py: removed the imports zip_longest and attrgetter and the 'if typing.TYPE_CHECKING: from marshmallow import types' block; annotations that mention types.StrSequenceOrSet are left as in upstream and are never evaluated (from __future__ import annotations)",
+    "src/marshmallow/exceptions.py moved to marshmallow/exceptions.py; kept the module docstring, SCHEMA, MarshmallowError and ValidationError byte-identical; dropped RegistryError, StringNotCollectionError and _FieldInstanceResolutionError",
+    "Rewrote marshmallow/__init__.py to export only ValidationError (upstream __init__ imports the whole library); 'from marshmallow import ValidationError, validate' in the tests is unchanged",
+    "tests/test_validate.py: upstream file at the fix commit cut after test_email_repr; the URL tests (including test_url_custom_scheme_case_insensitive) and the Email tests are byte-identical; the tests for the dropped validators and test_and (which needs Range) were removed",
+    "Added empty conftest.py so that pytest puts repo/ on sys.path"
+  ],
+  "bug_summary": "URL.__init__ stores the user-supplied schemes unchanged, but __call__ lower-cases the scheme of the value before checking membership, so a custom scheme set containing upper or mixed case letters (for example {'HTTP'}) never matches and every URL is rejected.",
+  "fix_summary": "Normalise the schemes in __init__: self.schemes = {s.lower() for s in schemes} if schemes else self.default_schemes. solution.patch is code-line only.",
+  "test_adapted": false,
+  "notes": "Regression test is the upstream one, unchanged (it contains no comments). Upstream test file imports exactly as in the kept tests."
+}

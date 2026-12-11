@@ -1,0 +1,6 @@
+# mempalace_repair_once: the injected change (upstream line -> injected line), applied to MemPalace/mempalace at 87ae5024d8eef885536258f5cb74cc1de8dcf9fd
+# bug: repair_mojibake_once passes _decode_high_confidence_run itself as the re.sub callback, so the required second argument (the whole text) is never supplied and every repair raises TypeError.
+--- a/mempalace/encoding_repair.py
++++ b/mempalace/encoding_repair.py
+-        lambda match: _decode_high_confidence_run(match, text),
++        _decode_high_confidence_run,

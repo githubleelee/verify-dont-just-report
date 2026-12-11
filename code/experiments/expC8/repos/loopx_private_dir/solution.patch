@@ -1,0 +1,17 @@
+--- a/packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py
++++ b/packages/loopx-codex-provider-routing/src/loopx_codex_provider_routing/native_account_store.py
+@@ -108,7 +108,14 @@
+ 
+ def private_dir(path):
+     checked(path)
++    missing = []
++    current = path
++    while not current.exists():
++        missing.append(current)
++        current = current.parent
+     path.mkdir(mode=0o700, parents=True, exist_ok=True)
++    for created in missing:
++        os.chmod(created, 0o700)
+     os.chmod(path, 0o700)
+ 
+ 

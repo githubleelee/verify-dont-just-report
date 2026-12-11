@@ -1,0 +1,11 @@
+--- a/validators/email.py	2026-11-19 16:16:18.762047356 +0800
++++ b/validators/email.py	2026-11-19 16:16:18.766832250 +0800
+@@ -83,7 +83,7 @@
+                 rfc_2782=rfc_2782,
+             )
+         )
+-        if re.match(
++        if re.fullmatch(
+             # extended latin
+             r"(^[\u0100-\u017F\u0180-\u024F\u00A0-\u00FF]"
+             # dot-atom

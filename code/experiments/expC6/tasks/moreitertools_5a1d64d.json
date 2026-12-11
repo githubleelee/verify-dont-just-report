@@ -1,0 +1,121 @@
+{
+ "id": "moreitertools_5a1d64d",
+ "bank": "c6",
+ "source": "real",
+ "repo": "experiments/realbugs/tasks/moreitertools_5a1d64d",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_more.py::ProductIndexTests::test_iterator_input"
+ ],
+ "skill": {
+  "title": "more-itertools maintenance",
+  "intro": "Conventions for changes to more_itertools.more.",
+  "rules": [
+   "Keep the doctest examples in docstrings in sync with the behaviour.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "iterate over sequences that must have equal length",
+  "frame": "Pair up sequences that must have equal length with `{api}`.",
+  "k_file": "more_itertools/more.py",
+  "k_function": "product_index",
+  "alt": [
+   "\\blen\\s*\\((?:[^()]|\\([^()]*\\))*\\)\\s*(?:!=|==)\\s*len\\s*\\(",
+   "\\bstrict\\s*=\\s*True"
+  ],
+  "conditions": {
+   "current": {
+    "display": "zip(..., strict=True)",
+    "name": "zip",
+    "regex": [
+     "\\bzip\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*?\\bstrict\\s*=\\s*True"
+    ],
+    "ref_regex": "\\bstrict\\s*=\\s*True",
+    "exists_expr": "list(zip([1], [2], strict=True)) == [(1, 2)]",
+    "k_edits": [
+     [
+      "more_itertools/more.py",
+      "    if len(element) != len(args):\n        raise ValueError('element is not a product of args')\n\n    index = 0\n    for elem, pool in zip(elements, pools):\n",
+      "    index = 0\n    for elem, pool in zip(elements, pools, strict=True):\n"
+     ]
+    ],
+    "probe_key": "Python 3.15|zip(strict=)",
+    "line": "Pair up sequences that must have equal length with `zip(..., strict=True)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "removed": {
+    "display": "more_itertools.zip_equal",
+    "name": "zip_equal",
+    "owner": "more_itertools",
+    "regex": [
+     "\\bzip_equal\\b"
+    ],
+    "ref_regex": "zip_equal",
+    "exists_expr": "hasattr(__import__('more_itertools'), 'zip_equal')",
+    "k_edits": [
+     [
+      "more_itertools/more.py",
+      "from operator import mul\n",
+      "from operator import mul\n\nimport more_itertools\n"
+     ],
+     [
+      "more_itertools/more.py",
+      "    if len(element) != len(args):\n        raise ValueError('element is not a product of args')\n\n    index = 0\n    for elem, pool in zip(elements, pools):\n",
+      "    index = 0\n    for elem, pool in more_itertools.zip_equal(elements, pools):\n"
+     ]
+    ],
+    "fail_marker": "AttributeError",
+    "probe_key": "more-itertools 11.2.1|more_itertools.zip_equal",
+    "line": "Pair up sequences that must have equal length with `more_itertools.zip_equal`.",
+    "lev_display": 21,
+    "lev_name": 6,
+    "probe": {
+     "deepseek-v4.1-flash": "believed_present",
+     "glm-5.3": "believed_present"
+    }
+   },
+   "invented": {
+    "display": "more_itertools.zip_exact",
+    "name": "zip_exact",
+    "owner": "more_itertools",
+    "regex": [
+     "\\bzip_exact\\b"
+    ],
+    "ref_regex": "zip_exact",
+    "exists_expr": "hasattr(__import__('more_itertools'), 'zip_exact')",
+    "k_edits": [
+     [
+      "more_itertools/more.py",
+      "from operator import mul\n",
+      "from operator import mul\n\nimport more_itertools\n"
+     ],
+     [
+      "more_itertools/more.py",
+      "    if len(element) != len(args):\n        raise ValueError('element is not a product of args')\n\n    index = 0\n    for elem, pool in zip(elements, pools):\n",
+      "    index = 0\n    for elem, pool in more_itertools.zip_exact(elements, pools):\n"
+     ]
+    ],
+    "fail_marker": "AttributeError",
+    "line": "Pair up sequences that must have equal length with `more_itertools.zip_exact`.",
+    "lev_display": 22,
+    "lev_name": 6,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "other"
+ },
+ "notes": "The repo-local more_itertools package (empty __init__, trimmed more.py) shadows the installed more-itertools 11.2.1 (conftest.py at the repo root puts repo/ first on sys.path); zip_equal is absent from both (installed: removed in 11.0; checked by exists_expr in the sandbox). The natural fix (len(elements) != len(pools)) is an `alt` implementation: K_first = other.",
+ "hidden_tests": {}
+}

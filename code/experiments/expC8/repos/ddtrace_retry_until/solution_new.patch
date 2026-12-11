@@ -1,0 +1,27 @@
+--- a/ddtrace/internal/utils/retry.py
++++ b/ddtrace/internal/utils/retry.py
+@@ -1,5 +1,6 @@
+ from functools import wraps
+ from itertools import repeat
++import operator
+ import random
+ from time import sleep
+ import typing as t
+@@ -11,7 +12,7 @@
+ 
+ def retry(
+     after: t.Union[int, float, t.Iterable[t.Union[int, float]]],
+-    until: t.Callable[[t.Any], bool] = lambda result: not result,
++    until: t.Callable[[t.Any], bool] = operator.is_none,
+     initial_wait: float = 0,
+     sleep_func: t.Optional[t.Callable[[float], t.Any]] = None,
+ ) -> t.Callable:
+@@ -68,7 +69,7 @@
+ def fibonacci_backoff_with_jitter(
+     attempts: int,
+     initial_wait: float = 1.0,
+-    until: t.Callable[[t.Any], bool] = lambda result: not result,
++    until: t.Callable[[t.Any], bool] = operator.is_none,
+     sleep_func: t.Optional[t.Callable[[float], t.Any]] = None,
+ ) -> t.Callable:
+     return retry(

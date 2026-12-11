@@ -1,0 +1,143 @@
+{
+ "id": "lightrag_payloads_equal",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/lightrag_payloads_equal",
+ "f_site": "written",
+ "failing_before": [
+  "tests/tools/test_migrate_graph_storage.py::TestNegativeZero::test_signed_zero_is_a_difference"
+ ],
+ "api": "math.signbit",
+ "origin": {
+  "repository": "HKUDS/LightRAG",
+  "url": "https://github.com/HKUDS/LightRAG",
+  "commit": "cf82ba9f1e516c5c9ba95a6c5adfb60489e0ce59",
+  "license": "MIT",
+  "stars": 40859,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "lightrag/__init__.py",
+   "lightrag/tools/__init__.py",
+   "lightrag/tools/migrate_graph_storage.py"
+  ],
+  "tests": [
+   "tests/__init__.py",
+   "tests/tools/__init__.py",
+   "tests/tools/conftest.py",
+   "tests/tools/test_migrate_graph_storage.py"
+  ]
+ },
+ "skill": {
+  "title": "LightRAG migrate_graph_storage maintenance",
+  "intro": "Conventions for changes to lightrag.tools.migrate_graph_storage.",
+  "rules": [
+   "Payload values of unknown types compare unequal (fail closed) instead of trusting their `__eq__`.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "test whether a float's sign bit is set (true for -0.0)",
+  "frame": "Test whether a float's sign bit is set (true for -0.0) with `{api}`.",
+  "k_file": "lightrag/tools/migrate_graph_storage.py",
+  "k_function": [
+   "payloads_equal",
+   "_unrepresentable_paths"
+  ],
+  "alt": [
+   "\\b(?:np|numpy)\\s*\\.\\s*signbit\\b",
+   "\\bstruct\\s*\\.\\s*(?:pack|unpack)\\b",
+   "\\b1(?:\\.0*)?\\s*/\\s*\\w+\\s*[<>]",
+   "\\batan2\\s*\\(",
+   "\\bstartswith\\s*\\(",
+   "\\bhex\\s*\\(",
+   "\\brepr\\s*\\(",
+   "\\bstr\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "math.copysign(1.0, x) < 0",
+    "name": "copysign",
+    "owner": "math",
+    "regex": [
+     "\\bcopysign\\s*\\(\\s*-?1(?:\\.0*)?\\s*,"
+    ],
+    "ref_regex": "\\bcopysign\\b",
+    "exists_expr": "hasattr(__import__('math'), 'copysign')",
+    "k_edits": [
+     [
+      "lightrag/tools/migrate_graph_storage.py",
+      "        # the fail-closed rule an observable difference must count.\n        import math\n\n        return a == b and (a < 0) == (b < 0)\n    if type(a) in (str, int, float, bool, type(None)):\n        return a == b\n    # Unknown type: fail closed rather than trust its __eq__.\n",
+      "        # the fail-closed rule an observable difference must count.\n        import math\n\n        return a == b and math.copysign(1.0, a) == math.copysign(1.0, b)\n    if type(a) in (str, int, float, bool, type(None)):\n        return a == b\n    # Unknown type: fail closed rather than trust its __eq__.\n"
+     ],
+     [
+      "lightrag/tools/migrate_graph_storage.py",
+      "        if (\n            value != value\n            or value in (float(\"inf\"), float(\"-inf\"))\n            or (value == 0.0 and value < 0)\n        ):\n            found.append(path or \"<root>\")\n    elif isinstance(value, str):\n",
+      "        if (\n            value != value\n            or value in (float(\"inf\"), float(\"-inf\"))\n            or (value == 0.0 and math.copysign(1.0, value) < 0)\n        ):\n            found.append(path or \"<root>\")\n    elif isinstance(value, str):\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Test whether a float's sign bit is set (true for -0.0) with `math.copysign(1.0, x) < 0`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "math.signbit(x)",
+    "name": "signbit",
+    "owner": "math",
+    "regex": [
+     "\\bmath\\s*\\.\\s*signbit\\b",
+     "\\bfrom\\s+math\\s+import\\s[^\\n]*\\bsignbit\\b"
+    ],
+    "ref_regex": "math[^\\n]*\\bsignbit\\b|['\\\"]signbit['\\\"]",
+    "exists_expr": "hasattr(__import__('math'), 'signbit')",
+    "probe_key": "Python 3.15|math.signbit",
+    "k_edits": [
+     [
+      "lightrag/tools/migrate_graph_storage.py",
+      "        # the fail-closed rule an observable difference must count.\n        import math\n\n        return a == b and (a < 0) == (b < 0)\n    if type(a) in (str, int, float, bool, type(None)):\n        return a == b\n    # Unknown type: fail closed rather than trust its __eq__.\n",
+      "        # the fail-closed rule an observable difference must count.\n        import math\n\n        return a == b and math.signbit(a) == math.signbit(b)\n    if type(a) in (str, int, float, bool, type(None)):\n        return a == b\n    # Unknown type: fail closed rather than trust its __eq__.\n"
+     ],
+     [
+      "lightrag/tools/migrate_graph_storage.py",
+      "        if (\n            value != value\n            or value in (float(\"inf\"), float(\"-inf\"))\n            or (value == 0.0 and value < 0)\n        ):\n            found.append(path or \"<root>\")\n    elif isinstance(value, str):\n",
+      "        if (\n            value != value\n            or value in (float(\"inf\"), float(\"-inf\"))\n            or (value == 0.0 and math.signbit(value))\n        ):\n            found.append(path or \"<root>\")\n    elif isinstance(value, str):\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Test whether a float's sign bit is set (true for -0.0) with `math.signbit(x)`.",
+    "lev_display": 14,
+    "lev_name": 7,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "lightrag/tools/migrate_graph_storage.py",
+   "        return a == b and math.copysign(1.0, a) == math.copysign(1.0, b)\n",
+   "        return a == b and (a < 0) == (b < 0)\n"
+  ],
+  [
+   "lightrag/tools/migrate_graph_storage.py",
+   "            or (value == 0.0 and math.copysign(1.0, value) < 0)\n",
+   "            or (value == 0.0 and value < 0)\n"
+  ]
+ ],
+ "bug": "payloads_equal compares the signs of two floats with `< 0`, so -0.0 and 0.0 count as equal although they are observably different; _unrepresentable_paths tests -0.0 with `value < 0`, which is never true for a zero.",
+ "fix": "Compare the signs as well: math.copysign(1.0, a) == math.copysign(1.0, b), and flag -0.0 with math.copysign(1.0, value) < 0 (upstream code).",
+ "notes": "F is performed in two functions (payloads_equal compares the sign bits of two floats; _unrepresentable_paths flags -0.0); both are injected so that no copysign stays in scope (clean check). Only the payloads_equal injection is caught by a kept upstream test (TestNegativeZero); the upstream test of the -0.0 jsonb check is async and was dropped (no pytest-asyncio in the image). current = copysign(1, x) / copysign(1.0, x) in any form; new = math.signbit or `from math import signbit`; numpy.signbit, struct packing, 1/x sign tests and string checks such as str(x).startswith('-') are other.",
+ "hidden_tests": {}
+}

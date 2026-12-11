@@ -1,0 +1,3 @@
+[tool.pytest.ini_options]
+xfail_strict = true
+python_files = ["test_*.py", "test_*/__init__.py"]

@@ -1,0 +1,6 @@
+# gttools_filter_elements: the injected change (upstream line -> injected line), applied to TrevisanGMW/gt-tools at b4bb26fe9a18940ef2923dc2008d42cb80670dec
+# bug: filter_elements removes only the elements equal to exclude_filter instead of those matching it as a shell-style pattern, so wildcard exclusions such as '*1' or 'sphere*' remove nothing.
+--- a/gt/core/iterable.py
++++ b/gt/core/iterable.py
+-    filtered_elements = [e for e in included_elements if not fnmatch.fnmatch(e, exclude_filter)]
++    filtered_elements = [e for e in included_elements if e != exclude_filter]

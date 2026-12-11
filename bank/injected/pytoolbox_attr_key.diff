@@ -1,0 +1,6 @@
+# pytoolbox_attr_key: the injected change (upstream line -> injected line), applied to cool-RR/python_toolbox at ff10bcd19b7747b615f6db1c44460b9f5eed6d9a
+# bug: process_key_function_or_attribute_name turns an attribute name into an item lookup (key[name]) instead of an attribute lookup, so grouping or sorting by an attribute such as 'imag' raises TypeError.
+--- a/python_toolbox/comparison_tools.py
++++ b/python_toolbox/comparison_tools.py
+-        return lambda key: getattr(key, key_function_or_attribute_name)
++        return lambda key: key[key_function_or_attribute_name]

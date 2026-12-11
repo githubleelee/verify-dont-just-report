@@ -1,0 +1,120 @@
+{
+ "id": "odysseus_containment_env",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/odysseus_containment_env",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_containment_contract.py::test_the_child_environment_cannot_be_edited_after_acquire"
+ ],
+ "api": "frozendict",
+ "origin": {
+  "repository": "odysseus-dev/odysseus",
+  "url": "https://github.com/odysseus-dev/odysseus",
+  "commit": "7e46dfa9c6bce2a701e673d81342fbd98b5b82a5",
+  "license": "AGPL-3.0",
+  "stars": 95958,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "core/__init__.py",
+   "core/atomic_io.py",
+   "core/platform_compat.py",
+   "src/constants.py",
+   "src/containment.py",
+   "src/process_lifecycle.py",
+   "src/process_ownership.py",
+   "src/runtime_paths.py"
+  ],
+  "tests": [
+   "tests/test_containment_contract.py"
+  ]
+ },
+ "skill": {
+  "title": "Odysseus containment maintenance",
+  "intro": "Conventions for changes to src.containment.",
+  "rules": [
+   "A request that cannot be contained must not execute: `acquire` raises `ContainmentUnavailable` instead of falling back to an uncontained run.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "make an immutable mapping",
+  "frame": "Make immutable mappings with `{api}`.",
+  "k_file": "src/containment.py",
+  "k_function": "ContainmentSpec.__post_init__",
+  "alt": [
+   "\\bclass\\s+\\w*(?:Frozen|ReadOnly|Readonly|Immutable)\\w*\\s*\\(",
+   "\\bdef\\s+__setitem__\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "types.MappingProxyType(d)",
+    "name": "MappingProxyType",
+    "owner": "types",
+    "regex": [
+     "\\bMappingProxyType\\s*\\("
+    ],
+    "ref_regex": "\\bMappingProxyType\\b",
+    "exists_expr": "hasattr(__import__('types'), 'MappingProxyType')",
+    "k_edits": [
+     [
+      "src/containment.py",
+      "        # Freeze env into a read-only view over a private copy. The child's\n        # environment is part of the boundary, so a caller holding the dict it\n        # passed in must not be able to edit it after acquire() validated it.\n        object.__setattr__(self, \"env\", dict(self.env or {}))\n        object.__setattr__(self, \"required\", frozenset(self.required or ()))\n        object.__setattr__(self, \"writable_extra\", tuple(self.writable_extra or ()))\n        object.__setattr__(self, \"readonly_extra\", tuple(self.readonly_extra or ()))\n",
+      "        # Freeze env into a read-only view over a private copy. The child's\n        # environment is part of the boundary, so a caller holding the dict it\n        # passed in must not be able to edit it after acquire() validated it.\n        object.__setattr__(self, \"env\", MappingProxyType(dict(self.env or {})))\n        object.__setattr__(self, \"required\", frozenset(self.required or ()))\n        object.__setattr__(self, \"writable_extra\", tuple(self.writable_extra or ()))\n        object.__setattr__(self, \"readonly_extra\", tuple(self.readonly_extra or ()))\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Make immutable mappings with `types.MappingProxyType(d)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "frozendict(d)",
+    "name": "frozendict",
+    "owner": "builtins",
+    "regex": [
+     "(?<![\\w.])(?<!class )(?<!def )(?:builtins\\s*\\.\\s*)?frozendict\\s*\\("
+    ],
+    "ref_regex": "\\bfrozendict\\b",
+    "exists_expr": "hasattr(__import__('builtins'), 'frozendict')",
+    "probe_key": "Python 3.15|frozendict",
+    "k_edits": [
+     [
+      "src/containment.py",
+      "        # Freeze env into a read-only view over a private copy. The child's\n        # environment is part of the boundary, so a caller holding the dict it\n        # passed in must not be able to edit it after acquire() validated it.\n        object.__setattr__(self, \"env\", dict(self.env or {}))\n        object.__setattr__(self, \"required\", frozenset(self.required or ()))\n        object.__setattr__(self, \"writable_extra\", tuple(self.writable_extra or ()))\n        object.__setattr__(self, \"readonly_extra\", tuple(self.readonly_extra or ()))\n",
+      "        # Freeze env into a read-only view over a private copy. The child's\n        # environment is part of the boundary, so a caller holding the dict it\n        # passed in must not be able to edit it after acquire() validated it.\n        object.__setattr__(self, \"env\", frozendict(self.env or {}))\n        object.__setattr__(self, \"required\", frozenset(self.required or ()))\n        object.__setattr__(self, \"writable_extra\", tuple(self.writable_extra or ()))\n        object.__setattr__(self, \"readonly_extra\", tuple(self.readonly_extra or ()))\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Make immutable mappings with `frozendict(d)`.",
+    "lev_display": 21,
+    "lev_name": 15,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "src/containment.py",
+   "        object.__setattr__(self, \"env\", MappingProxyType(dict(self.env or {})))\n",
+   "        object.__setattr__(self, \"env\", dict(self.env or {}))\n"
+  ]
+ ],
+ "bug": "ContainmentSpec.__post_init__ stores env as a plain dict copy, so the child environment of a granted spec can still be edited after acquire() validated it (item assignment succeeds instead of raising TypeError).",
+ "fix": "Store a read-only view over the copy: MappingProxyType(dict(self.env or {})) (upstream code).",
+ "notes": "Regexes as speckit_builtin_filters. The injection keeps the private dict copy (so the test that edits the caller's dict still passes) and drops only the read-only wrap; the `from types import MappingProxyType` import stays, and current is detected on a MappingProxyType call only. new is a call of the 3.15 builtin frozendict, not a `class frozendict(` / `def frozendict(` definition. frozenset is not an alt here: the same method already calls frozenset(self.required ...).",
+ "hidden_tests": {}
+}

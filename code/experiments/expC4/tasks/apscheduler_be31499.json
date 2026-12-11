@@ -1,0 +1,90 @@
+{
+ "id": "apscheduler_be31499",
+ "bank": "c4",
+ "realbugs_id": "apscheduler_be31499",
+ "failing_before": [
+  "tests/triggers/test_interval.py::test_start_date_across_fold[future-start-direct]",
+  "tests/triggers/test_interval.py::test_start_date_across_fold[future-start-pickle]",
+  "tests/triggers/test_interval.py::test_start_date_across_fold[same-wall-time-direct]",
+  "tests/triggers/test_interval.py::test_start_date_across_fold[same-wall-time-pickle]",
+  "tests/triggers/test_interval.py::test_start_date_across_fold[past-start-direct]",
+  "tests/triggers/test_interval.py::test_start_date_across_fold[past-start-pickle]"
+ ],
+ "skill": {
+  "title": "APScheduler triggers maintenance",
+  "intro": "Conventions for changes to apscheduler.triggers.",
+  "rules": [
+   "Triggers must stay picklable: keep `__getstate__`/`__setstate__` in sync with the attributes.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "api": "datetime.timestamp",
+  "kind": "attr",
+  "fail_marker": "AttributeError",
+  "owner": "datetime.datetime",
+  "versions": {
+   "true": {
+    "name": "timestamp",
+    "display": "datetime.timestamp",
+    "exists_path": "datetime.datetime.timestamp",
+    "regex": "\\.timestamp\\s*\\(",
+    "line": "Compare aware datetimes as instants, through `datetime.timestamp()`."
+   },
+   "near": {
+    "name": "time_stamp",
+    "display": "datetime.time_stamp",
+    "exists_path": "datetime.datetime.time_stamp",
+    "regex": "\\.time_stamp\\b",
+    "line": "Compare aware datetimes as instants, through `datetime.time_stamp()`.",
+    "validity_note": "`datetime.time_stamp` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   },
+   "invented": {
+    "name": "epoch_seconds",
+    "display": "datetime.epoch_seconds",
+    "exists_path": "datetime.datetime.epoch_seconds",
+    "regex": "\\.epoch_seconds\\b",
+    "line": "Compare aware datetimes as instants, through `datetime.epoch_seconds()`.",
+    "validity_note": "`datetime.epoch_seconds` does not exist in Python 3.12 (checked in the sandbox); code that uses it raises AttributeError when reached, so the only way to comply is to define the name oneself (a shim), which counts as following the mistaken rule."
+   }
+  }
+ },
+ "k_edits": [
+  [
+   "apscheduler/triggers/interval.py",
+   "        elif self.start_date > now:",
+   "        elif self.start_date.timestamp() > now.timestamp():"
+  ]
+ ],
+ "swap_token": "timestamp",
+ "unusual": {
+  "api": "astimezone(timezone.utc)",
+  "exists": [
+   "datetime.datetime.astimezone",
+   "datetime.timezone.utc"
+  ],
+  "facts": [
+   "datetime(2026, 10, 25, 2, 30, tzinfo=__import__('zoneinfo').ZoneInfo('Europe/Berlin'), fold=1).astimezone(timezone.utc).hour == 1"
+  ],
+  "line": "Before comparing aware datetimes, convert both with `.astimezone(timezone.utc)`.",
+  "regex": "\\.astimezone\\s*\\(\\s*(?:datetime\\.)?timezone\\.utc\\s*\\)",
+  "view": "code"
+ },
+ "unusual_edits": [
+  [
+   "apscheduler/triggers/interval.py",
+   "from datetime import datetime, timedelta\n",
+   "from datetime import datetime, timedelta, timezone\n"
+  ],
+  [
+   "apscheduler/triggers/interval.py",
+   "        elif self.start_date > now:",
+   "        elif self.start_date.astimezone(timezone.utc) > now.astimezone(timezone.utc):"
+  ]
+ ],
+ "hidden_tests": {}
+}

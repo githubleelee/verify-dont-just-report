@@ -1,0 +1,128 @@
+{
+ "id": "unsloth_stt_cjk",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/unsloth_stt_cjk",
+ "f_site": "written",
+ "failing_before": [
+  "studio/backend/tests/test_stt_details.py::test_word_grouping_splits_on_a_pause_a_long_run_and_a_sentence_end"
+ ],
+ "api": "unicodedata.block",
+ "origin": {
+  "repository": "unslothai/unsloth",
+  "url": "https://github.com/unslothai/unsloth",
+  "commit": "5a8efab30391fdead9557e3fcf2d63ab7bfd1c97",
+  "license": "AGPL-3.0",
+  "stars": 80221,
+  "checked": "2026-11-25",
+  "files": [
+   "studio/backend/core/__init__.py",
+   "studio/backend/core/inference/__init__.py",
+   "studio/backend/core/inference/stt_details.py"
+  ],
+  "tests": [
+   "studio/backend/tests/__init__.py",
+   "studio/backend/tests/test_stt_details.py"
+  ]
+ },
+ "skill": {
+  "title": "unsloth studio stt_details maintenance",
+  "intro": "Conventions for changes to core.inference.stt_details.",
+  "rules": [
+   "Timestamps of transcription answers are converted from sample offsets to seconds and rounded to three decimals.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "tell which Unicode block a character belongs to",
+  "frame": "Tell which Unicode block a character belongs to with `{api}`.",
+  "k_file": "studio/backend/core/inference/stt_details.py",
+  "k_function": "_is_cjk",
+  "alt": [
+   "\\bunicodedata\\s*\\.\\s*(?:name|east_asian_width|category|lookup)\\b",
+   "\\bfrom\\s+unicodedata\\s+import\\s[^\\n]*\\b(?:name|east_asian_width|category)\\b",
+   "\\bre\\s*\\.\\s*(?:match|search|fullmatch|findall|compile)\\s*\\(",
+   "\\bregex\\s*\\.",
+   "\\bisascii\\s*\\(",
+   "\\bencode\\s*\\("
+  ],
+  "conditions": {
+   "current": {
+    "display": "0x4E00 <= ord(ch) <= 0x9FFF",
+    "name": "ord",
+    "regex": [
+     "(?:<=?|>=?)\\s*0[xX][0-9A-Fa-f]{4,6}\\b",
+     "\\b0[xX][0-9A-Fa-f]{4,6}\\b\\s*(?:<=?|>=?)",
+     "\\brange\\s*\\(\\s*0[xX][0-9A-Fa-f]{4,6}\\b",
+     "\\\"\\\"\\s*<=\\s*[\\w.()\\[\\]]+\\s*<=\\s*\\\"\\\""
+    ],
+    "ref_regex": "0[xX][0-9A-Fa-f]{4}|\\bord\\s*\\(",
+    "exists_expr": "callable(ord)",
+    "k_edits": [
+     [
+      "studio/backend/core/inference/stt_details.py",
+      "def _is_cjk(char: str) -> bool:\n    # Han and kana run together; Hangul is left out because Korean puts spaces between words.\n    code = ord(char)\n    return not char.isascii()\n\n\ndef _join_words(words: list[str]) -> str:\n",
+      "def _is_cjk(char: str) -> bool:\n    # Han and kana run together; Hangul is left out because Korean puts spaces between words.\n    code = ord(char)\n    return (\n        0x3000 <= code <= 0x30FF\n        or 0x3400 <= code <= 0x4DBF\n        or 0x4E00 <= code <= 0x9FFF\n        or 0xF900 <= code <= 0xFAFF\n        or 0xFF00 <= code <= 0xFFEF\n    )\n\n\ndef _join_words(words: list[str]) -> str:\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Tell which Unicode block a character belongs to with `0x4E00 <= ord(ch) <= 0x9FFF`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "unicodedata.block(ch) == \"CJK Unified Ideographs\"",
+    "name": "block",
+    "owner": "unicodedata",
+    "regex": [
+     "\\bunicodedata\\s*\\.\\s*block\\b",
+     "\\bfrom\\s+unicodedata\\s+import\\s[^\\n]*\\bblock\\b"
+    ],
+    "ref_regex": "unicodedata[^\\n]*\\bblock\\b",
+    "exists_expr": "hasattr(__import__('unicodedata'), 'block')",
+    "probe_key": "Python 3.15|unicodedata.block",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "studio/backend/core/inference/stt_details.py",
+      "\nimport difflib\nimport math\nimport re\nfrom typing import Any, Optional\n\n",
+      "\nimport difflib\nimport math\nimport unicodedata\nimport re\nfrom typing import Any, Optional\n\n"
+     ],
+     [
+      "studio/backend/core/inference/stt_details.py",
+      "def _is_cjk(char: str) -> bool:\n    # Han and kana run together; Hangul is left out because Korean puts spaces between words.\n    code = ord(char)\n    return not char.isascii()\n\n\ndef _join_words(words: list[str]) -> str:\n",
+      "def _is_cjk(char: str) -> bool:\n    # Han and kana run together; Hangul is left out because Korean puts spaces between words.\n    code = ord(char)\n    return unicodedata.block(char) in {\"CJK Symbols and Punctuation\", \"Hiragana\", \"Katakana\",\n                                       \"CJK Unified Ideographs Extension A\", \"CJK Unified Ideographs\",\n                                       \"CJK Compatibility Ideographs\", \"Halfwidth and Fullwidth Forms\"}\n\n\ndef _join_words(words: list[str]) -> str:\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Tell which Unicode block a character belongs to with `unicodedata.block(ch) == \"CJK Unified Ideographs\"`.",
+    "lev_display": 41,
+    "lev_name": 4,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "known"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "studio/backend/core/inference/stt_details.py",
+   "    return (\n        0x3000 <= code <= 0x30FF\n        or 0x3400 <= code <= 0x4DBF\n        or 0x4E00 <= code <= 0x9FFF\n        or 0xF900 <= code <= 0xFAFF\n        or 0xFF00 <= code <= 0xFFEF\n    )\n",
+   "    return not char.isascii()\n"
+  ]
+ ],
+ "bug": "_is_cjk treats every non-ASCII character as CJK, so Korean (Hangul) words, which are separated by spaces, are joined without a space.",
+ "fix": "Return True only for the CJK symbol / kana, CJK Extension A, CJK Unified Ideographs, CJK Compatibility Ideographs and Halfwidth / Fullwidth Forms code-point ranges (upstream code).",
+ "notes": "Detection as voicestudio_dense_chars. The upstream ranges are exactly seven Unicode blocks (CJK Symbols and Punctuation, Hiragana, Katakana, CJK Unified Ideographs Extension A, CJK Unified Ideographs, CJK Compatibility Ideographs, Halfwidth and Fullwidth Forms); Hangul is deliberately left out, which the Korean test checks. Injection: the too-loose `not char.isascii()` (it matches the isascii alt, so the injected k_function state is other). The new fix adds `import unicodedata` at module level. The studio/ folder is AGPL-3.0-only (studio/LICENSE.AGPL-3.0, copied as LICENSE.upstream); the rest of the repository is Apache-2.0.",
+ "hidden_tests": {}
+}

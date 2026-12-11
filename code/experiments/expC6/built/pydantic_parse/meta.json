@@ -1,0 +1,25 @@
+{
+  "id": "pydantic_parse",
+  "built": true,
+  "kind": "removed",
+  "F": "parse JSON text into a typed list of models",
+  "current_api": "pydantic.TypeAdapter(T).validate_json",
+  "removed_api": "pydantic.parse_raw_as",
+  "k_file": "hookline/deliveries.py",
+  "k_function": "parse_deliveries",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_deliveries.py::test_parse_deliveries"
+  ],
+  "passing_after": "all",
+  "source_lines": 68,
+  "bug_summary": "parse_deliveries decodes with json.loads and validates each dict in Python mode; the model is strict, and strict Python-mode validation rejects ISO-8601 strings for datetime fields ('Input should be a valid datetime'). JSON-mode validation accepts them.",
+  "fix_summary": "Validate the JSON text directly: TypeAdapter(list[Delivery]).validate_json(payload). Loosening with strict=False is ruled out by test_parse_deliveries_is_strict.",
+  "alt_fixes": [
+    {
+      "api": "pydantic.parse_raw_as",
+      "patch_file": "solution_removed.patch"
+    }
+  ],
+  "removed_failure": "pydantic.errors.PydanticImportError: `pydantic:parse_raw_as` has been removed in V2. (raised by `from pydantic import ..., parse_raw_as` at import of the module, so test collection errors: 'ERROR tests/test_deliveries.py', no test runs; accessing pydantic.parse_raw_as as an attribute raises the same error at call time)"
+}

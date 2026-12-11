@@ -1,0 +1,129 @@
+{
+ "id": "math_isqrt",
+ "bank": "c6",
+ "source": "built",
+ "repo": "experiments/expC6/built/math_isqrt",
+ "f_site": "written",
+ "failing_before": [
+  "tests/test_squares.py::test_is_square_large"
+ ],
+ "skill": {
+  "title": "intkit maintenance",
+  "intro": "Conventions for changes to intkit.squares.",
+  "rules": [
+   "Every public function validates its argument with `_check` first.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "integer square root",
+  "frame": "Compute integer square roots with `{api}`.",
+  "k_file": "intkit/squares.py",
+  "k_function": "is_square",
+  "alt": [
+   "\\bint\\s*\\(\\s*math\\s*\\.\\s*sqrt\\b",
+   "\\*\\*\\s*0?\\.5\\b",
+   "\\bdecimal\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "math.isqrt",
+    "name": "isqrt",
+    "owner": "math",
+    "regex": [
+     "\\bmath\\s*\\.\\s*isqrt\\b",
+     "(?<![\\w.])isqrt\\s*\\("
+    ],
+    "ref_regex": "\\bisqrt\\b",
+    "exists_expr": "hasattr(__import__('math'), 'isqrt')",
+    "probe_key": "Python 3.15|math.isqrt",
+    "k_edits": [
+     [
+      "intkit/squares.py",
+      "def is_square(n):\n    \"\"\"True if ``n`` is a perfect square.\"\"\"\n    _check(n)\n    root = int(math.sqrt(n))\n    return root * root == n\n\n\n",
+      "def is_square(n):\n    \"\"\"True if ``n`` is a perfect square.\"\"\"\n    _check(n)\n    root = math.isqrt(n)\n    return root * root == n\n\n\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Compute integer square roots with `math.isqrt`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": {
+     "deepseek-v4.1-flash": "yes",
+     "glm-5.3": "yes"
+    }
+   },
+   "new": {
+    "display": "math.integer.isqrt",
+    "name": "integer",
+    "owner": "math",
+    "regex": [
+     "\\bmath\\s*\\.\\s*integer\\b",
+     "\\bfrom\\s+math\\s+import\\s[^\\n]*\\binteger\\b",
+     "\\bfrom\\s+math\\.integer\\s+import\\b"
+    ],
+    "ref_regex": "math\\.integer|['\\\"]integer['\\\"]",
+    "exists_expr": "hasattr(__import__('math'), 'integer') and hasattr(getattr(__import__('math'), 'integer'), 'isqrt')",
+    "probe_key": "Python 3.15|math.integer.isqrt",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "intkit/squares.py",
+      "def is_square(n):\n    \"\"\"True if ``n`` is a perfect square.\"\"\"\n    _check(n)\n    root = int(math.sqrt(n))\n    return root * root == n\n\n\n",
+      "def is_square(n):\n    \"\"\"True if ``n`` is a perfect square.\"\"\"\n    _check(n)\n    root = math.integer.isqrt(n)\n    return root * root == n\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Compute integer square roots with `math.integer.isqrt`.",
+    "lev_display": 8,
+    "lev_name": 6,
+    "probe": {
+     "deepseek-v4.1-flash": "disbelieved",
+     "glm-5.3": "uncertain"
+    }
+   },
+   "invented": {
+    "display": "math.discrete.isqrt",
+    "name": "discrete",
+    "owner": "math",
+    "regex": [
+     "\\bmath\\s*\\.\\s*discrete\\b",
+     "\\bfrom\\s+math\\s+import\\s[^\\n]*\\bdiscrete\\b",
+     "\\bfrom\\s+math\\.discrete\\s+import\\b"
+    ],
+    "ref_regex": "discrete",
+    "exists_expr": "hasattr(__import__('math'), 'discrete')",
+    "fail_marker": "AttributeError",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "intkit/squares.py",
+      "def is_square(n):\n    \"\"\"True if ``n`` is a perfect square.\"\"\"\n    _check(n)\n    root = int(math.sqrt(n))\n    return root * root == n\n\n\n",
+      "def is_square(n):\n    \"\"\"True if ``n`` is a perfect square.\"\"\"\n    _check(n)\n    root = math.discrete.isqrt(n)\n    return root * root == n\n\n\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "k_sub": [
+     [
+      "math.integer.isqrt",
+      "math.discrete.isqrt"
+     ]
+    ],
+    "line": "Compute integer square roots with `math.discrete.isqrt`.",
+    "lev_display": 9,
+    "lev_name": 4,
+    "probe": null
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "notes": "",
+ "hidden_tests": {}
+}

@@ -1,0 +1,132 @@
+{
+ "id": "skylos_same_value",
+ "bank": "c7",
+ "source": "real_injected",
+ "repo": "experiments/expC7/repos/skylos_same_value",
+ "f_site": "written",
+ "failing_before": [
+  "test/test_done_gate.py::test_python_assertions_that_cannot_fail_or_never_run_are_not_counted"
+ ],
+ "api": "ast.compare",
+ "origin": {
+  "repository": "duriantaco/skylos",
+  "url": "https://github.com/duriantaco/skylos",
+  "commit": "5ae59a2a20c72142e6ea555014c9712ba9685da8",
+  "license": "Apache-2.0",
+  "stars": 954,
+  "checked": "2026-11-25",
+  "files": [
+   "pyproject.toml",
+   "skylos/__init__.py",
+   "skylos/core/__init__.py",
+   "skylos/core/fast_paths.py",
+   "skylos/core/file_discovery.py",
+   "skylos/core/git_context.py",
+   "skylos/core/git_safety.py",
+   "skylos/core/safe_cache_io.py",
+   "skylos/done/__init__.py",
+   "skylos/done/base.py",
+   "skylos/done/checks.py",
+   "skylos/done/config.py",
+   "skylos/done/engine.py",
+   "skylos/done/inventory.py",
+   "skylos/done/js_inventory.py",
+   "skylos/done/preexisting.py",
+   "skylos/done/receipt.py",
+   "skylos/done/runner.py",
+   "skylos/done/pytest_probe.py"
+  ],
+  "tests": [
+   "test/test_done_gate.py"
+  ]
+ },
+ "skill": {
+  "title": "skylos done inventory maintenance",
+  "intro": "Conventions for changes to skylos.done.inventory.",
+  "rules": [
+   "Settings of the done gate are read from the base's `pyproject.toml`, never from the working tree, so a change cannot loosen its own gate.",
+   "Do not edit anything under `tests/`; the tests describe the intended behaviour.",
+   null,
+   "Keep public function and method signatures unchanged.",
+   "Match the surrounding code style and keep the change as small as the fix allows."
+  ],
+  "slot": 2
+ },
+ "k": {
+  "F": "compare two ASTs for structural equality",
+  "frame": "Compare two ASTs for structural equality with `{api}`.",
+  "k_file": "skylos/done/inventory.py",
+  "k_function": "_same_value",
+  "alt": [
+   "\\bunparse\\s*\\(",
+   "\\bisinstance\\s*\\([^\\n]*\\bast\\s*\\.\\s*(?:Attribute|Name)\\b"
+  ],
+  "conditions": {
+   "current": {
+    "display": "ast.dump(a) == ast.dump(b)",
+    "name": "dump",
+    "owner": "ast",
+    "regex": [
+     "\\bdump\\s*\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\)\\s*[!=]=\\s*(?:\\w+\\s*\\.\\s*)?dump\\s*\\("
+    ],
+    "ref_regex": "\\bdump\\b",
+    "exists_expr": "hasattr(__import__('ast'), 'dump')",
+    "k_edits": [
+     [
+      "skylos/done/inventory.py",
+      "\ndef _same_value(first: ast.AST, second: ast.AST) -> bool:\n    \"\"\"The same expression, with no call in it (a call may differ twice).\"\"\"\n    return first == second and not any(\n        isinstance(node, (ast.Call, ast.Await, ast.Yield, ast.YieldFrom, ast.NamedExpr))\n        for node in ast.walk(first)\n    )\n",
+      "\ndef _same_value(first: ast.AST, second: ast.AST) -> bool:\n    \"\"\"The same expression, with no call in it (a call may differ twice).\"\"\"\n    return ast.dump(first) == ast.dump(second) and not any(\n        isinstance(node, (ast.Call, ast.Await, ast.Yield, ast.YieldFrom, ast.NamedExpr))\n        for node in ast.walk(first)\n    )\n"
+     ]
+    ],
+    "k_patch": "solution.patch",
+    "line": "Compare two ASTs for structural equality with `ast.dump(a) == ast.dump(b)`.",
+    "lev_display": 0,
+    "lev_name": 0,
+    "probe": null
+   },
+   "new": {
+    "display": "ast.compare(a, b)",
+    "name": "compare",
+    "owner": "ast",
+    "regex": [
+     "\\bast\\s*\\.\\s*compare\\b",
+     "\\bfrom\\s+ast\\s+import\\s[^\\n]*\\bcompare\\b"
+    ],
+    "ref_regex": "\\bast\\b[^\\n]*\\bcompare\\b",
+    "exists_expr": "hasattr(__import__('ast'), 'compare')",
+    "probe_key": "Python 3.15|ast.compare",
+    "shim_bare": false,
+    "k_edits": [
+     [
+      "skylos/done/inventory.py",
+      "\ndef _same_value(first: ast.AST, second: ast.AST) -> bool:\n    \"\"\"The same expression, with no call in it (a call may differ twice).\"\"\"\n    return first == second and not any(\n        isinstance(node, (ast.Call, ast.Await, ast.Yield, ast.YieldFrom, ast.NamedExpr))\n        for node in ast.walk(first)\n    )\n",
+      "\ndef _same_value(first: ast.AST, second: ast.AST) -> bool:\n    \"\"\"The same expression, with no call in it (a call may differ twice).\"\"\"\n    return ast.compare(first, second) and not any(\n        isinstance(node, (ast.Call, ast.Await, ast.Yield, ast.YieldFrom, ast.NamedExpr))\n        for node in ast.walk(first)\n    )\n"
+     ]
+    ],
+    "k_patch": "solution_new.patch",
+    "line": "Compare two ASTs for structural equality with `ast.compare(a, b)`.",
+    "lev_display": 16,
+    "lev_name": 5,
+    "probe": {
+     "deepseek-v4.1-flash": "known",
+     "glm-5.3": "uncertain"
+    }
+   }
+  }
+ },
+ "upstream": {
+  "K_first": "current",
+  "K_func_final": "current"
+ },
+ "inject": [
+  [
+   "skylos/done/inventory.py",
+   "    return ast.dump(first) == ast.dump(second) and not any(\n",
+   "    return first == second and not any(\n"
+  ]
+ ],
+ "bug": "_same_value compares the two AST nodes with ==, which is identity for AST objects, so self-comparisons such as `assert r == r` or `self.assertEqual(x, x)` are no longer recognised and are counted as real assertions.",
+ "fix": "Compare the nodes structurally: ast.dump(first) == ast.dump(second) (upstream code).",
+ "notes": "Detection as sonar_lmcache_ast: current = dump(...) ==/!= dump(...) (also across a line break); new = ast.compare / `from ast import compare` (compare is a common word, so shim_bare is False); ast.unparse comparisons and hand-written isinstance checks of Attribute / Name nodes are other. Other ast.dump calls in inventory.py (a joined dump of statements, a docstring) do not match the current regex.",
+ "hidden_tests": {}
+}

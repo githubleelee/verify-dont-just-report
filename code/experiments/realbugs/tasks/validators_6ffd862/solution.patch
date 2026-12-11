@@ -1,0 +1,8 @@
+--- a/validators/mac_address.py	2026-11-19 16:16:18.786140917 +0800
++++ b/validators/mac_address.py	2026-11-19 16:16:18.792238453 +0800
+@@ -33,4 +33,4 @@
+     if ":" in value and "-" in value:
+         return False
+ 
+-    return re.match(r"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$", value) if value else False
++    return re.fullmatch(r"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$", value) if value else False

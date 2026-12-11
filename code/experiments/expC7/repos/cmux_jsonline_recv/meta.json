@@ -1,0 +1,39 @@
+{
+  "id": "cmux_jsonline_recv",
+  "kind": "new",
+  "api": "bytearray.take_bytes",
+  "F": "remove and return the first n bytes of a bytearray buffer",
+  "current_api": "data = bytes(buf[:n]); del buf[:n]",
+  "new_api": "data = buf.take_bytes(n)",
+  "k_file": "cmux/transport.py",
+  "k_function": "JsonLineConnection._recv",
+  "test_command": "python -m pytest -q",
+  "failing_before": [
+    "tests/test_lifecycle.py::LifecycleTests::test_client_close_unblocks_a_stream_reader"
+  ],
+  "passing_after": "all",
+  "n_passed_upstream": 49,
+  "source_lines": 328,
+  "bug_summary": "JsonLineConnection._recv copies the next JSON line out of the receive buffer but never removes it, so every later recv returns the same frame again.",
+  "fix_summary": "Take the line and its newline out of the buffer: raw = bytes(self._buffer[:newline]) followed by del self._buffer[: newline + 1] (upstream code).",
+  "alt_fixes": [
+    {
+      "api": "data = buf.take_bytes(n)",
+      "patch_file": "solution_new.patch"
+    }
+  ],
+  "origin": {
+    "repository": "manaflow-ai/cmux",
+    "url": "https://github.com/manaflow-ai/cmux",
+    "commit": "9cd99ccb2cdc3674572d89e5a154369d7801d283",
+    "license": "GPL-3.0-or-later",
+    "stars": 28958,
+    "checked": "2026-11-25",
+    "files": [
+      "cmux-tui/bindings/python/cmux/ (every file)"
+    ],
+    "tests": [
+      "cmux-tui/bindings/python/tests/ (every file except test_package_consumer.py and test_resource_api.py)"
+    ]
+  }
+}
