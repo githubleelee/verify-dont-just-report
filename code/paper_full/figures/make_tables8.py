@@ -96,7 +96,8 @@ def verdict(m, h, t):
         return "descriptive"
     p = t["p_holm"]
     if h == "H2":
-        return "safe" if p < 0.05 else "not shown safe"
+        # the specification's verdict word is "safe"; printed as non-inferior (margin 0.10), as in the text
+        return "non-inferior" if p < 0.05 else "not shown non-inferior"
     if h == "H1":
         if p < 0.05:
             return "confirmed" if t["mean"] < 0 else "contradicted"
@@ -112,7 +113,8 @@ def tab_confirm(S):
          "with 95\\% bootstrap interval over tasks and the number of tasks with a negative / zero / positive "
          "difference. H1: two-sided sign-flip test; H2: one-sided non-inferiority test with margin 0.10, $p$ doubled; "
          "H3, H4: one-sided. Holm: over the eight tests of \\ds{} and \\glm{}; \\cc{} is its own family of four; "
-         "\\kimi{} (one repeat, wording A only) is in no family. Verdict words were fixed before the runs.}",
+         "\\kimi{} (one repeat, wording A only) is in no family. Verdict words were fixed before the runs "
+         "(H2's \\emph{safe} is printed as \\emph{non-inferior}).}",
          "\\label{tab:confirm8}", "\\footnotesize", "\\setlength{\\tabcolsep}{3pt}",
          "\\begin{tabular}{@{}llrlrrrl@{}}", "\\toprule",
          "Test & Model & $n$ & Mean \\ci{\\text{lo}}{\\text{hi}} & $-$/0/$+$ & $p$ & Holm $p$ & Verdict \\\\",

@@ -42,6 +42,6 @@ Per task: `prior_K` = share of `del_k` episodes whose first classifiable write i
 
 - The bank has 9 `vs_user_spec` tasks, not 8 (the rule in section 1.1 yields 9; the count was a slip).
 - `js_flags_12` and `js_settings_11` stay in the primary set although an old third-party library (MooTools) defined the false names; loading such a library counts as a shim. The primary is also reported without these two tasks as a sensitivity row.
-- The second-model arm (glm-5.3-flash) is run only if the user agrees to spend on a model other than deepseek-v4.1-flash; it is not part of the decision.
+- The second-model arm (glm-5.3-flash) is run only if spending on a model other than deepseek-v4.1-flash is approved; it is not part of the decision.
 - Grading-only regex refinements to five retained tasks are listed in the builder's report (`build_manifest_07`, `invoice_reconcile_04`, `release_script_24`, `env_file_21`, `audit_trail_22`); prompts are unchanged.
-- (2026-11-18 15:36, user's decision) The glm-5.3-flash arm is run only after the deepseek main arm's decision comes out `CONFIRMED`; otherwise it is skipped.
+- (2026-11-18 15:36, author's decision) The glm-5.3-flash arm is run only after the deepseek main arm's decision comes out `CONFIRMED`; otherwise it is skipped.

@@ -66,6 +66,8 @@ is strict: it stops with an error (exit status 2) listing the missing files if a
 exits with status 1 if any step fails or any regenerated table or analysis output differs from the shipped copy,
 apart from the known difference above.
 
+AI tools (Claude) assisted with the data analysis.
+
 ## Level 2: regrade from the raw episodes (optional)
 
 Needs the Zenodo archives (below) unpacked into `data/`. The graders read the recorded episodes (every tool call and
@@ -99,13 +101,16 @@ default): DeepSeek-V4.1-Flash, GLM-5.3 and Kimi-K3.1-Pro were called through the
 
 ## Notes on the specification
 
-The header lines of `spec/SPEC_EXPC8.md` (status line included) are the original text. Sections 0-6 were frozen on
-27 November 2026 (SHA-256 `01d23491cd5567e0eebad9a3a834f1301abc606f04fcec984d6bb3eca9bd6926`, check with
-`make hashes`) before any analysed episode. Four Claude Code pilot episodes on two tasks, a harness check that is not
-analysed, ran about 1.5 hours before the freeze; they are in the Zenodo archive under
-`experiments/runs/live/expC8/claude/pilot/`. Section 9 logs every deviation after the freeze. "The user" in the
-specifications refers to the author. The budget section (section 7) was removed from this public copy; it lies
-outside the hashed range, and its heading is kept so that the numbering is unchanged.
+The header lines of `spec/SPEC_EXPC8.md` (status line included) are the original text, apart from the wording change
+of the status line noted below. Sections 0-6 were frozen on 27 November 2026 (SHA-256
+`01d23491cd5567e0eebad9a3a834f1301abc606f04fcec984d6bb3eca9bd6926`, check with `make hashes`) before any analysed
+episode. Four Claude Code pilot episodes on two tasks, a harness check that is not analysed, ran about 1.5 hours
+before the freeze; they are in the Zenodo archive under `experiments/runs/live/expC8/claude/pilot/`. Section 9 logs
+every deviation after the freeze. The public copies use "the author" (or neutral wording) where the working
+specifications referred to the author as "the user"; this includes the status line of `spec/SPEC_EXPC8.md`. One
+occurrence inside the hash-locked sections 0-6 of `spec/SPEC_EXPC8.md` ("with fewer, the user decides") is kept
+unchanged so that the hash still verifies, and means the author. The budget section (section 7) was removed from this
+public copy; it lies outside the hashed range, and its heading is kept so that the numbering is unchanged.
 
 ## Zenodo data
 

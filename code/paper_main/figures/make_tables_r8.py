@@ -101,8 +101,8 @@ FAMILY = {DS: "DS+GLM", GLM: "DS+GLM", CC: "Claude", KIMI: "none"}
 def verdict(m, h):
     if m == KIMI:
         return "descriptive"
-    w = S[m]["words"][h]
-    return w.split(" for ")[0]
+    w = S[m]["words"][h].split(" for ")[0]
+    return "non-inferior" if w == "safe" else w  # paper wording: non-inferior at the 0.10 margin
 
 
 def tab_confirm():

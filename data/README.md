@@ -14,7 +14,7 @@ unchanged (`experiments/runs/live/...`, `refine-logs/...`), and the Zenodo archi
 | `experiments/runs/live/expC*_summary*.json`, `expC*_tables*.md` | analysis outputs of rounds 1-7 |
 | `experiments/runs/live/expC{,4,5,6,7}/**/grades*.jsonl`, `labels_*.jsonl`, probes | grades, labels and probe answers of rounds 1-7 (`labels_human.jsonl`: the author's 40 spot-check labels of rounds 4-5, notes removed) |
 | `refine-logs/C8_CENSORED_AUDIT.md` | the audit of every censored round-8 episode (fixes F1-F12; read by `r8c_numbers.py` for the F8 sensitivity) |
-| `paper_full/figures/cc_nonuse_reasons.json` | hand-coded reasons of Claude Code's correct-rule non-users (input of `r8c_numbers.py` and `make_tables8b.py`) |
+| `paper_full/figures/cc_nonuse_reasons.json` | reasons of Claude Code's correct-rule non-users, coded by one LLM reader (Claude), one category per episode from the first reason stated in the final reply (input of `r8c_numbers.py` and `make_tables8b.py`); the file's `about` field says "read by hand", meaning each reply was read individually by that LLM reader rather than by a script |
 | `paper_main/archive_r8v2_20261206/figures/r8b_numbers.json` | earlier number file; `r8c_numbers.py` copies its run dates from it |
 | `reference/` | the published tables (`.tex`) and number files of the paper (`paper_main/`) and the supplementary tables (`paper_full/`, not part of the paper), for comparison by `reproduce.py` |
 

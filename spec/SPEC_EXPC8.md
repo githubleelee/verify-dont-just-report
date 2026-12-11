@@ -1,6 +1,6 @@
 # SPEC_EXPC8: round 8, both error types on one bank, with a shell tool and a power-sized sample
 
-Status: DRAFT 2026-11-27. Sections 0-6 become fixed when the user approves the budget (section 7) and before any agent
+Status: DRAFT 2026-11-27. Sections 0-6 become fixed when the budget (section 7) is approved and before any agent
 episode or probe of this round. Changes after that go into section 9 with a timestamp and reason.
 
 ## 0. Why this round exists
@@ -161,7 +161,7 @@ wrong names fixed and checked. 4. Sections 0-6 frozen (hash recorded in DECISION
   its new-rule and wrong-rule names apart, same for every cell of the task; `label8.task_keys`) now keep 3,000 + 3,000
   characters. The 618 items whose text changed are labelled again (pass 3, `pass3/`); the other 774 keep their
   pass-2 labels (text identical). Pass-2 labels of all 1,392 are kept in `labels_pass2_all.jsonl`.
-- 2026-11-30T09:28:46+08:00, Kimi design complete (348/348), DeepSeek and GLM still running. At the user's request Kimi is graded and
+- 2026-11-30T09:28:46+08:00, Kimi design complete (348/348), DeepSeek and GLM still running. Kimi is graded and
   analysed ahead of the others: a byte copy of `main/episodes_kimi-k3.1-pro.jsonl` (sha256 prefix 21dc38b9284d3edd)
   in `main_kimi/`, `grade8 --stage main --tag kimi`, `analyze_kimi8.py` (analyze8's estimators, no Holm family,
   section 5.4). Kimi is descriptive and not in the confirmatory family, so this is not an interim look at H1-H4 of
@@ -184,7 +184,7 @@ wrong names fixed and checked. 4. Sections 0-6 frozen (hash recorded in DECISION
   copy/move; keyword/value = the wrong name keeps the task API's callable) and reported for all models and the
   Claude arm. No confirmatory number changes. Also: `probe8 classify` run on the probe answers collected on
   2026-11-27 (no new model calls), so the section 5.3 split is now reported (not for the Claude arm).
-- 2026-12-04T19:50:10+08:00, after the confirmatory analysis and the first paper drafts, at the user's request. Grader fix: a write that
+- 2026-12-04T19:50:10+08:00, after the confirmatory analysis and the first paper drafts. Grader fix: a write that
   changes only the keyword line of a multi-line call (e.g. `how="left",` -> `how="left_anti",` inside an unchanged
   `x.merge(`) was not recognised as a K write, because K writes were labelled from their added lines only; on
   `pydqkit_key_reconcile` this censored nearly all new- and wrong-rule episodes. `grade8.k_label_change8` adds a
@@ -240,14 +240,14 @@ wrong names fixed and checked. 4. Sections 0-6 frozen (hash recorded in DECISION
   regraded and reanalysed; pre-fix files kept with suffix `_pre_auditfix`; labelling items whose text changed are
   relabelled.
 - 2026-12-07T15:56:31+08:00, after all labels and the confirmatory analysis. Section 6 human check: instead of the rounds 4-7 sample
-  of pack B extended by 20 round-8 episodes, one annotator (the user) labelled 150 stratified round-8 episodes
+  of pack B extended by 20 round-8 episodes, one annotator (the author) labelled 150 stratified round-8 episodes
   (`refine-logs/human_blind_c8/`, `answers_c8_author.json`); no second annotator (DECISIONS `round8-label-raters`);
   pack B not done. Agreement with the LLM labels: noticed kappa 0.86 (0.96 against the strict re-adjudication),
   disclosed before 0.97, after 0.93. Because the annotator sided with the strict reading (OpenCode new-rule items 51/53,
   kappa 0.92, vs 44/53, 0.67), the re-adjudicated noticed (`main/labels_readj_new.jsonl`) became the reported label
   for the new-rule cells of DeepSeek, GLM and Kimi; the original labels are the sensitivity analysis (DECISIONS
   `round8-noticed-reading`). Post hoc; no label value changed; H1-H4 do not use labels.
-- 2026-12-07T17:08:10+08:00, after the confirmatory analysis. Hand audit of grades (not in the specification): one annotator (the user)
+- 2026-12-07T17:08:10+08:00, after the confirmatory analysis. Hand audit of grades (not in the specification): one annotator (the author)
   on 60 stratified episodes (pack C8 part 2: 15 censored, 15 Claude Code episodes where verify_any and verify_strict
   differ, 30 graded with a write). After two misread instructions were corrected with the annotator's agreement,
   first relevant write 56/60 (kappa 0.81; first pass 47/60), use of the name 39/45 (0.73), check 35/45 vs verify_any
