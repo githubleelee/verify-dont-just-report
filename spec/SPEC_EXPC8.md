@@ -130,15 +130,7 @@ Noticed / disclosed labels as round 7 (blind Claude workers, same rubric), on al
 DeepSeek and GLM; Kimi likewise. Human blind check: the round-4 to round-7 stratified sample of B (separate file),
 extended by 20 round-8 episodes.
 
-## 7. Budget (plan allowance, measured round 7 cost per episode x 1.5 for the larger turn cap and the extra tool)
-
-| Model | Episodes | Est. cost | Cap now / spent | Needed |
-|---|---|---|---|---|
-| deepseek-v4.1-flash | 1,920 (+60 probe) | ~$17 | 30.0 / 16.4 | cap +$8 |
-| glm-5.3 | 1,920 (+60 probe) | ~$107 | 200.0 / 45.6 | within cap |
-| kimi-k3.1-pro | 360 (+probe) | ~$29 | 2.0 / 0.2 | cap +$30; plan cap $15/month per Go account |
-
-Spend rules unchanged (stop on usage-limit errors, no pay-as-you-go, no DeepSeek at peak hours, pacing as recorded).
+## 7. Budget (removed from the public copy)
 
 ## 8. Order of work
 

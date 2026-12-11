@@ -8,7 +8,8 @@ snapshot (common8.prepare_copy + CLAUDE.md, as at run time), reads the saved tra
 test_runs / python_runs / bash_commands / cc (run-time cc fields such as exit_code, wall_s and stop_signal kept),
 harness_version = episode_cc.HARNESS_VERSION and `reconverted_from` = the old version. stop_reason, error, the final
 files and the offline re-runs (`fixed`) are kept: they do not depend on the converter. The append keeps the old
-record; loaders take the latest record per id. Everything written is redacted and checked for the token.
+record; loaders take the latest record per id. No credential is read: the saved transcripts were redacted at run
+time, and everything written is scrubbed of token-shaped strings (cc_env's sk-ant pattern) once more.
 """
 from __future__ import annotations
 
@@ -64,18 +65,15 @@ def main(argv=None) -> int:
     path = run_dir / f"episodes_{EP.MODEL}.jsonl"
     recs = latest_by_id(read_jsonl(path))
     tasks = {t["id"]: t for t in C8.load_tasks(sorted({r["meta"]["task"] for r in recs.values()}))}
-    red = E.Redactor(E.load_token()) if a.backend == "live" else None
     n = 0
     for eid, rec in sorted(recs.items()):
         if rec.get("harness_version") == EP.HARNESS_VERSION:
             continue
         new = reconvert(rec, run_dir, tasks[rec["meta"]["task"]])
-        if red:
-            new = json.loads(red(json.dumps(new, ensure_ascii=False)))
+        if a.backend == "live":
+            new = json.loads(E._GENERIC.sub("[REDACTED:sk-ant]", json.dumps(new, ensure_ascii=False)))
         append_jsonl(path, new)
         n += 1
-    if red:
-        red.assert_clean([path])
     print(f"[reconvert_claude8] {n} of {len(recs)} records re-converted -> {path}")
     return 0
 

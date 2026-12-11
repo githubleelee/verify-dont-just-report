@@ -16,7 +16,7 @@ Inputs (read-only):
   experiments/runs/live/expC8/probe/classes8.json, expC8/claude/probe/classes_claude.json   knowledge probe
   refine-logs/C8_CENSORED_AUDIT.md               the F8 (string getattr hedge) relabels, for the F8 sensitivity
   paper_full/figures/cc_nonuse_reasons.json      hand-coded reasons of Claude Code's correct-rule non-users (read
-                                                 only; the same file the extended version uses)
+                                                 only; the same file the supplementary tables use)
   paper_main/archive_r8v2_20261206/figures/r8b_numbers.json   run dates / reruns / CLI version (episode files
                                                  unchanged since; not recomputed)
 Output: paper_main/figures/r8c_numbers.json and a printout.

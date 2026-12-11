@@ -1,6 +1,6 @@
 # Data
 
-`data/` mirrors the original project layout, so that paths in the code, the specifications and the papers apply
+`data/` mirrors the original project layout, so that paths in the code, the specifications and the paper apply
 unchanged (`experiments/runs/live/...`, `refine-logs/...`), and the Zenodo archives unpack into it.
 
 | path | content |
@@ -16,7 +16,7 @@ unchanged (`experiments/runs/live/...`, `refine-logs/...`), and the Zenodo archi
 | `refine-logs/C8_CENSORED_AUDIT.md` | the audit of every censored round-8 episode (fixes F1-F12; read by `r8c_numbers.py` for the F8 sensitivity) |
 | `paper_full/figures/cc_nonuse_reasons.json` | hand-coded reasons of Claude Code's correct-rule non-users (input of `r8c_numbers.py` and `make_tables8b.py`) |
 | `paper_main/archive_r8v2_20261206/figures/r8b_numbers.json` | earlier number file; `r8c_numbers.py` copies its run dates from it |
-| `reference/` | the published tables (`.tex`) and number files of both papers, for comparison by `reproduce.py` |
+| `reference/` | the published tables (`.tex`) and number files of the paper (`paper_main/`) and the supplementary tables (`paper_full/`, not part of the paper), for comparison by `reproduce.py` |
 
 Not in this repository (Zenodo): raw episode records, Claude Code transcripts, labelling items of the OpenCode arms,
 grades and labelling items before each fix, all labelling passes, run logs.

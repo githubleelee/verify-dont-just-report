@@ -19,3 +19,6 @@ Images as recorded on the study machine (2026-12-10, `docker image inspect`):
 | `aplab-sandbox:py315` (built 2026-11-23) | `sha256:99fa8a81edab863eea39cdbbc799e8e65041b1b7468a74f569deec22cac4d510` |
 | `python:3.12-slim` (base of py312) | `sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b` |
 | `aplab-sandbox:py312` (built 2026-11-20) | `sha256:a7a26fcf5c142fe2cfce9ff9086d9d3fa2ba7cad80241b39550224f313742519` |
+
+Both Dockerfiles pin their base image to the digests above (`FROM python:3.1x-slim@sha256:...`); these are the
+registry index digests (`RepoDigests`), checked to resolve on Docker Hub on 2026-12-11.

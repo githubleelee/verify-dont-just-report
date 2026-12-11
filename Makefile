@@ -4,7 +4,7 @@ export PYTHONDONTWRITEBYTECODE = 1
 
 .PHONY: reproduce reproduce-prelim reproduce-full hashes human-check prompts clean
 
-reproduce:        ## level 1: tables, number files and figures of both papers from the shipped grades and labels
+reproduce:        ## level 1: tables, number files and figures of the paper (and supplementary tables) from the shipped grades and labels
 	$(PYTHON) reproduce.py
 
 reproduce-prelim: ## level 1 plus the analyses of rounds 1-7 recomputed from their grades and labels
