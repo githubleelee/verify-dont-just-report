@@ -86,7 +86,7 @@ default): DeepSeek-V4.1-Flash, GLM-5.3 and Kimi-K3.1-Pro were called through the
 
 ## Zenodo data
 
-The full episode records are on Zenodo: `<ZENODO_DOI>`.
+The full episode records are on Zenodo: https://doi.org/10.5281/zenodo.25077873
 
 | archive | content |
 |---|---|
