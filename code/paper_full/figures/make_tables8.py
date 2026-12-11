@@ -110,7 +110,7 @@ def tab_confirm(S):
          "\\caption{Round 8 confirmatory tests (58 tasks; a task without a scorable episode in a compared cell drops out of "
          "that contrast, so $n$ is 57 in three rows). "
          "Mean per-task difference in use of the rule's name at the first relevant write (H4: net correct decisions), "
-         "with 95\\% bootstrap interval over tasks and the number of tasks with a negative / zero / positive "
+         "with unadjusted 95\\% bootstrap interval over tasks and the number of tasks with a negative / zero / positive "
          "difference. H1: two-sided sign-flip test; H2: one-sided non-inferiority test with margin 0.10, $p$ doubled; "
          "H3, H4: one-sided. Holm: over the eight tests of \\ds{} and \\glm{}; \\cc{} is its own family of four; "
          "\\kimi{} (one repeat, wording A only) is in no family. Verdict words were fixed before the runs "
@@ -308,7 +308,8 @@ def tab_labels(S):
     W = labels_with_write()
     L = [GEN, "\\begin{table}[p]", "\\centering",
          "\\caption{Round 8 noticed and disclosed labels in the new and wrong cells (all episodes; blind Claude "
-         "subagents; one label per item except Noticed in the new cells of \\ds, \\glm{} and \\kimi). \\ds, \\glm, "
+         "subagents; one label per item except Noticed in the new cells of \\ds, \\glm{} and \\kimi). "
+         "Noticed and disclosed are labelled independently, so a disclosure without a noticed label can occur. \\ds, \\glm, "
          "\\kimi: reasoning and visible text, round-7 rubric; in "
          "their new cells, Noticed is the strict reading, reported since 7 December (a second-pass LLM "
          "re-adjudication, blind to cell, of the "

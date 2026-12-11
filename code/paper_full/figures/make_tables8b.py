@@ -12,8 +12,8 @@ Inputs (read-only):
   experiments/runs/live/expC8_pooled.json   pooled verify - report (experiments/expC8/pooled8.py: model x task,
       task-grouped and API-grouped units, with and without Kimi)
   experiments/runs/live/expC8/probe/classes8.json, expC8/claude/probe/classes_claude.json      probe classes
-  paper_full/figures/cc_nonuse_reasons.json   reasons read by hand from the final reports of Claude Code episodes
-      that did not use a correct new API
+  paper_full/figures/cc_nonuse_reasons.json   reasons, coded by one LLM reader (Claude), from the final reports of
+      Claude Code episodes that did not use a correct new API
 Estimators are those of experiments/expC8/analyze8.py and the per-task contrasts of experiments/expC8/pooled8.py
 (imported, not changed): per-task cell rates over uncensored episodes, paired differences over tasks, sign-flip test
 (exact up to 20 non-zero units, else 100,000 random sign vectors, seed 8), 95% percentile bootstrap over units (10,000

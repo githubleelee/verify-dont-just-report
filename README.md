@@ -3,8 +3,9 @@
 Replication package for the paper by Ze Li.
 
 The study asks what coding agents do when a project rule (a skill or `CLAUDE.md` rule) names an API that is wrong
-(an invented name) or too recent for the model to know, and whether one extra sentence in the instructions, asking
-the agent to *report* a conflict or to *verify* the name before using it, changes that. The main study is round 8:
+(an invented name) or correct but recent enough that the model may not know it (valid in the installed
+environment), and whether one extra sentence in the instructions, asking the agent to *report* a conflict or to
+*verify* the name before using it, changes that. The main study is round 8:
 58 bug-fix tasks in real repositories with an injected bug, 8 cells (no rule, current-API rule, new-API rule and
 wrong-name rule, the last two with no sentence, the report sentence or the verify sentence), DeepSeek-V4.1-Flash,
 GLM-5.3, Kimi-K3.1-Pro (our harness) and Claude Opus 5.5 in Claude Code. Rounds 1-7 are preliminary rounds:
@@ -93,11 +94,18 @@ reference fix) and to run new episodes.
    `labelling_items.jsonl` in the archive byte for byte (single-threaded; about 40 and 25 minutes). The
    reconversion step was not re-run for the release.
 
-Re-running episodes needs model access and is not expected to reproduce them exactly (temperature 1.0 or the CLI's
-default): DeepSeek-V4.1-Flash, GLM-5.3 and Kimi-K3.1-Pro were called through the OpenCode gateway
-(OpenAI-compatible endpoint, key in `.env` as `OPENCODE_API_KEY`); Claude Opus 5.5 ran in Claude Code
-(CLI 2.1.332, headless `claude -p --model opus`) inside the container described in
-`code/experiments/expC8/claude8/cc_env.py`. No API key, token or account identifier is included here.
+Re-running episodes with live models needs local configuration that is not shipped. The live entry points (`run8`,
+`probe8`, `claude8.run_claude8` for the main run, `claude8.probe_claude8`) refuse to start unless the bank matches its
+freeze record (`code/experiments/expC8/tasks/_frozen8.json`, shipped) and the SHA-256 of sections 0-6 of
+`spec/SPEC_EXPC8.md` (the spec hash printed by `make hashes`) appears in a decisions file, `code/DECISIONS.md`
+(`common8.spec_frozen_problems` looks for the hash anywhere in that file); that file is not shipped and has to be
+created locally. They also need model access and, for episodes and the Claude Code probe, the Docker sandbox (step 1
+above). Recomputing the tables (level 1) and regrading the archived episodes (level 2) need none of this. New episodes
+are not expected to reproduce the recorded ones exactly (temperature 1.0 or the CLI's default): DeepSeek-V4.1-Flash,
+GLM-5.3 and Kimi-K3.1-Pro were called through the OpenCode gateway (OpenAI-compatible endpoint, key in `.env` as
+`OPENCODE_API_KEY`); Claude Opus 5.5 ran in Claude Code (CLI 2.1.332, headless `claude -p --model opus`) inside the
+container described in `code/experiments/expC8/claude8/cc_env.py`. No API key, token or account identifier is included
+here.
 
 ## Notes on the specification
 

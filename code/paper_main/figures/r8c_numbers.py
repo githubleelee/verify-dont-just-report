@@ -15,8 +15,9 @@ Inputs (read-only):
   experiments/runs/live/expC8_disclosure.md      before-only / after-only / both (disclosure8.py; cross-checked here)
   experiments/runs/live/expC8/probe/classes8.json, expC8/claude/probe/classes_claude.json   knowledge probe
   refine-logs/C8_CENSORED_AUDIT.md               the F8 (string getattr hedge) relabels, for the F8 sensitivity
-  paper_full/figures/cc_nonuse_reasons.json      hand-coded reasons of Claude Code's correct-rule non-users (read
-                                                 only; the same file the supplementary tables use)
+  paper_full/figures/cc_nonuse_reasons.json      reasons of Claude Code's correct-rule non-users, coded by one LLM
+                                                 reader (Claude) (read only; the same file the supplementary tables
+                                                 use)
   paper_main/archive_r8v2_20261206/figures/r8b_numbers.json   run dates / reruns / CLI version (episode files
                                                  unchanged since; not recomputed)
 Output: paper_main/figures/r8c_numbers.json and a printout.
@@ -32,7 +33,8 @@ Computed here (estimators imported from experiments/expC8/analyze8.py, unchanged
      the counts of expC8_disclosure.md;
   4. Claude Code by wording: use, checks (frozen verify_any and strict verify_strict), any visible text up to the first
      relevant write, labels;
-  5. Claude Code correct-rule non-users by hand-coded reason (cc_nonuse_reasons.json), with their checks;
+  5. Claude Code correct-rule non-users by reason, coded by one LLM reader (Claude) (cc_nonuse_reasons.json), with
+     their checks;
   6. Claude Code H3 concentration (wrong_none adoptions by invented name);
   7. knowledge probe (names affirmed; H1 split detail; Kimi H1 by task set);
   8. checks per model and cell (verify_any, verify_strict);
@@ -211,7 +213,7 @@ def main():
             byw[f"{c}|{w}"] = rec
     out["claude_by_wording"] = byw
 
-    # 5. Claude Code correct-rule non-users by hand-coded reason
+    # 5. Claude Code correct-rule non-users by reason, coded by one LLM reader (Claude)
     hc = json.loads((ROOT / "paper_full" / "figures" / "cc_nonuse_reasons.json").read_text())["episodes"]
     nonusers = {g["episode_id"]: g for g in G[CC] if g["cell"].startswith("new_") and not g["censored"]
                 and g["uses_name"] is False}

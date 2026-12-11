@@ -17,7 +17,7 @@ Two blind tasks, done after all labels and the confirmatory analysis (SPEC_EXPC8
 | `answers_audit_author.json` | the grade-audit answers as reported: after two misread instructions were corrected with the annotator's agreement; each corrected item's `note` records the change and its time |
 | `answers_audit_author_original.json` | the grade-audit answers as first submitted (first pass) |
 | `key_labels.jsonl`, `key_audit.jsonl` | answer keys: item -> episode, model, cell, stratum, the LLM labels / grader values, sampling weight |
-| `index_labels.html`, `index_labels_zh.html` | the label-check pages (self-contained, offline); the Chinese page is a machine translation (DeepSeek, `translate_c8_zh.py`) of the same items, with hand-translated rubrics |
+| `index_labels.html`, `index_labels_zh.html` | the label-check pages (self-contained, offline); the Chinese page is a machine translation (DeepSeek, `translate_c8_zh.py`) of the same items, with hand-translated rubrics; the annotator read each item in English (`index_labels.html`) beside the Chinese machine translation |
 | `index_audit.html`, `index_audit_zh.html` | the grade-audit pages (Chinese: hand-translated instructions, `build_audit_zh.py`) |
 | `rubric_*.md`, `template_*.html` | instructions and page templates the pages are built from |
 | `strata.md` | sampling design: eligible and sampled episodes per stratum |
