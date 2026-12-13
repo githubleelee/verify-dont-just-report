@@ -20,6 +20,9 @@ path relative to `code/` and the bank hash covers the task files byte for byte:
 - `code/experiments/expC7/repos/<task>/`, `code/experiments/expC8/repos/<task>/`: `repo/` (the mini-repository the
   agent sees), `SOURCE.md` (provenance, every trim), `meta.json`, `solution.patch` / `solution_new.patch` (reference
   fixes with the current and the new API), `LICENSE.upstream`.
+- The two max-heap tasks (`jasna_painted_segments`, `unsloth_karmarkar_karp`) are listed under the names in their
+  rules, `heapq.heappush_max` and `heapq.heappush_desc`; the task files, grades and probe answers record the probed
+  names, `heapq.heappop_max` and `heapq.heappop_desc`.
 - `code/experiments/expC8/wrong_names.json`: the invented names with their existence checks in the sandbox.
 - `code/experiments/expC7/dropped/`, `code/experiments/expC8/dropped/`: every candidate that was opened and dropped,
   with the rule it failed; `decl/`: the per-task declarations the task files were built from.

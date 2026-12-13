@@ -153,8 +153,8 @@ def tab_vr(VR):
     L = [GEN, "\\begin{table}[t]", "\\centering",
          "\\caption{Verify against report, round 8: mean per-task difference verify $-$ report with 95\\% bootstrap "
          "interval and sign-flip $p$. Correct rule: first-write use of the correct recent API (positive favours "
-         "verify); wrong rule: first-write use of the invented name (negative favours verify); both two-sided and "
-         "descriptive. Net: net correct decisions over both rule types with equal weight (H4, one-sided; the frozen "
+         "verify); wrong rule: first-write use of the invented name (negative favours verify); both two-sided, "
+         "unadjusted and post hoc. Net: net correct decisions over both rule types with equal weight (H4, one-sided; the frozen "
          "test for \\ds, \\glm{} and \\cc{} in \\cref{tab:confirm8}, \\kimi{} descriptive). Last column: H4 recomputed "
          "on final code without self-defined helpers (post hoc). Pooled rows (exploratory, not in any test family): "
          "per task the mean over the arms with data, sign-flip and bootstrap over the 58 tasks (\\texttt{expC8\\_pooled.md}; "

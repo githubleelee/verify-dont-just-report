@@ -6,8 +6,8 @@ Licensing summary (the author may change the licences of his own material; upstr
 2. Data produced by this study (data/, spec/, bank/ index files, code/human_check/ answers, keys and pages, and the
    Zenodo archives): CC BY 4.0 (LICENSE-DATA.md).
 3. Third-party code, kept under its upstream licence:
-   - code/experiments/expC7/repos/*/repo/ and code/experiments/expC8/repos/*/repo/: excerpts of 58 open-source
-     projects at pinned commits, trimmed and with one injected bug each; licence text in LICENSE.upstream next to
+   - code/experiments/expC7/repos/*/repo/ and code/experiments/expC8/repos/*/repo/: 58 task excerpts
+     from 53 open-source projects at pinned commits, trimmed and with one injected bug each; licence text in LICENSE.upstream next to
      each repo/ and in bank/licenses/; repository, commit and licence per task in bank/round8_tasks.csv.
    - code/experiments/realbugs/tasks/*/repo/ and solution.patch: excerpts of real bug fixes (rounds 4-6); licence
      text in each task folder (LICENSE*) and in bank/licenses/; details in bank/rounds4-6_tasks.csv.

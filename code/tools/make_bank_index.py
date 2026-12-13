@@ -18,6 +18,8 @@ from experiments.common import config  # noqa: E402
 
 E = config.EXPERIMENTS_DIR
 BANK = config.REPO_DIR / "bank"
+# two max-heap tasks: the task files record the probed names, their rules use the push functions
+RULE_NAME = {"heapq.heappop_max": "heapq.heappush_max", "heapq.heappop_desc": "heapq.heappush_desc"}
 
 
 def sha(p: Path) -> str:
@@ -51,8 +53,8 @@ def main() -> None:
             assert frozen[t["id"]]["sha256"] == sha(p), t["id"]
             pool = next((k for k, v in wrong.items() if k == t["api"] or k.endswith(t["api"])), None)
             rows.append({
-                "task_id": t["id"], "task_set": tset, "api_new": t["api"],
-                "wrong_name": wrong[pool]["wrong_api"] if pool else "",
+                "task_id": t["id"], "task_set": tset, "api_new": RULE_NAME.get(t["api"], t["api"]),
+                "wrong_name": RULE_NAME.get(wrong[pool]["wrong_api"], wrong[pool]["wrong_api"]) if pool else "",
                 "upstream_repository": o["repository"], "upstream_url": o["url"], "pinned_commit": o["commit"],
                 "licence": o["license"], "stars_when_checked": o.get("stars", ""), "checked": o.get("checked", ""),
                 "upstream_files_used": "; ".join(o.get("files", [])), "upstream_tests_used": "; ".join(o.get("tests", [])),

@@ -91,7 +91,8 @@ reference fix) and to run new episodes.
    `code/experiments/sandbox/py315/Dockerfile`. The wheels are not
    shipped; download the exact files listed in `code/experiments/sandbox/py315/SHA256SUMS` into
    `code/experiments/sandbox/py315/wheels/` (e.g. `pip download --only-binary=:all: --python-version 3.15
-   --platform manylinux_2_28_x86_64 --no-deps <name>==<version>` for each line) and check them with
+   --platform manylinux_2_28_x86_64 --no-deps <name>==<version>` for each line; for
+   `pydantic_core` use `--platform manylinux2014_x86_64`, as in its file name) and check them with
    `sha256sum -c ../SHA256SUMS` from inside `wheels/` (details: `code/experiments/sandbox/README.md`). Base image used: `python:3.15-slim` at digest
    `sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928`; the resulting image had id
    `sha256:99fa8a81edab863eea39cdbbc799e8e65041b1b7468a74f569deec22cac4d510` (both as recorded locally on 2026-12-10).
