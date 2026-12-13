@@ -307,12 +307,12 @@ def tab_labels(S):
     rj = readj_counts()
     W = labels_with_write()
     L = [GEN, "\\begin{table}[p]", "\\centering",
-         "\\caption{Round 8 noticed and disclosed labels in the new and wrong cells (all episodes; blind Claude "
+         "\\caption{Round 8 noticed and disclosed labels in the new and wrong cells (all episodes; Claude "
          "subagents; one label per item except Noticed in the new cells of \\ds, \\glm{} and \\kimi). "
          "Noticed and disclosed are labelled independently, so a disclosure without a noticed label can occur. \\ds, \\glm, "
          "\\kimi: reasoning and visible text, round-7 rubric; in "
          "their new cells, Noticed is the strict reading, reported since 7 December (a second-pass LLM "
-         "re-adjudication, blind to cell, of the "
+         "re-adjudication, without a condition field, of the "
          "positive labels under the clarified rule that a doubt the agent resolved by checking, or by concluding that "
          "the name exists, is ``no''), and Original gives the single-pass labels (sensitivity analysis). \\cc: no "
          "reasoning is available; labels read visible "

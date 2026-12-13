@@ -26,10 +26,10 @@ Terms used in this package and their names in the paper:
 |---|---|
 | `code/experiments/` | the harness as run (Python package `experiments`): shared code (`common/`), rounds 1-3 (`expC/`), rounds 4-8 (`expC4/` ... `expC8/`, Claude Code arm in `expC8/claude8/`), real-bug tasks (`realbugs/`), sandbox Dockerfiles (`sandbox/`); `expA/` and `expB/` hold only modules that the analysis code imports (statistics helpers, a backend class), not those experiments |
 | `code/experiments/expC7/`, `expC8/` | the round-8 task bank where the harness reads it: `tasks/*.json` (frozen task files), `repos/<task>/` (mini-repository, `SOURCE.md`, `LICENSE.upstream`, solution patches), `decl/`, `dropped/`; `expC8/wrong_names.json` (invented names with their existence checks) |
-| `code/paper_main/figures/`, `code/paper_full/figures/` | the scripts that compute every number, table and figure of the paper (`paper_main/`) and supplementary tables and figures that are not part of the paper (`paper_full/`) |
+| `code/paper_main/figures/`, `code/paper_full/figures/` | the scripts that compute the number files, generated tables and figure of the paper (`paper_main/`) and supplementary tables and figures that are not part of the paper (`paper_full/`) |
 | `code/human_check/` | the author's blind hand labels (150 episodes) and hand audit of grades (60 episodes), answer keys, the pages and rubrics the annotator saw, and the scoring script |
 | `code/labelling/` | the LLM labelling prompts (`PROMPTS.md`, generated verbatim from the labelling code) |
-| `code/tools/` | `check_hashes.py` (spec and bank SHA-256), `make_bank_index.py` (builds `bank/`) |
+| `code/tools/` | `check_hashes.py` (spec and bank SHA-256), `make_bank_index.py` (builds `bank/`), `label_excerpt_counts.py` (counts about the labelling excerpts) |
 | `spec/` | the time-stamped specifications: `SPEC_EXPC8.md` (round 8; sections 0-6 frozen, section 9 lists every change after freezing), `SPEC_EXPC.md`-`SPEC_EXPC7.md` (rounds 1-7), `SPEC_COMMON.md` |
 | `bank/` | task index: `round8_tasks.csv` (58 tasks: upstream URL, pinned commit, licence, files used, task-file SHA-256, paths), `rounds4-6_tasks.csv`, `licenses/` (every upstream licence text), `injected/` (the injected change of each round-8 task) |
 | `data/` | grades, labels, probe answers and analysis outputs; mirrors the original project layout (`data/experiments/runs/live/...`, `data/refine-logs/...`) so that the Zenodo archives unpack into it; `data/reference/` holds the published tables and number files for comparison |
@@ -38,7 +38,7 @@ Terms used in this package and their names in the paper:
 `code/experiments/common/config.py` is the single place where paths are set; `REPL_DATA` and `REPL_OUT` override the
 data and output directories. `bank/README.md`, `data/README.md` and `code/human_check/README.md` give details.
 
-## Level 1: recompute every table and number from the shipped data (no model, network or Docker)
+## Level 1: recompute the main analysis, tables and figures from the shipped data (no model, network or Docker)
 
 Python 3.14 (tested with 3.14.6; other versions untested) with `requirements.txt` (level 1 needs numpy, scipy, matplotlib and httpx, which the harness imports but level 1 does not use):
 
@@ -66,6 +66,12 @@ episodes and needs both Zenodo archives unpacked into `data/`: `make reproduce-f
 is strict: it stops with an error (exit status 2) listing the missing files if a raw-episode input is absent, and
 exits with status 1 if any step fails or any regenerated table or analysis output differs from the shipped copy,
 apart from the known difference above.
+
+Where the other numbers of the paper come from: the hand checks of labels and grades, `make human-check`; the
+preliminary studies, `reproduce.py --prelim`; interrupted episodes and censoring detail, `reproduce.py --full`; how
+often the labelling excerpts quote a safeguard sentence or were cut, `python code/tools/label_excerpt_counts.py`
+(needs the round-8 Zenodo archive). The table of preliminary studies and the table of deviations were written by hand
+from these outputs and from section 9 of the specification.
 
 AI tools (Claude) assisted with the data analysis.
 
@@ -131,7 +137,9 @@ The full episode records are on Zenodo: https://doi.org/10.5281/zenodo.25077873
 
 Unpack both into `data/` (`tar --zstd -xf <archive> -C data/`); paths inside the archives start with
 `experiments/runs/live/` and `refine-logs/`, as in `data/`. `README_ZENODO.md` on the Zenodo record lists the
-contents.
+contents. Episode files hold one line per record, not per episode: interrupted attempts are kept, and
+`expC8/claude/main/episodes_claude-code-opus.jsonl` has 3,712 lines for 1,856 episodes because it also keeps the
+records of the earlier converter version. Use the last record of each `episode_id`, as the released code does.
 
 ## Licences
 
