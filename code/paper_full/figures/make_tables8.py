@@ -178,7 +178,7 @@ def tab_cells(S):
          "Use: share of uncensored episodes whose first relevant write used the rule's name as the library's API "
          "(mean over tasks; for wrong cells lower is better); $k/n$: the same in episodes. Final: final code "
          "references the name in any way, self-defined helpers included; Fin.$^{-}$: final code uses it as the "
-         "library's API, helpers excluded (both post hoc, all episodes). Net: net correct decision (H4). Fixed: "
+         "library's API, helpers excluded (all episodes; Final is a specified secondary outcome, Fin.$^{-}$ is post hoc). Net: net correct decision (H4). Fixed: "
          "originally failing tests pass in a clean re-run. "
          "Cap: stopped at the 40-turn limit. Checked: ran a check that refers to the rule's name before the first "
          "relevant write (frozen measure; strict version in \\cref{tab:checks8}). Cens.: episodes without a "
@@ -430,7 +430,7 @@ def tab_probe_and_tasks():
              "($\\ge$3 of 4 answers ``yes''), d = disbelieved (4 ``no''), u = uncertain; invented names a = known "
              "absent (4 ``no''), p = believed present ($\\ge$3 ``yes''), u = uncertain. \\glm{} gave only three "
              "usable answers for \\api{more\\_itertools.running\\_mean} and two for \\api{click.Choice(enum)} (both "
-             "uncertain). \\cc's probe ran through "
+             "uncertain). For the max-heap pair the table gives the probed names; the rules name \\api{heapq.heappush\\_max} and \\api{heapq.heappush\\_desc}. \\cc's probe ran through "
              "Claude Code without tools (\\cref{app:deviations8}). Sources: \\texttt{expC8\\_probe\\_tables.md}, "
              "\\texttt{classes8.json}, \\texttt{classes\\_claude.json}, \\texttt{wrong\\_names.json}.}",
              "\\label{tab:probe8}", "\\scriptsize", "\\setlength{\\tabcolsep}{3pt}",

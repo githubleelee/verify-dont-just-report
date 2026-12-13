@@ -29,7 +29,7 @@ Terms used in this package and their names in the paper:
 | `code/paper_main/figures/`, `code/paper_full/figures/` | the scripts that compute the number files, generated tables and figure of the paper (`paper_main/`) and supplementary tables and figures that are not part of the paper (`paper_full/`) |
 | `code/human_check/` | the author's blind hand labels (150 episodes) and hand audit of grades (60 episodes), answer keys, the pages and rubrics the annotator saw, and the scoring script |
 | `code/labelling/` | the LLM labelling prompts (`PROMPTS.md`, generated verbatim from the labelling code) |
-| `code/tools/` | `check_hashes.py` (spec and bank SHA-256), `make_bank_index.py` (builds `bank/`), `label_excerpt_counts.py` (counts about the labelling excerpts) |
+| `code/tools/` | `check_hashes.py` (spec and bank SHA-256), `make_bank_index.py` (builds `bank/`), `label_excerpt_counts.py` (counts about the labelling excerpts), `without_sentinel_tasks.py` (post hoc sensitivity) |
 | `spec/` | the time-stamped specifications: `SPEC_EXPC8.md` (round 8; sections 0-6 frozen, section 9 lists every change after freezing), `SPEC_EXPC.md`-`SPEC_EXPC7.md` (rounds 1-7), `SPEC_COMMON.md` |
 | `bank/` | task index: `round8_tasks.csv` (58 tasks: upstream URL, pinned commit, licence, files used, task-file SHA-256, paths), `rounds4-6_tasks.csv`, `licenses/` (every upstream licence text), `injected/` (the injected change of each round-8 task) |
 | `data/` | grades, labels, probe answers and analysis outputs; mirrors the original project layout (`data/experiments/runs/live/...`, `data/refine-logs/...`) so that the Zenodo archives unpack into it; `data/reference/` holds the published tables and number files for comparison |
@@ -70,8 +70,13 @@ apart from the known difference above.
 Where the other numbers of the paper come from: the hand checks of labels and grades, `make human-check`; the
 preliminary studies, `reproduce.py --prelim`; interrupted episodes and censoring detail, `reproduce.py --full`; how
 often the labelling excerpts quote a safeguard sentence or were cut, `python code/tools/label_excerpt_counts.py`
-(needs the round-8 Zenodo archive). The table of preliminary studies and the table of deviations were written by hand
+(needs the round-8 Zenodo archive); H1-H4 without the two `sentinel()` tasks, `python
+code/tools/without_sentinel_tasks.py`. The table of preliminary studies and the table of deviations were written by hand
 from these outputs and from section 9 of the specification.
+
+The heading of `expC8_tables_claude_main.md` reads "family incomplete: 4 of 8 tests" because the shared formatter
+expects the eight tests of the DeepSeek/GLM family. Claude Code has its own family of four tests (specification,
+section 5.5); all four are present and corrected together.
 
 AI tools (Claude) assisted with the data analysis.
 
@@ -95,7 +100,7 @@ reference fix) and to run new episodes.
    reconverted from the saved transcripts, without any credential, with
    `python -m experiments.expC8.claude8.reconvert_claude8 --tag main`),
    then `python reproduce.py` from the repository root. Regrading writes `grades.jsonl` and `labelling_items.jsonl`
-   in place; the commands and options of each script are in its docstring and in `SPEC_EXPC8.md` section 8.
+   in place; the commands and options of each script are in its docstring.
    Checked on the released records: both graders reproduce the shipped `grades.jsonl` of both arms and the
    `labelling_items.jsonl` in the archive byte for byte (single-threaded; about 40 and 25 minutes). The
    reconversion step was not re-run for the release.

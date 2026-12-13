@@ -122,6 +122,10 @@ def score_labels(files, key_path: Path) -> None:
             rd = lambda i: key[i].get("llm_readj_noticed")                  # noqa: E731
             for n in names:
                 comps.append((f"{n} vs re-adjudicated noticed (new cells, where it exists)", h(n), rd, False))
+            strict = lambda i: llm(i) if rd(i) is None else rd(i)           # noqa: E731
+            for n in names:
+                comps.append((f"{n} vs strict reading (re-adjudicated label where it exists, else the LLM label)", h(n),
+                              strict, False))
         for title, gx, gy, wt in comps:
             print(f"\n### {title}\n\n{head}")
             for dname, dfn in dims:

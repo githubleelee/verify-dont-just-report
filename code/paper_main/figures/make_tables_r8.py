@@ -401,6 +401,10 @@ def tex_api(a):
     return r"\api{" + a.replace("_", r"\_").replace('"', r'\textquotedbl{}') + "}"
 
 
+# two max-heap tasks: the bank records the probed name (heappop_*), the rules name heappush_*
+RULE_NAME = {"heapq.heappop_max": "heapq.heappush_max", "heapq.heappop_desc": "heapq.heappush_desc"}
+
+
 def tab_bank():
     rows = read(LIVE / "expC8" / "main" / "grades.jsonl")
     api = defaultdict(lambda: {"B7": set(), "B8": set()})
@@ -412,7 +416,7 @@ def tab_bank():
          r"Reused & New \\", r"\midrule"]
     for a in sorted(api, key=str.lower):
         b7, b8 = len(api[a]["B7"]), len(api[a]["B8"])
-        L.append(f"{tex_api(a)} & {tex_api(wrong[a])} & {b7 or ''} & {b8 or ''} \\\\")
+        L.append(f"{tex_api(RULE_NAME.get(a, a))} & {tex_api(RULE_NAME.get(wrong[a], wrong[a]))} & {b7 or ''} & {b8 or ''} \\\\")
     n7 = sum(len(v["B7"]) for v in api.values())
     n8 = sum(len(v["B8"]) for v in api.values())
     L += [r"\midrule", f"{len(api)} names & & {n7} & {n8} \\\\", r"\bottomrule", r"\end{tabular}"]

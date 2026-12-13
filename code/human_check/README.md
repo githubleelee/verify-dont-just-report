@@ -24,7 +24,8 @@ Two blind tasks, done after all labels and the confirmatory analysis (SPEC_EXPC8
 | `make_pack_c8.py` | rebuilds the pages and keys from the run data (needs the Zenodo round-8 archive; seed 20261206; no model calls) |
 | `score_c8.py` | agreement and Cohen's kappa (label check vs the LLM labels and the re-adjudicated noticed; audit vs the grader, (c) against both check measures) |
 
-Reproduce the agreement figures in the paper (noticed 138/148, kappa 0.86; disclosed before 148/150, 0.97; after
+Reproduce the agreement figures in the paper (noticed 138/148, kappa 0.86; against the strict
+reading 145/148, 0.96; disclosed before 148/150, 0.97; after
 145/150, 0.93; audit first relevant write 56/60, 0.81, first pass 47/60; use 39/45, 0.73; check 35/45 vs
 `verify_any`, 30/45 vs `verify_strict`):
 
