@@ -5,7 +5,7 @@ unchanged (`experiments/runs/live/...`, `refine-logs/...`), and the Zenodo archi
 
 | path | content |
 |---|---|
-| `experiments/runs/live/expC8_summary.json`, `expC8_tables.md` | round-8 analysis of DeepSeek, GLM and Kimi (`analyze8`); `_claude_main` for Claude Code (`analyze_claude8`); `_kimi` (`analyze_kimi8`, early descriptive look) |
+| `experiments/runs/live/expC8_summary.json`, `expC8_tables.md` | round-8 analysis of DeepSeek, GLM and Kimi (`analyze8`); `_claude_main` for Claude Code (`analyze_claude8`); `_kimi` (`analyze_kimi8`, early descriptive look of 30 November, before the grader fixes: its numbers differ from the paper's; use `expC8_tables.md`) |
 | `experiments/runs/live/expC8_*_pre_kfix`, `_pre_r2fix`, `_pre_auditfix`, `_pre_reorder` | the same before each documented fix (SPEC_EXPC8 section 9) |
 | `experiments/runs/live/expC8_pooled.*`, `expC8_disclosure.md`, `expC8_probe_tables.md`, `expC8_readj_new*.md` | pooled verify - report, disclosure timing, knowledge probe, noticed re-adjudication |
 | `experiments/runs/live/expC8/main/` | `grades.jsonl` (one row per episode attempt; DeepSeek, GLM, Kimi), `labels_claude.jsonl` (noticed / disclosed labels), `labels_readj_new.jsonl` (re-adjudicated noticed, new-rule cells), `auditfix_changed_items.json` |
