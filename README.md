@@ -9,7 +9,7 @@ environment), and whether one extra sentence in the instructions, asking the age
 58 bug-fix tasks in real repositories with an injected bug, 8 cells (no rule, current-API rule, new-API rule and
 wrong-name rule, the last two with no sentence, the report sentence or the verify sentence), DeepSeek-V4.1-Flash,
 GLM-5.3, Kimi-K3.1-Pro (our harness) and Claude Opus 5.5 in Claude Code. Rounds 1-7 are preliminary rounds:
-rounds 4-7 are the four preliminary studies with real test execution reported in Table 5 of the paper; rounds 1-3
+rounds 4-7 are the four preliminary studies with real test execution reported in Table 4 of the paper; rounds 1-3
 used simulated tools and are not reported in the paper.
 
 Terms used in this package and their names in the paper:
@@ -26,7 +26,7 @@ Terms used in this package and their names in the paper:
 |---|---|
 | `code/experiments/` | the harness as run (Python package `experiments`): shared code (`common/`), rounds 1-3 (`expC/`), rounds 4-8 (`expC4/` ... `expC8/`, Claude Code arm in `expC8/claude8/`), real-bug tasks (`realbugs/`), sandbox Dockerfiles (`sandbox/`); `expA/` and `expB/` hold only modules that the analysis code imports (statistics helpers, a backend class), not those experiments |
 | `code/experiments/expC7/`, `expC8/` | the round-8 task bank where the harness reads it: `tasks/*.json` (frozen task files), `repos/<task>/` (mini-repository, `SOURCE.md`, `LICENSE.upstream`, solution patches), `decl/`, `dropped/`; `expC8/wrong_names.json` (invented names with their existence checks) |
-| `code/paper_main/figures/`, `code/paper_full/figures/` | the scripts that compute the number files, generated tables and figure of the paper (`paper_main/`) and supplementary tables and figures that are not part of the paper (`paper_full/`) |
+| `code/paper_main/figures/`, `code/paper_full/figures/` | the scripts that compute the number files, generated tables and figures of the paper (`paper_main/`; `fig_design/fig_design.tex` is the TikZ source of Figure 1) and supplementary tables and figures that are not part of the paper (`paper_full/`) |
 | `code/human_check/` | the author's blind hand labels (150 episodes) and hand audit of grades (60 episodes), answer keys, the pages and rubrics the annotator saw, and the scoring script |
 | `code/labelling/` | the LLM labelling prompts (`PROMPTS.md`, generated verbatim from the labelling code) |
 | `code/tools/` | `check_hashes.py` (spec and bank SHA-256), `make_bank_index.py` (builds `bank/`), `label_excerpt_counts.py` (counts about the labelling excerpts), `without_sentinel_tasks.py`, `by_api_name.py` and `first_write_and_h2_checks.py` (post hoc sensitivities) |

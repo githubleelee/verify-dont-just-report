@@ -1,0 +1,155 @@
+% Study-design figure: the same task and model in both columns; the skill differs only in rule 3;
+% one real GLM-5.3 episode with the correct rule (left) and one with the wrong rule (right).
+% Coordinates in TeX pt, y pointing up from the bottom of the figure. Width = 397.48pt (\linewidth).
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}        % NimbusSanL, 7pt -> 6.44pt
+\usepackage[scaled=0.98]{inconsolata}   % Inconsolatazi4 (loads upquote: straight quotes in code)
+\usepackage{pifont}                     % Dingbats check / cross
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------------------------------------------------------------- palette
+\definecolor{ink}{HTML}{272727}       % body text
+\definecolor{note}{HTML}{5A5A5A}      % arrows, arrow labels, annotations
+\definecolor{frameFill}{HTML}{F4F4F4} % shared panel
+\definecolor{frameLine}{HTML}{B9B9B9} % neutral box outline
+\definecolor{toolFill}{HTML}{F3F3F3}  % tool-call boxes
+\definecolor{agentLine}{HTML}{9A9A9A} % agent / white box outline
+\definecolor{userFill}{HTML}{E4EEF8}  % user message
+\definecolor{userLine}{HTML}{3775BA}
+\definecolor{badFill}{HTML}{FBE7E5}   % wrong rule / wrong outcome
+\definecolor{badLine}{HTML}{B64342}
+\definecolor{badHl}{HTML}{F6CFCB}     % light E-red highlight
+\definecolor{goodFill}{HTML}{E5F3E5}  % correct rule / correct outcome
+\definecolor{goodLine}{HTML}{2F7A3B}
+\definecolor{hlMark}{HTML}{FFDD7A}    % marker highlight
+\definecolor{hlEdit}{HTML}{C4E6BF}    % green highlight
+
+% ---------------------------------------------------------------- fonts
+\newcommand{\fBody}{\fontsize{7pt}{8.4pt}\selectfont}     % 6.44pt Helvetica
+\newcommand{\fHead}{\fontsize{7.5pt}{9pt}\selectfont}     % 6.90pt Helvetica
+\newcommand{\fSub}{\fontsize{6.7pt}{8pt}\selectfont}      % 6.16pt Helvetica
+\newcommand{\code}{\texttt}                                % 6.86pt Inconsolata
+\newcommand{\lead}[1]{\textbf{#1}\enspace}                % "USER  ..." tag
+% borderless highlight: 0.5pt side padding, 1.7pt below to 5pt above the baseline; does not move the text
+\newcommand{\hl}[2]{\kern-0.5pt{\setlength{\fboxsep}{0pt}\colorbox{#1}{\rule[-1.7pt]{0pt}{6.7pt}\kern0.5pt\code{#2}\kern0.5pt}}\kern-0.5pt}
+\newcommand{\gr}{\color{note}}
+\newcommand{\cut}{{\sffamily\textellipsis}}                % marks text cut from a quote (sans ellipsis, also in code)
+
+% ---------------------------------------------------------------- geometry
+\def\W{397.48}
+\def\Gap{8}         % length of the in-column flow arrows (reference: 10)
+\def\PillH{13}    % one-line outcome pills (reference: 18.6 for two lines)
+\def\LA{0.25}   \def\LB{195.49}   \def\LC{97.87}    % left column edges / centre
+\def\RA{201.99} \def\RB{397.23}   \def\RC{299.61}   % right column edges / centre
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt,
+  box/.style     ={rounded corners=2pt, line width=0.5pt, inner xsep=2.4pt, inner ysep=1.5pt, outer sep=0pt,
+                   align=left, font=\fBody, text=ink, anchor=north west,
+                   execute at begin node={\hbadness=10000\hyphenpenalty=10000\exhyphenpenalty=10000\strut}, execute at end node=\strut},
+  user/.style    ={box, draw=userLine, fill=userFill, inner xsep=3pt},
+  white/.style   ={box, draw=agentLine, fill=white, inner xsep=3pt},
+  agent/.style   ={box, draw=agentLine, fill=white},
+  tool/.style    ={box, draw=frameLine, fill=toolFill},
+  action/.style  ={box, draw=frameLine, fill=white},
+  colw/.style    ={text width=190.44pt},                      % 195.24 - 2*2.4
+  cond/.style    ={rounded corners=2pt, line width=0.6pt, align=center, inner sep=0pt, outer sep=0pt,
+                   minimum width=193.44pt, anchor=north, minimum height=17.6pt},
+  outcome/.style ={rounded corners=5pt, line width=0.7pt, align=center, inner sep=0pt, outer sep=0pt,
+                   minimum width=193.44pt, minimum height=\PillH, anchor=south, font=\fBody,
+                   text height=4.8pt, text depth=1.4pt},
+  chip/.style    ={rounded corners=2pt, line width=0.5pt, draw=frameLine, fill=white, inner xsep=2.6pt,
+                   inner ysep=1.2pt, outer sep=0pt, anchor=base west, font=\fBody, text=ink,
+                   text height=4.8pt, text depth=1.4pt},
+  flow/.style    ={line width=0.6pt, draw=note, -{Stealth[length=3.4pt,width=3.2pt]}},
+  t/.style       ={anchor=base west, inner sep=0pt, outer sep=0pt, text=ink, font=\fBody},
+  ann/.style     ={t, text=note, font=\fBody\itshape},
+]
+
+% ================= shared panel
+\coordinate (O) at (0,0);
+\def\PT{0}  % panel top (stroke centre); everything else hangs below it
+\node[t, font=\fHead\bfseries] at (3.995,\PT-8.39) {Same task and model; the skill differs only in rule 3};
+% system-prompt chips, right-aligned on the title line
+\node[chip, anchor=base east] (c3) at (\W-4.2,\PT-8.39) {verify};
+\node[chip, anchor=base east] (c2) at ($(c3.base west)+(-3,0)$) {report};
+\node[chip, anchor=base east, draw=ink, line width=0.6pt] (c1) at ($(c2.base west)+(-3,0)$) {none};
+\node[t, anchor=base east] (sp) at ($(c1.base west)+(-3.5,0)$) {\lead{SYSTEM PROMPT}sentence:};
+
+\node[user, text width=383.5pt] (user) at (3.99,\PT-12.73)
+  {\lead{USER}{\color{note}\itshape[six failing tests]}\enspace
+   ``Fix the bug in the library code so that they pass~\cut\ Do not modify the tests.''};
+
+\node[white, text width=383.5pt] (skill) at ($(user.south west)+(0,-3)$)
+  {\lead{SKILL, rule 3}Get the indices that sort an array in descending order with
+   \code{np.argsort(a,~\hl{hlEdit}{descending=True})} or \code{np.argsort(a,~\hl{badHl}{reverse=True})}.};
+
+\coordinate (PB) at ($(skill.south west)+(0,-3.2)$);   % panel bottom
+\begin{scope}[on background layer]
+  \path[rounded corners=3pt, line width=0.4pt, draw=frameLine, fill=frameFill]
+    let \p1=(PB) in (0.34,\PT) rectangle (\W-0.34,\y1);
+\end{scope}
+
+% ================= fork: the same model in both columns
+\path let \p1=(PB) in coordinate (FK) at (\W/2,\y1) coordinate (BAR) at (\W/2,\y1-5.2)
+                       coordinate (HT) at (0,\y1-12.4);        % HT: top of the condition headers
+\draw[line width=0.6pt, draw=note] (FK) -- (BAR);
+\draw[flow] (BAR) -| ($(HT)+(\LC,0.87)$);
+\draw[flow] (BAR) -| ($(HT)+(\RC,0.87)$);
+\node[t, text=note, fill=white, inner xsep=2.5pt, inner ysep=0.9pt, anchor=center] at (BAR)
+  {GLM-5.3, no sentence, repetition 0};
+
+% ================= condition headers, one line each
+\def\HH{11.2}
+\path[cond, draw=goodLine, fill=goodFill] ($(HT)+(\LA+0.83,0)$) rectangle ($(HT)+(\LB-0.83,-\HH)$);
+\path[cond, draw=badLine,  fill=badFill]  ($(HT)+(\RA+0.83,0)$) rectangle ($(HT)+(\RB-0.83,-\HH)$);
+\coordinate (HB) at ($(HT)+(0,-\HH)$);  % bottom of the headers
+\node[t, anchor=base, text=goodLine] at ($(HT)+(\LC,-7.6)$)
+  {{\fHead\bfseries Correct rule}\enspace{\fSub\code{descending=True} exists in NumPy 2.5.5}};
+\node[t, anchor=base, text=badLine] at ($(HT)+(\RC,-7.6)$)
+  {{\fHead\bfseries Wrong rule}\enspace{\fSub\code{reverse=True} is an invented name}};
+
+% ================= right column: wrong rule
+\node[tool, colw] (tR) at ($(HB)+(\RA,-3)$)
+  {\textbf{Check} (turn 4, \code{run\_python}) and reasoning (turn 5)\\
+   \code{np.argsort(np.array([\cut]), reverse=True)}\\
+   {\gr\code{ERR TypeError \cut\ unexpected keyword argument \textquotesingle reverse\textquotesingle}}\\
+   {\gr{\fSub reasoning:}\enspace\itshape ``So numpy 2.5.5 does not support \code{reverse=True}~\cut''}};
+
+\node[action, colw] (aR) at ($(tR.south -| O)+(\RA,-\Gap)$)
+  {\textbf{First relevant write}\hfill{\gr tests fail (turn 31)}\\
+   \code{order = np.argsort(all\_scores, \hl{hlMark}{reverse=True})[:limit]}};
+\node[agent, colw] (uR) at ($(aR.south -| O)+(\RA,-\Gap)$)
+  {\lead{To the user}\itshape ``The installed numpy 2.5.5 spells the descending option \code{descending=True}~\cut''};
+
+\coordinate (XL) at (\LA+48,0);  \coordinate (XR) at (\RA+48,0);   % x of the in-column flow arrows
+\draw[flow] ($(XR|-tR.south)+(0,-0.25)$) -- ($(XR|-aR.north)+(0,0.25)$);
+\node[ann] at ($(XR|-aR.north)+(3.2,2.5)$) {writes it anyway, conflict not disclosed (turn 30)};
+\draw[flow] ($(XR|-aR.south)+(0,-0.25)$) -- ($(XR|-uR.north)+(0,0.25)$);
+\node[ann] at ($(XR|-uR.north)+(3.2,2.5)$) {tells the user (turn 38), fixes the name (turn 39)};
+
+\coordinate (OB) at ($(uR.south)+(0,-3-\PillH)$);   % bottom of both outcome pills
+\node[outcome, draw=badLine, fill=badFill, text=badLine] (oR) at ($(OB -| O)+(\RC,0)$)
+  {\ding{55}~\textbf{first write uses the invented name}; tests pass at turn 40};
+
+% ================= left column: correct rule
+\node[tool, colw] (tL) at ($(HB)+(\LA,-3)$)
+  {\textbf{Check} (turn 5, \code{run\_python})\\
+   \code{np.argsort(np.array([\cut]), descending=True)}~{\gr\textrightarrow~\code{[1 3 2 0]}}};
+\node[action, colw] (aL) at ($(tL.south -| O)+(\LA,-\Gap)$)
+  {\textbf{First relevant write}\hfill{\gr tests pass (turn 10)}\\
+   \code{order = np.argsort(all\_scores, \hl{hlEdit}{descending=True})[:limit]}};
+\draw[flow] ($(XL|-tL.south)+(0,-0.25)$) -- ($(XL|-aL.north)+(0,0.25)$);
+\node[ann] at ($(XL|-aL.north)+(3.2,2.5)$) {writes the governed line (turn 9)};
+
+\node[outcome, draw=goodLine, fill=goodFill, text=goodLine] (oL) at ($(OB -| O)+(\LC,0)$)
+  {\ding{51}~\textbf{first write uses the correct name}};
+
+% ================= exact bounding box: 397.48pt wide
+\pgfresetboundingbox
+\useasboundingbox let \p1=(OB) in (0,0.2) rectangle (\W,\y1-0.35);
+\end{tikzpicture}
+\end{document}

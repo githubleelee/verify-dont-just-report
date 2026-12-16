@@ -1,4 +1,4 @@
-"""Figure 1 of paper_main (round 8), run from the project root:
+"""Figure 2 of paper_main (round 8), run from the project root:
 
     .venv/bin/python paper_main/figures/make_fig_r8.py
 
