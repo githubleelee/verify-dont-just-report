@@ -230,7 +230,7 @@ def tab_probe():
 
 def tab_claude():
     L = [r"\begin{tabular}{@{}llcccccc@{}}", r"\toprule",
-         r"Rule & Sentence & $n$ & Uses name & Checked & Text before & Disclosed before & Disclosed after \\",
+         r"Rule & Instruction & $n$ & Uses name & Checked & Text before & Disclosed before & Disclosed after \\",
          r"\midrule"]
     for kind in ("wrong", "new"):
         for p in ("none", "report", "verify"):

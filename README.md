@@ -4,10 +4,10 @@ Replication package for the paper by Ze Li.
 
 The study asks what coding agents do when a project rule (a skill or `CLAUDE.md` rule) names an API that is wrong
 (an invented name) or correct but recent enough that the model may not know it (valid in the installed
-environment), and whether one extra sentence in the instructions, asking the agent to *report* a conflict or to
-*verify* the name before using it, changes that. The main study is round 8:
+environment), and whether a short extra instruction in the system prompt, asking the agent to *report* a conflict or
+to *verify* the name before using it, changes that. The main study is round 8:
 58 bug-fix tasks in real repositories with an injected bug, 8 cells (no rule, current-API rule, new-API rule and
-wrong-name rule, the last two with no sentence, the report sentence or the verify sentence), DeepSeek-V4.1-Flash,
+wrong-name rule, the last two with no instruction, Report or Verify), DeepSeek-V4.1-Flash,
 GLM-5.3, Kimi-K3.1-Pro (our harness) and Claude Opus 5.5 in Claude Code. Rounds 1-7 are preliminary rounds:
 rounds 4-7 are the four preliminary studies with real test execution reported in Table 4 of the paper; rounds 1-3
 used simulated tools and are not reported in the paper.
@@ -15,6 +15,8 @@ used simulated tools and are not reported in the paper.
 Terms used in this package and their names in the paper:
 
 - "K write" / "first K write" (code and specifications) = the paper's "relevant write" / "first relevant write".
+- "sentence" / "safeguard sentence" (code and specifications) = the paper's "instruction"; `report` and `verify` = the
+  paper's Report and Verify; "bank" = the paper's "task set"; "new" rule = the paper's correct rule.
 - "B7" = the 36 reused tasks (from round 7); "B8" = the 22 new tasks.
 - "OpenCode models" (also "OpenCode arm") = DeepSeek-V4.1-Flash, GLM-5.3 and Kimi-K3.1-Pro, run in our harness.
 - "round 8" (code: `expC8`, "stage 8") = the main study.
@@ -53,8 +55,7 @@ make human-check PYTHON=.venv/bin/python    # agreement figures of the hand chec
 and labels, then the number files and all tables and figures of the paper and the supplementary ones, writing to
 `out/` (on a working copy of `data/`, which is never modified), and compares the results byte for byte with the published files in
 `data/reference/` and the shipped analysis outputs. Expected result: all 10 tables and both number files of the
-paper and all 7 analysis outputs identical; of the supplementary tables (`paper_full`), all identical except
-`app_round8_cells.tex`, whose caption was edited by hand after generation. Run time: under a minute.
+paper, all 7 analysis outputs and all supplementary tables (`paper_full`) identical. Run time: under a minute.
 
 `python reproduce.py --prelim` also recomputes the analyses of rounds 1-7 (`expC*_summary.json`, `expC*_tables.md`)
 from their grades and labels: rounds 2-7 come out identical; in round 1 one Monte Carlo sign-flip p value of an
@@ -65,7 +66,7 @@ iteration order of a set (`PYTHONHASHSEED`); round 3's summary can differ in the
 episodes and needs both Zenodo archives unpacked into `data/`: `make reproduce-full` (`reproduce.py --full`). This mode
 is strict: it stops with an error (exit status 2) listing the missing files if a raw-episode input is absent, and
 exits with status 1 if any step fails or any regenerated table or analysis output differs from the shipped copy,
-apart from the known difference above.
+apart from the known differences of rounds 1 and 3 (with `--prelim`, above).
 
 Where the other numbers of the paper come from: the hand checks of labels and grades, `make human-check`; the
 preliminary studies, `reproduce.py --prelim`; interrupted episodes and censoring detail, `reproduce.py --full`; how

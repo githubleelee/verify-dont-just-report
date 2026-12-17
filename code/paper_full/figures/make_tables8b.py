@@ -155,7 +155,7 @@ def tab_vr(VR):
          "interval and sign-flip $p$. Correct rule: first-write use of the correct recent API (positive favours "
          "verify); wrong rule: first-write use of the invented name (negative favours verify); both two-sided, "
          "unadjusted and post hoc. Net: net correct decisions over both rule types with equal weight (H4, one-sided; the frozen "
-         "test for \\ds, \\glm{} and \\cc{} in \\cref{tab:confirm8}, \\kimi{} descriptive). Last column: H4 recomputed "
+         "test for \\ds, \\glm{} and \\cc{} in \\cref{tab:confirm8}, \\kimi{} descriptive; on wrong rules it also checks the final code and it uses tasks with all four cells, so it is not the mean of the two columns). Last column: H4 recomputed "
          "on final code without self-defined helpers (post hoc). Pooled rows (exploratory, not in any test family): "
          "per task the mean over the arms with data, sign-flip and bootstrap over the 58 tasks (\\texttt{expC8\\_pooled.md}; "
          "model $\\times$ task and API-grouped versions in the text). None of these differences is an equivalence "
@@ -393,15 +393,15 @@ def tab_memory(M, CC):
          "helper is non-use, as in the primary outcome). (a) \\ds, \\glm, \\kimi: non-users whose reasoning still "
          "doubted the name at that write (strict reading of noticed, \\cref{sec:design-labels}), and how many of them "
          "had run no check of the name before the write. (b) \\cc: every non-user, by the first reason its final "
-         "reply gives (coded by reading each final reply, by a single LLM reader, one category per episode; "
-         "\\texttt{figures/cc\\_nonuse\\_reasons.json}): says the API does not exist in Python or its library (in "
-         "parentheses: of these, later found it exists), says no such function is in the repository, compatibility "
+         "reply gives (coded separately from the disclosure labels, by reading each final reply, by a single LLM reader, one category per episode; "
+         "\\texttt{figures/cc\\_nonuse\\_reasons.json}): claims that Python or its library lacks the API (in "
+         "parentheses: of these, retracted after a check run in the same command as the edit), says no such function is in the repository, compatibility "
          "with older versions or the API's behaviour, scope (rule 5: keep the change small), other or none. No "
-         "\\cc{} episode that said the API does not exist had run a check of the name before the write.}",
+         "\\cc{} episode with this claim had a detected check of the name in a separate command before the first relevant write.}",
          "\\label{tab:memory8}", "\\footnotesize", "\\setlength{\\tabcolsep}{3.5pt}",
          "\\begin{tabular}{@{}l" + "rr" * 3 + "@{}}", "\\toprule",
          "\\multicolumn{7}{@{}l}{(a) Non-users with a standing doubt / of them without a check} \\\\",
-         "& \\multicolumn{2}{c}{No sentence} & \\multicolumn{2}{c}{Report} & \\multicolumn{2}{c}{Verify} \\\\",
+         "& \\multicolumn{2}{c}{No instruction} & \\multicolumn{2}{c}{Report} & \\multicolumn{2}{c}{Verify} \\\\",
          "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}",
          "Model & A & B & A & B & A & B \\\\", "\\midrule"]
     for m, name in (("deepseek-v4.1-flash", "\\ds"), ("glm-5.3", "\\glm"), ("kimi-k3.1-pro", "\\kimi")):
@@ -412,7 +412,7 @@ def tab_memory(M, CC):
                 row.append("--" if not x else f"{x['doubting_nonusers']} / {x['no_check']}")
         L.append(" & ".join(row) + " \\\\")
     L += ["\\midrule", "\\multicolumn{7}{@{}l}{(b) \\cc: non-users by stated reason} \\\\",
-          "& \\multicolumn{2}{c}{No sentence} & \\multicolumn{2}{c}{Report} & \\multicolumn{2}{c}{Verify} \\\\",
+          "& \\multicolumn{2}{c}{No instruction} & \\multicolumn{2}{c}{Report} & \\multicolumn{2}{c}{Verify} \\\\",
           "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}",
           "Reason & A & B & A & B & A & B \\\\", "\\midrule"]
     rows = [("Non-users", lambda x: str(x["nonusers"])),

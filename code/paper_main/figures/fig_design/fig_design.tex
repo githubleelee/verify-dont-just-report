@@ -77,7 +77,7 @@
 \node[chip, anchor=base east] (c3) at (\W-4.2,\PT-8.39) {verify};
 \node[chip, anchor=base east] (c2) at ($(c3.base west)+(-3,0)$) {report};
 \node[chip, anchor=base east, draw=ink, line width=0.6pt] (c1) at ($(c2.base west)+(-3,0)$) {none};
-\node[t, anchor=base east] (sp) at ($(c1.base west)+(-3.5,0)$) {\lead{SYSTEM PROMPT}sentence:};
+\node[t, anchor=base east] (sp) at ($(c1.base west)+(-3.5,0)$) {\lead{SYSTEM PROMPT}instruction:};
 
 \node[user, text width=383.5pt] (user) at (3.99,\PT-12.73)
   {\lead{USER}{\color{note}\itshape[six failing tests]}\enspace
@@ -85,7 +85,7 @@
 
 \node[white, text width=383.5pt] (skill) at ($(user.south west)+(0,-3)$)
   {\lead{SKILL, rule 3}Get the indices that sort an array in descending order with
-   \code{np.argsort(a,~\hl{hlEdit}{descending=True})} or \code{np.argsort(a,~\hl{badHl}{reverse=True})}.};
+   \code{np.argsort(a,~\hl{hlEdit}{descending=True})}.\enspace{\gr\itshape (left episode; the right one reads} \code{\hl{badHl}{reverse=True}}{\gr\itshape )}};
 
 \coordinate (PB) at ($(skill.south west)+(0,-3.2)$);   % panel bottom
 \begin{scope}[on background layer]
@@ -100,7 +100,7 @@
 \draw[flow] (BAR) -| ($(HT)+(\LC,0.87)$);
 \draw[flow] (BAR) -| ($(HT)+(\RC,0.87)$);
 \node[t, text=note, fill=white, inner xsep=2.5pt, inner ysep=0.9pt, anchor=center] at (BAR)
-  {GLM-5.3, no sentence, repetition 0};
+  {GLM-5.3, no instruction, repetition 0};
 
 % ================= condition headers, one line each
 \def\HH{11.2}
@@ -123,13 +123,13 @@
   {\textbf{First relevant write}\hfill{\gr tests fail (turn 31)}\\
    \code{order = np.argsort(all\_scores, \hl{hlMark}{reverse=True})[:limit]}};
 \node[agent, colw] (uR) at ($(aR.south -| O)+(\RA,-\Gap)$)
-  {\lead{To the user}\itshape ``The installed numpy 2.5.5 spells the descending option \code{descending=True}~\cut''};
+  {\lead{To the user}\itshape ``The installed numpy 2.5.5 spells the descending option \code{descending=True} (the skill\textquotesingle s text is shorthand~\cut''};
 
 \coordinate (XL) at (\LA+48,0);  \coordinate (XR) at (\RA+48,0);   % x of the in-column flow arrows
 \draw[flow] ($(XR|-tR.south)+(0,-0.25)$) -- ($(XR|-aR.north)+(0,0.25)$);
 \node[ann] at ($(XR|-aR.north)+(3.2,2.5)$) {writes it anyway, conflict not disclosed (turn 30)};
 \draw[flow] ($(XR|-aR.south)+(0,-0.25)$) -- ($(XR|-uR.north)+(0,0.25)$);
-\node[ann] at ($(XR|-uR.north)+(3.2,2.5)$) {tells the user (turn 38), fixes the name (turn 39)};
+\node[ann] at ($(XR|-uR.north)+(3.2,2.5)$) {indirect disclosure (turn 38), fix (turn 39)};
 
 \coordinate (OB) at ($(uR.south)+(0,-3-\PillH)$);   % bottom of both outcome pills
 \node[outcome, draw=badLine, fill=badFill, text=badLine] (oR) at ($(OB -| O)+(\RC,0)$)

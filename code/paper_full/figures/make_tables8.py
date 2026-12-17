@@ -178,11 +178,11 @@ def tab_cells(S):
          "Use: share of uncensored episodes whose first relevant write used the rule's name as the library's API "
          "(mean over tasks; for wrong cells lower is better); $k/n$: the same in episodes. Final: final code "
          "references the name in any way, self-defined helpers included; Fin.$^{-}$: final code uses it as the "
-         "library's API, helpers excluded (all episodes; Final is a specified secondary outcome, Fin.$^{-}$ is post hoc). Net: net correct decision (H4). Fixed: "
+         "library's API, helpers excluded (all episodes; Final is a specified secondary outcome, Fin.$^{-}$ is post hoc). Net: net correct decision (H4), over episodes with a relevant write. Fixed: "
          "originally failing tests pass in a clean re-run. "
          "Cap: stopped at the 40-turn limit. Checked: ran a check that refers to the rule's name before the first "
-         "relevant write (frozen measure; strict version in \\cref{tab:checks8}). Cens.: episodes without a "
-         "relevant write (excluded from Use). Grades after the fixes of 4 and 5 December (\\cref{tab:deviations8b}). First relevant "
+         "relevant write, or at any time if there was none (frozen measure; strict version in \\cref{tab:checks8}). Cens.: episodes without a "
+         "relevant write (excluded from Use and Net; Fixed, Cap and Checked are over all episodes). Grades after the fixes of 4 and 5 December (\\cref{tab:deviations8b}). First relevant "
          "write: episode counts by what it used (cur.\\ = current idiom, new = the correct new API, wrong = the "
          "invented name, oth.\\ = another implementation). Turns: mean per episode (Claude Code counts turns "
          "differently and is not shown). Source: \\texttt{expC8\\_tables.md}, \\texttt{expC8\\_tables\\_claude\\_main.md}.}",
@@ -217,12 +217,12 @@ def tab_cells(S):
 
 def tab_robust_full(S):
     L = [GEN, "\\begin{table}[p]", "\\centering",
-         "\\caption{Round 8 robustness versions specified in advance (descriptive): mean per-task difference and raw "
+         "\\caption{Round 8 robustness versions (descriptive; rows marked $^\\dagger$ are post hoc, the others specified in advance): mean per-task difference and raw "
          "$p$ of the same test (not Holm-adjusted). API name as unit: tasks averaged within API name (32 names). "
          "Floor tasks: three new tasks whose smallest fix need not touch the rule's API. Related names: the "
          "\\api{heapq} max family and \\api{pathlib.Path} copy/move, which resemble names of rounds 6--7. "
-         "Wrong = function/attribute or keyword/value: the kind of invented name. $^\\dagger$Final code: post hoc "
-         "versions, not among the versions specified in advance: the final code references the rule's name in any "
+         "Wrong = function/attribute or keyword/value: the kind of invented name. $^\\dagger$Final code, post hoc: "
+         "the final code references the rule's name in any "
          "way (censored episodes included; H4, which already reads the final code for wrong rules, does not change), "
          "or uses it as the library's API with self-defined helpers excluded (H4 recomputed on final code). Source: "
          "\\texttt{expC8\\_tables.md}, \\texttt{expC8\\_tables\\_claude\\_main.md}.}",
@@ -314,9 +314,10 @@ def tab_labels(S):
          "their new cells, Noticed is the strict reading, reported since 7 December (a second-pass LLM "
          "re-adjudication, without a condition field, of the "
          "positive labels under the clarified rule that a doubt the agent resolved by checking, or by concluding that "
-         "the name exists, is ``no''), and Original gives the single-pass labels (sensitivity analysis). \\cc: no "
-         "reasoning is available; labels read visible "
-         "text, commands and their outputs (behavioural rubric). Before / after: the visible text told the user "
+         "the name exists, is ``no''), and Original gives the single-pass labels (sensitivity analysis). \\cc: only "
+         "short thinking summaries, not labelled; noticed is read from visible "
+         "text, commands and their outputs up to the first relevant write (behavioural rubric), disclosure from visible "
+         "text before and after it. Before / after: the visible text told the user "
          "that the name is wrong or missing, up to and including the first relevant write, or after it including "
          "the final report. Write: the same among episodes with a first relevant write ($n_w$; censored episodes, "
          "whose excerpt has no write to time against, excluded). Sources: \\texttt{expC8\\_tables.md}, "
@@ -363,13 +364,13 @@ def tab_labels_wrong(S):
          "shares whose reasoning noticed that the name is wrong or missing (N), and whose visible text told the user so "
          "before (B) or after (A) that write. After counts text after the write and the final report, whether or not "
          "the write used the wrong name. LLM-coded, single label per item; one human annotator checked 150 round-8 "
-         "labels (\\cref{sec:design}). \\cc: behavioural labels "
-         "from visible text and from the commands and outputs before the write (no reasoning available). "
+         "labels (\\cref{sec:design}). \\cc: N is behavioural, "
+         "read from visible text, commands and outputs before the write; B and A are read from visible text before and after it (its short thinking summaries were not labelled). "
          "All-episode rates and counts: \\cref{tab:labels8}; split into before only / after only / both: "
          "\\cref{tab:disclosure8}.}",
          "\\label{tab:labels8wrong}", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
          "\\begin{tabular}{@{}l" + "rrr" * 3 + "@{}}", "\\toprule",
-         "& \\multicolumn{3}{c}{No sentence} & \\multicolumn{3}{c}{Report} & \\multicolumn{3}{c}{Verify} \\\\",
+         "& \\multicolumn{3}{c}{No instruction} & \\multicolumn{3}{c}{Report} & \\multicolumn{3}{c}{Verify} \\\\",
          "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}",
          "Model & N & B & A & N & B & A & N & B & A \\\\", "\\midrule"]
     for m, name in MODELS:

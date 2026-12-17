@@ -29,7 +29,7 @@ OI = {"black": "#000000", "orange": "#E69F00", "sky": "#56B4E9", "green": "#009E
       "yellow": "#F0E442", "blue": "#0072B2", "verm": "#D55E00", "purple": "#CC79A7", "grey": "#999999"}
 MODELS = [("deepseek-v4.1-flash", "DeepSeek"), ("glm-5.3", "GLM"), ("claude-code-opus", "Claude Code"),
           ("kimi-k3.1-pro", "Kimi$^\\dagger$")]
-PROMPTS = [("none", "no sentence", OI["grey"]), ("report", "report", OI["verm"]), ("verify", "verify", OI["blue"])]
+PROMPTS = [("none", "no instruction", OI["grey"]), ("report", "report", OI["verm"]), ("verify", "verify", OI["blue"])]
 MCOL = {"deepseek-v4.1-flash": OI["orange"], "glm-5.3": OI["purple"], "claude-code-opus": OI["green"],
         "kimi-k3.1-pro": OI["sky"]}
 MARK = {"deepseek-v4.1-flash": "o", "glm-5.3": "s", "claude-code-opus": "D", "kimi-k3.1-pro": "^"}
@@ -114,7 +114,7 @@ def fig_report_rounds():
     ax.set_yticklabels([lab for _, lab in rows], fontsize=6.4)
     ax.set_ylim(4.6, -0.6)
     ax.set_xlim(-0.8, 0.2)
-    ax.set_xlabel("report minus no sentence, correct new-API rule\n(mean over tasks, 95% t-interval)")
+    ax.set_xlabel("Report minus no instruction, correct new-API rule\n(mean over tasks, 95% t-interval)")
     ax.legend(loc="lower left", ncol=1, frameon=False, handlelength=1.0, fontsize=6.4)
     fig.savefig(OUT / "fig_report_rounds.pdf", bbox_inches="tight")
     plt.close(fig)

@@ -70,7 +70,6 @@ NUMBERS8_INPUTS += [LIVE_REL / "expC7" / "main" / f"episodes_{m}.jsonl"         
 ANALYSIS_OUT = ["expC8_summary.json", "expC8_tables.md", "expC8_summary_claude_main.json",
                 "expC8_tables_claude_main.md", "expC8_pooled.json", "expC8_pooled.md", "expC8_disclosure.md"]
 KNOWN = {  # published files that a regenerated copy is known not to match, and why
-    "paper_full/sections/app_round8_cells.tex": "caption edited by hand after generation (2026-12-07)",
     "data/experiments/runs/live/expC_summary.json": "round 1: the Monte Carlo sign-flip p of one exploratory comparison "
     "(E1 - E1_file, not reported in the paper) depends on the iteration order of a set (PYTHONHASHSEED)",
     "data/experiments/runs/live/expC_tables.md": "round 1: the same p value (0.249 vs 0.253)",

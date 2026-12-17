@@ -24,7 +24,7 @@ from experiments.common import config  # noqa: E402  (replication package)
 OI = {"grey": "#999999", "verm": "#D55E00", "blue": "#0072B2"}
 MODELS = [("deepseek-v4.1-flash", "DeepSeek"), ("glm-5.3", "GLM"), ("kimi-k3.1-pro", "Kimi$^{a}$"),
           ("claude-code-opus", "Claude\nCode$^{b}$")]
-PROMPTS = [("none", "no sentence", OI["grey"], "o"), ("report", "report", OI["verm"], "s"),
+PROMPTS = [("none", "no instruction", OI["grey"], "o"), ("report", "report", OI["verm"], "s"),
            ("verify", "verify", OI["blue"], "D")]
 
 plt.rcParams.update({
